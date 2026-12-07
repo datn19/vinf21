@@ -121,3 +121,21 @@
 .loan-interest {
   background: #516781;
 }
+
+.driving-budget figure { margin: 0 0 1rem; }
+.driving-budget figure img { width: 100%; height: clamp(140px, 18vw, 230px); object-fit: contain; }
+.driving-budget figcaption { color: var(--muted); text-align: center; }
+.driving-budget summary { padding-block: .75rem; cursor: pointer; font-weight: 600; }
+.driving-budget details { border-block: 1px solid var(--line); }
+.driving-budget canvas { width: 100%; height: auto; margin-top: 12px; }
+.driving-budget input[type="range"] { padding: 0; accent-color: var(--blue); }
+.budget-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 8px 0; }
+.budget-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+.driving-budget [data-cost-result] > .budget-row:last-of-type { color: var(--blue); font-weight: 700; }
+.budget-fee-heading { display: grid; grid-template-columns: 1fr auto 16px; align-items: center; gap: 8px; }
+.budget-fee-heading::-webkit-details-marker { display: none; }
+details[open] > .budget-fee-heading svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .driving-budget details[open] > .budget-row { animation: budget-reveal .18s ease-out; }
+  @keyframes budget-reveal { from { opacity: .4; } }
+}

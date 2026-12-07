@@ -1,11 +1,7 @@
 import { mountLoanChart } from './loan-chart.js';
 import { products, money } from '../data/products.js';
 import { localURL } from './routes.js';
-import {
-  onRoadCost,
-  loanSchedule,
-  operatingCost,
-} from './cost-calculations.js';
+import { loanSchedule } from './cost-calculations.js';
 import { pageHeading, sourceMarkup, escapeHTML } from './destination-shared.js';
 
 const activeProducts = () =>
@@ -35,55 +31,28 @@ function download(filename, content, type) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function renderCostTool(main, page) {
-  const loan = page.id === 'installment';
-  const operating = page.id === 'operating-cost';
-  const fields = operating
-    ? numeric('monthlyKm', 'Quãng đường mỗi tháng (km)', 1000, 20000) +
-      numeric('years', 'Thời gian sử dụng (năm)', 3, 30) +
-      numeric(
-        'kwhPer100',
-        'Điện tiêu thụ tại công tơ (kWh/100 km) — giả định',
-        3,
-        100,
-      ) +
-      numeric(
-        'electricityPrice',
-        'Đơn giá điện giả định (đồng/kWh)',
-        3000,
-        100000,
-      ) +
-      numeric('litresPer100', 'Xăng tiêu thụ (lít/100 km) — giả định', 2, 100) +
-      numeric('petrolPrice', 'Giá xăng giả định (đồng/lít)', 22000, 1000000) +
-      numeric(
-        'electricMaintenance',
-        'Bảo dưỡng xe điện giả định (đồng/năm)',
-        0,
-      ) +
-      numeric('petrolMaintenance', 'Bảo dưỡng xe xăng giả định (đồng/năm)', 0)
-    : sampleModels() +
-      numeric('price', 'Giá xe giả định (đồng)', 500000000) +
-      (loan
-        ? numeric('downPayment', 'Số tiền trả trước (đồng)', 150000000) +
-          numeric('annualRate', 'Lãi suất cố định giả định (%/năm)', 8, 100) +
-          numeric('months', 'Thời hạn (tháng)', 60, 120, '1') +
-          '<label>Phương pháp tính<select name="method"><option value="annuity">Tổng trả mỗi tháng bằng nhau</option><option value="principal">Gốc trả đều, lãi trên dư nợ giảm dần</option></select></label>'
-        : numeric(
-            'registrationRate',
-            'Tỷ lệ lệ phí trước bạ giả định (%)',
-            0,
-            100,
-          ) +
-          numeric('plate', 'Phí biển số giả định (đồng)', 0) +
-          numeric('inspection', 'Phí đăng kiểm giả định (đồng)', 0) +
-          numeric('road', 'Phí đường bộ giả định (đồng)', 0) +
-          numeric('insurance', 'Bảo hiểm giả định (đồng)', 0) +
-          numeric('other', 'Chi phí khác giả định (đồng)', 0));
-  const explanation = operating
-    ? 'Quãng đường = km/tháng × 12 × số năm. Chi phí năng lượng = quãng đường / 100 × mức tiêu thụ × đơn giá. Cộng bảo dưỡng theo số năm. Chưa gồm giá mua xe, khấu hao, pin thay thế, thuê/đổi pin hay giá trị bán lại.'
-    : loan
-      ? 'Lãi tháng = dư nợ đầu kỳ × lãi suất năm / 12. Hai phương pháp khác nhau ở cách phân bổ gốc. Lãi suất được giữ cố định toàn kỳ; chưa gồm phí vay, bảo hiểm khoản vay, ưu đãi hoặc phạt trả trước.'
-      : 'Tổng = giá xe + giá xe × tỷ lệ trước bạ / 100 + các khoản phí đã nhập. Giá trị 0 mặc định không khẳng định một khoản phí được miễn; người dùng cần điền giả định phù hợp.';
+export async function renderCostTool(main, page) {
+  if (page.id !== 'installment') {
+    main.innerHTML =
+      '<section class="container"><p role="status">Đang tải công cụ dự toán…</p></section>';
+    try {
+      const { renderDrivingBudget } = await import('./driving-budget.js');
+      renderDrivingBudget(main, page);
+    } catch {
+      main.innerHTML =
+        '<section class="container"><p role="alert">Chưa tải được công cụ dự toán. Vui lòng tải lại trang.</p></section>';
+    }
+    return;
+  }
+  const fields =
+    sampleModels() +
+    numeric('price', 'Giá xe giả định (đồng)', 500000000) +
+    numeric('downPayment', 'Số tiền trả trước (đồng)', 150000000) +
+    numeric('annualRate', 'Lãi suất cố định giả định (%/năm)', 8, 100) +
+    numeric('months', 'Thời hạn (tháng)', 60, 120, '1') +
+    '<label>Phương pháp tính<select name="method"><option value="annuity">Tổng trả mỗi tháng bằng nhau</option><option value="principal">Gốc trả đều, lãi trên dư nợ giảm dần</option></select></label>';
+  const explanation =
+    'Lãi tháng = dư nợ đầu kỳ × lãi suất năm / 12. Hai phương pháp khác nhau ở cách phân bổ gốc. Lãi suất được giữ cố định toàn kỳ; chưa gồm phí vay, bảo hiểm khoản vay, ưu đãi hoặc phạt trả trước.';
   main.innerHTML =
     pageHeading(
       page,
@@ -142,29 +111,21 @@ export function renderCostTool(main, page) {
       ]),
     );
     try {
-      if (loan) {
-        const calculated = loanSchedule(values);
-        disposeChart?.();
-        schedule = calculated.schedule;
-        chartHost.innerHTML = `<figure class="destination-loan-chart">
+      const calculated = loanSchedule(values);
+      disposeChart?.();
+      schedule = calculated.schedule;
+      chartHost.innerHTML = `<figure class="destination-loan-chart">
           <figcaption>Gốc và lãi từng kỳ (đồng)</figcaption>
           <p><span class="loan-principal">Gốc</span> <span class="loan-interest">Lãi</span></p>
           <canvas role="img" aria-label="Biểu đồ cột chồng gốc và lãi. Số liệu chi tiết trong bảng lịch trả góp bên dưới.">Xem số liệu trong bảng lịch trả góp bên dưới.</canvas>
         </figure>`;
-        disposeChart = mountLoanChart(
-          chartHost.querySelector('figure'),
-          schedule,
-        );
-        result.innerHTML = `<p>Tiền vay: <strong>${money(calculated.principal)}</strong></p><p>Tổng lãi: ${money(calculated.totalInterest)}</p><p>Tổng gốc và lãi: <strong>${money(calculated.total)}</strong></p><p>Tổng gồm trả trước: ${money(calculated.total + values.downPayment)}</p><p>Kỳ đầu / kỳ cuối: ${money(schedule[0].payment)} / ${money(schedule.at(-1).payment)}</p>`;
-        scheduleHost.innerHTML = `<h3 id="loan-table-heading">Lịch trả góp minh họa</h3><table aria-labelledby="loan-table-heading"><thead><tr><th scope="col">Tháng</th><th scope="col">Dư nợ đầu kỳ</th><th scope="col">Gốc</th><th scope="col">Lãi</th><th scope="col">Thanh toán</th><th scope="col">Dư nợ cuối kỳ</th></tr></thead><tbody>${schedule.map((row) => `<tr><th scope="row">${row.month}</th>${['opening', 'principal', 'interest', 'payment', 'balance'].map((key) => `<td>${money(row[key])}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row" colspan="2">Tổng các kỳ</th><td>${money(calculated.principal)}</td><td>${money(calculated.totalInterest)}</td><td>${money(calculated.total)}</td><td>${money(schedule.at(-1).balance)}</td></tr></tfoot></table><p class="muted">Hiển thị làm tròn đến đồng; phép tính nội bộ dùng độ chính xác đầy đủ.</p>`;
-        exportButton.hidden = false;
-      } else if (operating) {
-        const calculated = operatingCost(values);
-        result.innerHTML = `<p>Quãng đường: ${calculated.distance.toLocaleString('vi-VN')} km</p><p>Điện: ${money(calculated.electricEnergy)}; xăng: ${money(calculated.petrolEnergy)}</p><p>Tổng vận hành xe điện: <strong>${money(calculated.electricTotal)}</strong></p><p>Tổng vận hành xe xăng: <strong>${money(calculated.petrolTotal)}</strong></p><p>${calculated.difference >= 0 ? 'Xe điện thấp hơn' : 'Xe điện cao hơn'}: ${money(Math.abs(calculated.difference))}</p>`;
-      } else {
-        const calculated = onRoadCost(values);
-        result.innerHTML = `<p>Giá xe: ${money(values.price)}</p><p>Trước bạ theo giả định: ${money(calculated.registration)}</p><p>Biển số: ${money(values.plate)}</p><p>Đăng kiểm: ${money(values.inspection)}</p><p>Đường bộ: ${money(values.road)}</p><p>Bảo hiểm: ${money(values.insurance)}</p><p>Khác: ${money(values.other)}</p><p>Tổng dự toán</p><p class="price">${money(calculated.total)}</p>`;
-      }
+      disposeChart = mountLoanChart(
+        chartHost.querySelector('figure'),
+        schedule,
+      );
+      result.innerHTML = `<p>Tiền vay: <strong>${money(calculated.principal)}</strong></p><p>Tổng lãi: ${money(calculated.totalInterest)}</p><p>Tổng gốc và lãi: <strong>${money(calculated.total)}</strong></p><p>Tổng gồm trả trước: ${money(calculated.total + values.downPayment)}</p><p>Kỳ đầu / kỳ cuối: ${money(schedule[0].payment)} / ${money(schedule.at(-1).payment)}</p>`;
+      scheduleHost.innerHTML = `<h3 id="loan-table-heading">Lịch trả góp minh họa</h3><table aria-labelledby="loan-table-heading"><thead><tr><th scope="col">Tháng</th><th scope="col">Dư nợ đầu kỳ</th><th scope="col">Gốc</th><th scope="col">Lãi</th><th scope="col">Thanh toán</th><th scope="col">Dư nợ cuối kỳ</th></tr></thead><tbody>${schedule.map((row) => `<tr><th scope="row">${row.month}</th>${['opening', 'principal', 'interest', 'payment', 'balance'].map((key) => `<td>${money(row[key])}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row" colspan="2">Tổng các kỳ</th><td>${money(calculated.principal)}</td><td>${money(calculated.totalInterest)}</td><td>${money(calculated.total)}</td><td>${money(schedule.at(-1).balance)}</td></tr></tfoot></table><p class="muted">Hiển thị làm tròn đến đồng; phép tính nội bộ dùng độ chính xác đầy đủ.</p>`;
+      exportButton.hidden = false;
     } catch (error) {
       clearResult();
       result.textContent = error.message;

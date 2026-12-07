@@ -233,6 +233,8 @@ async function catalogAndCompare(page, base) {
   const text = await page.locator('#comparison table').textContent();
   for (const value of ['NEDC', 'WLTP', 'Chưa có dữ liệu'])
     assert.ok(text.includes(value));
+  assert.equal(await page.locator('#right option[value=viper]').count(), 0);
+  await page.locator('main [name=vehicleType]').selectOption('scooter');
   await page.locator('#right').selectOption('viper');
   assert.match(await page.locator('#comparison thead').textContent(), /Viper/);
   assert.ok(
@@ -240,6 +242,62 @@ async function catalogAndCompare(page, base) {
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   );
+}
+
+async function drivingTools(page, base) {
+  const field = name => page.locator('main [name="' + name + '"]');
+  const results = page.locator('[data-cost-result]');
+  await page.goto(base + '/pages/test-drive.html?model=viper');
+  assert.equal(await field('vehicleType').inputValue(), 'scooter');
+  assert.equal(await page.locator('#model').inputValue(), 'viper');
+  await field('vehicleType').selectOption('car');
+  await field('search').fill('vf6');
+  assert.deepEqual(await page.locator('#model option').allTextContents(), ['Chọn mẫu xe', 'VF 6']);
+  assert.equal(await page.locator('#model').inputValue(), '');
+
+  await page.goto(base + '/pages/on-road-cost.html?model=vf6');
+  await field('variant').selectOption('1');
+  assert.equal(await field('price').inputValue(), '699000000');
+  await field('color').selectOption('1');
+  await page.locator('[data-preview]').evaluate(img => img.decode());
+  await field('paint').fill('1000000');
+  await field('province').selectOption('Hà Nội');
+  assert.match(await results.innerText(), /714\.000\.000/);
+  await results.locator('summary').click();
+  await field('province').selectOption('Huế');
+  assert.match(await results.innerText(), /700\.140\.000/);
+  assert.equal(await results.locator('details').getAttribute('open'), '');
+  await field('vehicleType').selectOption('scooter');
+  await field('model').selectOption('viper');
+  await field('battery').selectOption('rent');
+  assert.equal(await field('price').inputValue(), '29000000');
+  assert.equal(await field('paint').inputValue(), '0');
+  assert.equal(await field('road').isDisabled(), true);
+  assert.match(await results.innerText(), /29\.685\.000/);
+
+  await page.goto(base + '/pages/operating-cost.html?model=viper');
+  await field('years').selectOption('2');
+  await field('monthlyKm').fill('500');
+  assert.equal(await field('kmSlider').inputValue(), '500');
+  await field('battery').selectOption('rent');
+  await field('rentPerMonth').fill('100000');
+  await field('swapPerKm').fill('150');
+  const chart = page.locator('main canvas');
+  assert.match(await results.innerText(), /3\.840\.000/);
+  assert.match(await chart.getAttribute('aria-label'), /3\.840\.000/);
+  const before = await chart.evaluate(c => c.toDataURL());
+  await field('homeShare').focus();
+  await page.keyboard.press('End');
+  assert.match(await results.innerText(), /3\.480\.000/);
+  assert.notEqual(await chart.evaluate(c => c.toDataURL()), before);
+  await field('model').selectOption('amio');
+  assert.equal(await field('rentPerMonth').isDisabled(), true);
+  assert.match(await results.innerText(), /1\.080\.000/);
+  await field('kmSlider').focus();
+  await page.keyboard.press('Home');
+  assert.equal(await field('monthlyKm').inputValue(), '0');
+  assert.ok(!(await results.innerText()).includes('NaN'));
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 }
 
 async function locatorResponse(page, base, mode) {
@@ -296,6 +354,7 @@ async function locatorResponse(page, base, mode) {
         await installment(page, base);
         await catalogAndCompare(page, base);
         await simulations(page, base);
+        await drivingTools(page, base);
         await page.goto(base + '/index.html');
         await page.locator('#vinfastIntro').waitFor({ state: 'attached' });
         assert.ok(

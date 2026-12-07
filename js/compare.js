@@ -1,3 +1,4 @@
+import { typePicker, fillModels } from './tool-vehicle-picker.js';
 import { products, money } from '../data/products.js';
 import {
   vehicleSpecifications,
@@ -6,12 +7,6 @@ import {
 } from '../data/vehicle-specifications.js';
 import { escapeHTML as esc } from './destination-shared.js';
 
-const groupLabels = {
-  personal: 'Ô tô cá nhân',
-  service: 'Xe dịch vụ',
-  scooter: 'Xe máy điện',
-  historical: 'Xe lịch sử',
-};
 const missing = 'Chưa có dữ liệu';
 
 function selectedVariant(select, model) {
@@ -84,26 +79,19 @@ export function renderCompare(main) {
     models.has(product.detailPath || product.id),
   );
   const byId = new Map(eligible.map((product) => [product.id, product]));
-  const modelOptions = Object.entries(groupLabels)
-    .map(([group, label]) => {
-      const options = eligible.filter((product) => product.group === group);
-      return options.length
-        ? `<optgroup label="${label}">${options.map((product) => `<option value="${esc(product.id)}">${esc(product.name)}</option>`).join('')}</optgroup>`
-        : '';
-    })
-    .join('');
 
   main.innerHTML = `<section class="container">
     <p class="eyebrow">Chức năng bổ sung cho đồ án</p>
     <h1>So sánh hai cấu hình xe</h1>
     <p>Chọn mẫu xe và phiên bản để đối chiếu. NEDC, WLTP và các điều kiện đo khác được trình bày riêng. Giá chỉ dùng để tham khảo.</p>
+    ${typePicker}
     <div class="filters">
       ${['left', 'right']
         .map(
           (
             side,
             index,
-          ) => `<label>Xe ${index + 1}<select id="${side}">${modelOptions}</select></label>
+          ) => `<label>Xe ${index + 1}<select id="${side}"></select></label>
         <label>Phiên bản xe ${index + 1}<select id="${side}-variant"></select></label>`,
         )
         .join('')}
@@ -151,15 +139,23 @@ export function renderCompare(main) {
       : `Đang so sánh ${left.model.name} · ${left.variant.name} và ${right.model.name} · ${right.variant.name}.`;
   }
 
-  sides[0].product.value = byId.has('vf3') ? 'vf3' : eligible[0].id;
-  sides[1].product.value = byId.has('vf5') ? 'vf5' : eligible[1].id;
+  const type = main.querySelector('[name=vehicleType]');
+  function refreshModels() {
+    sides.forEach((side, index) => {
+      fillModels(side.product, eligible, type.value);
+      if (type.value === 'car') side.product.value = index ? 'vf5' : 'vf3';
+      else side.product.selectedIndex = index;
+      updateOptions(side);
+    });
+    compare();
+  }
+  type.addEventListener('change', refreshModels);
+  refreshModels();
   for (const side of sides) {
-    updateOptions(side);
     side.product.addEventListener('change', () => {
       updateOptions(side);
       compare();
     });
     side.variant.addEventListener('change', compare);
   }
-  compare();
 }

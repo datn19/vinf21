@@ -795,6 +795,8 @@ main {
   .table-scroll table {
     min-width: 450px;
   }
+  #comparison table { min-width: 0; width: 100%; table-layout: fixed; overflow-wrap: anywhere; }
+  #comparison :is(th, td) { padding: 8px 5px; font-size: 14px; vertical-align: top; }
   #site-footer {
     padding: 40px 24px;
   }

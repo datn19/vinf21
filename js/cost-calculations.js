@@ -87,6 +87,9 @@ export function operatingCost({
   petrolPrice,
   electricMaintenance,
   petrolMaintenance,
+  homeShare = 100,
+  swapPerKm = 0,
+  rentPerMonth = 0,
 }) {
   Object.values({
     monthlyKm,
@@ -97,11 +100,18 @@ export function operatingCost({
     petrolPrice,
     electricMaintenance,
     petrolMaintenance,
+    swapPerKm,
+    rentPerMonth,
   }).forEach((value) => amount(value, 'Giả định'));
   const distance = monthlyKm * 12 * years;
-  const electricEnergy = (distance / 100) * kwhPer100 * electricityPrice;
+  amount(homeShare, 'Tỷ lệ sạc tại nhà', 100);
+  const homeDistance = (distance * homeShare) / 100;
+  const electricEnergy =
+    (homeDistance / 100) * kwhPer100 * electricityPrice +
+    (distance - homeDistance) * swapPerKm;
   const petrolEnergy = (distance / 100) * litresPer100 * petrolPrice;
-  const electricTotal = electricEnergy + electricMaintenance * years;
+  const electricTotal =
+    electricEnergy + electricMaintenance * years + rentPerMonth * 12 * years;
   const petrolTotal = petrolEnergy + petrolMaintenance * years;
   return {
     distance,

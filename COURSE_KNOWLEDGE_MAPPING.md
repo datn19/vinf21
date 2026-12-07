@@ -31,6 +31,17 @@ Nguồn đối chiếu là [đề cương IE104 – Internet và Công nghệ We
 
 Chạy lại bằng `node tests/course-upgrades.cjs`, `node tests/location-locator.cjs`, `node tests/locator-quality.cjs`, `node tests/vehicle-spec-fields.cjs` và `node tests/vehicle-specifications.cjs`. Khi sửa danh mục locator, chạy `npm run locator:export` để tạo lại JSON phát hành và `npm run locator:check` để kiểm tra bản xuất đồng bộ.
 
+## Minh chứng bổ sung cho các công cụ khách hàng (07/12/2026)
+
+| Kiến thức IE104 | Vị trí và ứng dụng |
+| --- | --- |
+| Mảng, chuẩn hóa chuỗi và DOM | `fillModels` trong [tool-vehicle-picker.js](js/tool-vehicle-picker.js) lọc theo nhóm và tên, sau đó thay các option trong cùng phần tử select. Trang lái thử khôi phục nhóm và mẫu theo URL. Hai cột so sánh dùng chung một nhóm phương tiện. |
+| Sự kiện biểu mẫu và trạng thái phụ thuộc | `configure`, `setPrice` và `update` trong [driving-budget.js](js/driving-budget.js) nạp lại phiên bản, màu, phương án pin và phí khi mẫu xe thay đổi. Trường hết hiệu lực được vô hiệu hóa trước khi đọc FormData. |
+| HTML ngữ nghĩa, Canvas và tính toán | Nhóm phí dùng details/summary hỗ trợ bàn phím. [operatingCost](js/cost-calculations.js) tách quãng đường sạc tại nhà và đổi pin, cộng tiền thuê hàng tháng cùng bảo dưỡng. Bảng, phần trăm và hai thanh Canvas dùng chung kết quả; bảng vẫn đọc được bằng trình đọc màn hình. |
+| Kiểm thử | `drivingTools` trong [course-upgrades.cjs](tests/course-upgrades.cjs) kiểm tra luồng lái thử, đổi loại và phiên bản, ảnh màu, tổng phí theo địa phương, đồng bộ thanh trượt, giá trị Canvas và trường hợp quãng đường bằng 0 tại 1440, 768 và 390 px. |
+
+Luồng chọn cấu hình, cách nhóm phí và lựa chọn kỳ sử dụng được đối chiếu ngày 07/12/2026. Dữ liệu có ngày hiệu lực được giữ riêng với giả định người dùng nhập. [Công cụ lăn bánh](https://shop.vinfastauto.com/vn_vi/chi-phi-lan-banh) · [Chi phí sử dụng](https://vinfastauto.com/vn_vi/total-cost-of-ownership) · [Giá xe theo pin ngày 02/12/2026](https://vinfastauto.com/vn_vi/vinfast-cong-bo-gia-xe-may-dien-thang-12-2026) · [Điều kiện đổi pin](https://vinfastauto.com/vn_vi/tu-doi-pin-xe-may-dien) · [Phí đăng ký lần đầu](https://xaydungchinhsach.chinhphu.vn/muc-thu-le-phi-dang-ky-xe-bien-so-xe-tu-1-1-2026-119260109175159984.htm) · [Trước bạ xe máy](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm)
+
 ## Kiến thức chưa áp dụng trong đợt này
 
 - **Audio, Audio API và iframe.** Chưa có nội dung âm thanh hoặc tài liệu nhúng phù hợp cho các luồng hiện tại. Video API và SVG đã có ví dụ thực hành.

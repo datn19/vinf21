@@ -408,7 +408,7 @@ async function check(name, task) {
       await page.waitForTimeout(20);
       assert(
         (await page.locator('[data-cost-result]').textContent()).includes(
-          'cập nhật',
+          '12.600.000',
         ),
       );
     },
@@ -541,6 +541,7 @@ async function check(name, task) {
         assert.equal(await gallery.getAttribute('data-swipe-index'), '1');
       }
       await phone.goto(server.base + '/vinf/pages/on-road-cost.html');
+      await phone.locator('[name=price]').fill('500000000');
       await phone.locator('main button[type="submit"]').click();
       assert(
         (await phone.locator('[data-cost-result]').textContent()).includes(
