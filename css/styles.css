@@ -913,23 +913,48 @@ main {
 .dialog-close { position: absolute; top: 12px; right: 12px; padding: 4px 10px; border: 0; background: transparent; color: var(--muted); font-size: 26px; }
 .account-dialog h2 { margin-bottom: 10px; }
 .account-intro, .account-feedback { color: var(--muted); font-size: 14px; }
-.account-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 16px 0; border-bottom: 1px solid var(--line); }
+.account-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 16px 0; }
 .account-tabs[hidden] + .account-form { margin-top: 16px; }
-.account-tabs button { padding: 12px 4px; color: var(--muted); background: transparent; border: 0; border-bottom: 2px solid transparent; }
+.account-tabs button { padding: 10px 4px; color: var(--muted); background: transparent; border: 0; border-radius: 0; border-bottom: 2px solid transparent; box-shadow: none; outline: none; }
 .account-tabs button[aria-pressed="true"] { color: var(--blue); border-bottom-color: var(--blue); }
+.account-tabs button:focus-visible { text-decoration: underline dotted; text-underline-offset: 4px; }
 .account-form { display: grid; gap: 12px; }
-.account-form label { display: grid; gap: 7px; font-size: 14px; font-weight: 600; }
+.account-form label { display: grid; gap: 4px; margin: 0; font-size: 14px; font-weight: 600; }
 .account-dialog [hidden], .account-feedback:empty { display: none; }
-.account-password-field { display: grid; gap: 7px; }
+.account-password-field { display: grid; gap: 4px; }
 .account-password-input { position: relative; }
-.account-form .account-password-input input { padding-right: 48px; }
-.password-toggle { position: absolute; inset: 1px 1px 1px auto; width: 44px; display: grid; place-items: center; background: transparent; border: 0; color: var(--muted); }
+.account-dialog .password-toggle {
+  position: absolute;
+  inset: 1px 3px 1px auto;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+}
+.account-dialog .password-toggle:hover { color: var(--ink); filter: none; }
+.account-dialog .password-toggle:focus-visible svg { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 50%; }
 .password-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .password-toggle[aria-pressed="false"] .eye-slash { display: none; }
 .account-text-action { justify-self: end; padding: 3px 0; color: var(--blue); font: inherit; font-size: 14px; background: transparent; border: 0; }
 .account-text-action:hover { text-decoration: underline; }
-.account-text-action:focus-visible, .password-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-.account-form input { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; }
+.account-dialog :is(.account-text-action, .account-submit, .dialog-close):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.account-dialog .account-form input {
+  width: 100%;
+  height: 46px;
+  min-height: 0;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #aeb5bf;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.account-dialog .account-password-input input { padding-right: 48px; }
+.account-dialog .account-form input:focus { border-color: var(--blue); outline: none; }
 .account-submit { width: 100%; margin-top: 4px; }
 .account-feedback { margin: 0; font-weight: 400; }
 @media (max-width: 600px) { .account-dialog { padding: 32px 24px 24px; } }
