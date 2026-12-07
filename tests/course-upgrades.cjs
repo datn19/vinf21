@@ -36,7 +36,18 @@ async function profileAndHistory(page, base) {
   await page.locator('.account-trigger').click();
   const dialog = page.locator('#account-notice');
   await dialog.waitFor();
-  assert.equal(await dialog.locator('input').count(), 0);
+  const password = require('node:crypto').randomUUID();
+  const email = 'student@example.test';
+  await dialog.locator('[data-account-mode=register]').click();
+  await dialog.locator('[name=name]').fill('Sinh viên');
+  await dialog.locator('[name=email]').fill(email);
+  await dialog.locator('[name=password]').fill(password);
+  await dialog.locator('[name=confirmation]').fill(password + 'x');
+  await dialog.locator('.account-submit').click();
+  assert.equal(await dialog.locator('[name=confirmation]').evaluate(el => el.validity.customError), true);
+  await dialog.locator('[name=confirmation]').fill(password);
+  await dialog.locator('.password-toggle').click();
+  assert.equal(await dialog.locator('[name=password]').getAttribute('type'), 'text');
   await page.locator('.account-submit').click();
   await page.locator('#account-menu').waitFor();
   assert.equal(await page.locator('[data-favorite-count]').textContent(), '1');
@@ -65,6 +76,17 @@ async function profileAndHistory(page, base) {
     await page.evaluate(() => localStorage.getItem('vinfast-demo-profile')),
     null,
   );
+  await page.locator('.account-trigger').click();
+  await dialog.locator('[name=email]').fill(email);
+  await dialog.locator('[name=password]').fill(password + 'x');
+  await dialog.locator('.account-submit').click();
+  await dialog.getByText('Email hoặc mật khẩu chưa đúng.').waitFor();
+  await dialog.locator('[name=password]').fill(password);
+  await dialog.locator('.account-submit').click();
+  await page.locator('#account-menu').waitFor();
+  const stored = await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]));
+  assert.ok(!stored.includes(email) && !stored.includes(password));
+  await page.locator('[data-signout]').click();
   await page.locator('[data-clear-recent]').click();
   assert.equal(await page.locator('[data-recent-vehicles]').isVisible(), false);
   assert.equal(

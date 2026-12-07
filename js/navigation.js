@@ -1,20 +1,18 @@
 import { homeMenuMarkup, homeFooterMarkup } from './home-chrome.js';
 import { products } from '../data/products.js';
+import { checkDemoAccount } from './demo-account.js';
 import { favoriteIds } from './favorite-store.js';
 
 export const prefix = location.pathname.includes('/pages/') ? '../' : './';
 export const pageURL = (page, query = '') =>
   `${prefix}pages/${page}.html${query}`;
-const demoKey = 'vinfast-demo-profile';
-const demoAliases = ['Khách VinFast', 'Người khám phá xe'];
-function demoProfile(value) {
-  return demoAliases.includes(value) ? value : '';
-}
+const sessionKey = 'vinfast-demo-signed-in';
 function removeLegacyAccount() {
   // Xóa đúng các khóa của bản demo cũ, không đọc lại giá trị.
   for (const storageName of ['localStorage', 'sessionStorage']) {
     try {
       const storage = window[storageName];
+      storage.removeItem('vinfast-demo-profile');
       storage.removeItem('vinfast-accounts');
       storage.removeItem('vinfast-session');
     } catch {
@@ -63,14 +61,21 @@ export function mountNavigation() {
     </div>
     <dialog id="account-notice" class="account-dialog" aria-labelledby="account-title">
       <button type="button" class="dialog-close" data-close-account aria-label="Đóng">×</button>
-      <p class="eyebrow">VINFAST · HỒ SƠ MÔ PHỎNG</p>
+      <p class="eyebrow">VINFAST · TÀI KHOẢN CỦA BẠN</p>
       <h2 id="account-title">Chào mừng trở lại</h2>
-      <p class="account-intro">Chọn biệt danh có sẵn để mở hồ sơ demo và xem xe yêu thích.</p>
-      <form class="account-form">
-        <label>Biệt danh<select name="alias" required>
-          ${demoAliases.map(alias => `<option>${alias}</option>`).join('')}
-        </select></label>
-        <button class="account-submit" type="submit">Tiếp tục với hồ sơ demo</button>
+      <p class="account-intro">Tài khoản mô phỏng trên trình duyệt này. Vui lòng dùng email và mật khẩu thử nghiệm.</p>
+      <div class="account-tabs" role="group" aria-label="Chọn hình thức tài khoản">
+        <button type="button" aria-pressed="true" data-account-mode="login">Đăng nhập</button>
+        <button type="button" aria-pressed="false" data-account-mode="register">Tạo tài khoản</button>
+      </div>
+      <form class="account-form" method="dialog">
+        <label data-name-field hidden>Họ và tên<input name="name" autocomplete="name" placeholder="Nguyễn Văn An" /></label>
+        <label>Email<input name="email" type="email" autocomplete="email" placeholder="ban@email.com" required /></label>
+        <label>Mật khẩu<input name="password" type="password" minlength="6" autocomplete="current-password" placeholder="Tối thiểu 6 ký tự" required /></label>
+        <label data-confirm-field hidden>Xác nhận mật khẩu<input name="confirmation" type="password" autocomplete="new-password" required disabled></label>
+        <button type="button" class="password-toggle" aria-pressed="false">Hiện mật khẩu</button>
+        <button class="account-submit" type="submit">Đăng nhập</button>
+        <p class="account-feedback" role="status"></p>
       </form>
     </dialog>`;
   document.querySelector('#site-footer').innerHTML = homeFooterMarkup();
@@ -78,29 +83,29 @@ export function mountNavigation() {
   const accountMenu = document.querySelector('#account-menu');
   const accountTrigger = document.querySelector('.account-trigger');
   removeLegacyAccount();
-  let alias = '';
-  try { alias = demoProfile(localStorage.getItem(demoKey)); } catch {}
-  function saveDemoProfile(value) {
-    alias = demoProfile(value);
+  let signedIn = false;
+  try { signedIn = sessionStorage.getItem(sessionKey) === '1'; } catch {}
+  function setSignedIn(value) {
+    signedIn = value;
     try {
-      if (alias) localStorage.setItem(demoKey, alias);
-      else localStorage.removeItem(demoKey);
+      if (value) sessionStorage.setItem(sessionKey, '1');
+      else sessionStorage.removeItem(sessionKey);
     } catch {}
   }
   function renderAccountMenu() {
-    accountTrigger.querySelector('[data-account-label]').textContent = alias || 'Tài khoản';
-    accountTrigger.setAttribute('aria-controls', alias ? accountMenu.id : dialog.id);
-    if (alias) accountTrigger.removeAttribute('aria-haspopup');
+    accountTrigger.querySelector('[data-account-label]').textContent = 'Tài khoản';
+    accountTrigger.setAttribute('aria-controls', signedIn ? accountMenu.id : dialog.id);
+    if (signedIn) accountTrigger.removeAttribute('aria-haspopup');
     else accountTrigger.setAttribute('aria-haspopup', 'dialog');
     accountTrigger.setAttribute('aria-expanded', String(!accountMenu.hidden));
-    accountMenu.querySelector('[data-menu-name]').textContent = alias ? `Xin chào, ${alias}` : 'Xin chào';
+    accountMenu.querySelector('[data-menu-name]').textContent = signedIn ? 'Xin chào bạn' : 'Xin chào';
     const ids = favoriteIds();
     const saved = [...ids].map((id) => products.find((product) => product.id === id)).filter(Boolean);
     accountMenu.querySelector('[data-favorite-count]').textContent = String(saved.length);
     accountMenu.querySelector('[data-favorite-list]').innerHTML = saved.length ? saved.slice(0, 4).map((product) => `<a class="favorite-menu-item" href="${product.detailPath ? pageURL(product.detailPath) : pageURL('product', '?id=' + encodeURIComponent(product.id))}">${product.image ? `<img src="${prefix}assets/${product.image}" alt="" loading="lazy">` : ''}<span>${product.name}</span><span class="favorite-item-arrow" aria-hidden="true">→</span></a>`).join('') : '<p class="favorite-empty">Nhấn vào trái tim trên mẫu xe để lưu vào đây.</p>';
   }
   accountTrigger.addEventListener('click', () => {
-    if (alias) {
+    if (signedIn) {
       accountMenu.hidden = !accountMenu.hidden;
       renderAccountMenu();
     } else dialog.showModal();
@@ -110,7 +115,7 @@ export function mountNavigation() {
   });
   window.addEventListener('favoriteschange', renderAccountMenu);
   accountMenu.querySelector('[data-signout]').addEventListener('click', () => {
-    saveDemoProfile('');
+    setSignedIn(false);
     accountMenu.hidden = true;
     renderAccountMenu();
     accountTrigger.focus();
@@ -118,13 +123,78 @@ export function mountNavigation() {
   const accountForm = dialog.querySelector('.account-form');
   dialog.querySelector('[data-close-account]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-  accountForm.addEventListener('submit', (event) => {
+  const { password, confirmation, email } = accountForm.elements;
+  const buttons = [...dialog.querySelectorAll('[data-account-mode]')];
+  const submit = accountForm.querySelector('.account-submit');
+  const feedback = accountForm.querySelector('.account-feedback');
+  const togglePassword = accountForm.querySelector('.password-toggle');
+  let registering = false;
+  let revision = 0;
+  function showPassword(visible) {
+    confirmation.type = password.type = visible ? 'text' : 'password';
+    togglePassword.textContent = visible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu';
+    togglePassword.setAttribute('aria-pressed', String(visible));
+  }
+  function selectMode(register) {
+    revision++;
+    registering = register;
+    accountForm.reset();
+    showPassword(false);
+    feedback.textContent = '';
+    confirmation.setCustomValidity('');
+    submit.disabled = false;
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String((button.dataset.accountMode === 'register') === register));
+    }
+    for (const label of accountForm.querySelectorAll('[data-name-field], [data-confirm-field]')) {
+      label.hidden = !register;
+      label.querySelector('input').disabled = !register;
+      label.querySelector('input').required = register;
+    }
+    password.autocomplete = register ? 'new-password' : 'current-password';
+    dialog.querySelector('h2').textContent = register ? 'Tạo tài khoản' : 'Chào mừng trở lại';
+    submit.textContent = register ? 'Đăng ký' : 'Đăng nhập';
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const register = button.dataset.accountMode === 'register';
+    if (register !== registering) selectMode(register);
+  }));
+  togglePassword.addEventListener('click', () => showPassword(password.type === 'password'));
+  dialog.addEventListener('close', () => selectMode(false));
+  accountForm.addEventListener('input', () => {
+    confirmation.setCustomValidity('');
+    feedback.textContent = '';
+    revision++;
+    submit.disabled = false;
+  });
+  accountForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    saveDemoProfile(accountForm.elements.alias.value);
-    dialog.close();
-    accountMenu.hidden = false;
-    renderAccountMenu();
-    accountTrigger.focus();
+    if (submit.disabled) return;
+    if (registering && confirmation.value !== password.value) {
+      confirmation.setCustomValidity('Mật khẩu xác nhận chưa khớp.');
+      confirmation.reportValidity();
+      return;
+    }
+    const current = ++revision;
+    submit.disabled = true;
+    feedback.textContent = 'Đang xử lý…';
+    try {
+      const message = await checkDemoAccount(email.value, password.value, registering);
+      if (current !== revision || !dialog.open) return;
+      if (message) {
+        feedback.textContent = message;
+        return;
+      }
+      setSignedIn(true);
+      dialog.close();
+      accountMenu.hidden = false;
+      renderAccountMenu();
+      accountTrigger.focus();
+    } catch {
+      if (current === revision) feedback.textContent = 'Không thể mở tài khoản mô phỏng. Hãy dùng HTTPS hoặc localhost và cho phép lưu dữ liệu trình duyệt.';
+    } finally {
+      if (current === revision) submit.disabled = false;
+    }
   });
   renderAccountMenu();
   const isHome = true;
