@@ -913,13 +913,22 @@ main {
 .dialog-close { position: absolute; top: 12px; right: 12px; padding: 4px 10px; border: 0; background: transparent; color: var(--muted); font-size: 26px; }
 .account-dialog h2 { margin-bottom: 10px; }
 .account-intro, .account-feedback { color: var(--muted); font-size: 14px; }
-.account-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 24px 0; border-bottom: 1px solid var(--line); }
+.account-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 16px 0; border-bottom: 1px solid var(--line); }
+.account-tabs[hidden] + .account-form { margin-top: 16px; }
 .account-tabs button { padding: 12px 4px; color: var(--muted); background: transparent; border: 0; border-bottom: 2px solid transparent; }
 .account-tabs button[aria-pressed="true"] { color: var(--blue); border-bottom-color: var(--blue); }
-.account-form { display: grid; gap: 16px; }
+.account-form { display: grid; gap: 12px; }
 .account-form label { display: grid; gap: 7px; font-size: 14px; font-weight: 600; }
-.account-form label[hidden] { display: none; }
-.password-toggle { justify-self: end; color: var(--blue); background: transparent; border: 0; }
+.account-dialog [hidden], .account-feedback:empty { display: none; }
+.account-password-field { display: grid; gap: 7px; }
+.account-password-input { position: relative; }
+.account-form .account-password-input input { padding-right: 48px; }
+.password-toggle { position: absolute; inset: 1px 1px 1px auto; width: 44px; display: grid; place-items: center; background: transparent; border: 0; color: var(--muted); }
+.password-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.password-toggle[aria-pressed="false"] .eye-slash { display: none; }
+.account-text-action { justify-self: end; padding: 3px 0; color: var(--blue); font: inherit; font-size: 14px; background: transparent; border: 0; }
+.account-text-action:hover { text-decoration: underline; }
+.account-text-action:focus-visible, .password-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
 .account-form input { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; }
 .account-submit { width: 100%; margin-top: 4px; }
 .account-feedback { margin: 0; font-weight: 400; }

@@ -22,6 +22,24 @@ function removeLegacyAccount() {
 }
 const link = (label, url) => /* HTML */ `<a href="${url}">${label}</a>`;
 
+function passwordField(name, label) {
+  const confirm = name === 'confirmation';
+  const id = 'account-' + name;
+  return `<div class="account-password-field" ${confirm ? 'data-confirm-field hidden' : ''}>
+    <label for="${id}">${label}</label>
+    <div class="account-password-input">
+      <input id="${id}" name="${name}" type="password" minlength="6" required
+        ${confirm ? 'disabled autocomplete="new-password"' : 'autocomplete="current-password" placeholder="Tối thiểu 6 ký tự"'}>
+      <button type="button" class="password-toggle" aria-controls="${id}" aria-pressed="false" aria-label="Hiện ${label.toLowerCase()}">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+          <path class="eye-slash" d="m3 3 18 18"/>
+        </svg>
+      </button>
+    </div>
+  </div>`;
+}
+
 export function mountNavigation() {
   document.body.classList.add('shared-chrome');
   document.querySelector('#site-header').innerHTML = /* HTML */ `<div
@@ -71,10 +89,11 @@ export function mountNavigation() {
       <form class="account-form" method="dialog">
         <label data-name-field hidden>Họ và tên<input name="name" autocomplete="name" placeholder="Nguyễn Văn An" /></label>
         <label>Email<input name="email" type="email" autocomplete="email" placeholder="ban@email.com" required /></label>
-        <label>Mật khẩu<input name="password" type="password" minlength="6" autocomplete="current-password" placeholder="Tối thiểu 6 ký tự" required /></label>
-        <label data-confirm-field hidden>Xác nhận mật khẩu<input name="confirmation" type="password" autocomplete="new-password" required disabled></label>
-        <button type="button" class="password-toggle" aria-pressed="false">Hiện mật khẩu</button>
+        ${passwordField('password', 'Mật khẩu')}
+        <button type="button" class="account-text-action" data-forgot>Quên mật khẩu?</button>
+        ${passwordField('confirmation', 'Xác nhận mật khẩu')}
         <button class="account-submit" type="submit">Đăng nhập</button>
+        <button type="button" class="account-text-action" data-back-login hidden>Quay lại đăng nhập</button>
         <p class="account-feedback" role="status"></p>
       </form>
     </dialog>`;
@@ -127,40 +146,60 @@ export function mountNavigation() {
   const buttons = [...dialog.querySelectorAll('[data-account-mode]')];
   const submit = accountForm.querySelector('.account-submit');
   const feedback = accountForm.querySelector('.account-feedback');
-  const togglePassword = accountForm.querySelector('.password-toggle');
-  let registering = false;
+  const intro = dialog.querySelector('.account-intro');
+  const defaultIntro = intro.textContent;
+  const eyes = accountForm.querySelectorAll('.password-toggle');
+  const forgot = accountForm.querySelector('[data-forgot]');
+  const back = accountForm.querySelector('[data-back-login]');
+  let mode = 'login';
   let revision = 0;
-  function showPassword(visible) {
-    confirmation.type = password.type = visible ? 'text' : 'password';
-    togglePassword.textContent = visible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu';
-    togglePassword.setAttribute('aria-pressed', String(visible));
+  function showPassword(button, visible) {
+    document.getElementById(button.getAttribute('aria-controls')).type = visible ? 'text' : 'password';
+    button.setAttribute('aria-pressed', String(visible));
   }
-  function selectMode(register) {
+  function selectMode(nextMode) {
     revision++;
-    registering = register;
+    mode = nextMode;
+    const recover = mode === 'recover';
+    const register = mode === 'register';
     accountForm.reset();
-    showPassword(false);
+    eyes.forEach(button => showPassword(button, false));
     feedback.textContent = '';
     confirmation.setCustomValidity('');
     submit.disabled = false;
     for (const button of buttons) {
-      button.setAttribute('aria-pressed', String((button.dataset.accountMode === 'register') === register));
+      button.setAttribute('aria-pressed', String(button.dataset.accountMode === mode));
     }
     for (const label of accountForm.querySelectorAll('[data-name-field], [data-confirm-field]')) {
-      label.hidden = !register;
-      label.querySelector('input').disabled = !register;
-      label.querySelector('input').required = register;
+      const visible = register || (recover && label.hasAttribute('data-confirm-field'));
+      label.hidden = !visible;
+      label.querySelector('input').disabled = !visible;
+      label.querySelector('input').required = visible;
     }
-    password.autocomplete = register ? 'new-password' : 'current-password';
-    dialog.querySelector('h2').textContent = register ? 'Tạo tài khoản' : 'Chào mừng trở lại';
-    submit.textContent = register ? 'Đăng ký' : 'Đăng nhập';
+    password.autocomplete = mode === 'login' ? 'current-password' : 'new-password';
+    password.labels[0].textContent = recover ? 'Mật khẩu mới' : 'Mật khẩu';
+    dialog.querySelector('.account-tabs').hidden = recover;
+    forgot.hidden = mode !== 'login';
+    back.hidden = !recover;
+    intro.textContent = recover ? 'Nhập email của tài khoản thử nghiệm và chọn mật khẩu mới. Thao tác chỉ áp dụng trên trình duyệt này, không gửi email.' : defaultIntro;
+    dialog.querySelector('h2').textContent = recover ? 'Khôi phục mật khẩu' : register ? 'Tạo tài khoản' : 'Chào mừng trở lại';
+    submit.textContent = recover ? 'Đặt lại mật khẩu' : register ? 'Đăng ký' : 'Đăng nhập';
   }
   buttons.forEach(button => button.addEventListener('click', () => {
-    const register = button.dataset.accountMode === 'register';
-    if (register !== registering) selectMode(register);
+    if (button.dataset.accountMode !== mode) selectMode(button.dataset.accountMode);
   }));
-  togglePassword.addEventListener('click', () => showPassword(password.type === 'password'));
-  dialog.addEventListener('close', () => selectMode(false));
+  eyes.forEach(button => button.addEventListener('click', () => {
+    showPassword(button, button.getAttribute('aria-pressed') !== 'true');
+  }));
+  function switchWithEmail(nextMode) {
+    const address = email.value;
+    selectMode(nextMode);
+    email.value = address;
+    email.focus();
+  }
+  forgot.addEventListener('click', () => switchWithEmail('recover'));
+  back.addEventListener('click', () => switchWithEmail('login'));
+  dialog.addEventListener('close', () => selectMode('login'));
   accountForm.addEventListener('input', () => {
     confirmation.setCustomValidity('');
     feedback.textContent = '';
@@ -170,7 +209,7 @@ export function mountNavigation() {
   accountForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (submit.disabled) return;
-    if (registering && confirmation.value !== password.value) {
+    if (mode !== 'login' && confirmation.value !== password.value) {
       confirmation.setCustomValidity('Mật khẩu xác nhận chưa khớp.');
       confirmation.reportValidity();
       return;
@@ -179,10 +218,16 @@ export function mountNavigation() {
     submit.disabled = true;
     feedback.textContent = 'Đang xử lý…';
     try {
-      const message = await checkDemoAccount(email.value, password.value, registering);
+      const message = await checkDemoAccount(email.value, password.value, mode);
       if (current !== revision || !dialog.open) return;
       if (message) {
         feedback.textContent = message;
+        return;
+      }
+      if (mode === 'recover') {
+        switchWithEmail('login');
+        feedback.textContent = 'Đã đổi mật khẩu mô phỏng. Bạn có thể đăng nhập bằng mật khẩu mới.';
+        password.focus();
         return;
       }
       setSignedIn(true);

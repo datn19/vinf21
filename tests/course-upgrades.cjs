@@ -46,8 +46,15 @@ async function profileAndHistory(page, base) {
   await dialog.locator('.account-submit').click();
   assert.equal(await dialog.locator('[name=confirmation]').evaluate(el => el.validity.customError), true);
   await dialog.locator('[name=confirmation]').fill(password);
-  await dialog.locator('.password-toggle').click();
+  const eye = dialog.locator('[aria-controls="account-password"]');
+  const confirmEye = dialog.locator('[aria-controls="account-confirmation"]');
+  await eye.press('Space');
   assert.equal(await dialog.locator('[name=password]').getAttribute('type'), 'text');
+  assert.equal(await dialog.locator('[name=confirmation]').getAttribute('type'), 'password');
+  await confirmEye.click();
+  assert.equal(await dialog.locator('[name=confirmation]').getAttribute('type'), 'text');
+  await eye.press('Enter');
+  assert.equal(await dialog.locator('[name=password]').getAttribute('type'), 'password');
   await page.locator('.account-submit').click();
   await page.locator('#account-menu').waitFor();
   assert.equal(await page.locator('[data-favorite-count]').textContent(), '1');
@@ -78,10 +85,27 @@ async function profileAndHistory(page, base) {
   );
   await page.locator('.account-trigger').click();
   await dialog.locator('[name=email]').fill(email);
-  await dialog.locator('[name=password]').fill(password + 'x');
+  await dialog.getByText('Quên mật khẩu?').click();
+  await dialog.getByText('Quay lại đăng nhập').click();
+  await dialog.getByText('Quên mật khẩu?').click();
+  const replacement = require('node:crypto').randomUUID();
+  await dialog.locator('[name=password]').fill(replacement);
+  await dialog.locator('[name=confirmation]').fill(replacement);
+  await dialog.locator('[name=email]').fill('invalid');
+  await dialog.locator('.account-submit').click();
+  assert.ok(await dialog.locator('[name=email]').evaluate(input => input.validity.typeMismatch));
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const fits = await dialog.evaluate(el => el.scrollWidth <= el.clientWidth && el.getBoundingClientRect().right <= innerWidth);
+    assert.ok(fits);
+  }
+  await dialog.locator('[name=email]').fill(email);
+  await dialog.locator('.account-submit').click();
+  await dialog.getByText('Đã đổi mật khẩu mô phỏng.', { exact: false }).waitFor();
+  await dialog.locator('[name=password]').fill(password);
   await dialog.locator('.account-submit').click();
   await dialog.getByText('Email hoặc mật khẩu chưa đúng.').waitFor();
-  await dialog.locator('[name=password]').fill(password);
+  await dialog.locator('[name=password]').fill(replacement);
   await dialog.locator('.account-submit').click();
   await page.locator('#account-menu').waitFor();
   const stored = await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]));
