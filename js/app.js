@@ -35,7 +35,6 @@ import { products, money } from '../data/products.js';
 import { card, renderCatalog } from './catalog.js';
 import { renderProduct } from './product.js';
 import { renderTestDrive } from './forms.js';
-import { renderCompare } from './compare.js';
 import { initFavoriteButtons } from './favorite-store.js';
 
 mountNavigation();
@@ -281,7 +280,17 @@ const renderers = {
   product: () => renderProduct(main),
   warranty,
   battery,
-  compare: () => renderCompare(main),
+  compare: async () => {
+    main.innerHTML =
+      '<section class="container"><p role="status">Đang tải bảng so sánh…</p></section>';
+    try {
+      const { renderCompare } = await import('./compare.js');
+      renderCompare(main);
+    } catch {
+      main.innerHTML =
+        '<section class="container"><p role="alert">Chưa tải được bảng so sánh. Vui lòng tải lại trang.</p></section>';
+    }
+  },
   'test-drive': () => renderTestDrive(main),
 };
 const render = renderers[document.body.dataset.page];

@@ -918,7 +918,7 @@ main {
 .account-tabs button[aria-selected="true"] { color: var(--blue); border-bottom-color: var(--blue); }
 .account-form { display: grid; gap: 16px; }
 .account-form label { display: grid; gap: 7px; font-size: 14px; font-weight: 600; }
-.account-form input { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; }
+.account-form select { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; }
 .account-submit { width: 100%; margin-top: 4px; }
 .account-feedback { margin: 0; font-weight: 400; }
 @media (max-width: 600px) { .account-dialog { padding: 32px 24px 24px; } }

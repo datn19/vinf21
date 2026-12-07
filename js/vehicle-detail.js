@@ -9,6 +9,8 @@ import { mountExteriorColors } from './exterior-colors.js';
 import { mountVehicleSpecifications } from './vehicle-specifications.js';
 import { mountVehicleFeatures } from './vehicle-features.js';
 
+import { recentVehicles } from './recent-vehicles.js';
+
 const id =
   document.body.dataset.page === 'product'
     ? new URLSearchParams(location.search).get('id')
@@ -16,6 +18,7 @@ const id =
 const config = vehicleViewers.find((item) => item.id === id);
 const main = document.querySelector('main');
 if (config) {
+  recentVehicles.record(config.id);
   const specificationStyles = document.createElement('link');
   specificationStyles.rel = 'stylesheet';
   specificationStyles.href = localURL('css/vehicle-specifications.css');

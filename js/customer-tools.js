@@ -1,3 +1,4 @@
+import { mountLoanChart } from './loan-chart.js';
 import { products, money } from '../data/products.js';
 import { localURL } from './routes.js';
 import {
@@ -92,24 +93,38 @@ export function renderCostTool(main, page) {
     <section class="container destination-tools"><form data-cost-form>${fields}${actions}</form>
       <aside class="destination-result"><h2>Kết quả dự toán</h2><div data-cost-result role="status"><p>Nhập giả định và chọn “Tính dự toán”.</p></div>
       <button type="button" class="button secondary" data-download-schedule hidden>Tải lịch trả góp CSV</button></aside></section>
-    <section class="container"><h2>Cách tính và phạm vi</h2><p>${explanation}</p><div class="destination-table" data-schedule></div></section>${sourceMarkup(page)}`;
+    <section class="container"><h2>Cách tính và phạm vi</h2><p>${explanation}</p><div data-loan-chart></div><div class="destination-table" data-schedule></div></section>${sourceMarkup(page)}`;
   const form = main.querySelector('[data-cost-form]');
   const result = main.querySelector('[data-cost-result]');
   const scheduleHost = main.querySelector('[data-schedule]');
   const exportButton = main.querySelector('[data-download-schedule]');
+  const chartHost = main.querySelector('[data-loan-chart]');
+  let disposeChart;
   let schedule = null;
-  form
-    .querySelector('[data-price-model]')
-    ?.addEventListener('change', (event) => {
-      const product = activeProducts().find(
-        (product) => product.id === event.target.value,
-      );
-      if (product) form.elements.price.value = product.price;
-      clearResult();
-    });
+  const modelSelect = form.querySelector('[data-price-model]');
+  function applyModelPrice(id) {
+    const product = activeProducts().find((product) => product.id === id);
+    if (product) form.elements.price.value = product.price;
+  }
+  if (modelSelect) {
+    const model = new URLSearchParams(location.search).get('model');
+    if (
+      model &&
+      [...modelSelect.options].some((option) => option.value === model)
+    ) {
+      modelSelect.value = model;
+      applyModelPrice(model);
+    }
+    modelSelect.addEventListener('change', () =>
+      applyModelPrice(modelSelect.value),
+    );
+  }
   function clearResult() {
     result.textContent =
       'Giả định đã thay đổi. Chọn “Tính dự toán” để cập nhật.';
+    disposeChart?.();
+    disposeChart = undefined;
+    chartHost.replaceChildren();
     scheduleHost.replaceChildren();
     exportButton.hidden = true;
     schedule = null;
@@ -129,9 +144,19 @@ export function renderCostTool(main, page) {
     try {
       if (loan) {
         const calculated = loanSchedule(values);
+        disposeChart?.();
         schedule = calculated.schedule;
+        chartHost.innerHTML = `<figure class="destination-loan-chart">
+          <figcaption>Gốc và lãi từng kỳ (đồng)</figcaption>
+          <p><span class="loan-principal">Gốc</span> <span class="loan-interest">Lãi</span></p>
+          <canvas role="img" aria-label="Biểu đồ cột chồng gốc và lãi. Số liệu chi tiết trong bảng lịch trả góp bên dưới.">Xem số liệu trong bảng lịch trả góp bên dưới.</canvas>
+        </figure>`;
+        disposeChart = mountLoanChart(
+          chartHost.querySelector('figure'),
+          schedule,
+        );
         result.innerHTML = `<p>Tiền vay: <strong>${money(calculated.principal)}</strong></p><p>Tổng lãi: ${money(calculated.totalInterest)}</p><p>Tổng gốc và lãi: <strong>${money(calculated.total)}</strong></p><p>Tổng gồm trả trước: ${money(calculated.total + values.downPayment)}</p><p>Kỳ đầu / kỳ cuối: ${money(schedule[0].payment)} / ${money(schedule.at(-1).payment)}</p>`;
-        scheduleHost.innerHTML = `<h3>Lịch trả góp minh họa</h3><table><thead><tr><th scope="col">Tháng</th><th scope="col">Dư nợ đầu kỳ</th><th scope="col">Gốc</th><th scope="col">Lãi</th><th scope="col">Thanh toán</th><th scope="col">Dư nợ cuối kỳ</th></tr></thead><tbody>${schedule.map((row) => `<tr><th scope="row">${row.month}</th>${['opening', 'principal', 'interest', 'payment', 'balance'].map((key) => `<td>${money(row[key])}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="muted">Hiển thị làm tròn đến đồng; phép tính nội bộ dùng độ chính xác đầy đủ.</p>`;
+        scheduleHost.innerHTML = `<h3 id="loan-table-heading">Lịch trả góp minh họa</h3><table aria-labelledby="loan-table-heading"><thead><tr><th scope="col">Tháng</th><th scope="col">Dư nợ đầu kỳ</th><th scope="col">Gốc</th><th scope="col">Lãi</th><th scope="col">Thanh toán</th><th scope="col">Dư nợ cuối kỳ</th></tr></thead><tbody>${schedule.map((row) => `<tr><th scope="row">${row.month}</th>${['opening', 'principal', 'interest', 'payment', 'balance'].map((key) => `<td>${money(row[key])}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row" colspan="2">Tổng các kỳ</th><td>${money(calculated.principal)}</td><td>${money(calculated.totalInterest)}</td><td>${money(calculated.total)}</td><td>${money(schedule.at(-1).balance)}</td></tr></tfoot></table><p class="muted">Hiển thị làm tròn đến đồng; phép tính nội bộ dùng độ chính xác đầy đủ.</p>`;
         exportButton.hidden = false;
       } else if (operating) {
         const calculated = operatingCost(values);
@@ -188,7 +213,7 @@ export function renderShopSimulation(main, page) {
       <div class="destination-inline"><button class="button" type="submit">Tạo phiếu lựa chọn mô phỏng</button><button class="button secondary" type="reset">Chọn lại</button></div>
     </form><div class="destination-card" data-shop-preview><p>Chọn mẫu xe để xem thông tin.</p></div></section>
     <section class="container" data-shop-summary hidden><h2>Phiếu lựa chọn mô phỏng</h2><div role="status" data-shop-status></div><button class="button secondary" data-download-selection>Tải phiếu JSON</button></section>
-    <section class="container"><h2>Phạm vi trải nghiệm</h2><p>Giá danh mục là dữ liệu tham khảo của đồ án, chưa gồm phí và không xác nhận ưu đãi, tồn kho hoặc ngày giao. Phiếu chỉ chứa lựa chọn xe; không thu thập tên, địa chỉ, tài khoản hoặc thông tin thanh toán.</p><div class="detail-links"><a href="${localURL('pages/on-road-cost.html')}">Mô phỏng chi phí lăn bánh</a><a href="${localURL('pages/installment.html')}">Mô phỏng trả góp</a><a href="${localURL('pages/deposit-terms.html')}">Tìm hiểu điều khoản đặt cọc</a></div></section>${sourceMarkup(page)}`;
+    <section class="container"><h2>Phạm vi trải nghiệm</h2><p>Giá danh mục là dữ liệu tham khảo của đồ án, chưa gồm phí và không xác nhận ưu đãi, tồn kho hoặc ngày giao. Phiếu chỉ chứa lựa chọn xe; không thu thập tên, địa chỉ, tài khoản hoặc thông tin thanh toán.</p><div class="detail-links"><a data-cost-path="pages/on-road-cost.html" href="${localURL('pages/on-road-cost.html')}">Mô phỏng chi phí lăn bánh</a><a data-cost-path="pages/installment.html" href="${localURL('pages/installment.html')}">Mô phỏng trả góp</a><a href="${localURL('pages/deposit-terms.html')}">Tìm hiểu điều khoản đặt cọc</a></div></section>${sourceMarkup(page)}`;
   const form = main.querySelector('[data-shop-form]');
   const preview = main.querySelector('[data-shop-preview]');
   const options = main.querySelector('[data-model-options]');
@@ -212,6 +237,12 @@ export function renderShopSimulation(main, page) {
   function updatePreview() {
     invalidate();
     const product = selected();
+    for (const link of main.querySelectorAll('[data-cost-path]')) {
+      const query = product
+        ? '?' + new URLSearchParams({ model: product.id })
+        : '';
+      link.href = localURL(link.dataset.costPath + query);
+    }
     if (!product) {
       preview.innerHTML = '<p>Chọn mẫu xe để xem thông tin.</p>';
       return;

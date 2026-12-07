@@ -97,3 +97,27 @@
     padding: 20px;
   }
 }
+
+.destination-loan-chart {
+  margin: 20px 0;
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+.destination-loan-chart figcaption {
+  font-weight: 700;
+}
+.destination-loan-chart canvas {
+  display: block;
+  width: 100%;
+  height: 208px;
+}
+.destination-loan-chart span {
+  color: #fff;
+  padding: 2px 8px;
+}
+.loan-principal {
+  background: var(--blue);
+}
+.loan-interest {
+  background: #516781;
+}

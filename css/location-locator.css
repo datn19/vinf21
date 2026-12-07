@@ -1,5 +1,5 @@
 .locator-heading {
-  padding-block: 24px;
+  padding-block: 20px;
 }
 .locator-heading h1 {
   font-size: clamp(26px, 4vw, 38px);
@@ -12,16 +12,29 @@
 .locator {
   display: grid;
   padding-block: 0;
-  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(290px, 30%) minmax(0, 1fr);
+  gap: 16px;
 }
 .locator-sidebar,
 .locator-map-panel {
   min-width: 0;
 }
+.locator-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 780px;
+  border: 1px solid #e1e6ec;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
 .locator-filters {
   display: grid;
-  gap: 12px;
+  gap: 8px;
+  padding: 14px;
+  flex: 0 0 auto;
+  max-height: 55%;
+  overflow-y: auto;
 }
 .locator-filters > label {
   display: grid;
@@ -43,7 +56,8 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  margin-block: 8px;
+  margin-block: 4px;
+  font-size: 12px;
 }
 .locator-actions {
   display: flex;
@@ -61,20 +75,25 @@
   cursor: pointer;
 }
 .locator-results {
-  max-height: 460px;
+  flex: 1;
+  min-height: 150px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline: 10px;
 }
 .locator-results article {
   border: 1px solid #e1e6ec;
-  padding: 14px;
-  margin-bottom: 10px;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
 }
 .locator-results article.is-selected {
   border-color: #1464f4;
   background: #f3f7ff;
 }
 .locator-results h2 {
-  font-size: 18px;
+  font-size: 16px;
   margin: 0 0 8px;
 }
 .locator-results p {
@@ -88,12 +107,14 @@
   font-size: 13px;
 }
 .locator-map-panel {
-  position: sticky;
-  top: 90px;
-  align-self: start;
+  position: relative;
+  height: 780px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #dce4eb;
 }
 #locator-map {
-  height: 650px;
+  height: 100%;
   width: 100%;
   background: #edf1f5;
   z-index: 0;
@@ -111,12 +132,106 @@
 .locator-pin.charging {
   background: #16734e;
 }
+.locator-pin.swap {
+  background: #7252a3;
+}
+.locator-pin.service {
+  background: #886327;
+}
 .locator-sources {
-  padding-block: 24px;
+  padding-block: 20px;
   font-size: 14px;
 }
 .locator-switch {
   display: none;
+}
+.locator-category-options {
+  max-height: 112px;
+  overflow-y: auto;
+}
+.locator-sidebar > [role='status'] {
+  margin: 0;
+  padding: 5px 14px;
+  font-size: 12px;
+}
+.locator-sidebar > [role='status']:empty {
+  display: none;
+}
+.locator-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  border-top: 1px solid #e1e6ec;
+}
+.locator button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.locator :focus-visible {
+  outline: 2px solid #1464f4;
+  outline-offset: 2px;
+}
+.locator-category {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.locator-category svg {
+  flex-shrink: 0;
+}
+.locator-provenance {
+  font-size: 12px;
+  margin-top: 10px;
+  color: #596b7a;
+}
+.locator-provenance summary,
+.locator-sources summary {
+  cursor: pointer;
+  color: #1464f4;
+}
+.locator-results article[tabindex] {
+  cursor: pointer;
+}
+.locator-results article > p[data-address-confidence] {
+  font-size: 13px;
+}
+.locator-map-panel > [data-map-reset] {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  box-shadow: 0 2px 8px #0001;
+}
+.locator-map-panel > [data-map-status] {
+  position: absolute;
+  bottom: 28px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  margin: 0;
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 4px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.locator-map-panel > [data-map-status]:empty {
+  display: none;
+}
+.locator .leaflet-popup-content {
+  max-height: 340px;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+.locator-empty {
+  padding: 20px 8px;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .locator {
+    grid-template-columns: minmax(280px, 40%) minmax(0, 1fr);
+    gap: 12px;
+  }
 }
 @media (max-width: 767px) {
   .locator {
@@ -136,11 +251,20 @@
     display: none;
   }
   .locator-map-panel {
-    position: static;
+    position: relative;
+    height: 65vh;
+    min-height: 400px;
+  }
+  .locator-sidebar {
+    height: auto;
+    max-height: none;
+  }
+  .locator-filters {
+    max-height: none;
   }
   #locator-map {
-    height: 65vh;
-    min-height: 360px;
+    height: 100%;
+    min-height: 400px;
   }
   .locator-results {
     max-height: 60vh;
