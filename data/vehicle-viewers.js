@@ -48,6 +48,10 @@ const referenceSources = {
   'evo-grand': 'xe-may-dien-evo-grand',
 };
 
+// Chỉ đăng ký GLB đã kiểm tra hình dáng và quyền phân phối trên GitHub Pages.
+// Mỗi mục dùng src (đường dẫn local), source, license và tùy chọn bodyMaterials, paint.
+const modelsByVehicle = new Map();
+
 export const vehicleViewers = products.map((product) => {
   const id = product.detailPath || product.id;
   const extended = extendedProducts.find((item) => item.id === id);
@@ -66,7 +70,7 @@ export const vehicleViewers = products.map((product) => {
       additionalColors[id] ||
       (singleColors[id] ? [color(...singleColors[id], product.image)] : []),
     // Chỉ điền model/frames sau khi kiểm tra đúng xe, giấy phép và đủ vòng xoay.
-    model: null,
+    model: modelsByVehicle.get(id) ?? null,
     missing:
       (additionalColors[id]
         ? 'Chưa có bộ ảnh màu cùng góc nhìn, bố cục và phiên bản trang bị. '

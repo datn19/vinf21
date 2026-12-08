@@ -27,6 +27,7 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
   const buttons = [...(swatches?.querySelectorAll('button') || [])];
   const colors = config.colors || [];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const originalPaint = new WeakMap();
   let mode = '2d',
     zoom = 1,
     frame = 0,
@@ -149,15 +150,18 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
   function reset() {
     stopRotation();
     frame = 0;
+    updateZoom(1);
     if (model) {
       model.cameraOrbit = '0deg 75deg 100%';
       model.cameraTarget = 'auto auto auto';
+      model.fieldOfView = 'auto';
     }
-    updateZoom(1);
     if (mode === '360') showFrame(0);
   }
   function fail(message) {
     changeMode('2d');
+    // Bỏ phần tử đã lỗi để lần thử sau thực sự nạp lại GLB.
+    model = null;
     status.textContent = message + ' Bạn vẫn có thể xem ảnh 2D.';
   }
   async function showFrame(index) {
@@ -181,14 +185,17 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
   }
   function applyMaterial() {
     if (!model?.loaded || !colors[selected]) return;
-    const color = colors[selected];
+    const swatch = colors[selected];
+    const color = config.model.paint?.[swatch.name] || swatch;
     // Chỉ đổi vật liệu thân xe được khai báo, không tô lại kính/lốp/nội thất.
-    if (color.variant) model.variantName = color.variant;
-    else if (color.materialColor) {
-      for (const material of model.model.materials) {
-        if (config.model.bodyMaterials?.includes(material.name))
-          material.pbrMetallicRoughness.setBaseColorFactor(color.materialColor);
-      }
+    model.variantName = color.variant ?? null;
+    if (color.variant) return;
+    for (const material of model.model.materials) {
+      if (!config.model.bodyMaterials?.includes(material.name)) continue;
+      const pbr = material.pbrMetallicRoughness;
+      if (!originalPaint.has(material))
+        originalPaint.set(material, [...pbr.baseColorFactor]);
+      pbr.setBaseColorFactor(color.materialColor ?? originalPaint.get(material));
     }
   }
   async function changeMode(next) {
@@ -204,7 +211,7 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
           ? '360° bằng ảnh: kéo ngang để đổi góc; đây không phải mô hình 3D.'
           : 'Mô hình 3D: kéo ngang/dọc để xoay, cuộn hoặc chụm hai ngón để thu phóng.';
     const auto = controls.querySelector('[data-viewer-auto]');
-    if (auto) auto.disabled = next === '2d' || motion.matches;
+    if (auto) auto.disabled = next === '2d' || (next === '3d' && !model?.loaded) || motion.matches;
     credit.hidden = next === '2d';
     if (next !== '2d') {
       const asset = next === '3d' ? config.model : colors[selected];
@@ -246,15 +253,17 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
         model.setAttribute('alt', `${config.name} — mô hình 3D`);
         model.setAttribute('poster', localURL(config.image));
         model.setAttribute('src', localURL(config.model.src));
-        model.addEventListener('load', () => {
+        model.addEventListener('load', (event) => {
+          if (event.currentTarget !== model || mode !== '3d') return;
           clearTimeout(loadTimer);
+          auto.disabled = motion.matches;
           applyMaterial();
           if (mode === '3d')
             status.textContent =
               'Kéo để xoay; cuộn hoặc chụm hai ngón để thu phóng.';
         });
-        model.addEventListener('error', () => {
-          if (mode === '3d') fail('Không thể hiển thị 3D trên thiết bị này.');
+        model.addEventListener('error', (event) => {
+          if (event.currentTarget === model && mode === '3d') fail('Không thể hiển thị 3D trên thiết bị này.');
         });
       }
       interactive.replaceChildren(model);
@@ -418,7 +427,7 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
   motion.addEventListener('change', () => {
     if (motion.matches) stopRotation();
     const auto = controls.querySelector('[data-viewer-auto]');
-    if (auto) auto.disabled = mode === '2d' || motion.matches;
+    if (auto) auto.disabled = mode === '2d' || (mode === '3d' && !model?.loaded) || motion.matches;
     if (model)
       model.setAttribute('interpolation-decay', motion.matches ? '0' : '50');
   });

@@ -1,5 +1,22 @@
 # Kiểm kê bộ chọn màu ngoại thất — 15/11/2026
 
+## Thí điểm mô hình GLB · 08/12/2026
+
+| Xe | Ảnh đã đối chiếu trực quan | Giới hạn khi dựng hình |
+| --- | --- | --- |
+| VF 5 | `assets/vf5/white.webp` cho thấy toàn bộ hông xe trắng. `assets/colors/vf5/CE18.webp` cho thấy góc ba phần tư. `assets/vf5/rear.webp` giúp đối chiếu cụm đèn và đuôi xe. | Ảnh đầu xe trong `front.webp` là ảnh cận nghiêng. Nhiều ảnh còn lại chụp nội thất, có người hoặc khác màu sơn. Cần ảnh chính diện toàn xe và hai hông, phía sau cùng cấu hình nếu muốn khôi phục chi tiết hai phía. |
+| Kinet | `assets/kinet/hero.webp` có toàn bộ thân xe nhìn ngang. `assets/kinet-trang.webp` cho góc ba phần tư. `assets/kinet/front.webp` cho thấy ghi đông và cụm đèn trước. | Ảnh chính diện cắt mất bánh và thân dưới. Chưa xác minh được góc sau toàn xe đồng bộ màu và trang bị. Ảnh phanh, cốp và giảm xóc dùng để kiểm tra chi tiết. |
+
+Hai xe đang ở chế độ ảnh. Khi có GLB được phép phát hành, đặt tệp trong assets, khai báo đúng ID tại `modelsByVehicle` trong `data/vehicle-viewers.js`, kèm đường dẫn tương đối từ gốc dự án, nguồn và giấy phép. Nếu GLB có vật liệu thân xe tách biệt, `bodyMaterials` liệt kê đúng tên vật liệu. `paint` ánh xạ tên swatch sang `variant` trong GLB hoặc `materialColor` (RGBA tuyến tính). Giữ màu gốc cho lựa chọn chưa ánh xạ.
+
+**Quy trình đánh giá hai bản mẫu.** Dùng bộ ảnh cùng phiên bản có quyền đưa vào dịch vụ tạo hình. Với Tripo, gán ảnh theo hướng thực tế của xe. Giữ lại ít nhất một ảnh độc lập để đối chiếu. Kiểm tra tỷ lệ giữa hai trục bánh, kích thước bánh so với thân, hình dáng đèn, kính, gương và các chi tiết bất đối xứng. Kiểm tra thêm tay lái, gắp và khoảng trống giữa các nan bánh của Kinet. Xuất GLB nhúng texture, giảm đa giác và độ phân giải texture rồi so lại ở cùng góc nhìn. Ghi dung lượng byte, thời gian từ khi chọn 3D đến sự kiện load và độ mượt khi xoay trên thiết bị mục tiêu cho từng bản. Chưa có phép đo hoặc kết luận chất lượng cho hai mẫu xe thật.
+
+Kiểm thử trình xem dùng GLB hình học tổng hợp chỉ trong test WebGL. Đã kiểm tra hai trang thật tại 1440, 768 và 390 px với ảnh 2D và theo dõi yêu cầu mạng. Không có tác vụ tạo hình hoặc tải ảnh lên dịch vụ ngoài.
+
+Nguồn kỹ thuật đã đọc ngày 08/12/2026 gồm [Tripo Studio](https://studio.tripo3d.ai/), [API dựng hình đa góc](https://developers.tripo3d.ai/en/docs/generation-multiview-to-model/standard), [model-viewer](https://modelviewer.dev/) và [Three.js](https://threejs.org/).
+
+## Kiểm kê màu và ảnh
+
 Phạm vi: 42 mẫu xe trên 41 file HTML (product.html phục vụ VF 6 và Kinet). Đối chiếu registry sản phẩm, tuyến trang chi tiết và toàn bộ pages/. Không tìm thấy trang chi tiết xe bổ sung ngoài registry. Không sửa trang chủ.
 
 “Đủ” nghĩa là đủ bảng màu của nguồn và phạm vi ghi trong từng hàng, không có nghĩa mọi đời xe hoặc mọi màu đều còn được bán. Swatch/hex là màu màn hình tham khảo, không phải mã sơn. Ảnh 2D và zoom hoạt động; chưa có tài sản 3D/360 được cấp nguồn phù hợp, không giả lập xoay từ ảnh 2D.

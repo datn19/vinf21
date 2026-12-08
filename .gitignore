@@ -1,2 +1,12 @@
 node_modules/
 .format-work/
+
+# Local 3D research: source photos, manifests, scripts and experimental models.
+/research/vehicle-3d/
+
+# Local configuration and provider credentials.
+.env
+.env.*
+
+# Chromium log from local viewer tests.
+/debug.log

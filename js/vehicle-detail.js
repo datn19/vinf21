@@ -68,7 +68,7 @@ if (config) {
       ? {
           ...config,
           colors: palette.colors,
-          missing: 'Chưa có dữ liệu 3D hoặc ảnh đủ 360° đã xác minh.',
+          missing: config.model ? '' : 'Chưa có dữ liệu 3D hoặc ảnh đủ 360° đã xác minh.',
         }
       : config,
     elements,
