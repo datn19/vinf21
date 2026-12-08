@@ -42,7 +42,7 @@ export async function loadLocatorData(signal) {
       throw new Error('Phiên bản dữ liệu không được hỗ trợ.');
     return { locations: validateLocations(data.locations), fallback: false };
   } catch (error) {
-    if (signal.aborted) throw error;
+    if (signal?.aborted) throw error;
     const { locatorLocations } = await import('../data/locator-locations.js');
     return { locations: validateLocations(locatorLocations), fallback: true };
   }

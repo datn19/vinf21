@@ -20,7 +20,6 @@ function removeLegacyAccount() {
     }
   }
 }
-const link = (label, url) => /* HTML */ `<a href="${url}">${label}</a>`;
 
 function passwordField(name, label) {
   const confirm = name === 'confirmation';
@@ -242,7 +241,6 @@ export function mountNavigation() {
     }
   });
   renderAccountMenu();
-  const isHome = true;
   const header = document.querySelector('#site-header'),
     nav = header.querySelector('nav'),
     toggle = header.querySelector('.menu-toggle'),
@@ -258,33 +256,28 @@ export function mountNavigation() {
     nav.classList.remove('is-open');
     closeMenus();
   }
+  const finePointer = matchMedia('(hover: hover) and (min-width: 1051px)');
   triggers.forEach((t) =>
     t.addEventListener('click', (e) => {
       const open = t.getAttribute('aria-expanded') === 'true';
-      const pointerOpened =
-        isHome &&
-        e.detail > 0 &&
-        matchMedia('(hover: hover) and (min-width: 1051px)').matches;
+      const pointerOpened = e.detail > 0 && finePointer.matches;
       closeMenus();
       t.setAttribute('aria-expanded', String(pointerOpened || !open));
       document.getElementById(t.getAttribute('aria-controls')).hidden =
         pointerOpened ? false : open;
     }),
   );
-  if (isHome) {
-    const finePointer = matchMedia('(hover: hover) and (min-width: 1051px)');
-    triggers.forEach((t) =>
-      t.closest('.nav-item').addEventListener('mouseenter', () => {
-        if (!finePointer.matches) return;
-        closeMenus();
-        t.setAttribute('aria-expanded', 'true');
-        document.getElementById(t.getAttribute('aria-controls')).hidden = false;
-      }),
-    );
-    header.addEventListener('mouseleave', () => {
-      if (finePointer.matches) closeMenus();
-    });
-  }
+  triggers.forEach((t) =>
+    t.closest('.nav-item').addEventListener('mouseenter', () => {
+      if (!finePointer.matches) return;
+      closeMenus();
+      t.setAttribute('aria-expanded', 'true');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = false;
+    }),
+  );
+  header.addEventListener('mouseleave', () => {
+    if (finePointer.matches) closeMenus();
+  });
   toggle.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') === 'true';
     closeMobile();
