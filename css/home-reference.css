@@ -59,10 +59,11 @@ body.shared-chrome .account-trigger {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 0;
-  background: white;
-  color: #202328;
-  padding: 12px 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 12px;
   font-size: 14px;
   white-space: nowrap;
 }
@@ -227,6 +228,13 @@ body.shared-chrome .has-tools [role='tablist'] {
 }
 @media (max-width: 1050px) {
   body.shared-chrome .account-trigger {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    border-color: var(--line);
+  }
+  body.shared-chrome .account-trigger [data-account-label] {
     display: none;
   }
 }

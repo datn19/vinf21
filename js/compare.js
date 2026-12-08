@@ -57,7 +57,7 @@ function comparisonTable(left, right) {
         [model.source, ...fields.map((field) => field.source)].filter(Boolean),
       ),
     ];
-    return `<td>${esc(model.sourceDate)} · ${urls.map((url, index) => `<a href="${esc(url)}" target="_blank" rel="noopener">Nguồn ${index + 1}</a>`).join(' · ')}</td>`;
+    return `<td>${esc(model.sourceDate)} · ${urls.map((url, index) => `<a data-official href="${esc(url)}" target="_blank" rel="noopener noreferrer">Nguồn ${index + 1}</a>`).join(' · ')}</td>`;
   });
   return `<table>
     <caption>Thông số tham chiếu theo phiên bản</caption>

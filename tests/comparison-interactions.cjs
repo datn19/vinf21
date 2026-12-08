@@ -95,7 +95,10 @@ async function swipe(page, viewport, dx) {
         for (const url of await page
           .locator('.accessory-list a')
           .evaluateAll((nodes) => nodes.map((n) => n.href)))
-          assert(url.endsWith('/vinf/pages/accessories.html'));
+          assert.match(
+            url,
+            /\/vinf\/pages\/accessory\.html\?id=(EEP71061000|ACS10000246|ACS40000094|EEP69072176AB)$/,
+          );
         if (width > 1200) {
           const r = await root
             .locator('.swipe-slide:not([hidden]) .showcase-info')

@@ -882,3 +882,64 @@ html {
 .home-hero {
   background: #000;
 }
+
+/* Dark Mode overrides for Homepage */
+html[data-theme='dark'] .home-scooters {
+  background: linear-gradient(var(--surface) 0 62%, var(--bg) 62%);
+}
+html[data-theme='dark'] .home-section [role='tablist'] {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+html[data-theme='dark'] .home-section [role='tab'] {
+  color: var(--muted);
+}
+html[data-theme='dark'] .home-section [role='tab'][aria-selected='true'] {
+  background: var(--surface);
+  color: var(--blue);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+html[data-theme='dark'] .model-picker button {
+  color: var(--muted);
+}
+html[data-theme='dark'] .model-picker button[aria-pressed='true'] {
+  color: var(--ink);
+}
+html[data-theme='dark'] .home-specs dt,
+html[data-theme='dark'] .ecosystem-content > p {
+  color: var(--muted);
+}
+html[data-theme='dark'] .showcase-info .home-price {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.32);
+  border-radius: 6px;
+}
+html[data-theme='dark'] .inline-links a {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+html[data-theme='dark'] .inline-links a:hover {
+  background: var(--surface-3);
+  color: #93c5fd;
+  border-color: var(--blue);
+}
+html[data-theme='dark'] .home-buy-tools,
+html[data-theme='dark'] .estore,
+html[data-theme='dark'] .home-newsletter {
+  background: var(--surface);
+}
+html[data-theme='dark'] .buy-tools-grid > a {
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+html[data-theme='dark'] .buy-tools-grid > a:hover {
+  border-color: var(--blue);
+}
+html[data-theme='dark'] .newsletter-field {
+  border-bottom-color: var(--line);
+}

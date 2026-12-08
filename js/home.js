@@ -332,7 +332,7 @@ export function renderHome(main) {
             ([name, image, url]) =>
               /* HTML */ `<article>
                 <a
-                  href="${shop('phu-kien')}"
+                  href="${shop(url)}"
                   target="_blank"
                   rel="noopener noreferrer"
                   ><img
@@ -345,7 +345,7 @@ export function renderHome(main) {
                   <h3>${name}</h3></a
                 ><a
                   class="text-link"
-                  href="${shop('phu-kien')}"
+                  href="${shop(url)}"
                   target="_blank"
                   rel="noopener noreferrer"
                   >Xem thêm ↗</a
@@ -499,25 +499,25 @@ export function renderHome(main) {
   }
   const intro = main.querySelector('#vinfastIntro');
 
-if (intro) {
-  const playlist = [
-    './assets/videos/vinfast-intro.mp4',
-    './assets/videos/vinfast-intro2.mp4',
-  ];
+  if (intro) {
+    const playlist = [
+      './assets/videos/vinfast-intro.mp4',
+      './assets/videos/vinfast-intro2.mp4',
+    ];
 
-  let currentVideo = 0;
+    let currentVideo = 0;
 
-  intro.style.objectFit = 'contain';
+    intro.style.objectFit = 'contain';
 
-  intro.addEventListener('ended', () => {
-    currentVideo = (currentVideo + 1) % playlist.length;
+    intro.addEventListener('ended', () => {
+      currentVideo = (currentVideo + 1) % playlist.length;
 
-    intro.src = playlist[currentVideo];
-    intro.style.objectFit = currentVideo === 0 ? 'contain' : 'cover';
-    intro.load();
-    intro.play().catch(console.warn);
-  });
-}
+      intro.src = playlist[currentVideo];
+      intro.style.objectFit = currentVideo === 0 ? 'contain' : 'cover';
+      intro.load();
+      intro.play().catch(console.warn);
+    });
+  }
   initScrollMotion(main);
   const form = main.querySelector('#newsletter-form');
   form.addEventListener('submit', (e) => {

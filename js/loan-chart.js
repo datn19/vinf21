@@ -22,11 +22,16 @@ export function mountLoanChart(figure, schedule) {
     const barWidth = (width - left - 12) / schedule.length;
     const plotHeight = bottom - top;
 
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const labelColor = dark ? '#9aa7bd' : '#536271';
+    const gridColor = dark ? '#273349' : '#dce4ed';
+    const interestColor = dark ? '#64748b' : '#516781';
+
     for (let tick = 0; tick <= 4; tick++) {
       const y = bottom - (plotHeight * tick) / 4;
-      context.fillStyle = '#536271';
+      context.fillStyle = labelColor;
       context.fillText(format.format((maxPayment * tick) / 4), 0, y);
-      context.fillStyle = '#dce4ed';
+      context.fillStyle = gridColor;
       context.fillRect(left, y, width - left - 12, 1);
     }
 
@@ -39,10 +44,10 @@ export function mountLoanChart(figure, schedule) {
       const width = barWidth > 3 ? barWidth - 1 : barWidth;
       context.fillStyle = blue;
       context.fillRect(x, bottom - principal, width, principal);
-      context.fillStyle = '#516781';
+      context.fillStyle = interestColor;
       context.fillRect(x, bottom - principal - interest, width, interest);
     });
-    context.fillStyle = '#536271';
+    context.fillStyle = labelColor;
     context.fillText(
       schedule.length === 1 ? 'Tháng 1' : `Tháng 1 → ${schedule.length}`,
       left,
@@ -53,5 +58,9 @@ export function mountLoanChart(figure, schedule) {
   draw();
   const observer = new ResizeObserver(draw);
   observer.observe(figure);
-  return () => observer.disconnect();
+  window.addEventListener('themechange', draw);
+  return () => {
+    observer.disconnect();
+    window.removeEventListener('themechange', draw);
+  };
 }
