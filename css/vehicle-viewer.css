@@ -77,6 +77,13 @@
   outline: 3px solid #1464f4;
   outline-offset: 3px;
 }
+[data-vehicle-viewer] :is(.viewer-stage, .viewer-interactive):focus:not(:focus-visible) {
+  outline: none;
+}
+[data-vehicle-viewer] :is(.viewer-stage, .viewer-interactive):focus-visible {
+  outline: 2px solid #1464f4;
+  outline-offset: -2px;
+}
 [data-vehicle-viewer] .viewer-note {
   text-align: center;
   font-size: 14px;
