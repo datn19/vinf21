@@ -137,7 +137,7 @@ export function mountNavigation() {
               <span class="account-avatar" aria-hidden="true">VF</span>
               <div>
                 <strong data-menu-name>Xin chào bạn</strong>
-                <small>Thành viên mô phỏng · Trình duyệt này</small>
+                <small>Thành viên VinFast</small>
               </div>
             </div>
             <div class="account-stats" aria-label="Thống kê cá nhân">
@@ -226,14 +226,11 @@ export function mountNavigation() {
       <div class="account-dialog-brand">
         <span class="account-brand-badge" aria-hidden="true">VF</span>
         <div>
-          <p class="eyebrow">VINFAST ID · MÔ PHỎNG</p>
+          <p class="eyebrow">VINFAST ID</p>
           <h2 id="account-title">Chào mừng trở lại</h2>
         </div>
       </div>
-      <p class="account-intro">
-        Tài khoản mô phỏng lưu cục bộ trên trình duyệt này (PBKDF2 + IndexedDB).
-        Vui lòng dùng email và mật khẩu thử nghiệm.
-      </p>
+      <p class="account-intro" hidden></p>
       <div
         class="account-tabs"
         role="group"
@@ -451,7 +448,6 @@ export function mountNavigation() {
   const submit = accountForm.querySelector('.account-submit');
   const feedback = accountForm.querySelector('.account-feedback');
   const intro = dialog.querySelector('.account-intro');
-  const defaultIntro = intro.textContent;
   const eyes = accountForm.querySelectorAll('.password-toggle');
   const forgot = accountForm.querySelector('[data-forgot]');
   const back = accountForm.querySelector('[data-back-login]');
@@ -517,9 +513,10 @@ export function mountNavigation() {
     forgot.hidden = mode !== 'login';
     back.hidden = !recover;
     altSection.hidden = recover;
+    intro.hidden = !recover;
     intro.textContent = recover
-      ? 'Nhập email của tài khoản thử nghiệm và chọn mật khẩu mới. Thao tác chỉ áp dụng trên trình duyệt này, không gửi email.'
-      : defaultIntro;
+      ? 'Nhập email đã đăng ký và mật khẩu mới để đặt lại trên trình duyệt này.'
+      : '';
     dialog.querySelector('h2').textContent = recover
       ? 'Khôi phục mật khẩu'
       : register

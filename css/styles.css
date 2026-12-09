@@ -1037,7 +1037,7 @@ html[data-theme='dark'] .theme-toggle .theme-icon-moon {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 16px;
   padding-right: 32px;
 }
 .account-brand-badge {
