@@ -50,7 +50,18 @@ const referenceSources = {
 
 // Chỉ đăng ký GLB đã kiểm tra hình dáng và quyền phân phối trên GitHub Pages.
 // Mỗi mục dùng src (đường dẫn local), source, license và tùy chọn bodyMaterials, paint.
-const modelsByVehicle = new Map();
+const modelsByVehicle = new Map([
+  [
+    'vf5',
+    {
+      src: 'assets/models/vf5.glb',
+      author: 'Mô hình 3D VF 5 (TRELLIS từ ảnh tham chiếu)',
+      source: 'https://huggingface.co/spaces/trellis-community/TRELLIS',
+      license: 'Minh họa học tập IE104',
+      autoOpen: true,
+    },
+  ],
+]);
 
 export const vehicleViewers = products.map((product) => {
   const id = product.detailPath || product.id;

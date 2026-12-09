@@ -1708,3 +1708,8 @@ html[data-theme='dark'] .vehicle-feature-card {
   background: var(--surface-2);
   border: 1px solid var(--line);
 }
+@media (max-width: 768px) {
+  html[data-theme='dark'] .vf5-source-hero > div {
+    color: var(--ink);
+  }
+}

@@ -12,6 +12,7 @@ exports.start = async (mount = '') => {
     '.png': 'image/png',
     '.webp': 'image/webp',
     '.ttf': 'font/ttf',
+    '.glb': 'model/gltf-binary',
   };
   const server = http.createServer((req, res) => {
     let file;

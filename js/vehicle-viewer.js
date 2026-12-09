@@ -184,7 +184,7 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
     }
   }
   function applyMaterial() {
-    if (!model?.loaded || !colors[selected]) return;
+    if (!model?.loaded || !model.model || !colors[selected]) return;
     const swatch = colors[selected];
     const color = config.model.paint?.[swatch.name] || swatch;
     // Chỉ đổi vật liệu thân xe được khai báo, không tô lại kính/lốp/nội thất.
@@ -232,7 +232,10 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
     );
     reset();
     if (next !== '3d') {
-      if (model) model.remove();
+      if (model) {
+        model.remove();
+        model = null;
+      }
       return;
     }
     status.textContent = 'Đang tải mô hình 3D…';
@@ -245,10 +248,13 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
       if (!model) {
         model = document.createElement('model-viewer');
         model.setAttribute('camera-controls', '');
+        model.setAttribute('loading', 'eager');
         model.setAttribute('touch-action', 'pan-y');
-        model.setAttribute('shadow-intensity', '1');
+        model.setAttribute('shadow-intensity', '1.15');
+        model.setAttribute('shadow-softness', '0.85');
+        model.setAttribute('exposure', '1.05');
         model.setAttribute('environment-image', 'neutral');
-        model.setAttribute('camera-orbit', '0deg 75deg 100%');
+        model.setAttribute('camera-orbit', '35deg 72deg 105%');
         if (motion.matches) model.setAttribute('interpolation-decay', '0');
         model.setAttribute('alt', `${config.name} — mô hình 3D`);
         model.setAttribute('poster', localURL(config.image));
@@ -442,4 +448,5 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
   );
   if (name) name.setAttribute('aria-live', 'polite');
   updateZoom(1);
+  if (hasModel && config.model.autoOpen) changeMode('3d');
 }
