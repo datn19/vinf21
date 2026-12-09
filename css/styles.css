@@ -2208,3 +2208,81 @@ html[data-theme='dark'] #comparison td.is-best {
   color: var(--blue);
   font-weight: 600;
 }
+
+/* ========================================
+   NAVBAR — PREMIUM HOVER EFFECT
+   ======================================== */
+
+@media (min-width: 1051px) {
+
+  /* Ẩn mũi tên và thanh indicator cũ */
+  #site-header #main-nav .nav-chevron,
+  #site-header #main-nav .nav-indicator {
+    display: none !important;
+  }
+
+  /* Trạng thái mặc định */
+  #site-header #main-nav .nav-trigger,
+  #site-header #main-nav .nav-direct > a {
+    position: relative;
+    isolation: isolate;
+    background: transparent !important;
+    color: var(--ink) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    filter: none;
+    transition: color 0.28s ease;
+  }
+
+  /* Lớp nền chuyển động */
+  #site-header #main-nav .nav-trigger::before,
+  #site-header #main-nav .nav-direct > a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--blue);
+    border-radius: 0;
+    opacity: 0;
+    transform: scale(0.85);
+    transition:
+      transform 0.28s ease,
+      opacity 0.28s ease;
+    pointer-events: none;
+  }
+
+  /* Xóa hiệu ứng gạch chân cũ */
+  #site-header #main-nav .nav-trigger::after,
+  #site-header #main-nav .nav-direct > a::after {
+    display: none !important;
+  }
+
+  /* Hover, focus và menu đang mở */
+  #site-header #main-nav .nav-trigger:hover,
+  #site-header #main-nav .nav-trigger:focus-visible,
+  #site-header #main-nav .nav-trigger[aria-expanded='true'],
+  #site-header #main-nav .nav-direct > a:hover,
+  #site-header #main-nav .nav-direct > a:focus-visible {
+    color: #ffffff !important;
+    background: transparent !important;
+  }
+
+  #site-header #main-nav .nav-trigger:hover::before,
+  #site-header #main-nav .nav-trigger:focus-visible::before,
+  #site-header #main-nav .nav-trigger[aria-expanded='true']::before,
+  #site-header #main-nav .nav-direct > a:hover::before,
+  #site-header #main-nav .nav-direct > a:focus-visible::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #site-header #main-nav .nav-trigger,
+  #site-header #main-nav .nav-direct > a,
+  #site-header #main-nav .nav-trigger::before,
+  #site-header #main-nav .nav-direct > a::before {
+    transition: none;
+  }
+}
