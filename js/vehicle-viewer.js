@@ -50,8 +50,13 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
         color.source &&
         color.framesLicense,
     );
+  const hasEmbed3D = Boolean(
+    config.model?.embed && config.model?.license && config.model?.source,
+  );
   const hasModel = Boolean(
-    config.model?.src && config.model?.license && config.model?.source,
+    (config.model?.src || config.model?.embed) &&
+      config.model?.license &&
+      config.model?.source,
   );
   const controls = document.createElement('div');
   controls.className = 'viewer-controls';
@@ -211,7 +216,10 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
           ? '360° bằng ảnh: kéo ngang để đổi góc; đây không phải mô hình 3D.'
           : 'Mô hình 3D: kéo ngang/dọc để xoay, cuộn hoặc chụm hai ngón để thu phóng.';
     const auto = controls.querySelector('[data-viewer-auto]');
-    if (auto) auto.disabled = next === '2d' || (next === '3d' && !model?.loaded) || motion.matches;
+    controls.hidden = next === '3d' && hasEmbed3D;
+    if (auto)
+      auto.disabled =
+        next === '2d' || (next === '3d' && !model?.loaded) || motion.matches;
     credit.hidden = next === '2d';
     if (next !== '2d') {
       const asset = next === '3d' ? config.model : colors[selected];
@@ -236,6 +244,22 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
         model.remove();
         model = null;
       }
+      if (hasEmbed3D) interactive.replaceChildren();
+      return;
+    }
+    if (hasEmbed3D) {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      const iframe = document.createElement('iframe');
+      iframe.className = 'viewer-embed';
+      iframe.title = `${config.name} — mô hình 3D Sketchfab`;
+      iframe.src =
+        config.model.embed + (dark ? '&ui_theme=dark' : '&ui_theme=default');
+      iframe.allow = 'autoplay; fullscreen; xr-spatial-tracking';
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.loading = 'eager';
+      interactive.replaceChildren(iframe);
+      status.textContent =
+        'Mô hình 3D Sketchfab: kéo để xoay 360°, cuộn để thu phóng, nhấn biểu tượng toàn màn hình để xem lớn.';
       return;
     }
     status.textContent = 'Đang tải mô hình 3D…';
