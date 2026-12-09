@@ -1,5 +1,5 @@
 // Service Worker PWA: lưu bộ nhớ đệm thông số xe & công cụ tài chính để dùng khi mất mạng.
-const CACHE_NAME = 'vinfast-pwa-v1';
+const CACHE_NAME = 'vinfast-pwa-v2';
 
 const PRECACHE_URLS = [
   './',
