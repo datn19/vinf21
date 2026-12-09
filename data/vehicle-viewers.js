@@ -62,7 +62,7 @@ const modelsByVehicle = new Map([
   [
     'vf3',
     sketchfab(
-      'd7c0a9f69bc040c49f978155f042395c',
+      '6a2caea4505347d18c47ef4d47840859',
       'vinfast-vf3',
       'Hoàng Huy',
       'CC Attribution 4.0',
@@ -93,6 +93,14 @@ const modelsByVehicle = new Map([
     sketchfab(
       '1cec552ae30a4f85b4038b45abcf745d',
       'vinfast-lux-a-20',
+      'Leo Tran',
+    ),
+  ],
+  [
+    'president',
+    sketchfab(
+      '775cac252bc746baa52c26e5c7e7f88a',
+      'vinfast-president',
       'Leo Tran',
     ),
   ],
