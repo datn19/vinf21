@@ -194,7 +194,7 @@ async function bootstrap() {
   initFavoriteButtons(document);
 }
 
-bootstrap();
+export const pageReady = bootstrap();
 
 // Đăng ký Service Worker PWA sau khi trang đã tải xong để không ảnh hưởng LCP.
 if (
