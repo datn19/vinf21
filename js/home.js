@@ -128,7 +128,14 @@ export function renderHome(main) {
     </h1>
     <section class="home-hero" aria-label="Video giới thiệu VinFast">
       <div data-slide>
-        <video id="vinfastIntro" autoplay muted playsinline preload="auto">
+        <video
+          id="vinfastIntro"
+          autoplay
+          muted
+          playsinline
+          preload="metadata"
+          poster="./assets/videos/vinfast-intro-poster.webp"
+        >
           <source src="./assets/videos/vinfast-intro.mp4" type="video/mp4" />
         </video>
       </div>

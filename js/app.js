@@ -1,28 +1,5 @@
-import { renderVF5 } from './vf5.js';
-import { destinations } from '../data/destinations.js';
-import { renderDestination } from './destinations.js';
-import { renderViper } from './viper.js';
-import { renderPremia } from './premia.js';
-import { renderVF7 } from './vf7.js';
-import { renderLargeSUV } from './large-suv.js';
-import { renderNewCar } from './new-cars.js';
-import { renderWild } from './vf-wild.js';
-import { renderEvoGrand } from './evo-grand.js';
 import { initHorizontalScroll } from './swipe.js';
-import { renderVingroup, renderScooterWarranty } from './company-pages.js';
-import {
-  renderAbout,
-  renderMaintenance,
-  renderRepair,
-  renderScooterBattery,
-  renderServiceBooking,
-} from './support-pages.js';
-import { renderAccessories, renderAccessory } from './accessories.js';
-import { renderRescue } from './rescue.js';
-import { renderVF3 } from './vf3.js';
 import { localizeLinks } from './routes.js';
-import { renderReference } from './reference.js';
-import { renderHome } from './home.js';
 import { mountNavigation, prefix, pageURL } from './navigation.js';
 import {
   initTabs,
@@ -31,12 +8,18 @@ import {
   tabsMarkup,
   accordionMarkup,
 } from './components.js';
-import { renderCatalog } from './catalog.js';
-import { renderProduct } from './product.js';
-import { renderTestDrive } from './forms.js';
 import { initFavoriteButtons } from './favorite-store.js';
 
 mountNavigation();
+const header = document.getElementById('site-header');
+const footer = document.getElementById('site-footer');
+if (header) {
+  initTabs(header);
+  localizeLinks(header);
+  initHorizontalScroll(header);
+}
+if (footer) localizeLinks(footer);
+
 const main = document.querySelector('main');
 const sourceLink = (url) =>
   /* HTML */ `<a
@@ -127,36 +110,39 @@ function battery() {
     </section>`;
 }
 
+// Dynamic import lazy-loading: mỗi trang chỉ tải đúng mô-đun của riêng mình.
+const lazy = (specifier, exportName, ...args) => async () => {
+  const mod = await import(specifier);
+  return mod[exportName](main, ...args);
+};
+
 const renderers = {
-  ...Object.fromEntries(
-    destinations.map((page) => [page.id, () => renderDestination(main, page)]),
-  ),
-  vf2: () => renderNewCar(main, 'vf2'),
-  'vf8-new': () => renderNewCar(main, 'vf8-new'),
-  'vf-mpv7': () => renderNewCar(main, 'vf-mpv7'),
-  'vf-wild': () => renderWild(main),
-  vf8: () => renderLargeSUV(main, 'vf8'),
-  vf9: () => renderLargeSUV(main, 'vf9'),
-  vf7: () => renderVF7(main),
-  'evo-grand': () => renderEvoGrand(main),
-  'evo-grand-premia': () => renderPremia(main),
-  vf5: () => renderVF5(main),
-  viper: () => renderViper(main),
-  vingroup: () => renderVingroup(main),
-  'scooter-warranty': () => renderScooterWarranty(main),
-  about: () => renderAbout(main),
-  maintenance: () => renderMaintenance(main),
-  repair: () => renderRepair(main),
-  'scooter-battery': () => renderScooterBattery(main),
-  'service-booking': () => renderServiceBooking(main),
-  accessories: () => renderAccessories(main),
-  accessory: () => renderAccessory(main),
-  rescue: () => renderRescue(main),
-  vf3: () => renderVF3(main),
-  reference: () => renderReference(main),
-  home: () => renderHome(main),
-  catalog: () => renderCatalog(main),
-  product: () => renderProduct(main),
+  vf2: lazy('./new-cars.js', 'renderNewCar', 'vf2'),
+  'vf8-new': lazy('./new-cars.js', 'renderNewCar', 'vf8-new'),
+  'vf-mpv7': lazy('./new-cars.js', 'renderNewCar', 'vf-mpv7'),
+  'vf-wild': lazy('./vf-wild.js', 'renderWild'),
+  vf8: lazy('./large-suv.js', 'renderLargeSUV', 'vf8'),
+  vf9: lazy('./large-suv.js', 'renderLargeSUV', 'vf9'),
+  vf7: lazy('./vf7.js', 'renderVF7'),
+  'evo-grand': lazy('./evo-grand.js', 'renderEvoGrand'),
+  'evo-grand-premia': lazy('./premia.js', 'renderPremia'),
+  vf5: lazy('./vf5.js', 'renderVF5'),
+  viper: lazy('./viper.js', 'renderViper'),
+  vingroup: lazy('./company-pages.js', 'renderVingroup'),
+  'scooter-warranty': lazy('./company-pages.js', 'renderScooterWarranty'),
+  about: lazy('./support-pages.js', 'renderAbout'),
+  maintenance: lazy('./support-pages.js', 'renderMaintenance'),
+  repair: lazy('./support-pages.js', 'renderRepair'),
+  'scooter-battery': lazy('./support-pages.js', 'renderScooterBattery'),
+  'service-booking': lazy('./support-pages.js', 'renderServiceBooking'),
+  accessories: lazy('./accessories.js', 'renderAccessories'),
+  accessory: lazy('./accessories.js', 'renderAccessory'),
+  rescue: lazy('./rescue.js', 'renderRescue'),
+  vf3: lazy('./vf3.js', 'renderVF3'),
+  reference: lazy('./reference.js', 'renderReference'),
+  home: lazy('./home.js', 'renderHome'),
+  catalog: lazy('./catalog.js', 'renderCatalog'),
+  product: lazy('./product.js', 'renderProduct'),
   warranty,
   battery,
   compare: async () => {
@@ -170,18 +156,59 @@ const renderers = {
         '<section class="container"><p role="alert">Chưa tải được bảng so sánh. Vui lòng tải lại trang.</p></section>';
     }
   },
-  'test-drive': () => renderTestDrive(main),
+  'test-drive': lazy('./forms.js', 'renderTestDrive'),
 };
-const render = renderers[document.body.dataset.page];
-if (render) render();
-else
-  main.innerHTML = /* HTML */ `<section class="container">
-    <h1>404 — Không tìm thấy trang</h1>
-    <a class="button" href="${prefix}index.html">Về trang chủ</a>
-  </section>`;
-initTabs();
-initAccordions();
-initSlider();
-localizeLinks();
-initHorizontalScroll();
-initFavoriteButtons();
+
+async function bootstrap() {
+  const pageId = document.body.dataset.page;
+  const render = renderers[pageId];
+  try {
+    if (render) {
+      await render();
+    } else {
+      const { destinations } = await import('../data/destinations.js');
+      const page = destinations.find((item) => item.id === pageId);
+      if (page) {
+        const { renderDestination } = await import('./destinations.js');
+        await renderDestination(main, page);
+      } else {
+        main.innerHTML = /* HTML */ `<section class="container">
+          <h1>404 — Không tìm thấy trang</h1>
+          <a class="button" href="${prefix}index.html">Về trang chủ</a>
+        </section>`;
+      }
+    }
+  } catch (error) {
+    console.error('Không thể tải mô-đun trang:', pageId, error);
+    main.innerHTML = /* HTML */ `<section class="container">
+      <p role="alert">Chưa tải được nội dung trang. Vui lòng kiểm tra kết nối mạng hoặc tải lại.</p>
+      <a class="button" href="${prefix}index.html">Về trang chủ</a>
+    </section>`;
+  }
+
+  initTabs(main);
+  initAccordions(main);
+  initSlider(main);
+  localizeLinks(main);
+  initHorizontalScroll(main);
+  initFavoriteButtons(document);
+}
+
+bootstrap();
+
+// Đăng ký Service Worker PWA sau khi trang đã tải xong để không ảnh hưởng LCP.
+if (
+  'serviceWorker' in navigator &&
+  (location.protocol === 'https:' ||
+    location.hostname === 'localhost' ||
+    location.hostname === '127.0.0.1')
+) {
+  window.addEventListener(
+    'load',
+    () => {
+      const swUrl = new URL('../sw.js', import.meta.url);
+      navigator.serviceWorker.register(swUrl.href).catch(() => {});
+    },
+    { once: true },
+  );
+}

@@ -1,0 +1,59 @@
+{
+  "name": "VinFast Việt Nam — Bản mô phỏng",
+  "short_name": "VinFast EV",
+  "description": "Khám phá ô tô & xe máy điện VinFast, xem mô hình 3D, so sánh tối đa 3 xe và dự toán lăn bánh, chi phí sử dụng, trả góp ngay cả khi ngoại tuyến.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1120",
+  "theme_color": "#1464f4",
+  "categories": ["auto", "utilities", "education"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Danh mục xe & Trợ lý 30s",
+      "short_name": "Danh mục xe",
+      "url": "./pages/catalog.html",
+      "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "So sánh tối đa 3 xe",
+      "short_name": "So sánh xe",
+      "url": "./pages/compare.html",
+      "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Dự toán chi phí lăn bánh",
+      "short_name": "Lăn bánh",
+      "url": "./pages/on-road-cost.html",
+      "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Dự toán vay trả góp",
+      "short_name": "Trả góp",
+      "url": "./pages/installment.html",
+      "icons": [{ "src": "./assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
