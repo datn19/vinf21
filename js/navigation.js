@@ -91,7 +91,9 @@ export function mountNavigation() {
           width="125"
           height="40"
       /></a>
-      <nav id="main-nav" aria-label="Điều hướng chính">${homeMenuMarkup()}</nav>
+      <nav id="main-nav" aria-label="Điều hướng chính">
+        <span class="nav-indicator" aria-hidden="true"></span>${homeMenuMarkup()}
+      </nav>
       <a class="button header-cta" href="${pageURL('test-drive')}"
         >Đăng ký lái thử</a
       >
@@ -206,6 +208,7 @@ export function mountNavigation() {
         </button>
       </div>
     </div>
+    <div class="header-scroll-progress" aria-hidden="true"></div>
     <dialog
       id="account-notice"
       class="account-dialog"
@@ -336,7 +339,12 @@ export function mountNavigation() {
       : 'Đang bật chế độ sáng — nhấn để chuyển tối';
     menuThemeSwitch.setAttribute('aria-checked', String(dark));
   }
-  headerThemeBtn.addEventListener('click', toggleTheme);
+  headerThemeBtn.addEventListener('click', () => {
+    headerThemeBtn.classList.remove('is-spinning');
+    void headerThemeBtn.offsetWidth;
+    headerThemeBtn.classList.add('is-spinning');
+    toggleTheme();
+  });
   menuThemeSwitch.addEventListener('click', toggleTheme);
   window.addEventListener('themechange', syncThemeControls);
   syncThemeControls();
@@ -693,4 +701,65 @@ export function mountNavigation() {
   nav.querySelectorAll('a').forEach((a) => {
     if (a.href === location.href) a.setAttribute('aria-current', 'page');
   });
+
+  // Thanh chỉ báo trượt mượt theo mục đang rê chuột / mở menu trên desktop.
+  const indicator = nav.querySelector('.nav-indicator');
+  const desktopNav = matchMedia('(min-width: 1051px)');
+  const navControls = [...nav.querySelectorAll('.nav-trigger, .nav-direct > a')];
+
+  function moveIndicator(target) {
+    if (!indicator || !desktopNav.matches || !target) {
+      if (indicator) indicator.classList.remove('is-visible');
+      return;
+    }
+    const headerRect = header.getBoundingClientRect();
+    const rect = target.getBoundingClientRect();
+    if (!rect.width) return;
+    indicator.style.transform = `translate3d(${rect.left - headerRect.left}px, 0, 0)`;
+    indicator.style.width = `${rect.width}px`;
+    indicator.classList.add('is-visible');
+  }
+
+  function syncActiveIndicator() {
+    const expanded = triggers.find(
+      (t) => t.getAttribute('aria-expanded') === 'true',
+    );
+    const current = nav.querySelector('.nav-direct > a[aria-current="page"]');
+    moveIndicator(expanded || current || null);
+  }
+
+  navControls.forEach((control) => {
+    control.addEventListener('mouseenter', () => moveIndicator(control));
+    control.addEventListener('focus', () => moveIndicator(control));
+  });
+  nav.addEventListener('mouseleave', syncActiveIndicator);
+  header.addEventListener('mouseleave', syncActiveIndicator);
+  window.addEventListener('resize', syncActiveIndicator, { passive: true });
+  syncActiveIndicator();
+
+  // Hiệu ứng kính mờ khi cuộn trang & thanh tiến độ đọc ở viền dưới header.
+  const progressBar = header.querySelector('.header-scroll-progress');
+  let scrollRaf = 0;
+  function updateScrollEffects() {
+    scrollRaf = 0;
+    const y = window.scrollY || document.documentElement.scrollTop || 0;
+    header.classList.toggle('is-scrolled', y > 14);
+    if (progressBar) {
+      const scrollable = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      const ratio = Math.max(0, Math.min(1, y / scrollable));
+      progressBar.style.transform = `scaleX(${ratio})`;
+    }
+  }
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollEffects);
+    },
+    { passive: true },
+  );
+  window.addEventListener('resize', updateScrollEffects, { passive: true });
+  updateScrollEffects();
 }
