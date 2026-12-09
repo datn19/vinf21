@@ -866,11 +866,6 @@ main {
   position: relative;
   overflow: hidden;
 }
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
 
 /* Shared gesture viewport: vertical touch scrolling stays native. */
 .swipe-viewport {
@@ -2209,119 +2204,74 @@ html[data-theme='dark'] #comparison td.is-best {
   font-weight: 600;
 }
 
-/* ========================================
-   NAVBAR — PREMIUM HOVER EFFECT
-   ======================================== */
-
+/* NAVBAR — SOFT HIGHLIGHT */
 @media (min-width: 1051px) {
-
-  /* Ẩn mũi tên và thanh indicator cũ */
-  #site-header #main-nav .nav-chevron,
-  #site-header #main-nav .nav-indicator {
+  #site-header #main-nav :is(.nav-chevron, .nav-indicator) {
     display: none !important;
   }
 
-  /* Trạng thái mặc định */
-  #site-header #main-nav .nav-trigger,
-  #site-header #main-nav .nav-direct > a {
+  #site-header #main-nav :is(.nav-trigger, .nav-direct > a) {
+    --nav-highlight: 0;
+    --nav-color: var(--ink);
+    --nav-duration: 250ms;
+    --nav-edge: calc(50% - 21px);
     position: relative;
     isolation: isolate;
+    color: var(--nav-color) !important;
     background: transparent !important;
-    color: var(--ink) !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     filter: none;
-    transition: color 0.28s ease;
+    transition: color var(--nav-duration) ease;
   }
 
-  /* Lớp nền chuyển động */
-  #site-header #main-nav .nav-trigger::before,
-  #site-header #main-nav .nav-direct > a::before {
+  /* Nền và gạch chân dùng chung trạng thái. */
+  #site-header #main-nav :is(.nav-trigger, .nav-direct > a)::before,
+  #site-header #main-nav :is(.nav-trigger, .nav-direct > a)::after {
     content: '';
+    display: block !important;
     position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--blue);
-    border-radius: 0;
-    opacity: 0;
-    transform: scale(0.85);
-    transition:
-      transform 0.28s ease,
-      opacity 0.28s ease;
+    border: 0;
     pointer-events: none;
   }
-
-  /* Xóa hiệu ứng gạch chân cũ */
-  #site-header #main-nav .nav-trigger::after,
-  #site-header #main-nav .nav-direct > a::after {
-    display: none !important;
+  #site-header #main-nav :is(.nav-trigger, .nav-direct > a)::before {
+    inset: var(--nav-edge) 0;
+    background: color-mix(in srgb, var(--blue) 7%, transparent);
+    border-radius: 3px 3px 0 0;
+    opacity: var(--nav-highlight);
+    transform: none;
+    z-index: -1;
+    transition: opacity var(--nav-duration) ease;
   }
-
-  /* Hover, focus và menu đang mở */
-  #site-header #main-nav .nav-trigger:hover,
-  #site-header #main-nav .nav-trigger:focus-visible,
-  #site-header #main-nav .nav-trigger[aria-expanded='true'],
-  #site-header #main-nav .nav-direct > a:hover,
-  #site-header #main-nav .nav-direct > a:focus-visible {
-    color: #ffffff !important;
-    background: transparent !important;
-  }
-
-  #site-header #main-nav .nav-trigger:hover::before,
-  #site-header #main-nav .nav-trigger:focus-visible::before,
-  #site-header #main-nav .nav-trigger[aria-expanded='true']::before,
-  #site-header #main-nav .nav-direct > a:hover::before,
-  #site-header #main-nav .nav-direct > a:focus-visible::before {
+  #site-header #main-nav :is(.nav-trigger, .nav-direct > a)::after {
+    inset: auto 0 var(--nav-edge);
+    width: auto;
+    height: 2px;
+    background: var(--blue);
+    border-radius: 0;
     opacity: 1;
-    transform: scale(1);
+    transform: scaleX(var(--nav-highlight));
+    transform-origin: center;
+    transition: transform var(--nav-duration) ease;
+  }
+
+  /* Hover, focus và menu đang mở. */
+  #site-header #main-nav :is(.nav-trigger, .nav-direct > a):is(:hover, :focus-visible, [aria-expanded='true']) {
+    --nav-highlight: 1;
+    --nav-color: var(--blue);
+  }
+
+  /* Ưu tiên mục đang hover; giữ focus bàn phím. */
+  #site-header #main-nav:has(.nav-trigger:hover, .nav-direct > a:hover)
+    .nav-trigger[aria-expanded='true']:not(:hover):not(:focus-visible) {
+    --nav-highlight: 0;
+    --nav-color: var(--ink);
+    --nav-duration: 0ms;
   }
 }
 
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  #site-header #main-nav .nav-trigger,
-  #site-header #main-nav .nav-direct > a,
-  #site-header #main-nav .nav-trigger::before,
-  #site-header #main-nav .nav-direct > a::before {
-    transition: none;
-  }
-}
-@media (min-width: 1051px) {
-  #site-header #main-nav .nav-trigger::before,
-  #site-header #main-nav .nav-direct > a::before {
-    inset: 14px 0;
-    background: rgba(20, 100, 244, 0.06);
-    border-top: 1.5px solid var(--blue);
-    border-bottom: 1.5px solid var(--blue);
-  }
-
-  #site-header #main-nav .nav-trigger:hover,
-  #site-header #main-nav .nav-trigger:focus-visible,
-  #site-header #main-nav .nav-trigger[aria-expanded='true'],
-  #site-header #main-nav .nav-direct > a:hover,
-  #site-header #main-nav .nav-direct > a:focus-visible {
-    color: var(--blue) !important;
-  }
-}
-/* Chỉ làm nổi bật một mục khi rê chuột */
-@media (min-width: 1051px) {
-  #site-header #main-nav:has(
-    .nav-trigger:hover,
-    .nav-direct > a:hover
-  ) .nav-trigger[aria-expanded='true']:not(:hover):not(:focus-visible) {
-    color: var(--ink) !important;
-    background: transparent !important;
-  }
-
-  #site-header #main-nav:has(
-    .nav-trigger:hover,
-    .nav-direct > a:hover
-  ) .nav-trigger[aria-expanded='true']:not(:hover):not(:focus-visible)::before,
-  #site-header #main-nav:has(
-    .nav-trigger:hover,
-    .nav-direct > a:hover
-  ) .nav-trigger[aria-expanded='true']:not(:hover):not(:focus-visible)::after {
-    transform: scaleX(0);
-    transition: none;
+@media (min-width: 1051px) and (prefers-reduced-motion: reduce) {
+  #site-header #main-nav :is(.nav-trigger, .nav-direct > a) {
+    --nav-duration: 0ms;
   }
 }
