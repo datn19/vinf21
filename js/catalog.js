@@ -1,15 +1,64 @@
 import { products, money, normalize } from '../data/products.js';
+import {
+  vehicleSpecifications,
+  getSpecificationFields,
+} from '../data/vehicle-specifications.js';
 import { prefix, pageURL } from './navigation.js';
 import { favoriteIds } from './favorite-store.js';
-
 import { recentVehicles } from './recent-vehicles.js';
 
-export function card(p) {
-  return productCard(p, favoriteIds());
+const COMPARE_KEY = 'vinfast-compare-tray';
+const specModelIds = new Set(vehicleSpecifications.map((m) => m.id));
+
+function readCompareTray() {
+  try {
+    const raw = JSON.parse(sessionStorage.getItem(COMPARE_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+    return [...new Set(raw)].filter((id) =>
+      products.some((p) => p.id === id && specModelIds.has(p.detailPath || p.id)),
+    );
+  } catch {
+    return [];
+  }
 }
 
-function productCard(p, favorites) {
+function writeCompareTray(ids) {
+  try {
+    sessionStorage.setItem(COMPARE_KEY, JSON.stringify(ids.slice(0, 3)));
+  } catch {}
+}
+
+function extractMaxRangeKm(product) {
+  const spec = vehicleSpecifications.find(
+    (m) => m.id === (product.detailPath || product.id),
+  );
+  if (!spec) return 0;
+  let best = 0;
+  spec.variants.forEach((_, idx) => {
+    for (const field of getSpecificationFields(spec, idx)) {
+      if (/quãng đường|phạm vi|nedc|wltp/i.test(field.label)) {
+        const match = String(field.value).match(/(\d+(?:[.,]\d+)?)\s*km/i);
+        if (match) {
+          const val = parseFloat(match[1].replace(',', '.'));
+          if (val > best) best = val;
+        }
+      }
+    }
+  });
+  return best;
+}
+
+export function card(p) {
+  return productCard(p, favoriteIds(), new Set(readCompareTray()));
+}
+
+function productCard(p, favorites, compareSet = new Set()) {
   const favorite = favorites.has(p.id);
+  const canCompare = specModelIds.has(p.detailPath || p.id);
+  const inCompare = compareSet.has(p.id);
+  const detailHref = p.detailPath
+    ? pageURL(p.detailPath)
+    : pageURL('product', '?id=' + p.id);
   return /* HTML */ `<article class="product-card">
     ${p.image ? /* HTML */ `<img src="${prefix}assets/${p.image}" alt="${p.name}" loading="lazy" />` : ''}
     <p class="eyebrow">${p.segment}</p>
@@ -33,8 +82,85 @@ function productCard(p, favorites) {
         </svg>
       </button>
     </div>
-    ${p.detail || p.detailPath ? /* HTML */ `<a class="text-link" href="${p.detailPath ? pageURL(p.detailPath) : pageURL('product', '?id=' + p.id)}">Khám phá ${p.name} →</a>` : '<p class="muted">Đã có dữ liệu danh mục; chưa tái tạo trang chi tiết.</p>'}
+    <div class="product-card-actions">
+      ${p.detail || p.detailPath ? /* HTML */ `<a class="text-link" href="${detailHref}">Khám phá ${p.name} →</a>` : '<p class="muted">Đã có dữ liệu danh mục; chưa tái tạo trang chi tiết.</p>'}
+      ${canCompare ? `<button type="button" class="compare-chip-btn ${inCompare ? 'is-added' : ''}" data-compare-toggle="${p.id}" aria-pressed="${inCompare}">${inCompare ? '✓ Đã chọn so sánh' : '+ So sánh'}</button>` : ''}
+    </div>
   </article>`;
+}
+
+function scoreVehicle(product, { kind, budgetM, need, dailyKm }) {
+  if (product.group === 'historical') return null;
+  const isScooter = product.group === 'scooter';
+  if (kind === 'car' && isScooter) return null;
+  if (kind === 'scooter' && !isScooter) return null;
+
+  const price = Number.isFinite(product.price) && product.price > 0 ? product.price : null;
+  const budgetVnd = budgetM > 0 ? budgetM * 1_000_000 : Infinity;
+  if (price && price > budgetVnd * 1.12) return null;
+
+  let score = 55;
+  const reasons = [];
+  const rangeKm = extractMaxRangeKm(product);
+  const seg = normalize(product.segment || '');
+
+  if (price) {
+    if (price <= budgetVnd) {
+      score += 18;
+      reasons.push('Phù hợp ngân sách');
+    } else {
+      score += 4;
+      reasons.push('Nhỉnh nhẹ ngân sách');
+    }
+  }
+
+  if (need === 'city') {
+    if (isScooter || /mini|a-suv|b-suv|ô tô cỡ nhỏ/i.test(product.segment)) {
+      score += 16;
+      reasons.push('Gọn nhẹ đi phố');
+    }
+  } else if (need === 'family') {
+    if (
+      product.group === 'personal' &&
+      /b-suv|c-suv|d-suv|e-suv|mpv/i.test(product.segment)
+    ) {
+      score += 18;
+      reasons.push('Rộng rãi cho gia đình');
+    }
+  } else if (need === 'service') {
+    if (product.group === 'service' || seg.includes('dich vu')) {
+      score += 22;
+      reasons.push('Tối ưu chạy dịch vụ');
+    }
+  } else if (need === 'longrange') {
+    if (rangeKm >= 380) {
+      score += 20;
+      reasons.push(`Tầm hoạt động đến ${rangeKm} km`);
+    } else if (rangeKm >= 180) {
+      score += 10;
+      reasons.push(`Đi được ~${rangeKm} km/lần sạc`);
+    }
+  }
+
+  if (rangeKm > 0) {
+    const daysPerCharge = rangeKm / Math.max(10, dailyKm);
+    if (daysPerCharge >= 5) {
+      score += 10;
+      if (!reasons.some((r) => r.includes('km')))
+        reasons.push(`~${Math.min(14, Math.floor(daysPerCharge))} ngày mới cần sạc`);
+    } else if (daysPerCharge >= 2) {
+      score += 5;
+    } else {
+      score -= 10;
+    }
+  }
+
+  return {
+    product,
+    score: Math.min(99, Math.max(45, Math.round(score))),
+    rangeKm,
+    reasons: reasons.slice(0, 3),
+  };
 }
 
 export function renderCatalog(main) {
@@ -43,10 +169,60 @@ export function renderCatalog(main) {
       <p class="eyebrow">Khám phá sản phẩm</p>
       <h1>Các dòng xe VinFast</h1>
       <p class="muted">
-        Bộ lọc và tìm kiếm là chức năng bổ sung cho đồ án. Danh mục hiện có
-        ${products.length} mẫu trong dự án, gồm cả hồ sơ xe xăng lịch sử. Giá
-        snapshot không phải báo giá hiện tại.
+        Bộ lọc, tìm kiếm và trợ lý gợi ý chọn xe là chức năng nâng cao cho đồ án.
+        Danh mục hiện có ${products.length} mẫu trong dự án, gồm cả hồ sơ xe xăng
+        lịch sử. Giá snapshot không phải báo giá hiện tại.
       </p>
+
+      <details class="ev-advisor" id="ev-advisor">
+        <summary class="ev-advisor-summary">
+          <div>
+            <span class="ev-advisor-pill">Mới</span>
+            <strong>Trợ lý gợi ý chọn xe trong 30 giây</strong>
+            <small>Chọn ngân sách &amp; nhu cầu để nhận Top 3 mẫu xe phù hợp nhất</small>
+          </div>
+          <span class="ev-advisor-toggle" aria-hidden="true">Mở rộng ⌄</span>
+        </summary>
+        <div class="ev-advisor-body">
+          <div class="ev-advisor-grid" data-advisor-controls>
+            <label>Loại phương tiện
+              <select data-adv-kind>
+                <option value="car">Ô tô điện</option>
+                <option value="scooter">Xe máy / Xe đạp điện</option>
+                <option value="all">Cả ô tô và xe máy điện</option>
+              </select>
+            </label>
+            <label>Ngân sách tối đa
+              <select data-adv-budget>
+                <option value="0">Không giới hạn</option>
+                <option value="30">Dưới 30 triệu</option>
+                <option value="50">Dưới 50 triệu</option>
+                <option value="400">Dưới 400 triệu</option>
+                <option value="650" selected>Dưới 650 triệu</option>
+                <option value="1000">Dưới 1 tỷ</option>
+                <option value="1800">Dưới 1,8 tỷ</option>
+              </select>
+            </label>
+            <label>Nhu cầu chính
+              <select data-adv-need>
+                <option value="city">Di chuyển đô thị gọn nhẹ</option>
+                <option value="family" selected>Xe gia đình rộng rãi</option>
+                <option value="service">Kinh doanh dịch vụ</option>
+                <option value="longrange">Đi xa / tầm hoạt động lớn</option>
+              </select>
+            </label>
+            <label>Quãng đường mỗi ngày (km)
+              <input type="number" data-adv-km min="5" max="400" step="5" value="40" />
+            </label>
+          </div>
+          <div class="ev-advisor-actions">
+            <button type="button" class="button" data-adv-run>Gợi ý Top 3 xe phù hợp</button>
+            <button type="button" class="button secondary" data-adv-compare hidden>So sánh Top gợi ý →</button>
+          </div>
+          <div class="ev-advisor-results" data-adv-results role="status"></div>
+        </div>
+      </details>
+
       <form class="filters" role="search">
         <label
           >Tìm mẫu xe<input
@@ -91,9 +267,158 @@ export function renderCatalog(main) {
         Xóa lịch sử xem
       </button>
       <div class="product-grid" data-recent-list></div>
-    </section>`;
-  const recentSection = main.querySelector('[data-recent-vehicles]');
+    </section>
+    <aside class="compare-tray" data-compare-tray aria-label="Danh sách so sánh nhanh" hidden>
+      <div class="compare-tray-inner">
+        <div class="compare-tray-items" data-compare-tray-items></div>
+        <div class="compare-tray-actions">
+          <a class="button" data-compare-launch href="${pageURL('compare')}">So sánh ngay →</a>
+          <button type="button" class="secondary" data-compare-clear>Xóa</button>
+        </div>
+      </div>
+    </aside>`;
+
   const productById = new Map(products.map((product) => [product.id, product]));
+  let compareIds = readCompareTray();
+
+  const trayEl = main.querySelector('[data-compare-tray]');
+  const trayItemsEl = main.querySelector('[data-compare-tray-items]');
+  const trayLaunch = main.querySelector('[data-compare-launch]');
+
+  function syncCompareUI() {
+    trayEl.hidden = compareIds.length === 0;
+    const items = compareIds.map((id) => productById.get(id)).filter(Boolean);
+    trayItemsEl.innerHTML = items
+      .map(
+        (p) => `<span class="compare-tray-chip">
+          ${p.image ? `<img src="${prefix}assets/${p.image}" alt="" />` : ''}
+          <strong>${p.name}</strong>
+          <button type="button" data-compare-remove="${p.id}" aria-label="Bỏ ${p.name}">×</button>
+        </span>`,
+      )
+      .join('');
+    trayLaunch.href = pageURL(
+      'compare',
+      '?models=' + encodeURIComponent(compareIds.join(',')),
+    );
+    trayLaunch.textContent =
+      compareIds.length >= 2
+        ? `So sánh ngay (${compareIds.length}/3) →`
+        : `Chọn thêm 1 xe để so sánh (${compareIds.length}/3)`;
+    trayLaunch.classList.toggle('is-disabled', compareIds.length < 2);
+
+    main.querySelectorAll('[data-compare-toggle]').forEach((btn) => {
+      const added = compareIds.includes(btn.dataset.compareToggle);
+      btn.classList.toggle('is-added', added);
+      btn.setAttribute('aria-pressed', String(added));
+      btn.textContent = added ? '✓ Đã chọn so sánh' : '+ So sánh';
+    });
+  }
+
+  function toggleCompare(id) {
+    if (compareIds.includes(id)) {
+      compareIds = compareIds.filter((item) => item !== id);
+    } else {
+      const target = productById.get(id);
+      if (!target) return;
+      const targetIsScooter = target.group === 'scooter';
+      // Giữ cùng nhóm phương tiện khi so sánh (ô tô với ô tô, xe máy với xe máy).
+      const compatible = compareIds.filter(
+        (existing) => (productById.get(existing)?.group === 'scooter') === targetIsScooter,
+      );
+      compareIds = [...compatible.slice(-2), id];
+    }
+    writeCompareTray(compareIds);
+    syncCompareUI();
+  }
+
+  main.addEventListener('click', (event) => {
+    const toggleBtn = event.target.closest('[data-compare-toggle]');
+    if (toggleBtn) {
+      toggleCompare(toggleBtn.dataset.compareToggle);
+      return;
+    }
+    const removeBtn = event.target.closest('[data-compare-remove]');
+    if (removeBtn) {
+      toggleCompare(removeBtn.dataset.compareRemove);
+      return;
+    }
+  });
+  main.querySelector('[data-compare-clear]').addEventListener('click', () => {
+    compareIds = [];
+    writeCompareTray(compareIds);
+    syncCompareUI();
+  });
+
+  // Trợ lý gợi ý chọn xe 30 giây (EV Advisor)
+  const advKind = main.querySelector('[data-adv-kind]');
+  const advBudget = main.querySelector('[data-adv-budget]');
+  const advNeed = main.querySelector('[data-adv-need]');
+  const advKm = main.querySelector('[data-adv-km]');
+  const advResults = main.querySelector('[data-adv-results]');
+  const advCompareBtn = main.querySelector('[data-adv-compare]');
+  let lastTopIds = [];
+
+  advKind.addEventListener('change', () => {
+    if (advKind.value === 'scooter' && Number(advBudget.value) > 50)
+      advBudget.value = '50';
+    else if (advKind.value === 'car' && Number(advBudget.value) > 0 && Number(advBudget.value) <= 50)
+      advBudget.value = '650';
+  });
+
+  function runAdvisor() {
+    const criteria = {
+      kind: advKind.value,
+      budgetM: Number(advBudget.value) || 0,
+      need: advNeed.value,
+      dailyKm: Math.max(5, Number(advKm.value) || 40),
+    };
+    const ranked = products
+      .map((p) => scoreVehicle(p, criteria))
+      .filter(Boolean)
+      .sort((a, b) => b.score - a.score || (a.product.price || 1e12) - (b.product.price || 1e12))
+      .slice(0, 3);
+
+    lastTopIds = ranked
+      .map((r) => r.product.id)
+      .filter((id) => specModelIds.has(productById.get(id)?.detailPath || id));
+    advCompareBtn.hidden = lastTopIds.length < 2;
+
+    if (!ranked.length) {
+      advResults.innerHTML =
+        '<p class="muted">Chưa có mẫu xe phù hợp trong mức ngân sách này. Hãy nới rộng ngân sách hoặc đổi loại phương tiện.</p>';
+      return;
+    }
+    advResults.innerHTML = `<div class="ev-advisor-cards">${ranked
+      .map(({ product: p, score, rangeKm, reasons }) => {
+        const detailHref = p.detailPath
+          ? pageURL(p.detailPath)
+          : pageURL('product', '?id=' + p.id);
+        return `<article class="ev-advisor-card">
+          <div class="ev-advisor-card-top">
+            <span class="ev-match-badge">Phù hợp ${score}%</span>
+            <span class="muted">${p.segment}</span>
+          </div>
+          ${p.image ? `<img src="${prefix}assets/${p.image}" alt="${p.name}" loading="lazy" />` : ''}
+          <h3>${p.name}</h3>
+          <p class="ev-advisor-price">${Number.isFinite(p.price) ? money(p.price) : 'Xem cấu hình'}${rangeKm ? ` · ~${rangeKm} km` : ''}</p>
+          <ul class="ev-advisor-reasons">${reasons.map((r) => `<li>${r}</li>`).join('')}</ul>
+          <div class="ev-advisor-card-links">
+            <a class="text-link" href="${detailHref}">Chi tiết →</a>
+            <a class="text-link" href="${pageURL('on-road-cost', '?model=' + encodeURIComponent(p.id))}">Tính lăn bánh</a>
+          </div>
+        </article>`;
+      })
+      .join('')}</div>`;
+  }
+
+  main.querySelector('[data-adv-run]').addEventListener('click', runAdvisor);
+  advCompareBtn.addEventListener('click', () => {
+    if (lastTopIds.length >= 2)
+      location.href = pageURL('compare', '?models=' + encodeURIComponent(lastTopIds.join(',')));
+  });
+
+  const recentSection = main.querySelector('[data-recent-vehicles]');
   function renderRecent() {
     const recent = recentVehicles
       .read()
@@ -101,8 +426,9 @@ export function renderCatalog(main) {
       .filter(Boolean);
     recentSection.hidden = !recent.length;
     const favorites = favoriteIds();
+    const compareSet = new Set(compareIds);
     recentSection.querySelector('[data-recent-list]').innerHTML = recent
-      .map((product) => productCard(product, favorites))
+      .map((product) => productCard(product, favorites, compareSet))
       .join('');
   }
   recentSection
@@ -113,7 +439,8 @@ export function renderCatalog(main) {
       main.querySelector('#search').focus();
     });
   renderRecent();
-  const form = main.querySelector('form'),
+
+  const form = main.querySelector('form.filters'),
     search = main.querySelector('#search'),
     group = main.querySelector('#group'),
     segment = main.querySelector('#segment'),
@@ -160,10 +487,11 @@ export function renderCatalog(main) {
       });
     }
     const favorites = favoriteIds();
+    const compareSet = new Set(compareIds);
     main.querySelector('#result-count').textContent =
       `${result.length} mẫu xe phù hợp`;
     main.querySelector('#results').innerHTML = result.length
-      ? result.map((product) => productCard(product, favorites)).join('')
+      ? result.map((product) => productCard(product, favorites, compareSet)).join('')
       : '<p>Không tìm thấy mẫu xe. Hãy thử tên khác hoặc xóa bộ lọc.</p>';
     const query = new URLSearchParams(location.search);
     for (const key of ['group', 'segment', 'q', 'sort']) query.delete(key);
@@ -181,4 +509,5 @@ export function renderCatalog(main) {
   form.addEventListener('input', filter);
   form.addEventListener('reset', () => setTimeout(filter, 0));
   filter();
+  syncCompareUI();
 }

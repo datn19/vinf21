@@ -40,6 +40,20 @@ const feeLabels = {
   other: 'Chi phí khác',
 };
 
+const PETROL_PRESETS = {
+  scooter: [
+    ['', 'Tự nhập mức tiêu hao cùng phân khúc'],
+    ['1.82', '50 cc · 1,82 lít/100 km'],
+    ['1.85', '110 cc · 1,85 lít/100 km'],
+  ],
+  car: [
+    ['', 'Tự nhập mức tiêu hao ô tô xăng cùng phân khúc'],
+    ['6.2', 'Hatchback / Mini SUV · 6,2 lít/100 km'],
+    ['7.2', 'CUV hạng B / C · 7,2 lít/100 km'],
+    ['9.8', 'SUV hạng D / E · 9,8 lít/100 km'],
+  ],
+};
+
 function roadFields() {
   return (
     typePicker +
@@ -64,6 +78,7 @@ function roadFields() {
 
 function energyFields() {
   return (
+    typePicker +
     modelMarkup +
     batteryMarkup +
     '<div data-rental hidden>' +
@@ -77,7 +92,7 @@ function energyFields() {
     '<details class="budget-assumptions"><summary>Giả định cho hai xe cùng phân khúc</summary>' +
     number('kwhPer100', 'Điện tại công tơ (kWh/100 km)', 3, 100) +
     number('electricityPrice', 'Đơn giá điện (đồng/kWh)', 3000) +
-    '<label>Xe xăng đối chiếu<select name="petrolClass"><option value="">Tự nhập mức tiêu hao cùng phân khúc</option><option value="1.82">50 cc · 1,82 lít/100 km</option><option value="1.85">110 cc · 1,85 lít/100 km</option></select></label>' +
+    '<label>Xe xăng đối chiếu<select name="petrolClass"></select></label>' +
     number('litresPer100', 'Xe xăng đối chiếu (lít/100 km)', 2, 100) +
     number('petrolPrice', 'Đơn giá xăng (đồng/lít)', 22000) +
     number('electricMaintenance', 'Bảo dưỡng xe điện (đồng/năm)', 0) +
@@ -98,44 +113,129 @@ function plateEstimate(product, price, province, special) {
   return price <= 40000000 ? 1400000 : 2800000;
 }
 
+function drawComparisonCanvas(canvas, electricTotal, petrolTotal, modelName) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const containerWidth = Math.max(260, Math.floor(canvas.parentElement.clientWidth || 560));
+  const height = 112;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = containerWidth * dpr;
+  canvas.height = height * dpr;
+  canvas.style.height = height + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const textColor = dark ? '#e2e8f0' : '#1f2125';
+  const mutedColor = dark ? '#94a3b8' : '#536271';
+  const trackColor = dark ? '#1e293b' : '#e6ebf2';
+  const electricColor = dark ? '#3b82f6' : '#1464f4';
+  const petrolColor = dark ? '#64748b' : '#717983';
+
+  const max = Math.max(1, electricTotal, petrolTotal);
+  const items = [
+    { label: `Xe điện (${modelName})`, value: electricTotal, color: electricColor },
+    { label: 'Xe xăng đối chiếu', value: petrolTotal, color: petrolColor },
+  ];
+
+  ctx.clearRect(0, 0, containerWidth, height);
+  ctx.font = `600 12px ${getComputedStyle(canvas.parentElement).fontFamily}`;
+
+  items.forEach((item, index) => {
+    const top = index * 54 + 6;
+    ctx.fillStyle = textColor;
+    ctx.textAlign = 'left';
+    ctx.fillText(item.label, 0, top + 12);
+
+    ctx.fillStyle = mutedColor;
+    ctx.textAlign = 'right';
+    ctx.fillText(money(item.value), containerWidth, top + 12);
+
+    const barY = top + 20;
+    const barH = 18;
+    const fillW = Math.max(item.value > 0 ? 6 : 0, (containerWidth * item.value) / max);
+
+    ctx.fillStyle = trackColor;
+    ctx.beginPath();
+    ctx.roundRect?.(0, barY, containerWidth, barH, 6) ?? ctx.rect(0, barY, containerWidth, barH);
+    ctx.fill();
+
+    if (fillW > 0) {
+      ctx.fillStyle = item.color;
+      ctx.beginPath();
+      ctx.roundRect?.(0, barY, fillW, barH, 6) ?? ctx.rect(0, barY, fillW, barH);
+      ctx.fill();
+    }
+  });
+}
+
 export function renderDrivingBudget(main, page) {
   const road = page.id === 'on-road-cost';
   const choices = products.filter(
-    (p) =>
-      p.group !== 'historical' &&
-      p.id !== 'drgnfly' &&
-      (road || vehicleType(p) === 'scooter'),
+    (p) => p.group !== 'historical' && p.id !== 'drgnfly',
   );
   const initial = choices.find(
     (p) => p.id === new URLSearchParams(location.search).get('model'),
   );
   const explanation = road
     ? 'Giá cấu hình bằng giá phiên bản cộng phụ phí màu. Tổng cộng thêm trước bạ (giá cấu hình nhân tỷ lệ nhập), biển số và các phí đã nhập. Ước tính biển số lần đầu dùng giá cấu hình làm trị giá giả định; có thể điều chỉnh theo hồ sơ. Phí bằng 0 nếu chưa nhập không có nghĩa là được miễn.'
-    : 'Quãng đường bằng km/tháng × 12 × số năm. Chi phí điện bằng km sạc tại nhà × kWh/100 km ÷ 100 × đơn giá điện, cộng km đổi pin × đồng/km, tiền thuê pin và bảo dưỡng. Xe xăng dùng cùng quãng đường, mức tiêu hao và đơn giá xăng. Tỷ lệ tiết kiệm tính trên tổng chi phí xe xăng. Phạm vi chỉ gồm vận hành, chưa gồm giá mua và khấu hao.';
+    : 'Quãng đường bằng km/tháng × 12 × số năm. Chi phí điện bằng km sạc tại nhà × kWh/100 km ÷ 100 × đơn giá điện, cộng km đổi pin × đồng/km, tiền thuê pin và bảo dưỡng. Xe xăng dùng cùng quãng đường, mức tiêu hao và đơn giá xăng. Ước tính CO₂ giảm phát thải tính theo hệ số tham chiếu 2,31 kg CO₂/lít xăng.';
   main.innerHTML =
-    pageHeading(page, 'Dự toán mô phỏng · Giá trị tham khảo') +
+    pageHeading(
+      page,
+      road
+        ? 'Dự toán mô phỏng · Nối trực tiếp sang tính trả góp & chi phí vận hành'
+        : 'So sánh chi phí vận hành ô tô điện & xe máy điện · Ước tính CO₂ giảm phát thải',
+    ) +
     `<section class="container destination-tools driving-budget"><form data-cost-form><h2>Cấu hình xe</h2>
     ${road ? roadFields() : energyFields()}
     <div class="destination-inline"><button type="submit">Tính dự toán</button><button type="reset" class="button secondary">Đặt lại</button></div></form>
     <aside class="destination-result"><figure><img data-preview alt=""><figcaption></figcaption></figure>
     <h2>${road ? 'Bảng dự toán chi tiết' : 'So sánh chi phí sử dụng'}</h2>
-    <div data-cost-result role="status"></div>${road ? '' : '<figure data-chart><figcaption>Chi phí vận hành · Xe điện (xanh), xe xăng (xám)</figcaption><canvas width="640" height="80" role="img" aria-label="So sánh tổng chi phí xe điện và xe xăng"></canvas></figure>'}</aside></section>
-    <section class="container"><h2>Cách tính và giả định</h2><p>${explanation}</p><p>${road ? 'Giá khởi tạo lấy từ danh mục hoặc bảng giá theo pin. Chưa áp dụng ưu đãi thương mại.' : 'Mức tiêu hao, đơn giá, chi phí đổi pin và bảo dưỡng đều là giả định có thể chỉnh. Hai ví dụ 50 cc và 110 cc lấy từ công cụ tính chi phí sử dụng của VinFast. Chọn xe xăng đối chiếu tại mục giả định.'}</p>
+    <div data-cost-result role="status"></div>${road ? '' : '<figure data-chart><figcaption>Biểu đồ chi phí vận hành · Xe điện (xanh), xe xăng (xám)</figcaption><canvas width="640" height="112" role="img" aria-label="So sánh tổng chi phí xe điện và xe xăng"></canvas></figure>'}
+    <div class="budget-next-actions" data-next-actions hidden></div></aside></section>
+    <section class="container"><h2>Cách tính và giả định</h2><p>${explanation}</p><p>${road ? 'Giá khởi tạo lấy từ danh mục hoặc bảng giá theo pin. Chưa áp dụng ưu đãi thương mại.' : 'Mức tiêu hao, đơn giá, chi phí đổi pin và bảo dưỡng đều là giả định có thể chỉnh. Hỗ trợ cả ô tô điện và xe máy điện.'}</p>
     <a data-official href="${pricesURL}">Bảng giá theo phương án pin của VinFast</a>
     ${road ? ` · <a data-official href="${feesURL}">Căn cứ dự toán biển số năm 2026</a>` : ''}</section>` +
     sourceMarkup(page, [], '07/12/2026');
   const form = main.querySelector('form');
   const f = form.elements;
   const result = main.querySelector('[data-cost-result]');
+  const nextActions = main.querySelector('[data-next-actions]');
   const canvas = main.querySelector('canvas');
   let product, versions, colors;
+  let lastChartState = null;
+
+  function populatePetrolPresets(kind) {
+    if (road || !f.petrolClass) return;
+    const list = PETROL_PRESETS[kind] || PETROL_PRESETS.scooter;
+    f.petrolClass.replaceChildren(
+      ...list.map(([value, label]) => new Option(label, value)),
+    );
+  }
+
+  function applyKindDefaults(kind) {
+    if (road) return;
+    populatePetrolPresets(kind);
+    if (kind === 'car') {
+      f.kwhPer100.value = 15;
+      f.litresPer100.value = 7.2;
+    } else {
+      f.kwhPer100.value = 3;
+      f.litresPer100.value = 2;
+    }
+  }
 
   function initialize() {
-    if (road) f.vehicleType.value = initial ? vehicleType(initial) : 'car';
+    f.vehicleType.value = initial
+      ? vehicleType(initial)
+      : road
+        ? 'car'
+        : 'scooter';
+    if (!road) applyKindDefaults(f.vehicleType.value);
     loadModels(initial?.id);
   }
   function loadModels(selected) {
-    fillModels(f.model, choices, road ? f.vehicleType.value : 'scooter', {
+    fillModels(f.model, choices, f.vehicleType.value, {
       selected,
     });
     configure();
@@ -239,6 +339,8 @@ export function renderDrivingBudget(main, page) {
           ? 'Chưa có giá phiên bản. Nhập giá giả định để tính dự toán.'
           : 'Kiểm tra các giá trị đã nhập để xem dự toán.';
       if (canvas) canvas.parentElement.hidden = true;
+      nextActions.hidden = true;
+      lastChartState = null;
       return;
     }
     const values = Object.fromEntries(
@@ -270,20 +372,38 @@ export function renderDrivingBudget(main, page) {
         (!f.province.value
           ? '<small>Chọn tỉnh/thành để ước tính phí biển số.</small>'
           : '');
+
+      const installmentParams = new URLSearchParams({
+        model: product.id,
+        price: String(Math.round(total)),
+        from: 'on-road-cost',
+      });
+      nextActions.hidden = false;
+      nextActions.innerHTML = `
+        <a class="button" href="${localURL('pages/installment.html?' + installmentParams)}">Tính trả góp từ tổng lăn bánh →</a>
+        <a class="button secondary" href="${localURL('pages/operating-cost.html?model=' + encodeURIComponent(product.id))}">Tính chi phí sử dụng</a>
+        <button type="button" class="button secondary" data-print-budget>In / Lưu PDF</button>
+      `;
     } else {
-      const { electricTotal, petrolTotal, difference } = operatingCost(values);
+      const { distance, electricTotal, petrolTotal, difference } =
+        operatingCost(values);
       const percent = petrolTotal
         ? ((Math.abs(difference) / petrolTotal) * 100).toLocaleString('vi-VN', {
             maximumFractionDigits: 1,
           }) + '%'
         : 'chưa có mức xăng làm cơ sở';
+      const co2Kg = Math.round(((distance / 100) * values.litresPer100) * 2.31);
+      const trees = Math.max(0, Math.round(co2Kg / 21));
       result.innerHTML =
         row('Xe điện · ' + product.name, money(electricTotal)) +
         row('Xe xăng cùng phân khúc (giả định)', money(petrolTotal)) +
         row(
           difference >= 0 ? 'Tiết kiệm' : 'Xe điện cao hơn',
           money(Math.abs(difference)) + ' · ' + percent,
-        );
+        ) +
+        (co2Kg > 0
+          ? `<div class="budget-co2-pill">Ước tính giảm phát thải trực tiếp: <strong>${new Intl.NumberFormat('vi-VN').format(co2Kg)} kg CO₂</strong> (~${new Intl.NumberFormat('vi-VN').format(trees)} cây xanh hấp thụ/năm)</div>`
+          : '');
       if (
         f.battery.value === 'rent' &&
         (!values.rentPerMonth || (values.homeShare < 100 && !values.swapPerKm))
@@ -294,19 +414,40 @@ export function renderDrivingBudget(main, page) {
         );
       }
       canvas.parentElement.hidden = false;
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, 640, 80);
-      const max = Math.max(1, electricTotal, petrolTotal);
-      [electricTotal, petrolTotal].forEach((v, i) => {
-        ctx.fillStyle = i ? '#717983' : '#1464f4';
-        ctx.fillRect(0, i * 40 + 5, (640 * v) / max, 24);
-      });
+      lastChartState = { electricTotal, petrolTotal, modelName: product.name };
+      drawComparisonCanvas(canvas, electricTotal, petrolTotal, product.name);
       canvas.setAttribute(
         'aria-label',
         'Xe điện ' + money(electricTotal) + ', xe xăng ' + money(petrolTotal),
       );
+      nextActions.hidden = false;
+      nextActions.innerHTML = `
+        <a class="button" href="${localURL('pages/on-road-cost.html?model=' + encodeURIComponent(product.id))}">Dự toán lăn bánh ${product.name} →</a>
+        <a class="button secondary" href="${localURL('pages/installment.html?model=' + encodeURIComponent(product.id))}">Tính trả góp</a>
+        <button type="button" class="button secondary" data-print-budget>In / Lưu PDF</button>
+      `;
     }
   }
+
+  nextActions.addEventListener('click', (event) => {
+    if (event.target.closest('[data-print-budget]')) window.print();
+  });
+
+  if (canvas) {
+    const redraw = () => {
+      if (lastChartState && !canvas.parentElement.hidden) {
+        drawComparisonCanvas(
+          canvas,
+          lastChartState.electricTotal,
+          lastChartState.petrolTotal,
+          lastChartState.modelName,
+        );
+      }
+    };
+    new ResizeObserver(redraw).observe(canvas.parentElement);
+    window.addEventListener('themechange', redraw);
+  }
+
   form.addEventListener('input', ({ target }) => {
     if (target.tagName === 'SELECT') return;
     if (road && ['province', 'special', 'paint', 'price'].includes(target.name))
@@ -319,7 +460,10 @@ export function renderDrivingBudget(main, page) {
   });
   form.addEventListener('change', ({ target }) => {
     if (target.tagName !== 'SELECT') return;
-    if (target === f.vehicleType) return loadModels();
+    if (target === f.vehicleType) {
+      if (!road) applyKindDefaults(f.vehicleType.value);
+      return loadModels();
+    }
     if (target === f.model) return configure();
     if (target === f.petrolClass && target.value)
       f.litresPer100.value = target.value;
