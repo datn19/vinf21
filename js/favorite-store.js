@@ -1,18 +1,17 @@
-﻿const STORAGE_KEY = 'vinfast-favorites';
+import { VehicleIdStore } from './vehicle-id-store.js';
+
+const STORAGE_KEY = 'vinfast-favorites';
+const favoriteStore = new VehicleIdStore(STORAGE_KEY);
 
 export function favoriteIds() {
-  try {
-    return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
-  } catch {
-    return new Set();
-  }
+  return new Set(favoriteStore.read());
 }
 
 export function toggleFavorite(id) {
   const favorites = favoriteIds();
   if (favorites.has(id)) favorites.delete(id);
   else favorites.add(id);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([...favorites]));
+  favoriteStore.write([...favorites]);
   window.dispatchEvent(new CustomEvent('favoriteschange'));
   return favorites.has(id);
 }
@@ -24,7 +23,10 @@ export function initFavoriteButtons(root = document) {
       const active = favorites.has(button.dataset.favorite);
       button.classList.toggle('is-favorite', active);
       button.setAttribute('aria-pressed', String(active));
-      button.setAttribute('aria-label', `${active ? 'Bỏ khỏi' : 'Thêm vào'} danh sách yêu thích`);
+      button.setAttribute(
+        'aria-label',
+        `${active ? 'Bỏ khỏi' : 'Thêm vào'} danh sách yêu thích`,
+      );
       button.title = active ? 'Bỏ khỏi yêu thích' : 'Thêm vào yêu thích';
     });
   };
@@ -36,5 +38,10 @@ export function initFavoriteButtons(root = document) {
     update();
   });
   window.addEventListener('favoriteschange', update);
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY || event.key === null) {
+      window.dispatchEvent(new CustomEvent('favoriteschange'));
+    }
+  });
   update();
 }

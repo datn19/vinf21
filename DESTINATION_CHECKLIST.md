@@ -67,7 +67,7 @@ Kết quả inventory bắt buộc: **53 COMPLETE, 1 PARTIAL** (tra cứu địa
 | 35 | [Sửa chữa EBus](pages/ebus-repair.html) · [Nguồn](https://vinfastauto.com/vn_vi/dich-vu-sua-chua-ebus) | PLACEHOLDER | **COMPLETE** | Nội dung riêng theo dịch vụ, điều kiện, accordion, tài liệu và đặt lịch mô phỏng. |
 | 36 | [Cứu hộ EBus](pages/ebus-rescue.html) · [Nguồn](https://vinfastauto.com/vn_vi/thong-tin-cuu-ho-ebus) | PLACEHOLDER | **COMPLETE** | Nội dung riêng theo dịch vụ, điều kiện, accordion, tài liệu và đặt lịch mô phỏng. |
 | 37 | [Tra cứu tài liệu EBus](pages/ebus-documents.html) · [Nguồn](https://vinfastauto.com/vn_vi/tai-lieu-ebus) | PLACEHOLDER | **COMPLETE** | Tìm kiếm 3 sổ bảo hành EB6/EB8/EB10, ghi đúng loại tài liệu. |
-| 38 | [Showroom, đại lý, xưởng dịch vụ và trạm sạc](pages/locations.html) · [Nguồn](https://vinfastauto.com/vn_vi/tim-kiem-showroom-tram-sac) | PLACEHOLDER | **PARTIAL** | Tìm kiếm/lọc 6 địa điểm công bố năm 2022–2023, liên kết bản đồ và locator chính thức. Còn thiếu dữ liệu hiện hành/toàn quốc và trạng thái cổng sạc trực tiếp. |
+| 38 | [Showroom, đại lý, xưởng dịch vụ và trạm sạc](pages/locations.html) · [Nguồn](https://vinfastauto.com/vn_vi/tim-kiem-showroom-tram-sac) | PLACEHOLDER | **PARTIAL** | Đã mở rộng từ 6 điểm ban đầu lên 596 bản ghi có nguồn (477 điểm bản đồ Leaflet + MarkerCluster + Geolocation; xem `LOCATOR_COVERAGE_AUDIT.md`). Vẫn thiếu độ phủ đều toàn quốc và trạng thái cổng sạc trực tiếp. |
 
 ## Công cụ khách hàng — 5
 

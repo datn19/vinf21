@@ -36,7 +36,6 @@ import { card, renderCatalog } from './catalog.js';
 import { renderDataStatus } from './data-status.js';
 import { renderProduct } from './product.js';
 import { renderTestDrive } from './forms.js';
-import { renderCompare } from './compare.js';
 import { initFavoriteButtons } from './favorite-store.js';
 
 mountNavigation();
@@ -49,126 +48,6 @@ const sourceLink = (url) =>
     rel="noopener noreferrer"
     >Trang tham chiếu chính thức ↗</a
   >`;
-
-function home() {
-  main.innerHTML = /* HTML */ `<section
-      class="home-hero"
-      data-slider
-      aria-label="Các mẫu xe nổi bật"
-    >
-      <div data-slide>
-        <img
-          src="${prefix}assets/vf6-hero.webp"
-          alt="VinFast VF 6 trên đường đèo"
-        />
-        <div class="hero-copy">
-          <p class="eyebrow">VinFast VF 6</p>
-          <h1>Khám phá VF 6</h1>
-          <p>Dòng B-SUV · 5 chỗ</p>
-          <a class="button" href="${pageURL('product', '?id=vf6')}"
-            >Xem chi tiết</a
-          >
-        </div>
-      </div>
-      <div data-slide hidden class="light-slide">
-        <img src="${prefix}assets/vf3.webp" alt="VinFast VF 3 màu vàng" />
-        <div class="hero-copy">
-          <p class="eyebrow">Xe cá nhân</p>
-          <h2>Khám phá các dòng xe</h2>
-          <a class="button" href="${pageURL('catalog', '?group=personal')}"
-            >Xem danh mục</a
-          >
-        </div>
-      </div>
-      <div class="slider-controls">
-        <button type="button" data-prev aria-label="Banner trước">←</button
-        ><button
-          type="button"
-          data-slide-to="0"
-          aria-label="Đến banner 1"
-          aria-pressed="true"
-        >
-          01</button
-        ><button
-          type="button"
-          data-slide-to="1"
-          aria-label="Đến banner 2"
-          aria-pressed="false"
-        >
-          02</button
-        ><button type="button" data-next aria-label="Banner tiếp theo">→</button
-        ><span data-slide-status role="status"></span>
-      </div>
-    </section>
-    <section class="container">
-      <p class="muted">
-        Bản dựng chức năng. Banner đang dùng ảnh sản phẩm tham chiếu; chưa khớp
-        chiến dịch và toàn bộ bố cục trang chủ gốc.
-      </p>
-      ${tabsMarkup('vehicle-groups', [
-        {
-          title: 'Xe cá nhân',
-          content: /* HTML */ `<h2>Xe cá nhân</h2>
-            <div class="product-grid">
-              ${products
-                .filter((p) => p.group === 'personal')
-                .map(card)
-                .join('')}
-            </div>`,
-        },
-        {
-          title: 'Xe dịch vụ',
-          content: /* HTML */ `<h2>Xe dịch vụ</h2>
-            <div class="product-grid">
-              ${products
-                .filter((p) => p.group === 'service')
-                .map(card)
-                .join('')}
-            </div>`,
-        },
-      ])}
-    </section>
-    <section class="soft-section">
-      <div class="container">
-        <p class="eyebrow">Xe máy điện</p>
-        <h2>Khám phá Kinet</h2>
-        <div class="split">
-          <img
-            class="kinet-teaser"
-            src="${prefix}assets/kinet-do.webp"
-            alt="Kinet Đỏ Đen"
-            loading="lazy"
-          />
-          <div>
-            <h3>5 lựa chọn màu sắc</h3>
-            <p>Giá tham chiếu từ ${money(40000000)}</p>
-            <a class="button" href="${pageURL('product', '?id=kinet')}"
-              >Khám phá Kinet</a
-            >
-            <p>
-              <a
-                class="text-link"
-                href="${pageURL('catalog', '?group=scooter')}"
-                >Danh mục xe máy điện →</a
-              >
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="container support-grid">
-      <article>
-        <p class="eyebrow">Dịch vụ hậu mãi</p>
-        <h2>Chính sách bảo hành</h2>
-        <a class="text-link" href="${pageURL('warranty')}">Tìm hiểu →</a>
-      </article>
-      <article>
-        <p class="eyebrow">Pin và trạm sạc</p>
-        <h2>Giải pháp sạc</h2>
-        <a class="text-link" href="${pageURL('battery')}">Tìm hiểu →</a>
-      </article>
-    </section>`;
-}
 
 function warranty() {
   main.innerHTML = /* HTML */ `<section class="page-heading">
@@ -283,7 +162,17 @@ const renderers = {
   product: () => renderProduct(main),
   warranty,
   battery,
-  compare: () => renderCompare(main),
+  compare: async () => {
+    main.innerHTML =
+      '<section class="container"><p role="status">Đang tải bảng so sánh…</p></section>';
+    try {
+      const { renderCompare } = await import('./compare.js');
+      renderCompare(main);
+    } catch {
+      main.innerHTML =
+        '<section class="container"><p role="alert">Chưa tải được bảng so sánh. Vui lòng tải lại trang.</p></section>';
+    }
+  },
   'test-drive': () => renderTestDrive(main),
 };
 const render = renderers[document.body.dataset.page];

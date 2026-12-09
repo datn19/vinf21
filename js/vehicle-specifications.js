@@ -39,8 +39,9 @@ function specificationHeading(title) {
   );
   return heading;
 }
-function table(rows) {
+function table(rows, headingId) {
   const result = element('table');
+  result.setAttribute('aria-labelledby', headingId);
   const body = element('tbody');
   for (const item of rows) {
     const [label, value] = Array.isArray(item)
@@ -209,7 +210,9 @@ syncFavoriteButton();
     const information = element('div', null, 'vehicle-spec-information');
     const fields = getSpecificationFields(model, index);
     const dimensions = fields.filter((field) => field.group === 'Kích thước');
-    visualData.replaceChildren(element('h3', 'Kích thước'), table(dimensions));
+    const dimensionHeading = element('h3', 'Kích thước');
+    dimensionHeading.id = 'vehicle-spec-dimensions';
+    visualData.replaceChildren(dimensionHeading, table(dimensions, dimensionHeading.id));
     visualData.hidden = !dimensions.length;
     for (const title of specificationGroupOrder.filter(
       (title) => title !== 'Kích thước',
@@ -218,8 +221,10 @@ syncFavoriteButton();
       if (!rows.length) continue;
       const groupBlock = element('div', null, 'vehicle-spec-group');
       const content = element('div', null, 'vehicle-spec-content');
-      content.append(table(rows));
-      groupBlock.append(specificationHeading(title), content);
+      const heading = specificationHeading(title);
+      heading.id = `vehicle-spec-group-${specificationGroupOrder.indexOf(title)}`;
+      content.append(table(rows, heading.id));
+      groupBlock.append(heading, content);
       information.append(groupBlock);
     }
     layout.append(visual, information);

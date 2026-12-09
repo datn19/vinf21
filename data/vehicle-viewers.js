@@ -48,6 +48,65 @@ const referenceSources = {
   'evo-grand': 'xe-may-dien-evo-grand',
 };
 
+// Chỉ đăng ký GLB đã kiểm tra hình dáng và quyền phân phối trên GitHub Pages.
+// Mỗi mục dùng src (đường dẫn local), source, license và tùy chọn bodyMaterials, paint.
+const sketchfab = (uid, slug, author, license = 'Nhúng xem trực tuyến Sketchfab') => ({
+  embed: `https://sketchfab.com/models/${uid}/embed?autostart=1&dnt=1&ui_infos=0&ui_stop=0`,
+  author: `${author} (Sketchfab)`,
+  source: `https://sketchfab.com/3d-models/${slug}-${uid}`,
+  license,
+  autoOpen: true,
+});
+
+const modelsByVehicle = new Map([
+  [
+    'vf3',
+    sketchfab(
+      'd7c0a9f69bc040c49f978155f042395c',
+      'vinfast-vf3',
+      'Hoàng Huy',
+      'CC Attribution 4.0',
+    ),
+  ],
+  [
+    'vf5',
+    sketchfab('1e016aeca166429fa442c9e6f25e8f1d', 'vinfast-vf5', 'Leo Tran'),
+  ],
+  [
+    'vf6',
+    sketchfab('aa05ba4d64334f218386fb51c1e3eecd', 'vinfast-vf6', 'Leo Tran'),
+  ],
+  [
+    'vf7',
+    sketchfab('0267de9d28c3420db5fc525b9d241007', 'vinfast-vf7', 'Leo Tran'),
+  ],
+  [
+    'vf8',
+    sketchfab('49c2fb2d989849db86967f8f4b6f9507', 'vinfast-vf8', 'Leo Tran'),
+  ],
+  [
+    'vf9',
+    sketchfab('eb0bf6c601944289aac22f99485af0f5', 'vinfast-vf9', 'Leo Tran'),
+  ],
+  [
+    'lux-a',
+    sketchfab(
+      '1cec552ae30a4f85b4038b45abcf745d',
+      'vinfast-lux-a-20',
+      'Leo Tran',
+    ),
+  ],
+  [
+    'fadil',
+    sketchfab(
+      'b2ff01a2863a4f6fbfc61a2da8b70f41',
+      '2019-vinfast-fadil',
+      'Dave Love SketchFab',
+      'CC Attribution 4.0',
+    ),
+  ],
+]);
+
 export const vehicleViewers = products.map((product) => {
   const id = product.detailPath || product.id;
   const extended = extendedProducts.find((item) => item.id === id);
@@ -66,7 +125,7 @@ export const vehicleViewers = products.map((product) => {
       additionalColors[id] ||
       (singleColors[id] ? [color(...singleColors[id], product.image)] : []),
     // Chỉ điền model/frames sau khi kiểm tra đúng xe, giấy phép và đủ vòng xoay.
-    model: null,
+    model: modelsByVehicle.get(id) ?? null,
     missing:
       (additionalColors[id]
         ? 'Chưa có bộ ảnh màu cùng góc nhìn, bố cục và phiên bản trang bị. '

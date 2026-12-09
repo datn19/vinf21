@@ -1,155 +1,130 @@
-# ĐỒ ÁN THIẾT KẾ WEBSITE VINFAST
+# ĐỒ ÁN THIẾT KẾ WEBSITE VINFAST (IE104)
 
 ## 1. Giới thiệu đề tài
 
-Đề tài tập trung vào việc xây dựng một website mô phỏng trang giới thiệu và kinh doanh các sản phẩm ô tô, xe máy điện của Vinfast.
+Đề tài xây dựng một website tĩnh mô phỏng trang giới thiệu sản phẩm, dịch vụ hậu mãi và các công cụ hỗ trợ khách hàng của VinFast (ô tô điện, xe dịch vụ, xe máy điện, xe đạp điện và hồ sơ xe xăng lịch sử).
 
-Website được thực hiện nhằm vận dụng kiến thức về HTML, CSS và JavaScript vào quá trình thiết kế và phát triển giao diện web. Thông qua đề tài, nhóm có cơ hội tìm hiểu cách tổ chức một website có nhiều trang, xây dựng các thành phần giao diện và xử lý những chức năng tương tác với người dùng.
+Website được thực hiện nhằm vận dụng kiến thức môn **IE104 – Internet và Công nghệ Web (UIT)** với HTML5, CSS3 và JavaScript (ES Modules) thuần, đồng thời đối chiếu đầy đủ các nhóm kiến thức trong [COURSE_KNOWLEDGE_MAPPING.md](./COURSE_KNOWLEDGE_MAPPING.md).
 
-Website được phát triển dựa trên việc nghiên cứu giao diện và cách tổ chức nội dung của trang giới thiệu sản phẩm ô tô, xe máy điện.
-
-Đường dẫn bản triển khai sẽ được bổ sung khi hoàn thiện đồ án cuối kỳ.
-
-Đây là sản phẩm phục vụ mục đích học tập, không phải website chính thức của VinFast.
+> **Lưu ý:** Đây là sản phẩm phục vụ mục đích học tập, không phải website chính thức của VinFast. Mọi giá bán, thông số, biểu phí và biểu mẫu chỉ mang tính tham khảo/mô phỏng và không tạo giao dịch thật.
 
 ## 2. Mục tiêu thực hiện
 
-- Xây dựng website có giao diện và bố cục tương tự website VinFast.
-- Thiết kế trang chủ và các trang giới thiệu sản phẩm.
-- Hiển thị hình ảnh, thông tin và thông số kỹ thuật của các dòng xe.
-- Xây dựng thanh điều hướng giúp người dùng truy cập các trang dễ dàng.
-- Tạo các hiệu ứng chuyển động và tương tác nhằm cải thiện trải nghiệm sử dụng.
-- Thiết kế giao diện có khả năng thích ứng với máy tính, máy tính bảng và điện thoại.
-- Vận dụng kiến thức HTML, CSS và JavaScript để hoàn thiện một website nhiều trang.
+- Xây dựng hệ thống website nhiều trang (`index.html`, `404.html` và 84 trang trong `pages/`) có bố cục, điều hướng và trải nghiệm tương đồng với website tham khảo.
+- Tổ chức dữ liệu tách biệt theo module (`data/`), trình bày thông số kỹ thuật, đặc điểm nổi bật, tùy chọn màu sắc và phiên bản cho **42 mẫu xe**.
+- Xây dựng các công cụ tương tác hoàn toàn trên trình duyệt: tìm kiếm/lọc/sắp xếp danh mục, so sánh cấu hình, dự toán lăn bánh, dự toán trả góp (biểu đồ Canvas + xuất CSV), tính chi phí sử dụng xe máy điện, mô phỏng chọn mua (xuất JSON) và đăng ký lái thử mô phỏng.
+- Xây dựng bản đồ tra cứu showroom, xưởng dịch vụ và trạm sạc (**596 bản ghi có nguồn**, 477 điểm có tọa độ hiển thị trên Leaflet + MarkerCluster + Geolocation).
+- Đảm bảo khả năng thích ứng (responsive) trên máy tính, máy tính bảng, điện thoại và hỗ trợ khả năng tiếp cận (ARIA, điều hướng bàn phím, `prefers-reduced-motion`).
 
 ## 3. Công nghệ sử dụng
 
 | Công nghệ | Mục đích |
 |---|---|
-| HTML5 | Xây dựng cấu trúc và nội dung website |
-| CSS3 | Thiết kế giao diện, bố cục và hiệu ứng |
-| JavaScript | Xử lý các chức năng tương tác |
-| Visual Studio Code | Viết và chỉnh sửa mã nguồn |
-| Git và GitHub | Quản lý, lưu trữ mã nguồn |
-| GitHub Pages | Triển khai website trực tuyến |
+| HTML5 (Semantic HTML & ARIA) | Cấu trúc tài liệu, bảng dữ liệu dễ tiếp cận, `<dialog>`, `<details>` |
+| CSS3 (Flexbox, Grid, Custom Properties) | Giao diện responsive, chuyển động và hỗ trợ `prefers-reduced-motion` |
+| JavaScript (ES Modules) | Render trang động, xử lý tương tác, tính toán, lưu trữ cục bộ |
+| Canvas API & SVG | Vẽ biểu đồ trả góp, biểu đồ so sánh chi phí vận hành và biểu tượng vector |
+| Web Crypto API, IndexedDB & Web Storage | Tài khoản mô phỏng (`PBKDF2` + `SHA-256`), danh sách yêu thích, lịch sử xem |
+| Leaflet, MarkerCluster & Geolocation API | Bản đồ tương tác, gom cụm ghim và sắp xếp theo khoảng cách |
+| Node.js & Prettier | Xuất/kiểm tra dữ liệu JSON, định dạng mã nguồn và kiểm thử tự động |
+| Git, GitHub & GitHub Pages | Quản lý mã nguồn và triển khai website tĩnh |
 
-Website sử dụng HTML, CSS và JavaScript thuần, không sử dụng framework frontend hoặc hệ thống backend.
+Website chạy thuần tĩnh bằng HTML, CSS và ES Modules, không sử dụng framework frontend hoặc hệ thống backend.
 
 ## 4. Các chức năng đã xây dựng
 
-### 4.1. Trang chủ
+### 4.1. Trang chủ (`index.html`)
 
-Trang chủ giới thiệu các dòng xe của VinFast thông qua hình ảnh, thông tin sản phẩm và các khu vực nội dung.
+- Video mở đầu phát nối tiếp bằng Video API (`ended` event) và xử lý Promise của `play()`.
+- Khu vực trưng bày ô tô và xe máy điện theo nhóm, chuyển mẫu bằng nút bấm hoặc thao tác kéo/vuốt (`swipe.js`).
+- Liên kết tới các công cụ hỗ trợ mua xe, phụ kiện chính hãng, hậu mãi, VF eStore và biểu mẫu nhận thông tin mô phỏng.
 
-Một số chức năng chính:
+### 4.2. Danh mục & trang chi tiết 42 mẫu xe
 
-- Hiển thị banner giới thiệu.
-- Chuyển đổi giữa các dòng xe.
-- Hiển thị hình ảnh và thông số nổi bật.
-- Điều hướng đến trang chi tiết sản phẩm.
-- Hỗ trợ thao tác kéo, vuốt để chuyển nội dung.
+- **Ô tô điện cá nhân:** VF 2, VF 3, VF 5, VF 6, VF 7, VF 8, VF 8 Thế hệ mới, VF 9, VF MPV 7, VF Wild.
+- **Ô tô dịch vụ & thương mại:** Minio Green, Herio Green, Nerio Green, Limo Green, EC Van, EBus.
+- **Xe máy điện & xe đạp điện:** Kinet, Viper, Evo Grand, Evo Grand Premia, Evo Grand II, Evo Grand Limited, Evo Grand Lite, Evo, Evo Lite, Evo Lite Neo, Vero X, Kyo, Feliz II, Feliz 2025, Feliz 2027, Amio, Amio S, Amio S2, Flazz, Flazz Max, ZGoo, VF DrgnFly.
+- **Hồ sơ xe xăng lịch sử:** Fadil, Lux A2.0, Lux SA2.0, President.
+- Mỗi trang chi tiết hỗ trợ chuyển màu ngoại thất, phóng to/thu nhỏ góc nhìn (`vehicle-viewer.js`), bảng thông số theo phiên bản và đặc điểm nổi bật theo nhóm.
+- **Danh mục (`pages/catalog.html`):** tìm kiếm không dấu, lọc theo nhóm/phân khúc, sắp xếp theo tên và giá hai chiều, đồng bộ tham số URL, lưu xe yêu thích và hiển thị **xe đã xem gần đây** (tối đa 10 mẫu).
 
-### 4.2. Trang giới thiệu sản phẩm
+### 4.3. Công cụ khách hàng & biểu mẫu mô phỏng
 
-Website đã xây dựng các trang giới thiệu một số dòng xe như:
+- **So sánh xe (`pages/compare.html`):** đối chiếu 2 cấu hình xe theo từng phiên bản (tải module theo yêu cầu bằng dynamic `import()`), chặn chọn trùng cấu hình và phân tách rõ chuẩn đo NEDC/WLTP.
+- **Dự toán chi phí lăn bánh (`pages/on-road-cost.html`):** chọn loại xe, mẫu xe, phiên bản, màu, phương án pin và tỉnh/thành để ước tính biển số và các khoản phí giả định.
+- **Dự toán vay trả góp (`pages/installment.html`):** hỗ trợ 2 phương pháp tính (trả đều hàng tháng / gốc trả đều dư nợ giảm dần), vẽ biểu đồ cột chồng gốc–lãi bằng **Canvas API**, hiển thị bảng lịch từng kỳ và **xuất file CSV**.
+- **Tính chi phí sử dụng xe máy điện (`pages/operating-cost.html`):** so sánh chi phí điện (tách sạc tại nhà / đổi pin + thuê pin) với xe xăng cùng phân khúc kèm biểu đồ Canvas.
+- **Mô phỏng chọn mua (`pages/buy-car.html`, `pages/buy-scooter.html`):** chọn cấu hình và **tải phiếu lựa chọn JSON** (không tạo đơn hàng thật).
+- **Đăng ký lái thử & đặt lịch dịch vụ (`pages/test-drive.html`, `pages/service-booking.html`):** kiểm tra hợp lệ biểu mẫu (validation, giới hạn ngày) và hiển thị hộp thoại xác nhận mô phỏng.
 
-**Ô tô điện:**
-- VF 3, VF 5, VF 6, VF 7, VF 8, VF 9.
+### 4.4. Tra cứu Showroom, Xưởng dịch vụ & Trạm sạc (`pages/locations.html`)
 
-**Xe máy điện:**
-- Kinet, Viper, Evo Grand, Evo Grand Premia.
+- Tải dữ liệu qua `fetch()` từ `data/locator-public.json` kèm kiểm tra toàn vẹn và cơ chế dự phòng sang `data/locator-locations.js`.
+- Hiển thị **596 bản ghi có nguồn** (477 điểm bản đồ) bằng Leaflet + MarkerCluster, lọc theo từ khóa/tỉnh thành/phường xã/loại địa điểm, phân trang, định vị **Gần tôi** bằng Geolocation API và mở liên kết chỉ đường.
 
-Các trang sản phẩm được thiết kế để hiển thị hình ảnh, phiên bản xe, màu sắc, thông số kỹ thuật và những đặc điểm nổi bật.
+### 4.5. Tài khoản mô phỏng, Yêu thích & Dịch vụ hậu mãi
 
-Một số trang hỗ trợ chức năng chuyển đổi phiên bản, lựa chọn màu sắc và xem nhiều hình ảnh sản phẩm.
-
-### 4.3. Thanh điều hướng
-
-Website có hệ thống menu giúp người dùng di chuyển giữa các trang.
-
-Thanh điều hướng được thiết kế phù hợp với cả máy tính và điện thoại, hỗ trợ mở và đóng menu, lựa chọn danh mục và truy cập trang sản phẩm.
-
-### 4.4. Các chức năng tương tác
-
-- Chuyển đổi hình ảnh bằng slider.
-- Kéo và vuốt để chuyển sản phẩm.
-- Lựa chọn màu sắc xe.
-- Chuyển đổi phiên bản sản phẩm.
-- Hiệu ứng khi di chuột vào các thành phần.
-- Tìm kiếm và lọc sản phẩm.
-- So sánh thông tin một số dòng xe.
-- Biểu mẫu đăng ký lái thử và tư vấn ở dạng mô phỏng.
-
-Các biểu mẫu chỉ phục vụ việc minh họa giao diện và chức năng, không thực hiện giao dịch hoặc gửi thông tin đến hệ thống VinFast.
+- **Tài khoản mô phỏng** (trên header desktop): đăng ký, đăng nhập, đặt lại mật khẩu cục bộ trên trình duyệt; băm email bằng `SHA-256` và mật khẩu bằng `PBKDF2` lưu trong IndexedDB, trạng thái phiên nằm ở `sessionStorage`.
+- **Phụ kiện (`pages/accessories.html`, `pages/accessory.html`):** danh mục phụ kiện theo nhóm và trang chi tiết từng sản phẩm.
+- **Hậu mãi, tin tức & chính sách:** bảo hành, bảo dưỡng, sửa chữa, cứu hộ, pin & sạc, tra cứu tài liệu PDF (ô tô, xe máy điện, EBus), VF Energy, VF eStore và các trang chính sách tham chiếu.
 
 ## 5. Cấu trúc thư mục
 
 ```text
-vinf21/
-│
-├── index.html
-├── 404.html
-├── pages/
-├── css/
-├── js/
-├── data/
-├── assets/
-├── research/
-├── tests/
-└── README.md
+vinf21-main/
+├── index.html                      # Trang chủ
+├── 404.html                        # Trang báo lỗi không tìm thấy
+├── pages/                          # 84 trang con (sản phẩm, công cụ, dịch vụ, chính sách)
+├── css/                            # 13 file CSS định dạng giao diện & responsive
+├── js/                             # 52 module JavaScript (ES Modules)
+├── data/                           # 24 file dữ liệu sản phẩm, thông số, màu sắc, địa điểm
+├── assets/                         # Hình ảnh, video, font chữ và thư viện Leaflet nội bộ
+├── scripts/                        # Script Node.js/Python xử lý & kiểm tra dữ liệu locator
+├── tests/                          # Bộ kiểm thử tự động và ảnh kiểm chứng giao diện
+├── research/                       # Tài liệu tham khảo lưu trữ trong quá trình đối chiếu
+├── COURSE_KNOWLEDGE_MAPPING.md     # Đối chiếu kiến thức IE104 với mã nguồn
+├── DESTINATION_CHECKLIST.md        # Kiểm kê hoàn thiện các trang con
+├── LOCATOR_COVERAGE_AUDIT.md       # Kiểm kê độ phủ dữ liệu 596 địa điểm
+└── README.md                       # Tài liệu giới thiệu dự án
 ```
 
-Trong đó:
+## 6. Hướng dẫn chạy và kiểm thử
 
-- `index.html`: Trang chủ website.
-- `pages/`: Chứa các trang con.
-- `css/`: Chứa các file định dạng giao diện.
-- `js/`: Chứa mã JavaScript xử lý chức năng.
-- `data/`: Lưu dữ liệu sản phẩm.
-- `assets/`: Chứa hình ảnh, font chữ và tài nguyên.
-- `research/`: Tài liệu tham khảo trong quá trình thực hiện.
-- `tests/`: Các file phục vụ kiểm tra website.
-- `README.md`: Giới thiệu và hướng dẫn sử dụng dự án.
+> **Lưu ý:** Website sử dụng ES Modules (`<script type="module">`) và `fetch()`, vì vậy cần chạy qua một máy chủ HTTP cục bộ (ví dụ `http://localhost:...`) thay vì mở trực tiếp bằng `file://`.
 
-## 6. Hướng dẫn chạy website
+### Cách 1: Chạy bằng Visual Studio Code (Live Server)
 
-**Cách 1: Chạy bằng Visual Studio Code**
+1. Mở thư mục `vinf21-main` bằng Visual Studio Code.
+2. Cài tiện ích **Live Server**.
+3. Nhấp chuột phải vào `index.html` và chọn **Open with Live Server**.
 
-1. Tải hoặc sao chép mã nguồn dự án về máy.
-2. Mở thư mục dự án bằng Visual Studio Code.
-3. Cài đặt tiện ích Live Server.
-4. Nhấp chuột phải vào `index.html`.
-5. Chọn **Open with Live Server**.
-6. Website sẽ được mở trên trình duyệt.
+### Cách 2: Chạy máy chủ tĩnh hoặc kiểm tra bằng Node.js
 
-**Cách 2: Truy cập trực tuyến**
+```bash
+# Kiểm tra bản xuất dữ liệu locator có đồng bộ không
+npm run locator:check
 
-Đường dẫn truy cập trực tuyến sẽ được cập nhật khi nhóm công bố phiên bản hoàn thiện cuối kỳ.
+# Xuất lại data/locator-public.json sau khi sửa dữ liệu locator
+npm run locator:export
 
-## 7. Kết quả thực hiện
+# Kiểm tra / định dạng mã nguồn bằng Prettier
+npm run format:check
+npm run format
+```
 
-Trong quá trình thực hiện, nhóm đã xây dựng được website gồm trang chủ, các trang giới thiệu sản phẩm và một số trang chức năng hỗ trợ.
+Chạy các kịch bản kiểm thử dữ liệu và giao diện (yêu cầu Node.js; các bài test trình duyệt dùng Chromium/Playwright):
 
-Website có thể hiển thị trên nhiều kích thước màn hình, hỗ trợ điều hướng giữa các trang và thực hiện các thao tác tương tác cơ bản.
+```bash
+node tests/locator-quality.cjs
+node tests/vehicle-spec-fields.cjs
+node tests/vehicle-specifications.cjs
+node tests/location-locator.cjs
+node tests/course-upgrades.cjs
+```
 
-Nhóm cũng đã tiến hành kiểm tra các đường dẫn, hình ảnh, chức năng JavaScript và khả năng hiển thị của website trên những kích thước màn hình khác nhau.
+## 7. Hạn chế và hướng phát triển
 
-## 8. Hạn chế và hướng phát triển
-
-Mặc dù đã xây dựng được các chức năng chính, website vẫn còn một số hạn chế:
-
-- Một số trang con chưa được hoàn thiện đầy đủ.
-- Một số nội dung và hình ảnh chưa hoàn toàn tương đồng với website tham khảo.
-- Một số hiệu ứng chuyển động cần được tiếp tục điều chỉnh.
-- Website chưa có cơ sở dữ liệu và hệ thống backend.
-- Các chức năng đăng ký, tư vấn và đặt cọc chỉ mang tính mô phỏng.
-
-Trong thời gian tới, nhóm dự kiến tiếp tục hoàn thiện các trang còn thiếu, bổ sung dữ liệu sản phẩm, cải thiện giao diện và tối ưu trải nghiệm trên thiết bị di động.
-
-## 9. Kết luận
-
-Thông qua quá trình thực hiện đề tài, nhóm đã có cơ hội áp dụng kiến thức HTML, CSS và JavaScript vào việc xây dựng một website thực tế.
-
-Bên cạnh việc thiết kế giao diện, nhóm còn tìm hiểu cách tổ chức mã nguồn, xây dựng website nhiều trang, xử lý tương tác và kiểm tra khả năng hiển thị trên các thiết bị.
-
-Đề tài giúp nhóm củng cố kiến thức lập trình web, rèn luyện kỹ năng tìm hiểu tài liệu, giải quyết lỗi và từng bước hoàn thiện một sản phẩm website.
+- Website hoàn toàn tĩnh, không có backend/CSDL máy chủ; các chức năng tài khoản, đăng ký lái thử, đặt lịch và mua xe chỉ ở dạng mô phỏng cục bộ.
+- Độ phủ dữ liệu địa điểm trên bản đồ chưa đều giữa các tỉnh/thành (chi tiết xem [LOCATOR_COVERAGE_AUDIT.md](./LOCATOR_COVERAGE_AUDIT.md)) và chưa có trạng thái trụ sạc trực tiếp.
+- Một số trang đặc điểm nổi bật của xe máy điện chưa đủ ảnh chi tiết riêng từng hạng mục do giới hạn tải ảnh từ nguồn (được ghi chú rõ trong [VEHICLE_FEATURES_CHECKLIST.md](./VEHICLE_FEATURES_CHECKLIST.md)).
+- Nút tài khoản hiện đặt ở thanh điều hướng desktop; có thể mở rộng thêm vào menu di động và bổ sung nén video/tối ưu lazy-loading cho các module trang con ở phiên bản kế tiếp.

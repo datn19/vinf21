@@ -57,8 +57,6 @@ const { start } = require('./static-server.cjs');
       ],
       buffers: [
         {
-          uri:
-            'data:application/octet-stream;base64,' + buffer.toString('base64'),
           byteLength: buffer.length,
         },
       ],
@@ -74,9 +72,24 @@ const { start } = require('./static-server.cjs');
         },
       ],
     };
-    await page.route('**/fixture.gltf', (route) =>
-      route.fulfill({ json: fixture }),
-    );
+    // Đóng gói hình học kiểm thử thành GLB, chỉ phục vụ trong trình duyệt test.
+    const json = Buffer.from(JSON.stringify(fixture));
+    const padded = (json.length + 3) & ~3;
+    const glb = Buffer.alloc(28 + padded + buffer.length, 0x20);
+    glb.write('glTF');
+    glb.writeUInt32LE(2, 4);
+    glb.writeUInt32LE(glb.length, 8);
+    glb.writeUInt32LE(padded, 12);
+    glb.write('JSON', 16);
+    json.copy(glb, 20);
+    glb.writeUInt32LE(buffer.length, 20 + padded);
+    glb.write('BIN\0', 24 + padded);
+    buffer.copy(glb, 28 + padded);
+    let glbRequests = 0;
+    await page.route('**/fixture.glb', route => {
+      glbRequests++;
+      return route.fulfill({ body: glb, contentType: 'model/gltf-binary' });
+    });
     await page.goto(`${server.base}/vinf21/pages/vf3.html`);
     await page.locator('[data-vehicle-viewer]').waitFor();
     await page.evaluate(async () => {
@@ -119,7 +132,7 @@ const { start } = require('./static-server.cjs');
           image: 'assets/vf3/white.webp',
           missing: '',
           model: {
-            src: 'fixture.gltf',
+            src: 'fixture.glb',
             source: 'test fixture only',
             license: 'test-generated',
             bodyMaterials: ['Body'],
@@ -164,11 +177,13 @@ const { start } = require('./static-server.cjs');
         .getAttribute('aria-pressed'),
       'true',
     );
+    assert.equal(glbRequests, 0);
     await page.locator('[data-viewer-mode-button="3d"]').click();
     await page.waitForFunction(
       () => document.querySelector('model-viewer')?.loaded,
       { timeout: 20000 },
     );
+    assert.ok(glbRequests > 0);
     assert.deepEqual(
       await page
         .locator('model-viewer')
@@ -191,6 +206,8 @@ const { start } = require('./static-server.cjs');
       orbit,
     );
     await page.locator('[data-viewer-zoom-in]').click();
+    await page.locator('[data-viewer-reset]').click();
+    assert.equal(await page.locator('model-viewer').evaluate(el => el.cameraOrbit), '0deg 75deg 100%');
     await page.locator('[data-viewer-auto]').click();
     assert.equal(
       await page.locator('model-viewer').evaluate((model) => model.autoRotate),
@@ -206,6 +223,9 @@ const { start } = require('./static-server.cjs');
     await page.waitForFunction(
       () => document.querySelector('#fixture').dataset.viewerMode === '2d',
     );
+    await page.locator('[data-viewer-mode-button="3d"]').click();
+    await page.waitForFunction(() => document.querySelector('model-viewer')?.loaded);
+    await page.locator('[data-viewer-mode-button="2d"]').click();
     assert.equal(
       await page
         .locator('.swatches button')

@@ -115,7 +115,21 @@ export function homeMenuMarkup() {
               aria-expanded="false"
               aria-controls="menu-${i}"
             >
-              ${menu.name} <span class="nav-chevron" aria-hidden="true">⌄</span>
+              ${menu.name}
+              <span class="nav-chevron" aria-hidden="true"
+                ><svg
+                  class="nav-chevron-icon"
+                  viewBox="0 0 12 12"
+                  width="11"
+                  height="11"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M2.5 4.25 6 7.75l3.5-3.5" /></svg
+              ></span>
             </button>
             <div class="mega-menu" id="menu-${i}" hidden>
               ${megaContent(menu, i)}

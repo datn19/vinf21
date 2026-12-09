@@ -24,10 +24,10 @@ export function pageHeading(page, description = '') {
   </div></section>`;
 }
 
-export function sourceMarkup(page, additional = []) {
+export function sourceMarkup(page, additional = [], checked = '12/11/2026') {
   return `<section class="container destination-sources" aria-label="Nguồn thông tin">
     <h2>Nguồn và phạm vi thông tin</h2>
-    <p>Đối chiếu ngày 12/11/2026. Nội dung được diễn giải phục vụ học tập; giá, trang bị và điều kiện áp dụng cần xác nhận với đơn vị cung cấp.</p>
+    <p>Đối chiếu ngày ${checked}. Nội dung được diễn giải phục vụ học tập; giá, trang bị và điều kiện áp dụng cần xác nhận với đơn vị cung cấp.</p>
     <ul><li>${officialLink(page.source, page.title + ' — nguồn VinFast')}</li>
     ${additional.map((source) => `<li>${officialLink(source.url, source.title)}</li>`).join('')}</ul>
   </section>`;

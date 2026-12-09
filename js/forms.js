@@ -1,3 +1,4 @@
+import { typePicker, fillModels, vehicleType } from './tool-vehicle-picker.js';
 import { products } from '../data/products.js';
 
 export function renderTestDrive(main) {
@@ -9,13 +10,19 @@ export function renderTestDrive(main) {
       yêu cầu tên, số điện thoại, email hay thông tin định danh.
     </p>
     <form id="test-drive" novalidate>
+      ${typePicker}
       <label
-        >Mẫu xe<select id="model" required aria-describedby="model-error">
-          <option value="">Chọn mẫu xe</option>
-          ${products
-            .filter((p) => p.group !== 'historical')
-            .map((p) => /* HTML */ `<option value="${p.id}">${p.name}</option>`)
-            .join('')}</select
+        >Tìm theo tên xe<input
+          name="search"
+          type="search"
+          placeholder="Ví dụ: VF 6"
+      /></label>
+      <label
+        >Mẫu xe<select
+          id="model"
+          required
+          aria-describedby="model-error"
+        ></select
         ><span class="error" id="model-error"></span></label
       ><label
         >Khu vực mô phỏng<select
@@ -72,8 +79,47 @@ export function renderTestDrive(main) {
     date.max = dateText(last);
   }
   bounds();
-  main.querySelector('#model').value =
-    new URLSearchParams(location.search).get('model') || '';
+  const choices = products.filter((p) => p.group !== 'historical');
+  const params = new URLSearchParams(location.search);
+  let id = params.get('model');
+  if (!id && document.referrer) {
+    const previous = new URL(document.referrer);
+    if (previous.origin === location.origin) {
+      const page = previous.pathname
+        .split('/')
+        .pop()
+        .replace(/\.html$/, '');
+      id =
+        page === 'product'
+          ? previous.searchParams.get('id')
+          : choices.find((p) => (p.detailPath || p.id) === page)?.id;
+    }
+  }
+  const initial = id && choices.find((p) => p.id === id || p.detailPath === id);
+  const type = form.elements.vehicleType;
+  const search = form.elements.search;
+  const modelSelect = main.querySelector('#model');
+  function refresh(selected) {
+    fillModels(modelSelect, choices, type.value, {
+      placeholder: 'Chọn mẫu xe',
+      search: search.value,
+      selected,
+    });
+    modelSelect.removeAttribute('aria-invalid');
+    main.querySelector('#model-error').textContent = '';
+  }
+  function initialize() {
+    type.value = initial ? vehicleType(initial) : 'car';
+    search.value = '';
+    refresh(initial?.id);
+  }
+  initialize();
+  type.addEventListener('change', () => {
+    search.value = '';
+    refresh();
+  });
+  search.addEventListener('input', () => refresh(modelSelect.value));
+  form.addEventListener('reset', () => queueMicrotask(initialize));
   const errors = {
     model: 'Hãy chọn mẫu xe.',
     city: 'Hãy chọn khu vực.',

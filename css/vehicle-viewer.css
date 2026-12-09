@@ -77,6 +77,13 @@
   outline: 3px solid #1464f4;
   outline-offset: 3px;
 }
+[data-vehicle-viewer] :is(.viewer-stage, .viewer-interactive):focus:not(:focus-visible) {
+  outline: none;
+}
+[data-vehicle-viewer] :is(.viewer-stage, .viewer-interactive):focus-visible {
+  outline: 2px solid #1464f4;
+  outline-offset: -2px;
+}
 [data-vehicle-viewer] .viewer-note {
   text-align: center;
   font-size: 14px;
@@ -91,11 +98,13 @@
   background: #f5f7f9;
 }
 [data-vehicle-viewer] .viewer-interactive img,
-[data-vehicle-viewer] model-viewer {
+[data-vehicle-viewer] model-viewer,
+[data-vehicle-viewer] .viewer-embed {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
+  border: 0;
 }
 [data-vehicle-viewer] [hidden] {
   display: none;
@@ -141,4 +150,39 @@
   [data-vehicle-viewer] .viewer-stage img {
     transition: none;
   }
+}
+
+/* Polished 2D / 3D mode switcher & showroom stage */
+[data-vehicle-viewer] .viewer-modes {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 5px;
+  gap: 6px;
+  border-radius: 10px;
+  background: var(--surface-2, #f1f4f8);
+  border: 1px solid var(--line, #dce0e5);
+}
+[data-vehicle-viewer] .viewer-modes button {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 18px;
+  min-height: 40px;
+  background: transparent;
+  color: var(--muted, #52606d);
+  font-weight: 600;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+[data-vehicle-viewer] .viewer-modes button[aria-pressed='true'] {
+  outline: none;
+  background: var(--blue, #1464f4);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(20, 100, 244, 0.28);
+}
+[data-vehicle-viewer] .viewer-interactive {
+  border-radius: 14px;
+  border: 1px solid var(--line, #dce0e5);
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #eef2f7 65%, #dfe7f1 100%);
+}
+html[data-theme='dark'] [data-vehicle-viewer] .viewer-interactive {
+  background: radial-gradient(circle at 50% 35%, #1e2b45 0%, #111827 65%, #090e18 100%);
 }
