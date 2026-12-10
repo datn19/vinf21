@@ -31,6 +31,37 @@ export const locales = {
 
 let engine;
 const pending = new Map();
+const translators = new Map();
+const numberToken =
+  /\d{1,3}(?:[\u00a0\u202f]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)*/g;
+const numberSlot = '\u0001';
+
+function numericTemplates(catalog) {
+  const templates = new Map();
+  for (const [source, translation] of Object.entries(catalog)) {
+    if (
+      typeof translation !== 'string' ||
+      source.replace(/[^\p{L}]/gu, '').length < 9
+    )
+      continue;
+    const sourceNumbers = source.match(numberToken);
+    const targetNumbers = translation.match(numberToken);
+    if (
+      !sourceNumbers ||
+      sourceNumbers.length !== targetNumbers?.length ||
+      sourceNumbers.some(
+        (value, index) =>
+          value.replace(/\D/g, '') !== targetNumbers[index].replace(/\D/g, ''),
+      )
+    )
+      continue;
+    const key = source.replace(numberToken, numberSlot);
+    const pattern = translation.replace(numberToken, numberSlot);
+    if (!templates.has(key)) templates.set(key, pattern);
+    else if (templates.get(key) !== pattern) templates.set(key, null);
+  }
+  return templates;
+}
 
 function getEngine() {
   engine ??= Promise.all([
@@ -67,6 +98,7 @@ function getEngine() {
 
 export async function loadTranslator(code) {
   if (code === 'vi') return null;
+  if (translators.has(code)) return translators.get(code);
   const instance = await getEngine();
   if (!instance.hasResourceBundle(code, 'site')) {
     if (!pending.has(code)) {
@@ -83,5 +115,17 @@ export async function loadTranslator(code) {
     await pending.get(code);
   }
   const translate = instance.getFixedT(code, 'site');
-  return (key) => translate(key, { defaultValue: '', skipInterpolation: true });
+  const templates = numericTemplates(instance.getResourceBundle(code, 'site'));
+  const lookup = (key) =>
+    translate(key, { defaultValue: '', skipInterpolation: true });
+  lookup.numberTemplate = (source) => {
+    const numbers = source.match(numberToken);
+    if (!numbers) return '';
+    const template = templates.get(source.replace(numberToken, numberSlot));
+    if (!template) return '';
+    let index = 0;
+    return template.replaceAll(numberSlot, () => numbers[index++]);
+  };
+  translators.set(code, lookup);
+  return lookup;
 }

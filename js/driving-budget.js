@@ -1,3 +1,4 @@
+import { localizeText } from './language.js';
 import { products, money } from '../data/products.js';
 import { vehicleSpecifications } from '../data/vehicle-specifications.js';
 import { exteriorColors } from '../data/exterior-colors.js';
@@ -64,7 +65,7 @@ function roadFields() {
     number('price', 'Giá phiên bản tham khảo (đồng, có thể chỉnh)', 0) +
     number('paint', 'Phụ phí màu giả định (đồng)', 0) +
     '<label>Tỉnh/thành đăng ký<select name="province"><option value="">Chọn địa phương</option>' +
-    provinces.map((p) => `<option>${p}</option>`).join('') +
+    provinces.map((p) => `<option translate="no">${p}</option>`).join('') +
     '</select></label>' +
     '<label data-zone hidden><input type="checkbox" name="special"> Đăng ký tại đặc khu thuộc tỉnh/thành</label>' +
     '<details class="budget-assumptions" open><summary>Điều chỉnh giả định về phí</summary>' +
@@ -133,8 +134,8 @@ function drawComparisonCanvas(canvas, electricTotal, petrolTotal, modelName) {
 
   const max = Math.max(1, electricTotal, petrolTotal);
   const items = [
-    { label: `Xe điện (${modelName})`, value: electricTotal, color: electricColor },
-    { label: 'Xe xăng đối chiếu', value: petrolTotal, color: petrolColor },
+    { label: `${localizeText('Xe điện')} (${modelName})`, value: electricTotal, color: electricColor },
+    { label: localizeText('Xe xăng đối chiếu'), value: petrolTotal, color: petrolColor },
   ];
 
   ctx.clearRect(0, 0, containerWidth, height);
@@ -148,7 +149,7 @@ function drawComparisonCanvas(canvas, electricTotal, petrolTotal, modelName) {
 
     ctx.fillStyle = mutedColor;
     ctx.textAlign = 'right';
-    ctx.fillText(money(item.value), containerWidth, top + 12);
+    ctx.fillText(localizeText(money(item.value)), containerWidth, top + 12);
 
     const barY = top + 20;
     const barH = 18;
@@ -446,6 +447,7 @@ export function renderDrivingBudget(main, page) {
     };
     new ResizeObserver(redraw).observe(canvas.parentElement);
     window.addEventListener('themechange', redraw);
+    window.addEventListener('site-language-change', redraw);
   }
 
   form.addEventListener('input', ({ target }) => {

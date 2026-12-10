@@ -31,8 +31,8 @@ export function renderTestDrive(main) {
           aria-describedby="city-error"
         >
           <option value="">Chọn khu vực</option>
-          <option>Hà Nội</option>
-          <option>Đà Nẵng</option>
+          <option translate="no">Hà Nội</option>
+          <option translate="no">Đà Nẵng</option>
           <option>TP. Hồ Chí Minh</option></select
         ><span class="error" id="city-error"></span></label
       ><label

@@ -11,6 +11,7 @@ import {
 } from './theme.js';
 import { mountQuickSearch } from './quick-search.js';
 import { languageMarkup, mountLanguageSelector } from './language-selector.js';
+import { localizeText } from './language.js';
 
 export const prefix = location.pathname.includes('/pages/') ? '../' : './';
 export const pageURL = (page, query = '') =>
@@ -500,6 +501,10 @@ export function mountNavigation() {
     if (event.target === dialog) dialog.close();
   });
   const { password, confirmation, email, remember } = accountForm.elements;
+  window.addEventListener('site-language-change', () => {
+    if (confirmation.validity.customError)
+      confirmation.setCustomValidity(localizeText('Mật khẩu xác nhận chưa khớp.'));
+  });
   const buttons = [...dialog.querySelectorAll('[data-account-mode]')];
   const submit = accountForm.querySelector('.account-submit');
   const feedback = accountForm.querySelector('.account-feedback');
@@ -637,7 +642,7 @@ export function mountNavigation() {
     event.preventDefault();
     if (submit.disabled) return;
     if (mode !== 'login' && confirmation.value !== password.value) {
-      confirmation.setCustomValidity('Mật khẩu xác nhận chưa khớp.');
+      confirmation.setCustomValidity(localizeText('Mật khẩu xác nhận chưa khớp.'));
       confirmation.reportValidity();
       return;
     }

@@ -1,3 +1,4 @@
+import { currentLocale, localizeText } from './language.js';
 export function mountLoanChart(figure, schedule) {
   const canvas = figure.querySelector('canvas');
   const context = canvas.getContext('2d');
@@ -5,11 +6,12 @@ export function mountLoanChart(figure, schedule) {
 
   const height = 208;
   const maxPayment = Math.max(1, ...schedule.map((row) => row.payment));
-  const format = new Intl.NumberFormat('vi-VN', { notation: 'compact' });
-
   function draw() {
     const width = Math.floor(figure.clientWidth);
     if (!width) return;
+    const format = new Intl.NumberFormat(currentLocale(), {
+      notation: 'compact',
+    });
     const scale = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = width * scale;
     canvas.height = height * scale;
@@ -24,8 +26,12 @@ export function mountLoanChart(figure, schedule) {
     const plotHeight = bottom - top;
 
     const dark = document.documentElement.dataset.theme === 'dark';
-    const labelColor = dark ? style.getPropertyValue('--secondary').trim() : '#536271';
-    const gridColor = dark ? style.getPropertyValue('--line').trim() : '#dce4ed';
+    const labelColor = dark
+      ? style.getPropertyValue('--secondary').trim()
+      : '#536271';
+    const gridColor = dark
+      ? style.getPropertyValue('--line').trim()
+      : '#dce4ed';
     const interestColor = dark ? '#64748b' : '#516781';
 
     for (let tick = 0; tick <= 4; tick++) {
@@ -49,7 +55,9 @@ export function mountLoanChart(figure, schedule) {
     });
     context.fillStyle = labelColor;
     context.fillText(
-      schedule.length === 1 ? 'Tháng 1' : `Tháng 1 → ${schedule.length}`,
+      schedule.length === 1
+        ? localizeText('Tháng 1')
+        : `${localizeText('Tháng 1')} → ${schedule.length}`,
       left,
       height - 11,
     );
@@ -59,8 +67,10 @@ export function mountLoanChart(figure, schedule) {
   const observer = new ResizeObserver(draw);
   observer.observe(figure);
   window.addEventListener('themechange', draw);
+  window.addEventListener('site-language-change', draw);
   return () => {
     observer.disconnect();
     window.removeEventListener('themechange', draw);
+    window.removeEventListener('site-language-change', draw);
   };
 }

@@ -1,6 +1,7 @@
 {
   "private": true,
   "scripts": {
+    "i18n:audit": "node scripts/audit-i18n.cjs",
     "locator:export": "node scripts/export-locator-public.cjs",
     "locator:check": "node scripts/export-locator-public.cjs --check",
     "format": "prettier --write \"**/*.{html,css,js,cjs,mjs}\"",

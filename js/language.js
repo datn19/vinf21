@@ -5,19 +5,60 @@ const storageKey = 'vinfast-language';
 const attributes = [
   'aria-label',
   'aria-description',
+  'aria-valuetext',
   'title',
   'placeholder',
   'alt',
   'data-label',
   'content',
+  'value',
 ];
-const selector = attributes.map((name) => `[${name}]`).join(',');
 const skipped =
-  'script, style, noscript, svg, textarea, [translate="no"], [contenteditable="true"]';
+  'script, style, noscript, [translate="no"], [contenteditable="true"]';
+const metadata =
+  'meta[name="description"], meta[property="og:title"], meta[property="og:description"], meta[name="twitter:title"], meta[name="twitter:description"]';
+const labelInput = 'input:is([type="button"], [type="submit"], [type="reset"])';
+const selector = [
+  ...attributes
+    .filter((name) => name !== 'value' && name !== 'content')
+    .map((name) => `[${name}]`),
+  labelInput,
+  metadata,
+].join(',');
+const amountFormatters = new Map();
+const units = {
+  en: {
+    from: 'From',
+    perCharge: 'km per charge',
+    image: 'Image',
+    view3d: '3D view',
+  },
+  fr: {
+    from: 'À partir de',
+    perCharge: 'km par recharge',
+    image: 'Image',
+    view3d: 'Vue 3D',
+  },
+  de: {
+    from: 'Ab',
+    perCharge: 'km pro Ladung',
+    image: 'Bild',
+    view3d: '3D-Ansicht',
+  },
+};
 const originalText = new WeakMap();
 const originalAttributes = new WeakMap();
 let language = 'vi';
 let lookup;
+const textCache = new Map();
+
+export function readLocalizationSource(node, attribute) {
+  const current = attribute ? node.getAttribute(attribute) : node.nodeValue;
+  const previous = attribute
+    ? originalAttributes.get(node)?.get(attribute)
+    : originalText.get(node);
+  return previous?.output === current ? previous.source : current;
+}
 
 const semanticKeys = new Map(
   Object.entries(vietnameseKeys).map(([key, source]) => [source, key]),
@@ -77,40 +118,115 @@ const patterns = [
 export function localizeText(value) {
   if (!lookup) return value;
   const key = normalize(value);
+  let translation = textCache.get(key);
+  if (translation === undefined) {
+    translation = translateKey(key);
+    if (textCache.size >= 4096) textCache.clear();
+    textCache.set(key, translation);
+  }
+  if (translation === key) return value;
+  return value.replace(
+    /^(\s*)[\s\S]*?(\s*)$/,
+    (_, before, after) => before + translation + after,
+  );
+}
+
+export function currentLocale() {
+  return locales[language].tag;
+}
+
+function translateKey(key) {
   const semantic = semanticKeys.get(key);
   const translation = (semantic && lookup(semantic)) || lookup(key);
-  if (translation)
-    return value.replace(
-      /^(\s*)[\s\S]*?(\s*)$/,
-      (_, before, after) => before + translation + after,
-    );
+  if (translation) return translation;
+  const initial = key.charAt(0);
+  if (/\p{Ll}/u.test(initial)) {
+    const capitalized = lookup(initial.toUpperCase() + key.slice(1));
+    if (capitalized)
+      return (
+        capitalized.charAt(0).toLocaleLowerCase(currentLocale()) +
+        capitalized.slice(1)
+      );
+  }
+  const paintLabel = /^Chọn màu (.+)$/u.exec(key);
+  if (paintLabel) return `${localizeText('Chọn màu')} ${paintLabel[1]}`;
+  const slideLabel = /^(.+), (\d+) \/ (\d+)$/u.exec(key);
+  if (slideLabel)
+    return `${localizeText(slideLabel[1])}, ${slideLabel[2]} / ${slideLabel[3]}`;
   if (language === 'en') {
     for (const [pattern, format] of patterns)
       if (pattern.test(key)) return key.replace(pattern, format);
   }
-  const amount = /^(\d{1,3}(?:\.\d{3})+|\d+) (?:₫|VNĐ|VND|đồng)$/.exec(key);
+  const display = units[language];
+  const amount = /^(Từ )?(\d{1,3}(?:\.\d{3})+|\d+)\s*(?:₫|VNĐ|VND|đồng)$/.exec(
+    key,
+  );
   if (amount) {
-    return new Intl.NumberFormat(locales[language].tag, {
-      style: 'currency',
-      currency: 'VND',
-      currencyDisplay: 'code',
-    }).format(Number(amount[1].replaceAll('.', '')));
+    if (!amountFormatters.has(language)) {
+      amountFormatters.set(
+        language,
+        new Intl.NumberFormat(currentLocale(), {
+          style: 'currency',
+          currency: 'VND',
+          currencyDisplay: 'code',
+        }),
+      );
+    }
+    return (
+      (amount[1] ? display.from + ' ' : '') +
+      amountFormatters
+        .get(language)
+        .format(Number(amount[2].replaceAll('.', '')))
+    );
   }
-  if (value.includes(' · '))
-    return value.split(' · ').map(localizeText).join(' · ');
-  const divider = value.indexOf(': ');
+  const range = /^(~?\d+(?:[.,]\d+)?)\s*km\/lần sạc$/.exec(key);
+  if (range) return `${range[1]} ${display.perCharge}`;
+  const zoom = /^(Ảnh|Góc nhìn 3D) · ([\d]+%)$/.exec(key);
+  if (zoom)
+    return `${zoom[1] === 'Ảnh' ? display.image : display.view3d} · ${zoom[2]}`;
+  const results = /^(\d+) kết quả$/.exec(key);
+  if (results) {
+    const n = Number(results[1]);
+    const result = {
+      en: ['result', 'results'],
+      fr: ['résultat', 'résultats'],
+      de: ['Ergebnis', 'Ergebnisse'],
+    };
+    return `${n} ${result[language][n === 1 ? 0 : 1]}`;
+  }
+  const template = lookup.numberTemplate?.(key);
+  if (template) return template;
+  if (key.endsWith(':')) {
+    const title = key.slice(0, -1).trimEnd();
+    const converted = localizeText(title);
+    if (converted !== title)
+      return converted + (language === 'fr' ? ' :' : ':');
+  }
+  for (const separator of [' · ', ' — ', ' ↗', ' / ']) {
+    if (key.includes(separator))
+      return key.split(separator).map(localizeText).join(separator);
+  }
+  const divider = key.indexOf(': ');
   if (divider > 0) {
-    const prefix = normalize(value.slice(0, divider));
+    const prefix = normalize(key.slice(0, divider));
     const label = localizeText(prefix);
     if (label !== prefix)
-      return label + ': ' + localizeText(value.slice(divider + 2));
+      return label + ': ' + localizeText(key.slice(divider + 2));
   }
-  return value;
+  const sentences = key.split(/(?<=[.!?]) (?=\p{L})/u);
+  if (sentences.length > 1) return sentences.map(localizeText).join(' ');
+  if (key.includes('; ')) return key.split('; ').map(localizeText).join('; ');
+  return key;
 }
 
 function translateText(node) {
   const parent = node.parentElement;
-  if (!parent || parent.closest(skipped) || !node.nodeValue?.trim()) return;
+  if (
+    !parent ||
+    parent.closest(`${skipped}, textarea`) ||
+    !node.nodeValue?.trim()
+  )
+    return;
   const previous = originalText.get(node);
   const source =
     previous?.output === node.nodeValue ? previous.source : node.nodeValue;
@@ -128,8 +244,8 @@ function translateAttributes(element) {
   let originals = originalAttributes.get(element);
   if (!originals) originalAttributes.set(element, (originals = new Map()));
   for (const name of attributes) {
-    if (name === 'content' && !element.matches('meta[name="description"]'))
-      continue;
+    if (name === 'content' && !element.matches(metadata)) continue;
+    if (name === 'value' && !element.matches(labelInput)) continue;
     const current = element.getAttribute(name);
     if (current === null) {
       originals.delete(name);
@@ -168,8 +284,13 @@ export function mountLanguage({ busy, selected, error }) {
   const observer = new MutationObserver((records) => {
     for (const record of records) {
       if (record.type === 'characterData') translateText(record.target);
-      else if (record.type === 'attributes') translateAttributes(record.target);
-      else
+      else if (record.type === 'attributes') {
+        if (
+          record.attributeName !== 'value' ||
+          record.target.matches(labelInput)
+        )
+          translateAttributes(record.target);
+      } else
         record.addedNodes.forEach((node) => {
           translateTree(node);
           if (
@@ -193,6 +314,7 @@ export function mountLanguage({ busy, selected, error }) {
       observer.disconnect();
       language = next;
       lookup = translator;
+      textCache.clear();
       document.documentElement.lang = next;
       try {
         localStorage.setItem(storageKey, next);
@@ -207,6 +329,7 @@ export function mountLanguage({ busy, selected, error }) {
         observer.observe(document.body, { childList: true });
       }
       selected(next);
+      window.dispatchEvent(new Event('site-language-change'));
     } catch {
       if (version === switchVersion) {
         requestedLanguage = language;
