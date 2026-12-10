@@ -57,6 +57,21 @@ const sketchfab = (uid, slug, author, license = 'Nhúng xem trực tuyến Sketc
   license,
 });
 
+// Use the user-supplied model on loopback while its redistribution rights are pending.
+const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(
+  globalThis.location?.hostname,
+);
+const luxA20Preview = {
+  src: 'assets/models/lux-a20.glb',
+  source: 'https://3dwarehouse.sketchup.com/model/aaf2b87a-9dcf-4e04-9fd0-999e6a544619/VINFAST-LUX-A20',
+  author: 'Tệp SketchUp do người dùng cung cấp',
+  license: 'Xem thử cục bộ · Quyền phân phối chưa xác minh',
+  bodyMaterials: ['Body_Paint'],
+  paintFromSwatch: true,
+  studioOrbit: '35deg 73deg 92%',
+  studioFieldOfView: '33deg',
+};
+
 const modelsByVehicle = new Map([
   [
     'vf3',
@@ -89,11 +104,13 @@ const modelsByVehicle = new Map([
   ],
   [
     'lux-a',
-    sketchfab(
-      '1cec552ae30a4f85b4038b45abcf745d',
-      'vinfast-lux-a-20',
-      'Leo Tran',
-    ),
+    localPreview
+      ? luxA20Preview
+      : sketchfab(
+          '1cec552ae30a4f85b4038b45abcf745d',
+          'vinfast-lux-a-20',
+          'Leo Tran',
+        ),
   ],
   [
     'president',

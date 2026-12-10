@@ -124,6 +124,14 @@ html[data-theme='dark'] [data-vehicle-viewer] {
   display: block;
   border: 0;
 }
+[data-vehicle-viewer] .viewer-load-progress {
+  position: absolute;
+  inset: auto 0 22px;
+  width: min(160px, 55%);
+  height: 4px;
+  margin: auto;
+  accent-color: var(--viewer-accent);
+}
 [data-vehicle-viewer] [hidden] {
   display: none;
 }

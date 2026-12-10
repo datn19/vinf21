@@ -3,6 +3,8 @@ node_modules/
 
 # Local 3D research: source photos, manifests, scripts and experimental models.
 /research/vehicle-3d/
+# Local Lux A2.0 preview, pending redistribution permission.
+/assets/models/lux-a20.glb
 
 # Local configuration and provider credentials.
 .env

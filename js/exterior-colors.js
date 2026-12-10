@@ -134,6 +134,7 @@ export function mountExteriorColors(root, config, palette, elements) {
   const sourceReference = palette.reference || config.image;
   const reference = studioImages[sourceReference] || sourceReference;
   const previews = new Map();
+  let deferredColor;
   const buttons = palette.colors.map((color, index) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -165,6 +166,12 @@ export function mountExteriorColors(root, config, palette, elements) {
     if (config.id === 'kinet') {
       const caption = document.querySelector('#spec-table caption');
       if (caption) caption.textContent = `${config.name} ${color.name}`;
+    }
+    if (config.model?.paintFromSwatch && root.dataset.viewerMode === '3d') {
+      deferredColor = index;
+      stage.setAttribute('aria-busy', 'false');
+      notice.textContent = 'Màu sơn 3D chỉ mang tính tham khảo.';
+      return;
     }
     notice.textContent = 'Đang tải ảnh…';
     try {
@@ -224,6 +231,15 @@ export function mountExteriorColors(root, config, palette, elements) {
         stage.setAttribute('aria-busy', 'false');
       }
     }
+  }
+  if (config.model?.paintFromSwatch) {
+    root.addEventListener('vehicle-view-mode', () => {
+      if (root.dataset.viewerMode === '2d' && deferredColor !== undefined) {
+        const index = deferredColor;
+        deferredColor = undefined;
+        select(index);
+      }
+    });
   }
   select(0);
   return { stage, swatches, name };

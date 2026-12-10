@@ -15,6 +15,19 @@ function loadModelViewer() {
   return modelViewerReady;
 }
 
+function swatchToLinear(hex) {
+  if (!/^#[\da-f]{6}$/i.test(hex)) return undefined;
+  return [
+    ...[1, 3, 5].map((offset) => {
+      const channel = parseInt(hex.slice(offset, offset + 2), 16) / 255;
+      return channel <= 0.04045
+        ? channel / 12.92
+        : ((channel + 0.055) / 1.055) ** 2.4;
+    }),
+    1,
+  ];
+}
+
 export function mountVehicleViewer(root, config, { stage, swatches, name }) {
   root.dataset.vehicleViewer = config.id;
   root.dataset.viewerMode = '2d';
@@ -160,9 +173,9 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
     frame = 0;
     updateZoom(1);
     if (model) {
-      model.cameraOrbit = '0deg 75deg 100%';
+      model.cameraOrbit = config.model.studioOrbit ?? '0deg 75deg 100%';
       model.cameraTarget = 'auto auto auto';
-      model.fieldOfView = 'auto';
+      model.fieldOfView = config.model.studioFieldOfView ?? 'auto';
     }
     if (mode === '360') showFrame(0);
   }
@@ -203,7 +216,10 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
       const pbr = material.pbrMetallicRoughness;
       if (!originalPaint.has(material))
         originalPaint.set(material, [...pbr.baseColorFactor]);
-      pbr.setBaseColorFactor(color.materialColor ?? originalPaint.get(material));
+      const factor =
+        color.materialColor ??
+        (config.model.paintFromSwatch ? swatchToLinear(swatch.hex) : undefined);
+      pbr.setBaseColorFactor(factor ?? originalPaint.get(material));
     }
   }
   async function changeMode(next) {
@@ -217,7 +233,8 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
         ? note2D
         : next === '360'
           ? '360° bằng ảnh: kéo ngang để đổi góc; đây không phải mô hình 3D.'
-          : 'Mô hình 3D: kéo ngang/dọc để xoay, cuộn hoặc chụm hai ngón để thu phóng.';
+          : 'Mô hình 3D: kéo ngang/dọc để xoay, cuộn hoặc chụm hai ngón để thu phóng.' +
+            (config.model.paintFromSwatch ? ' Màu sơn 3D chỉ mang tính tham khảo.' : '');
     const auto = controls.querySelector('[data-viewer-auto]');
     controls.hidden = next === '3d' && hasEmbed3D;
     if (auto)
@@ -235,6 +252,8 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
     }
     stage.hidden = next !== '2d';
     interactive.hidden = next === '2d';
+    if (config.model?.paintFromSwatch)
+      root.dispatchEvent(new Event('vehicle-view-mode'));
     modes.style.setProperty(
       '--viewer-mode-index',
       modeButtons.findIndex((button) => button.dataset.viewerModeButton === next),
@@ -286,7 +305,22 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
         model.setAttribute('shadow-softness', '0.85');
         model.setAttribute('exposure', '1.05');
         model.setAttribute('environment-image', 'neutral');
-        model.setAttribute('camera-orbit', '35deg 72deg 105%');
+        model.setAttribute('camera-orbit', config.model.studioOrbit ?? '35deg 72deg 105%');
+        if (config.model.studioFieldOfView)
+          model.setAttribute('field-of-view', config.model.studioFieldOfView);
+        if (config.model.paintFromSwatch) {
+          model.style.setProperty('--poster-color', 'transparent');
+          const progress = document.createElement('progress');
+          progress.max = 1;
+          progress.slot = 'progress-bar';
+          progress.className = 'viewer-load-progress';
+          progress.setAttribute('aria-hidden', 'true');
+          model.append(progress);
+          model.addEventListener('progress', (event) => {
+            progress.value = event.detail.totalProgress;
+            progress.hidden = progress.value >= 1;
+          });
+        }
         if (motion.matches) model.setAttribute('interpolation-decay', '0');
         model.setAttribute('alt', `${config.name} — mô hình 3D`);
         model.setAttribute('poster', localURL(config.image));
