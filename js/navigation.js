@@ -96,13 +96,15 @@ export function mountNavigation() {
       <nav id="main-nav" aria-label="Điều hướng chính">
         <span class="nav-indicator" aria-hidden="true"></span>${homeMenuMarkup()}
       </nav>
-      <a class="button header-cta" href="${pageURL('test-drive')}"
-        >Đăng ký lái thử</a
-      >
+      <a class="button header-cta" href="${pageURL('test-drive')}">
+        <span>Đăng ký lái thử</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M4 12 12 4M6 4h6v6" />
+        </svg>
+      </a>
       <button type="button" class="header-language" data-language-toggle
         aria-label="Chuyển sang tiếng Anh" aria-pressed="false" translate="no">
-        <span class="is-current" data-language="vi">VI</span>
-        <span aria-hidden="true" class="language-divider"></span>
+        <span data-language="vi">VI</span>
         <span data-language="en">EN</span>
       </button>
       <span id="language-status" class="language-status" role="status" translate="no"></span>
@@ -359,12 +361,7 @@ export function mountNavigation() {
       : 'Đang bật chế độ sáng — nhấn để chuyển tối';
     menuThemeSwitch.setAttribute('aria-checked', String(dark));
   }
-  headerThemeBtn.addEventListener('click', () => {
-    headerThemeBtn.classList.remove('is-spinning');
-    void headerThemeBtn.offsetWidth;
-    headerThemeBtn.classList.add('is-spinning');
-    toggleTheme();
-  });
+  headerThemeBtn.addEventListener('click', toggleTheme);
   menuThemeSwitch.addEventListener('click', toggleTheme);
   window.addEventListener('themechange', syncThemeControls);
   syncThemeControls();

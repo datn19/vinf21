@@ -60,13 +60,16 @@ body.shared-chrome .account-trigger {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid transparent;
-  border-radius: 999px;
+  height: 40px;
+  max-width: 180px;
+  border: 0;
+  border-radius: 8px;
   background: transparent;
   color: var(--ink);
-  padding: 8px 12px;
+  padding: 0 12px;
   font-size: 14px;
   white-space: nowrap;
+  transition: background-color 250ms ease, color 250ms ease;
 }
 body.shared-chrome .account-trigger-icon {
   width: 20px;
@@ -82,8 +85,14 @@ body.shared-chrome [data-account-label] {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-body.shared-chrome .account-trigger:hover {
-  color: var(--blue);
+@media (hover: hover) {
+  body.shared-chrome .account-trigger:hover {
+    background: #e9eaec;
+    filter: none;
+  }
+  html[data-theme='dark'] body.shared-chrome .account-trigger:hover {
+    background: #303743;
+  }
 }
 body.shared-chrome .account-trigger:focus-visible,
 body.shared-chrome .header-cta:focus-visible {
@@ -219,25 +228,6 @@ body.shared-chrome .has-tools [role='tablist'] {
   body.shared-chrome #main-nav {
     gap: 8px;
   }
-  body.shared-chrome .header-cta {
-    text-transform: uppercase;
-    font-weight: 700;
-    font-size: 11px;
-    white-space: nowrap;
-    padding: 12px 20px;
-  }
-}
-@media (max-width: 1050px) {
-  body.shared-chrome .account-trigger {
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    justify-content: center;
-    border-color: var(--line);
-  }
-  body.shared-chrome .account-trigger [data-account-label] {
-    display: none;
-  }
 }
 @media (max-width: 1050px) {
   body.shared-chrome .mega-body > [data-tabs] {
@@ -300,11 +290,8 @@ body.shared-chrome .has-tools [role='tablist'] {
     font-size: 13.5px;
     padding-inline: 2px;
   }
-  body.shared-chrome .header-cta {
-    padding: 10px 14px;
-  }
   body.shared-chrome .account-trigger {
-    padding: 8px;
+    padding-inline: 8px;
     gap: 6px;
     font-size: 13.5px;
   }
@@ -322,16 +309,12 @@ body.shared-chrome .has-tools [role='tablist'] {
   body.shared-chrome .nav-direct > a {
     font-size: 12px;
   }
-  body.shared-chrome .header-cta {
-    padding: 9px 10px;
-    font-size: 10.5px;
-  }
+}
+@media (max-width: 1280px) {
   body.shared-chrome .account-trigger {
     width: 40px;
-    height: 40px;
     padding: 0;
     justify-content: center;
-    border-color: var(--line);
   }
   body.shared-chrome .account-trigger [data-account-label] {
     display: none;
@@ -515,31 +498,6 @@ body.shared-chrome .nav-indicator {
   }
 }
 
-/* Primary CTA shimmer sweep & interactive utility buttons */
-body.shared-chrome .header-cta {
-  position: relative;
-  overflow: hidden;
-  flex-shrink: 0;
-  border-radius: 999px;
-  padding: 11px 16px;
-  background: linear-gradient(135deg, #1464f4 0%, #2563eb 100%);
-  border: 0;
-  box-shadow: 0 4px 14px rgba(20, 100, 244, 0.24);
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
-}
-body.shared-chrome .header-cta::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.35) 50%,
-    transparent 80%
-  );
-  transform: translateX(-130%);
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
 @media (max-width: 480px) {
   body.shared-chrome .header-inner {
     padding-inline: 8px;
@@ -553,44 +511,20 @@ body.shared-chrome .header-cta::after {
     gap: 4px;
   }
   body.shared-chrome .header-language {
-    padding-inline: 4px;
-    gap: 4px;
+    grid-template-columns: repeat(2, 24px);
   }
-  body.shared-chrome :is(.theme-toggle, .quick-search-trigger, .account-trigger) {
+  body.shared-chrome :is(.theme-toggle, .quick-search-trigger) {
     justify-content: center;
     width: 34px;
     height: 34px;
     padding: 0;
   }
+  body.shared-chrome .account-trigger {
+    width: 34px;
+  }
   body.shared-chrome .menu-toggle {
     padding-inline: 7px;
   }
-}
-body.shared-chrome .header-cta:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(20, 100, 244, 0.38);
-  filter: none;
-}
-body.shared-chrome .header-cta:hover::after {
-  transform: translateX(130%);
-}
-body.shared-chrome .theme-toggle.is-spinning svg {
-  animation: theme-spin 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-}
-@keyframes theme-spin {
-  from {
-    transform: rotate(-140deg) scale(0.75);
-  }
-  to {
-    transform: rotate(0deg) scale(1);
-  }
-}
-body.shared-chrome .account-trigger {
-  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-}
-body.shared-chrome .account-trigger:hover {
-  background: var(--surface-2);
-  transform: translateY(-1px);
 }
 
 /* Mega-menu product card micro-animations */
@@ -641,8 +575,7 @@ body.shared-chrome .mega-product-card:hover img {
   body.shared-chrome .nav-direct > a,
   body.shared-chrome .nav-trigger .nav-chevron,
   body.shared-chrome .nav-indicator,
-  body.shared-chrome .header-cta,
-  body.shared-chrome .header-cta::after,
+  body.shared-chrome .header-cta svg,
   body.shared-chrome .brand img,
   body.shared-chrome .account-trigger,
   body.shared-chrome .mega-product-card,

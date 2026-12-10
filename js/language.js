@@ -125,9 +125,6 @@ export function mountLanguage(button) {
       if (version !== switchVersion) return;
       language = next;
       document.documentElement.lang = next;
-      button.querySelectorAll('[data-language]').forEach((label) => {
-        label.classList.toggle('is-current', label.dataset.language === next);
-      });
       button.setAttribute('aria-label', next === 'en' ? 'Switch to Vietnamese' : 'Chuyển sang tiếng Anh');
       button.setAttribute('aria-pressed', String(next === 'en'));
       try { localStorage.setItem(storageKey, next); } catch {}
