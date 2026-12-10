@@ -15,7 +15,9 @@ function readCompareTray() {
     const raw = JSON.parse(sessionStorage.getItem(COMPARE_KEY) || '[]');
     if (!Array.isArray(raw)) return [];
     return [...new Set(raw)].filter((id) =>
-      products.some((p) => p.id === id && specModelIds.has(p.detailPath || p.id)),
+      products.some(
+        (p) => p.id === id && specModelIds.has(p.detailPath || p.id),
+      ),
     );
   } catch {
     return [];
@@ -59,13 +61,20 @@ function productCard(p, favorites, compareSet = new Set()) {
   const detailHref = p.detailPath
     ? pageURL(p.detailPath)
     : pageURL('product', '?id=' + p.id);
+
   return /* HTML */ `<article class="product-card">
     ${p.image ? /* HTML */ `<img src="${prefix}assets/${p.image}" alt="${p.name}" loading="lazy" />` : ''}
     <p class="eyebrow">${p.segment}</p>
     <h3>${p.name}</h3>
     <div class="product-price-row">
       <p>
-        ${p.group === 'historical' ? 'Hồ sơ lịch sử · Đã dừng kinh doanh xe mới' : Number.isFinite(p.price) ? 'Giá snapshot: ' + money(p.price) : 'Xem cấu hình tại trang chi tiết'}
+        ${
+          p.group === 'historical'
+            ? 'Hồ sơ lịch sử · Đã dừng kinh doanh xe mới'
+            : Number.isFinite(p.price)
+              ? 'Giá snapshot: ' + money(p.price)
+              : 'Xem cấu hình tại trang chi tiết'
+        }
       </p>
       <button
         class="favorite-button ${favorite ? 'is-favorite' : ''}"
@@ -83,8 +92,16 @@ function productCard(p, favorites, compareSet = new Set()) {
       </button>
     </div>
     <div class="product-card-actions">
-      ${p.detail || p.detailPath ? /* HTML */ `<a class="text-link" href="${detailHref}">Khám phá ${p.name} →</a>` : '<p class="muted">Đã có dữ liệu danh mục; chưa tái tạo trang chi tiết.</p>'}
-      ${canCompare ? `<button type="button" class="compare-chip-btn ${inCompare ? 'is-added' : ''}" data-compare-toggle="${p.id}" aria-pressed="${inCompare}">${inCompare ? '✓ Đã chọn so sánh' : '+ So sánh'}</button>` : ''}
+      ${
+        p.detail || p.detailPath
+          ? /* HTML */ `<a class="text-link" href="${detailHref}">Khám phá ${p.name} →</a>`
+          : '<p class="muted">Đã có dữ liệu danh mục; chưa tái tạo trang chi tiết.</p>'
+      }
+      ${
+        canCompare
+          ? `<button type="button" class="compare-chip-btn ${inCompare ? 'is-added' : ''}" data-compare-toggle="${p.id}" aria-pressed="${inCompare}">${inCompare ? '✓ Đã chọn so sánh' : '+ So sánh'}</button>`
+          : ''
+      }
     </div>
   </article>`;
 }
@@ -95,7 +112,8 @@ function scoreVehicle(product, { kind, budgetM, need, dailyKm }) {
   if (kind === 'car' && isScooter) return null;
   if (kind === 'scooter' && !isScooter) return null;
 
-  const price = Number.isFinite(product.price) && product.price > 0 ? product.price : null;
+  const price =
+    Number.isFinite(product.price) && product.price > 0 ? product.price : null;
   const budgetVnd = budgetM > 0 ? budgetM * 1_000_000 : Infinity;
   if (price && price > budgetVnd * 1.12) return null;
 
@@ -146,8 +164,9 @@ function scoreVehicle(product, { kind, budgetM, need, dailyKm }) {
     const daysPerCharge = rangeKm / Math.max(10, dailyKm);
     if (daysPerCharge >= 5) {
       score += 10;
-      if (!reasons.some((r) => r.includes('km')))
+      if (!reasons.some((r) => r.includes('km'))) {
         reasons.push(`~${Math.min(14, Math.floor(daysPerCharge))} ngày mới cần sạc`);
+      }
     } else if (daysPerCharge >= 2) {
       score += 5;
     } else {
@@ -165,6 +184,10 @@ function scoreVehicle(product, { kind, budgetM, need, dailyKm }) {
 
 export function renderCatalog(main) {
   const params = new URLSearchParams(location.search);
+  const seatOptions = [
+    ...new Set(products.map((p) => p.seats).filter(Boolean)),
+  ].sort((a, b) => a - b);
+
   main.innerHTML = /* HTML */ `<section class="container">
       <p class="eyebrow">Khám phá sản phẩm</p>
       <h1>Các dòng xe VinFast</h1>
@@ -172,6 +195,9 @@ export function renderCatalog(main) {
         Bộ lọc, tìm kiếm và trợ lý gợi ý chọn xe là chức năng nâng cao cho đồ án.
         Danh mục hiện có ${products.length} mẫu trong dự án, gồm cả hồ sơ xe xăng
         lịch sử. Giá snapshot không phải báo giá hiện tại.
+        <a class="text-link" href="${pageURL('data-status')}"
+          >Xem trạng thái dữ liệu thông số</a
+        >.
       </p>
 
       <details class="ev-advisor" id="ev-advisor">
@@ -185,14 +211,16 @@ export function renderCatalog(main) {
         </summary>
         <div class="ev-advisor-body">
           <div class="ev-advisor-grid" data-advisor-controls>
-            <label>Loại phương tiện
+            <label
+              >Loại phương tiện
               <select data-adv-kind>
                 <option value="car">Ô tô điện</option>
                 <option value="scooter">Xe máy / Xe đạp điện</option>
                 <option value="all">Cả ô tô và xe máy điện</option>
               </select>
             </label>
-            <label>Ngân sách tối đa
+            <label
+              >Ngân sách tối đa
               <select data-adv-budget>
                 <option value="0">Không giới hạn</option>
                 <option value="30">Dưới 30 triệu</option>
@@ -203,7 +231,8 @@ export function renderCatalog(main) {
                 <option value="1800">Dưới 1,8 tỷ</option>
               </select>
             </label>
-            <label>Nhu cầu chính
+            <label
+              >Nhu cầu chính
               <select data-adv-need>
                 <option value="city">Di chuyển đô thị gọn nhẹ</option>
                 <option value="family" selected>Xe gia đình rộng rãi</option>
@@ -211,13 +240,25 @@ export function renderCatalog(main) {
                 <option value="longrange">Đi xa / tầm hoạt động lớn</option>
               </select>
             </label>
-            <label>Quãng đường mỗi ngày (km)
-              <input type="number" data-adv-km min="5" max="400" step="5" value="40" />
+            <label
+              >Quãng đường mỗi ngày (km)
+              <input
+                type="number"
+                data-adv-km
+                min="5"
+                max="400"
+                step="5"
+                value="40"
+              />
             </label>
           </div>
           <div class="ev-advisor-actions">
-            <button type="button" class="button" data-adv-run>Gợi ý Top 3 xe phù hợp</button>
-            <button type="button" class="button secondary" data-adv-compare hidden>So sánh Top gợi ý →</button>
+            <button type="button" class="button" data-adv-run>
+              Gợi ý Top 3 xe phù hợp
+            </button>
+            <button type="button" class="button secondary" data-adv-compare hidden>
+              So sánh Top gợi ý →
+            </button>
           </div>
           <div class="ev-advisor-results" data-adv-results role="status"></div>
         </div>
@@ -242,8 +283,33 @@ export function renderCatalog(main) {
         ><label
           >Phân khúc<select id="segment">
             <option value="">Tất cả</option>
-            ${[...new Set(products.map((p) => p.segment))].map((s) => /* HTML */ `<option>${s}</option>`).join('')}
+            ${[...new Set(products.map((p) => p.segment))]
+              .map((s) => /* HTML */ `<option>${s}</option>`)
+              .join('')}
           </select></label
+        ><label
+          >Số chỗ<select id="seats">
+            <option value="">Tất cả</option>
+            ${seatOptions
+              .map((n) => /* HTML */ `<option value="${n}">${n} chỗ</option>`)
+              .join('')}
+          </select></label
+        ><label
+          >Giá từ (triệu đồng)<input
+            id="price-min"
+            type="number"
+            min="0"
+            step="1"
+            inputmode="numeric"
+            placeholder="Ví dụ: 20" /></label
+        ><label
+          >Giá đến (triệu đồng)<input
+            id="price-max"
+            type="number"
+            min="0"
+            step="1"
+            inputmode="numeric"
+            placeholder="Ví dụ: 800" /></label
         ><label
           >Sắp xếp<select id="catalog-sort">
             <option value="">Mặc định</option>
@@ -268,12 +334,21 @@ export function renderCatalog(main) {
       </button>
       <div class="product-grid" data-recent-list></div>
     </section>
-    <aside class="compare-tray" data-compare-tray aria-label="Danh sách so sánh nhanh" hidden>
+    <aside
+      class="compare-tray"
+      data-compare-tray
+      aria-label="Danh sách so sánh nhanh"
+      hidden
+    >
       <div class="compare-tray-inner">
         <div class="compare-tray-items" data-compare-tray-items></div>
         <div class="compare-tray-actions">
-          <a class="button" data-compare-launch href="${pageURL('compare')}">So sánh ngay →</a>
-          <button type="button" class="secondary" data-compare-clear>Xóa</button>
+          <a class="button" data-compare-launch href="${pageURL('compare')}"
+            >So sánh ngay →</a
+          >
+          <button type="button" class="secondary" data-compare-clear>
+            Xóa
+          </button>
         </div>
       </div>
     </aside>`;
@@ -322,9 +397,9 @@ export function renderCatalog(main) {
       const target = productById.get(id);
       if (!target) return;
       const targetIsScooter = target.group === 'scooter';
-      // Giữ cùng nhóm phương tiện khi so sánh (ô tô với ô tô, xe máy với xe máy).
       const compatible = compareIds.filter(
-        (existing) => (productById.get(existing)?.group === 'scooter') === targetIsScooter,
+        (existing) =>
+          (productById.get(existing)?.group === 'scooter') === targetIsScooter,
       );
       compareIds = [...compatible.slice(-2), id];
     }
@@ -341,9 +416,9 @@ export function renderCatalog(main) {
     const removeBtn = event.target.closest('[data-compare-remove]');
     if (removeBtn) {
       toggleCompare(removeBtn.dataset.compareRemove);
-      return;
     }
   });
+
   main.querySelector('[data-compare-clear]').addEventListener('click', () => {
     compareIds = [];
     writeCompareTray(compareIds);
@@ -360,10 +435,15 @@ export function renderCatalog(main) {
   let lastTopIds = [];
 
   advKind.addEventListener('change', () => {
-    if (advKind.value === 'scooter' && Number(advBudget.value) > 50)
+    if (advKind.value === 'scooter' && Number(advBudget.value) > 50) {
       advBudget.value = '50';
-    else if (advKind.value === 'car' && Number(advBudget.value) > 0 && Number(advBudget.value) <= 50)
+    } else if (
+      advKind.value === 'car' &&
+      Number(advBudget.value) > 0 &&
+      Number(advBudget.value) <= 50
+    ) {
       advBudget.value = '650';
+    }
   });
 
   function runAdvisor() {
@@ -376,7 +456,10 @@ export function renderCatalog(main) {
     const ranked = products
       .map((p) => scoreVehicle(p, criteria))
       .filter(Boolean)
-      .sort((a, b) => b.score - a.score || (a.product.price || 1e12) - (b.product.price || 1e12))
+      .sort(
+        (a, b) =>
+          b.score - a.score || (a.product.price || 1e12) - (b.product.price || 1e12),
+      )
       .slice(0, 3);
 
     lastTopIds = ranked
@@ -389,6 +472,7 @@ export function renderCatalog(main) {
         '<p class="muted">Chưa có mẫu xe phù hợp trong mức ngân sách này. Hãy nới rộng ngân sách hoặc đổi loại phương tiện.</p>';
       return;
     }
+
     advResults.innerHTML = `<div class="ev-advisor-cards">${ranked
       .map(({ product: p, score, rangeKm, reasons }) => {
         const detailHref = p.detailPath
@@ -414,8 +498,12 @@ export function renderCatalog(main) {
 
   main.querySelector('[data-adv-run]').addEventListener('click', runAdvisor);
   advCompareBtn.addEventListener('click', () => {
-    if (lastTopIds.length >= 2)
-      location.href = pageURL('compare', '?models=' + encodeURIComponent(lastTopIds.join(',')));
+    if (lastTopIds.length >= 2) {
+      location.href = pageURL(
+        'compare',
+        '?models=' + encodeURIComponent(lastTopIds.join(',')),
+      );
+    }
   });
 
   const recentSection = main.querySelector('[data-recent-vehicles]');
@@ -431,6 +519,7 @@ export function renderCatalog(main) {
       .map((product) => productCard(product, favorites, compareSet))
       .join('');
   }
+
   recentSection
     .querySelector('[data-clear-recent]')
     .addEventListener('click', () => {
@@ -444,21 +533,35 @@ export function renderCatalog(main) {
     search = main.querySelector('#search'),
     group = main.querySelector('#group'),
     segment = main.querySelector('#segment'),
+    seats = main.querySelector('#seats'),
+    priceMin = main.querySelector('#price-min'),
+    priceMax = main.querySelector('#price-max'),
     sort = main.querySelector('#catalog-sort');
+
   group.value = params.get('group') || '';
   segment.value = params.get('segment') || '';
+  seats.value = params.get('seats') || '';
+  priceMin.value = params.get('pmin') || '';
+  priceMax.value = params.get('pmax') || '';
+  const initialSort = params.get('sort') || '';
+  sort.value = initialSort === 'name' ? 'name-asc' : initialSort;
   search.value = params.get('q') || '';
-  sort.value = params.get('sort') || '';
+
   const collator = new Intl.Collator('vi', {
     numeric: true,
     sensitivity: 'base',
   });
-  const price = (product) =>
+
+  const toVND = (input) =>
+    input.value.trim() === '' ? null : Number(input.value) * 1e6;
+
+  const validPrice = (product) =>
     product.group !== 'historical' &&
     Number.isFinite(product.price) &&
     product.price > 0
       ? product.price
       : null;
+
   const searchIndex = new Map(
     products.map((product) => [
       product.id,
@@ -468,43 +571,92 @@ export function renderCatalog(main) {
 
   function filter() {
     const searchKey = normalize(search.value).replace(/\s+/g, '');
-    const result = products.filter(
+    const min = toVND(priceMin),
+      max = toVND(priceMax),
+      priceActive = min !== null || max !== null,
+      seatsActive = seats.value !== '',
+      invalidRange = min !== null && max !== null && min > max;
+
+    const base = products.filter(
       (p) =>
         (!group.value || p.group === group.value) &&
         (!segment.value || p.segment === segment.value) &&
         searchIndex.get(p.id).includes(searchKey),
     );
-    if (sort.value === 'name-asc')
+
+    const result = invalidRange
+      ? []
+      : base.filter((p) => {
+          const pPrice = validPrice(p);
+          return (
+            (!priceActive ||
+              (pPrice !== null &&
+                (min === null || pPrice >= min) &&
+                (max === null || pPrice <= max))) &&
+            (!seatsActive || String(p.seats) === seats.value)
+          );
+        });
+
+    if (sort.value === 'name-asc') {
       result.sort((a, b) => collator.compare(a.name, b.name));
-    if (sort.value && sort.value.startsWith('price-')) {
+    } else if (sort.value && sort.value.startsWith('price-')) {
       const order = sort.value === 'price-asc' ? 1 : -1;
       result.sort((a, b) => {
-        const left = price(a);
-        const right = price(b);
+        const left = validPrice(a);
+        const right = validPrice(b);
         if (left === null) return right === null ? 0 : 1;
         if (right === null) return -1;
         return (left - right) * order;
       });
     }
+
+    const notes = [];
+    if (invalidRange) notes.push('Giá tối thiểu đang lớn hơn giá tối đa.');
+    const noPrice =
+      priceActive && !invalidRange
+        ? base.filter((p) => validPrice(p) === null).length
+        : 0;
+    const noSeats = seatsActive ? base.filter((p) => !p.seats).length : 0;
+    if (noPrice) notes.push(`Chưa tính ${noPrice} mẫu chưa có giá snapshot.`);
+    if (noSeats) notes.push(`Chưa tính ${noSeats} mẫu chưa có dữ liệu số chỗ.`);
+
     const favorites = favoriteIds();
     const compareSet = new Set(compareIds);
     main.querySelector('#result-count').textContent =
-      `${result.length} mẫu xe phù hợp`;
+      `${result.length} mẫu xe phù hợp. ${notes.join(' ')}`.trim();
     main.querySelector('#results').innerHTML = result.length
-      ? result.map((product) => productCard(product, favorites, compareSet)).join('')
+      ? result
+          .map((product) => productCard(product, favorites, compareSet))
+          .join('')
       : '<p>Không tìm thấy mẫu xe. Hãy thử tên khác hoặc xóa bộ lọc.</p>';
+
     const query = new URLSearchParams(location.search);
-    for (const key of ['group', 'segment', 'q', 'sort']) query.delete(key);
+    for (const key of [
+      'group',
+      'segment',
+      'seats',
+      'pmin',
+      'pmax',
+      'q',
+      'sort',
+    ]) {
+      query.delete(key);
+    }
     if (group.value) query.set('group', group.value);
     if (segment.value) query.set('segment', segment.value);
+    if (seats.value) query.set('seats', seats.value);
+    if (priceMin.value.trim()) query.set('pmin', priceMin.value.trim());
+    if (priceMax.value.trim()) query.set('pmax', priceMax.value.trim());
     if (search.value.trim()) query.set('q', search.value.trim());
     if (sort.value) query.set('sort', sort.value);
+
     history.replaceState(
       null,
       '',
       location.pathname + (query.size ? '?' + query : '') + location.hash,
     );
   }
+
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('input', filter);
   form.addEventListener('reset', () => setTimeout(filter, 0));

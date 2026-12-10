@@ -31,7 +31,9 @@ import {
   tabsMarkup,
   accordionMarkup,
 } from './components.js';
-import { renderCatalog } from './catalog.js';
+import { products, money } from '../data/products.js';
+import { card, renderCatalog } from './catalog.js';
+import { renderDataStatus } from './data-status.js';
 import { renderProduct } from './product.js';
 import { renderTestDrive } from './forms.js';
 import { initFavoriteButtons } from './favorite-store.js';
@@ -156,6 +158,7 @@ const renderers = {
   reference: () => renderReference(main),
   home: () => renderHome(main),
   catalog: () => renderCatalog(main),
+  'data-status': () => renderDataStatus(main),
   product: () => renderProduct(main),
   warranty,
   battery,
