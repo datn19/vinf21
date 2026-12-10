@@ -140,6 +140,23 @@ html[data-theme='dark'] [data-vehicle-viewer] {
   grid-template-rows: minmax(0, 1fr);
   overflow-anchor: none;
 }
+/* Compensate for left-weighted compositions across each model's color set. */
+[data-vehicle-viewer]:is([data-vehicle-viewer='vero-x'], [data-vehicle-viewer='minio-green']) {
+  --studio-offset-x: clamp(5px, 1.15vw, 16px);
+}
+[data-vehicle-viewer='vf6'] {
+  --studio-offset-x: clamp(4px, 0.9vw, 12px);
+}
+[data-vehicle-viewer]:is(
+  [data-vehicle-viewer='feliz-ii'],
+  [data-vehicle-viewer='amio'],
+  [data-vehicle-viewer='amio-s'],
+  [data-vehicle-viewer='flazz'],
+  [data-vehicle-viewer='evo'],
+  [data-vehicle-viewer='kinet']
+) {
+  --studio-offset-x: clamp(3px, 0.65vw, 8px);
+}
 [data-vehicle-viewer] .exterior-stage img {
   grid-area: 1 / 1;
   display: block;
@@ -148,7 +165,7 @@ html[data-theme='dark'] [data-vehicle-viewer] {
   min-height: 0;
   max-height: none;
   margin: 0;
-  object-position: center;
+  object-position: calc(50% + var(--studio-offset-x, 0px)) center;
   object-fit: contain;
 }
 [data-vehicle-viewer] .exterior-swatches {

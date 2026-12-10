@@ -471,5 +471,4 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
   );
   if (name) name.setAttribute('aria-live', 'polite');
   updateZoom(1);
-  if (hasModel && config.model.autoOpen) changeMode('3d');
 }

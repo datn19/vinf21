@@ -55,7 +55,6 @@ const sketchfab = (uid, slug, author, license = 'Nhúng xem trực tuyến Sketc
   author: `${author} (Sketchfab)`,
   source: `https://sketchfab.com/3d-models/${slug}-${uid}`,
   license,
-  autoOpen: true,
 });
 
 const modelsByVehicle = new Map([
