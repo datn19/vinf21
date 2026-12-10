@@ -2,6 +2,7 @@
 import { products, money, normalize } from '../data/products.js';
 import { accessories } from '../data/accessories.js';
 import { localURL } from './routes.js';
+import { localizeText } from './language.js';
 
 const TOOL_ITEMS = [
   {
@@ -158,7 +159,12 @@ export function mountQuickSearch(trigger) {
     const pool = kind ? entries.filter((item) => item.kind === kind) : entries;
     matches = tokens.length
       ? pool
-          .filter((item) => tokens.every((t) => item.search.includes(t)))
+          .filter((item) => {
+            const localized = normalize(
+              `${localizeText(item.title)} ${localizeText(item.subtitle)} ${localizeText(item.category)}`,
+            );
+            return tokens.every((t) => item.search.includes(t) || localized.includes(t));
+          })
           .slice(0, 12)
       : pool.slice(0, 8);
     activeIndex = 0;
@@ -209,8 +215,8 @@ export function mountQuickSearch(trigger) {
   dialog.querySelectorAll('[data-qs-chip]').forEach((chip) => {
     chip.addEventListener('click', () => {
       activeKind = chip.dataset.qsKind || '';
-      input.value = chip.dataset.qsChip;
-      renderList(input.value, activeKind);
+      input.value = activeKind ? chip.dataset.qsChip : localizeText(chip.dataset.qsChip);
+      renderList(chip.dataset.qsChip, activeKind);
       input.focus();
     });
   });

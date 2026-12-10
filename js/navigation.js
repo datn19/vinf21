@@ -10,6 +10,7 @@ import {
   themeIconMarkup,
 } from './theme.js';
 import { mountQuickSearch } from './quick-search.js';
+import { mountLanguage } from './language.js';
 
 export const prefix = location.pathname.includes('/pages/') ? '../' : './';
 export const pageURL = (page, query = '') =>
@@ -98,6 +99,13 @@ export function mountNavigation() {
       <a class="button header-cta" href="${pageURL('test-drive')}"
         >Đăng ký lái thử</a
       >
+      <button type="button" class="header-language" data-language-toggle
+        aria-label="Chuyển sang tiếng Anh" aria-pressed="false" translate="no">
+        <span class="is-current" data-language="vi">VI</span>
+        <span aria-hidden="true" class="language-divider"></span>
+        <span data-language="en">EN</span>
+      </button>
+      <span id="language-status" class="language-status" role="status" translate="no"></span>
       <div class="header-utilities">
         <button
           type="button"
@@ -337,6 +345,7 @@ export function mountNavigation() {
   const headerThemeBtn = document.querySelector('[data-theme-toggle]');
   const menuThemeSwitch = accountMenu.querySelector('[data-theme-toggle-menu]');
   mountQuickSearch(document.querySelector('[data-quick-search-trigger]'));
+  mountLanguage(document.querySelector('[data-language-toggle]'));
 
   function syncThemeControls() {
     const dark = getTheme() === 'dark';

@@ -208,8 +208,8 @@ body.shared-chrome .has-tools [role='tablist'] {
 @media (min-width: 1051px) {
   body.shared-chrome .header-inner {
     height: var(--header-height, 60px);
-    padding-inline: 40px;
-    gap: 22px;
+    padding-inline: 30px;
+    gap: 12px;
   }
   body.shared-chrome .nav-trigger,
   body.shared-chrome .nav-direct > a {
@@ -285,8 +285,8 @@ body.shared-chrome .has-tools [role='tablist'] {
 }
 @media (max-width: 1460px) and (min-width: 1051px) {
   body.shared-chrome .header-inner {
-    padding-inline: 24px;
-    gap: 14px;
+    padding-inline: 18px;
+    gap: 8px;
   }
   body.shared-chrome .brand img {
     width: 112px;
@@ -311,8 +311,8 @@ body.shared-chrome .has-tools [role='tablist'] {
 }
 @media (max-width: 1280px) and (min-width: 1051px) {
   body.shared-chrome .header-inner {
-    padding-inline: 16px;
-    gap: 10px;
+    padding-inline: 12px;
+    gap: 6px;
   }
   body.shared-chrome .brand img {
     width: 98px;
@@ -498,7 +498,7 @@ body.shared-chrome .nav-indicator {
   body.shared-chrome .nav-direct > a {
     position: relative;
     z-index: 1;
-    padding-inline: 10px;
+    padding-inline: clamp(5px, calc(5px + (100vw - 1051px) / 82), 10px);
   }
   body.shared-chrome #main-nav {
     background: transparent !important;
@@ -521,7 +521,7 @@ body.shared-chrome .header-cta {
   overflow: hidden;
   flex-shrink: 0;
   border-radius: 999px;
-  padding: 11px 22px;
+  padding: 11px 16px;
   background: linear-gradient(135deg, #1464f4 0%, #2563eb 100%);
   border: 0;
   box-shadow: 0 4px 14px rgba(20, 100, 244, 0.24);
@@ -539,6 +539,32 @@ body.shared-chrome .header-cta::after {
   );
   transform: translateX(-130%);
   transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (max-width: 480px) {
+  body.shared-chrome .header-inner {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  body.shared-chrome .brand img {
+    width: clamp(68px, 21vw, 100px);
+    height: 34px;
+  }
+  body.shared-chrome .header-utilities {
+    gap: 4px;
+  }
+  body.shared-chrome .header-language {
+    padding-inline: 4px;
+    gap: 4px;
+  }
+  body.shared-chrome :is(.theme-toggle, .quick-search-trigger, .account-trigger) {
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+  body.shared-chrome .menu-toggle {
+    padding-inline: 7px;
+  }
 }
 body.shared-chrome .header-cta:hover {
   transform: translateY(-1px);

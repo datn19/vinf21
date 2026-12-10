@@ -65,7 +65,7 @@ export function mountVehicleSpecifications(main, viewer) {
   const oldSpecs = [...main.querySelectorAll('section')].find(
     (section) =>
       section.querySelector('table') &&
-      /Thông số/.test(section.querySelector('h2')?.textContent || ''),
+      /Thông số|Specifications/i.test(section.querySelector('h2')?.textContent || ''),
   );
   const specifications = element(
     'section',
