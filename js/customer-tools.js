@@ -58,15 +58,22 @@ export async function renderCostTool(main, page) {
       page,
       'Mô phỏng học tập · Tính toán trong trình duyệt, không gửi hồ sơ hoặc tạo giao dịch',
     ) +
-    `<section class="container"><aside class="info"><h2>Giả định do bạn quyết định</h2><p>Các giá trị ví dụ không phải biểu phí, lãi suất ngân hàng hay mức tiêu thụ được bảo đảm của một mẫu xe. Kết quả chỉ minh họa phép tính.</p></aside></section>
+    `<section class="container"><aside class="info"><h2>Giả định do bạn quyết định</h2><p>Các giá trị ví dụ không phải biểu phí, lãi suất ngân hàng hay mức tiêu thụ được bảo đảm của một mẫu xe. Kết quả chỉ minh họa phép tính.</p><p class="budget-handoff-note" data-handoff-note hidden></p></aside></section>
     <section class="container destination-tools"><form data-cost-form>${fields}${actions}</form>
       <aside class="destination-result"><h2>Kết quả dự toán</h2><div data-cost-result role="status"><p>Nhập giả định và chọn “Tính dự toán”.</p></div>
-      <button type="button" class="button secondary" data-download-schedule hidden>Tải lịch trả góp CSV</button></aside></section>
+      <div class="budget-next-actions">
+        <button type="button" class="button secondary" data-download-schedule hidden>Tải lịch trả góp CSV</button>
+        <button type="button" class="button secondary" data-print-schedule hidden>In / Lưu PDF</button>
+        <a class="button secondary" data-back-onroad href="${localURL('pages/on-road-cost.html')}">← Dự toán lăn bánh</a>
+      </div></aside></section>
     <section class="container"><h2>Cách tính và phạm vi</h2><p>${explanation}</p><div data-loan-chart></div><div class="destination-table" data-schedule></div></section>${sourceMarkup(page)}`;
   const form = main.querySelector('[data-cost-form]');
   const result = main.querySelector('[data-cost-result]');
   const scheduleHost = main.querySelector('[data-schedule]');
   const exportButton = main.querySelector('[data-download-schedule]');
+  const printButton = main.querySelector('[data-print-schedule]');
+  const backOnRoad = main.querySelector('[data-back-onroad]');
+  const handoffNote = main.querySelector('[data-handoff-note]');
   const chartHost = main.querySelector('[data-loan-chart]');
   let disposeChart;
   let schedule = null;
@@ -74,9 +81,18 @@ export async function renderCostTool(main, page) {
   function applyModelPrice(id) {
     const product = activeProducts().find((product) => product.id === id);
     if (product) form.elements.price.value = product.price;
+    if (backOnRoad) {
+      backOnRoad.href = localURL(
+        'pages/on-road-cost.html' +
+          (id ? '?model=' + encodeURIComponent(id) : ''),
+      );
+    }
   }
+  const urlParams = new URLSearchParams(location.search);
+  const incomingPrice = Number(urlParams.get('price'));
+  const fromOnRoad = urlParams.get('from') === 'on-road-cost';
   if (modelSelect) {
-    const model = new URLSearchParams(location.search).get('model');
+    const model = urlParams.get('model');
     if (
       model &&
       [...modelSelect.options].some((option) => option.value === model)
@@ -88,6 +104,15 @@ export async function renderCostTool(main, page) {
       applyModelPrice(modelSelect.value),
     );
   }
+  if (Number.isFinite(incomingPrice) && incomingPrice > 0) {
+    const rounded = Math.round(incomingPrice);
+    form.elements.price.value = rounded;
+    form.elements.downPayment.value = Math.round(rounded * 0.2);
+    if (fromOnRoad && handoffNote) {
+      handoffNote.hidden = false;
+      handoffNote.textContent = `Đã nhận tổng dự toán lăn bánh (${money(rounded)}) từ công cụ Lăn bánh và điền sẵn trả trước 20%. Bạn có thể chỉnh lại giả định bên dưới.`;
+    }
+  }
   function clearResult() {
     result.textContent =
       'Giả định đã thay đổi. Chọn “Tính dự toán” để cập nhật.';
@@ -96,6 +121,7 @@ export async function renderCostTool(main, page) {
     chartHost.replaceChildren();
     scheduleHost.replaceChildren();
     exportButton.hidden = true;
+    printButton.hidden = true;
     schedule = null;
   }
   form.addEventListener('input', clearResult);
@@ -126,11 +152,16 @@ export async function renderCostTool(main, page) {
       result.innerHTML = `<p>Tiền vay: <strong>${money(calculated.principal)}</strong></p><p>Tổng lãi: ${money(calculated.totalInterest)}</p><p>Tổng gốc và lãi: <strong>${money(calculated.total)}</strong></p><p>Tổng gồm trả trước: ${money(calculated.total + values.downPayment)}</p><p>Kỳ đầu / kỳ cuối: ${money(schedule[0].payment)} / ${money(schedule.at(-1).payment)}</p>`;
       scheduleHost.innerHTML = `<h3 id="loan-table-heading">Lịch trả góp minh họa</h3><table aria-labelledby="loan-table-heading"><thead><tr><th scope="col">Tháng</th><th scope="col">Dư nợ đầu kỳ</th><th scope="col">Gốc</th><th scope="col">Lãi</th><th scope="col">Thanh toán</th><th scope="col">Dư nợ cuối kỳ</th></tr></thead><tbody>${schedule.map((row) => `<tr><th scope="row">${row.month}</th>${['opening', 'principal', 'interest', 'payment', 'balance'].map((key) => `<td>${money(row[key])}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row" colspan="2">Tổng các kỳ</th><td>${money(calculated.principal)}</td><td>${money(calculated.totalInterest)}</td><td>${money(calculated.total)}</td><td>${money(schedule.at(-1).balance)}</td></tr></tfoot></table><p class="muted">Hiển thị làm tròn đến đồng; phép tính nội bộ dùng độ chính xác đầy đủ.</p>`;
       exportButton.hidden = false;
+      printButton.hidden = false;
     } catch (error) {
       clearResult();
       result.textContent = error.message;
     }
   });
+  printButton.addEventListener('click', () => window.print());
+  if (fromOnRoad && Number.isFinite(incomingPrice) && incomingPrice > 0) {
+    form.requestSubmit();
+  }
   exportButton.addEventListener('click', () => {
     if (!schedule) return;
     const rows = schedule.map((row) =>

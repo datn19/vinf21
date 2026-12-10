@@ -49,6 +49,7 @@ body.shared-chrome .nav-trigger {
 }
 body.shared-chrome .brand {
   font-size: 20px;
+  flex-shrink: 0;
 }
 body.shared-chrome .brand img {
   width: 125px;
@@ -282,17 +283,58 @@ body.shared-chrome .has-tools [role='tablist'] {
     min-height: 0;
   }
 }
-@media (max-width: 1200px) and (min-width: 1051px) {
+@media (max-width: 1460px) and (min-width: 1051px) {
   body.shared-chrome .header-inner {
-    padding-inline: 20px;
-    gap: 12px;
+    padding-inline: 24px;
+    gap: 14px;
+  }
+  body.shared-chrome .brand img {
+    width: 112px;
+    height: 36px;
+  }
+  body.shared-chrome #main-nav {
+    gap: 4px;
+  }
+  body.shared-chrome .nav-trigger,
+  body.shared-chrome .nav-direct > a {
+    font-size: 13.5px;
+    padding-inline: 2px;
+  }
+  body.shared-chrome .header-cta {
+    padding: 10px 14px;
+  }
+  body.shared-chrome .account-trigger {
+    padding: 8px;
+    gap: 6px;
+    font-size: 13.5px;
+  }
+}
+@media (max-width: 1280px) and (min-width: 1051px) {
+  body.shared-chrome .header-inner {
+    padding-inline: 16px;
+    gap: 10px;
+  }
+  body.shared-chrome .brand img {
+    width: 98px;
+    height: 32px;
   }
   body.shared-chrome .nav-trigger,
   body.shared-chrome .nav-direct > a {
     font-size: 12px;
   }
   body.shared-chrome .header-cta {
-    padding-inline: 12px;
+    padding: 9px 10px;
+    font-size: 10.5px;
+  }
+  body.shared-chrome .account-trigger {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    justify-content: center;
+    border-color: var(--line);
+  }
+  body.shared-chrome .account-trigger [data-account-label] {
+    display: none;
   }
 }
 @media (max-width: 1050px) {

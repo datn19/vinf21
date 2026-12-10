@@ -9,6 +9,7 @@ import {
   toggleTheme,
   themeIconMarkup,
 } from './theme.js';
+import { mountQuickSearch } from './quick-search.js';
 
 export const prefix = location.pathname.includes('/pages/') ? '../' : './';
 export const pageURL = (page, query = '') =>
@@ -98,6 +99,18 @@ export function mountNavigation() {
         >Đăng ký lái thử</a
       >
       <div class="header-utilities">
+        <button
+          type="button"
+          class="quick-search-trigger"
+          data-quick-search-trigger
+          aria-label="Tìm kiếm nhanh (Ctrl+K)"
+          title="Tìm kiếm nhanh (Ctrl + K)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.8-3.8" />
+          </svg>
+        </button>
         <button
           type="button"
           class="theme-toggle"
@@ -323,6 +336,7 @@ export function mountNavigation() {
   const accountTrigger = document.querySelector('.account-trigger');
   const headerThemeBtn = document.querySelector('[data-theme-toggle]');
   const menuThemeSwitch = accountMenu.querySelector('[data-theme-toggle-menu]');
+  mountQuickSearch(document.querySelector('[data-quick-search-trigger]'));
 
   function syncThemeControls() {
     const dark = getTheme() === 'dark';

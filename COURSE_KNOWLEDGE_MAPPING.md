@@ -44,7 +44,7 @@ Luồng chọn cấu hình, cách nhóm phí và lựa chọn kỳ sử dụng �
 
 ## Kiến thức chưa áp dụng trong đợt này
 
-- **Audio và Audio API.** Chưa có nội dung âm thanh phù hợp cho các luồng hiện tại. Video API, SVG và `iframe` (nhúng mô hình 3D Sketchfab cho VF 3, VF 5, VF 6, VF 7, VF 8, VF 9, Lux A2.0 và Fadil trong [vehicle-viewer.js](js/vehicle-viewer.js)) đã có ví dụ thực hành.
+- **Audio và Audio API.** Chưa có nội dung âm thanh phù hợp cho các luồng hiện tại. Video API, SVG và `iframe` (nhúng mô hình 3D Sketchfab cho VF 3, VF 5, VF 6, VF 7, VF 8, VF 9, Lux A2.0, President và Fadil trong [vehicle-viewer.js](js/vehicle-viewer.js)) đã có ví dụ thực hành.
 - **Float.** Bố cục hiện tại dùng normal flow, Flexbox và Grid. Chưa có đoạn bài viết cần văn bản bao quanh ảnh.
 - **Bootstrap và React.** Kiến trúc module hiện tại đáp ứng các màn hình cần sửa. Đưa framework vào sẽ mở rộng phạm vi thay đổi giao diện và quá trình build.
 - **Backend, tài khoản thật và trạng thái trạm trực tiếp.** Đây là đồ án tĩnh. Đăng ký và đặt xe là mô phỏng. Độ phủ địa điểm vẫn thiếu ở một số tỉnh và dữ liệu thời gian thực phụ thuộc nguồn được cấp quyền. Nút hồ sơ tiếp tục nằm ở phiên bản header desktop theo cách bố trí sẵn có.
