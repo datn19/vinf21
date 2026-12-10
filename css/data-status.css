@@ -17,7 +17,7 @@
 }
 .ds-row summary {
   display: grid;
-  grid-template-columns: minmax(120px, 1.4fr) minmax(90px, 1fr) auto 84px;
+  grid-template-columns: minmax(120px, 1.4fr) minmax(90px, 1fr) auto auto;
   align-items: center;
   gap: 8px 16px;
   padding: 14px 4px;
@@ -38,6 +38,10 @@
 .ds-count {
   color: var(--muted);
   font-size: 0.9rem;
+}
+.ds-progress {
+  display: inline-flex;
+  align-items: center;
 }
 .ds-meter {
   display: inline-flex;
@@ -61,7 +65,7 @@
   border-radius: 999px;
   font-size: 0.85rem;
   color: var(--muted);
-  background: #fff;
+  background: transparent;
 }
 .ds-badge.is-ok {
   color: #0b5a2a;
@@ -76,10 +80,16 @@
 }
 @media (max-width: 680px) {
   .ds-row summary {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
   }
   .ds-group {
     grid-column: 1 / -1;
     order: 3;
   }
 }
+html[data-theme='dark'] .ds-badge.is-ok {
+  color: #6fdc9b;
+  border-color: #6fdc9b;
+}
+
+

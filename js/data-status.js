@@ -3,8 +3,7 @@ import { products } from '../data/products.js';
 import { pageURL } from './navigation.js';
 
 // Bốn tiêu chí chuẩn mà data/vehicle-specifications.js kiểm tra cho xe đang bán.
-const CHECKS = [
-  ['Tốc độ tối đa', 'Tốc độ tối đa theo cấu hình hiện tại'],
+const CHECKS = [  ['Tốc độ tối đa', 'Tốc độ tối đa theo cấu hình hiện tại'],
   ['Gia tốc', 'Gia tốc và điều kiện đo theo cấu hình'],
   ['Treo, phanh, lốp', 'Thông số treo, phanh và lốp chi tiết'],
   ['Thời gian sạc', 'Thời gian sạc và phần trăm pin đầu/cuối'],
@@ -58,7 +57,7 @@ export function summarize(models = vehicleSpecifications) {
 
 function row(v) {
   const done = v.checks.filter((c) => c.done).length;
-  const meter = v.checks.length
+  const progress = v.checks.length
     ? `<span class="ds-meter" role="img" aria-label="${done} trên ${v.checks.length} tiêu chí chuẩn đã có">${v.checks
         .map((c) => `<i class="${c.done ? 'is-done' : ''}"></i>`)
         .join(
@@ -73,7 +72,7 @@ function row(v) {
     <summary>
       <span class="ds-name">${esc(v.name)}</span>
       <span class="ds-group">${GROUPS[v.group] || ''}</span>
-      ${meter}
+      <span class="ds-progress">${progress}</span>
       <span class="ds-badge ${v.complete ? 'is-ok' : ''}"
         >${v.complete ? 'Đầy đủ' : 'Còn thiếu'}</span
       >

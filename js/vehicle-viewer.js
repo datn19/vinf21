@@ -255,7 +255,6 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
       iframe.src =
         config.model.embed + (dark ? '&ui_theme=dark' : '&ui_theme=default');
       iframe.allow = 'autoplay; fullscreen; xr-spatial-tracking';
-      iframe.setAttribute('allowfullscreen', '');
       iframe.loading = 'eager';
       interactive.replaceChildren(iframe);
       status.textContent =
@@ -363,16 +362,7 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
   interactive.addEventListener('keydown', (event) => {
     if (
       mode === '2d' ||
-      ![
-        'ArrowLeft',
-        'ArrowRight',
-        'ArrowUp',
-        'ArrowDown',
-        '+',
-        '=',
-        '-',
-        'Home',
-      ].includes(event.key)
+      ![        'ArrowLeft',        'ArrowRight',        'ArrowUp',        'ArrowDown',        '+',        '=',        '-',        'Home',      ].includes(event.key)
     )
       return;
     event.preventDefault();
