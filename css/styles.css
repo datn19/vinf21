@@ -26,6 +26,9 @@ body {
   background: var(--bg);
   color: var(--ink);
 }
+#main:empty {
+  min-height: calc(100vh - var(--header-height, var(--header)));
+}
 button,
 input,
 select {

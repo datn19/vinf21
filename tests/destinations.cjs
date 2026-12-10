@@ -165,6 +165,7 @@ async function check(name, task) {
       await Promise.all(
         imgs.map((img) => {
           img.loading = 'eager';
+          if (img.dataset.swipeSrc) img.src = img.dataset.swipeSrc;
           return img.decode().catch(() => {});
         }),
       );

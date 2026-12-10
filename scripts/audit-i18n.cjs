@@ -143,6 +143,7 @@ async function inspectRoutes(languages) {
   const { vehicleViewers } = await import(
     pathToFileURL(path.join(root, 'data/vehicle-viewers.js'))
   );
+  const viewerRoutes = new Set(vehicleViewers.map(({ route }) => route));
   const server = await start('/vinf');
   const browser = await chromium.launch();
   const inventory = [
@@ -276,6 +277,12 @@ async function inspectRoutes(languages) {
                 language,
                 { timeout: 9000 },
               );
+              if (viewerRoutes.has(route)) {
+                await page.locator('[data-vehicle-viewer]').first().waitFor({
+                  state: 'attached',
+                  timeout: 9000,
+                });
+              }
               await capture('initial');
               const step = async (selector, states, limit = Infinity) => {
                 const controls = page.locator(selector);

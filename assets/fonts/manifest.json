@@ -1,3 +1,17 @@
 [
- {"file":"assets/fonts/Mulish.ttf","source":"https://raw.githubusercontent.com/google/fonts/main/ofl/mulish/Mulish%5Bwght%5D.ttf","role":"Font trang chủ, dựa trên font computed của header shop VinFast công khai","permission":"SIL Open Font License 1.1","license":"assets/fonts/OFL.txt","reference":"https://github.com/google/fonts/tree/main/ofl/mulish"}
+  {
+    "file": "assets/fonts/Mulish.ttf",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/mulish/Mulish%5Bwght%5D.ttf",
+    "role": "Font trang chủ, dựa trên font computed của header shop VinFast công khai",
+    "permission": "SIL Open Font License 1.1",
+    "license": "assets/fonts/OFL.txt",
+    "reference": "https://github.com/google/fonts/tree/main/ofl/mulish"
+  },
+  {
+    "file": "assets/fonts/Mulish.woff2",
+    "source": "assets/fonts/Mulish.ttf",
+    "role": "Mulish variable, chuyển sang WOFF2, giữ nguyên glyph và trục wght",
+    "permission": "SIL Open Font License 1.1",
+    "license": "assets/fonts/OFL.txt"
+  }
 ]

@@ -48,6 +48,7 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
     model = null,
     timer = null,
     loadTimer = null;
+  let onScreen = true;
   let selected = Math.max(
     0,
     buttons.findIndex(
@@ -137,11 +138,21 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
       const active = rotate.getAttribute('aria-pressed') !== 'true';
       stopRotation();
       rotate.setAttribute('aria-pressed', String(active));
-      if (active && mode === '3d') model.autoRotate = true;
+      if (active && mode === '3d') model.autoRotate = onScreen;
       if (active && mode === '360')
-        timer = setInterval(() => showFrame(frame + 1), 150);
+        timer = setInterval(() => {
+          if (onScreen) showFrame(frame + 1);
+        }, 150);
     });
     controls.append(rotate);
+    if (typeof IntersectionObserver !== 'undefined' && !hasEmbed3D) {
+      new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        if (model)
+          model.autoRotate =
+            onScreen && rotate.getAttribute('aria-pressed') === 'true';
+      }).observe(root);
+    }
   }
 
   function stopRotation() {

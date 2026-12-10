@@ -1,4 +1,5 @@
 import { products, money, normalize } from '../data/products.js';
+import { catalogThumbnails } from '../data/catalog-thumbnails.js';
 import {
   vehicleSpecifications,
   getSpecificationFields,
@@ -61,9 +62,17 @@ function productCard(p, favorites, compareSet = new Set()) {
   const detailHref = p.detailPath
     ? pageURL(p.detailPath)
     : pageURL('product', '?id=' + p.id);
+  const thumbnail = catalogThumbnails[p.image];
+  const image = p.image
+    ? `<img src="${prefix}assets/${p.image}" alt="${p.name}" loading="lazy" decoding="async"${
+        thumbnail
+          ? ` srcset="${prefix}assets/${thumbnail[0]} 1x, ${prefix}assets/${p.image} 2x" width="${thumbnail[1]}" height="${thumbnail[2]}"`
+          : ''
+      } />`
+    : '';
 
   return /* HTML */ `<article class="product-card">
-    ${p.image ? /* HTML */ `<img src="${prefix}assets/${p.image}" alt="${p.name}" loading="lazy" />` : ''}
+    ${image}
     <p class="eyebrow">${p.segment}</p>
     <h3>${p.name}</h3>
     <div class="product-price-row">

@@ -145,12 +145,27 @@ const models = {
 export function renderLargeSUV(main, id) {
   const model = models[id];
   const asset = (file) => localURL(`assets/${id}/${file}.webp`);
+  const widths = id === 'vf9' ? [960, 1920, 2880, 5760] : [960, 3840];
+  const heroSources = widths
+    .map(
+      (width, i) =>
+        `${asset(i === widths.length - 1 ? 'hero' : `hero-${width}`)} ${width}w`,
+    )
+    .join(', ');
   const photo = (file, alt) =>
     /* HTML */ `<img src="${asset(file)}" alt="${alt}" loading="lazy" />`;
   document.title = `${model.name} — VinFast mô phỏng`;
   main.innerHTML = /* HTML */ `
     <section class="verified-car-hero">
-      <img src="${asset('hero')}" alt="${model.name}" fetchpriority="high" />
+      <img
+        src="${asset('hero')}"
+        srcset="${heroSources}"
+        sizes="100vw"
+        width="1920"
+        height="800"
+        alt="${model.name}"
+        fetchpriority="high"
+      />
       <div>
         <h1>${model.name}</h1>
         <p>${model.tagline}</p>

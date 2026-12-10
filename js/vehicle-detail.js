@@ -1,5 +1,5 @@
 // Module này chỉ được nạp bởi các trang chi tiết xe, không nạp ở trang chủ.
-import './app.js';
+import { pageReady } from './app.js';
 import { vehicleViewers } from '../data/vehicle-viewers.js';
 import { colorGalleryMarkup, initColorGallery } from './color-gallery.js';
 import { localURL } from './routes.js';
@@ -11,6 +11,8 @@ import { mountVehicleFeatures } from './vehicle-features.js';
 
 import { recentVehicles } from './recent-vehicles.js';
 
+await pageReady;
+
 const id =
   document.body.dataset.page === 'product'
     ? new URLSearchParams(location.search).get('id')
@@ -19,10 +21,6 @@ const config = vehicleViewers.find((item) => item.id === id);
 const main = document.querySelector('main');
 if (config) {
   recentVehicles.record(config.id);
-  const specificationStyles = document.createElement('link');
-  specificationStyles.rel = 'stylesheet';
-  specificationStyles.href = localURL('css/vehicle-specifications.css');
-  document.head.append(specificationStyles);
   let root = main.querySelector('[data-color-gallery]');
   let stage = root?.querySelector('.color-gallery-stage');
   let swatches = root?.querySelector('.swatches');
@@ -68,7 +66,9 @@ if (config) {
       ? {
           ...config,
           colors: palette.colors,
-          missing: config.model ? '' : 'Chưa có dữ liệu 3D hoặc ảnh đủ 360° đã xác minh.',
+          missing: config.model
+            ? ''
+            : 'Chưa có dữ liệu 3D hoặc ảnh đủ 360° đã xác minh.',
         }
       : config,
     elements,

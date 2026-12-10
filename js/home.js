@@ -331,10 +331,7 @@ export function renderHome(main) {
           .map(
             ([name, image, url]) =>
               /* HTML */ `<article>
-                <a
-                  href="${shop(url)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <a href="${shop(url)}" target="_blank" rel="noopener noreferrer"
                   ><img
                     src="./assets/accessories/${image}"
                     alt="${name}"
@@ -427,40 +424,45 @@ export function renderHome(main) {
     const details = root.querySelector('.showcase-details');
     const fields = ['image', 'name', 'specs', 'price', 'link', 'status'];
     const panels = [];
+    const sceneFields = [];
+    let selected = -1;
     const scenes = group.items.map((product) => {
       const template = document.createElement('template');
       template.innerHTML = showcase(id, { items: [product] });
       const scene = template.content.querySelector('.showcase-scene');
       const panel = template.content.querySelector('.showcase-info');
+      panel.inert = true;
+      panel.setAttribute('aria-hidden', 'true');
       panels.push(panel);
-      fields.forEach((field) => {
-        const node = template.content.querySelector(
-          '[data-model-' + field + ']',
-        );
-        node.removeAttribute('data-model-' + field);
-        node.setAttribute('data-scene-' + field, '');
-      });
+      sceneFields.push(
+        fields.map((field) => {
+          const node = template.content.querySelector(
+            '[data-model-' + field + ']',
+          );
+          node.removeAttribute('data-model-' + field);
+          node.setAttribute('data-scene-' + field, '');
+          return node;
+        }),
+      );
       return scene;
     });
     viewport.replaceChildren(...scenes);
     details.replaceChildren(...panels);
-    const updateSelection = (index) => {
-      buttons.forEach((button, i) =>
-        button.setAttribute('aria-pressed', String(i === index)),
+    function setSelection(index, active) {
+      if (index < 0) return;
+      buttons[index].setAttribute('aria-pressed', String(active));
+      const panel = panels[index];
+      panel.inert = !active;
+      panel.setAttribute('aria-hidden', String(!active));
+      sceneFields[index].forEach((node, fieldIndex) =>
+        node.toggleAttribute('data-model-' + fields[fieldIndex], active),
       );
-      scenes.forEach((scene, i) => {
-        const panel = panels[i];
-        // CSS handles interrupted fades; only the latest selection is interactive.
-        panel.inert = i !== index;
-        panel.setAttribute('aria-hidden', String(i !== index));
-        fields.forEach((field) => {
-          const node = (field === 'image' ? scene : panel).querySelector(
-            '[data-scene-' + field + ']',
-          );
-          if (i === index) node.setAttribute('data-model-' + field, '');
-          else node.removeAttribute('data-model-' + field);
-        });
-      });
+    }
+    const updateSelection = (index) => {
+      // CSS handles interrupted fades; only the latest selection is interactive.
+      setSelection(selected, false);
+      setSelection(index, true);
+      selected = index;
       root.querySelector('[data-model-status]').textContent =
         group.items[index].name +
         ', ' +

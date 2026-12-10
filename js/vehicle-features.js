@@ -51,18 +51,20 @@ export function mountVehicleFeatures(main, viewer) {
     }
     return cache.get(src);
   }
-  async function select(index, focus = false) {
+  async function select(index, focus = false, initial = false) {
     const current = ++ticket;
     const group = groups[index];
     if (!group) return;
-    status.textContent = 'Đang chuẩn bị hình ảnh…';
-    try {
-      await Promise.all(group.cards.map((card) => preload(card.image)));
-    } catch {
-      if (current === ticket)
-        status.textContent =
-          'Ảnh chưa tải được. Giữ nội dung đang xem; hãy thử lại.';
-      return;
+    if (!initial) {
+      status.textContent = 'Đang chuẩn bị hình ảnh…';
+      try {
+        await Promise.all(group.cards.map((card) => preload(card.image)));
+      } catch {
+        if (current === ticket)
+          status.textContent =
+            'Ảnh chưa tải được. Giữ nội dung đang xem; hãy thử lại.';
+        return;
+      }
     }
     if (current !== ticket) return;
     const incoming = panels[index];
@@ -71,6 +73,8 @@ export function mountVehicleFeatures(main, viewer) {
     for (const card of group.cards) {
       const article = node('article', null, 'vehicle-feature-card');
       const image = new Image();
+      if (initial) image.loading = 'lazy';
+      image.decoding = 'async';
       image.src = localURL(card.image);
       image.alt = model.name + ' — ' + card.imageNote;
       image.width = 600;
@@ -107,6 +111,7 @@ export function mountVehicleFeatures(main, viewer) {
     activeName = group.name;
     if (focus) buttons[index].focus({ preventScroll: true });
     section.dataset.selectedCategory = String(index);
+    if (initial) return;
     const nextHeight = incoming.getBoundingClientRect().height;
     stage.style.height = nextHeight + 'px';
     if (!motion.matches && height > 0) {
@@ -128,9 +133,6 @@ export function mountVehicleFeatures(main, viewer) {
     });
     stage.style.height = '';
     status.textContent = '';
-    // Chỉ nạp trước tab kế tiếp, không tải toàn bộ gallery khi mở trang.
-    for (const card of groups[(index + 1) % groups.length].cards)
-      preload(card.image).catch(() => {});
   }
   function render(index = 0) {
     ticket++;
@@ -180,6 +182,8 @@ export function mountVehicleFeatures(main, viewer) {
         0,
         groups.findIndex((group) => group.name === activeName),
       ),
+      false,
+      previous.length === 0,
     ).then(() => {
       previous
         .filter((panel) => panel.hidden)

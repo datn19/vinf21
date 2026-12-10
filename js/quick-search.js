@@ -93,9 +93,13 @@ function getIndex() {
     kind: p.group === 'scooter' ? 'scooter' : 'car',
     image: p.image ? localURL('assets/' + p.image) : '',
     href: localURL(
-      p.detailPath ? `pages/${p.detailPath}.html` : `pages/product.html?id=${p.id}`,
+      p.detailPath
+        ? `pages/${p.detailPath}.html`
+        : `pages/product.html?id=${p.id}`,
     ),
-    search: normalize(`${p.name} ${p.segment} ${groupLabels[p.group] || ''} ${p.id}`),
+    search: normalize(
+      `${p.name} ${p.segment} ${groupLabels[p.group] || ''} ${p.id}`,
+    ),
   }));
   const accessoryEntries = accessories.map((a) => ({
     title: a.name,
@@ -117,7 +121,7 @@ function getIndex() {
   return indexCache;
 }
 
-export function mountQuickSearch(trigger, beforeOpen, afterClose) {
+export function mountQuickSearch(beforeOpen, afterClose) {
   let dialog = document.querySelector('#quick-search-dialog');
   if (!dialog) {
     dialog = document.createElement('dialog');
@@ -151,6 +155,7 @@ export function mountQuickSearch(trigger, beforeOpen, afterClose) {
   let matches = [];
   let activeIndex = 0;
   let activeKind = '';
+  let searchFrame = 0;
 
   function renderList(rawQuery = '', kind = activeKind) {
     const entries = getIndex();
@@ -163,7 +168,9 @@ export function mountQuickSearch(trigger, beforeOpen, afterClose) {
             const localized = normalize(
               `${localizeText(item.title)} ${localizeText(item.subtitle)} ${localizeText(item.category)}`,
             );
-            return tokens.every((t) => item.search.includes(t) || localized.includes(t));
+            return tokens.every(
+              (t) => item.search.includes(t) || localized.includes(t),
+            );
           })
           .slice(0, 12)
       : pool.slice(0, 8);
@@ -178,7 +185,10 @@ export function mountQuickSearch(trigger, beforeOpen, afterClose) {
     }
     resultsEl.innerHTML = matches
       .map(
-        (item, idx) => `<a class="qs-item ${idx === 0 ? 'is-active' : ''}" role="option" aria-selected="${idx === 0}" href="${item.href}" data-qs-index="${idx}">
+        (
+          item,
+          idx,
+        ) => `<a class="qs-item ${idx === 0 ? 'is-active' : ''}" role="option" aria-selected="${idx === 0}" href="${item.href}" data-qs-index="${idx}">
           ${item.image ? `<img src="${item.image}" alt="" loading="lazy" />` : `<span class="qs-badge">${item.category}</span>`}
           <span class="qs-copy"><strong>${item.title}</strong><small>${item.subtitle}</small></span>
           <span class="qs-arrow" aria-hidden="true">→</span>
@@ -202,6 +212,7 @@ export function mountQuickSearch(trigger, beforeOpen, afterClose) {
   function openSearch() {
     if (dialog.open) return;
     activeKind = '';
+    cancelAnimationFrame(searchFrame);
     input.value = '';
     renderList('', '');
     beforeOpen?.(dialog);
@@ -209,7 +220,6 @@ export function mountQuickSearch(trigger, beforeOpen, afterClose) {
     input.focus();
   }
 
-  trigger?.addEventListener('click', openSearch);
   dialog.addEventListener('close', () => {
     if (!dialog.open) afterClose?.();
   });
@@ -218,15 +228,19 @@ export function mountQuickSearch(trigger, beforeOpen, afterClose) {
   });
   dialog.querySelectorAll('[data-qs-chip]').forEach((chip) => {
     chip.addEventListener('click', () => {
+      cancelAnimationFrame(searchFrame);
       activeKind = chip.dataset.qsKind || '';
-      input.value = activeKind ? chip.dataset.qsChip : localizeText(chip.dataset.qsChip);
+      input.value = activeKind
+        ? chip.dataset.qsChip
+        : localizeText(chip.dataset.qsChip);
       renderList(chip.dataset.qsChip, activeKind);
       input.focus();
     });
   });
   input.addEventListener('input', () => {
     activeKind = '';
-    renderList(input.value, '');
+    cancelAnimationFrame(searchFrame);
+    searchFrame = requestAnimationFrame(() => renderList(input.value, ''));
   });
   input.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowDown') {
@@ -243,12 +257,11 @@ export function mountQuickSearch(trigger, beforeOpen, afterClose) {
       dialog.close();
     }
   });
-  document.addEventListener('keydown', (event) => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault();
+  return {
+    open: openSearch,
+    toggle() {
       if (dialog.open) dialog.close();
       else openSearch();
-    }
-  });
+    },
+  };
 }
-

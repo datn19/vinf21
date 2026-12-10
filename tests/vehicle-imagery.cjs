@@ -17,6 +17,7 @@ async function images(root) {
     // Include offscreen related cards and hidden color slides in the audit.
     nodes.forEach((img) => {
       img.loading = 'eager';
+      if (img.dataset.swipeSrc) img.src = img.dataset.swipeSrc;
     });
     await Promise.all(nodes.map((img) => img.decode().catch(() => {})));
     return nodes

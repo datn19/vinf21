@@ -21,20 +21,44 @@ export function createSwipe(
     request = 0,
     needsMeasure = false;
   viewport.classList.add('swipe-viewport');
-  slides.forEach((slide) => {
+  const images = slides.map((slide, index) => {
     slide.classList.add('swipe-slide');
-    slide.querySelectorAll('img').forEach((img) => {
+    const items = [...slide.querySelectorAll('img')];
+    items.forEach((img) => {
       img.draggable = false;
-      img.loading = 'eager';
+      // Park lazy images in inactive slides until the carousel needs them.
+      if (
+        index &&
+        img.loading === 'lazy' &&
+        img.hasAttribute('src') &&
+        !img.hasAttribute('srcset') &&
+        !img.closest('picture')
+      ) {
+        img.dataset.swipeSrc = img.getAttribute('src');
+        img.removeAttribute('src');
+      }
     });
+    return items;
   });
+  function loadSlide(index) {
+    for (const img of images[index]) {
+      if (img.dataset.swipeSrc) {
+        img.src = img.dataset.swipeSrc;
+        delete img.dataset.swipeSrc;
+      }
+      img.loading = 'eager';
+    }
+  }
+  function warmNeighbours() {
+    if (slides.length < 2) return;
+    loadSlide(wrap(current - 1, slides.length));
+    loadSlide(wrap(current + 1, slides.length));
+  }
   const position = (slide, x) => {
     slide.style.transform = `translate3d(${x}px,0,0)`;
   };
-  const ready = (slide) =>
-    [...slide.querySelectorAll('img')].every(
-      (img) => img.complete && img.naturalWidth > 0,
-    );
+  const ready = (index) =>
+    images[index].every((img) => img.complete && img.naturalWidth > 0);
   function rest() {
     slides.forEach((slide, i) => {
       slide.style.transition = 'none';
@@ -80,7 +104,7 @@ export function createSwipe(
     rest();
   }
   function paint(offset, target) {
-    if (!ready(slides[target])) {
+    if (!ready(target)) {
       rest();
       return;
     }
@@ -99,15 +123,12 @@ export function createSwipe(
     const from = current;
     const neighbour = wrap(from + direction, slides.length);
     const incoming = target === from ? neighbour : target;
-    if (!ready(slides[incoming])) {
+    if (!ready(incoming)) {
       rest();
       if (target !== from) {
         const pending = ++request;
-        Promise.all(
-          [...slides[incoming].querySelectorAll('img')].map((img) =>
-            img.decode(),
-          ),
-        )
+        loadSlide(incoming);
+        Promise.all(images[incoming].map((img) => img.decode()))
           .then(() => {
             if (pending === request && !drag) go(target);
           })
@@ -131,7 +152,10 @@ export function createSwipe(
       s.setAttribute('aria-hidden', String(i !== current));
     });
     viewport.dataset.swipeIndex = String(current);
-    if (from !== current) onChange(current);
+    if (from !== current) {
+      onChange(current);
+      warmNeighbours();
+    }
     animation = { timer: setTimeout(finish, duration + 35) };
     if (!duration) finish();
   }
@@ -160,6 +184,7 @@ export function createSwipe(
       return;
     request++;
     finish();
+    warmNeighbours();
     suppressClick = false;
     drag = {
       id: event.pointerId,
@@ -293,8 +318,19 @@ export function createSwipe(
     if (viewport.clientWidth !== width) measure();
   });
   resize.observe(viewport);
-  slides.forEach((s) =>
-    s.querySelectorAll('img').forEach((img) =>
+  if (slides.length > 1 && typeof IntersectionObserver !== 'undefined') {
+    const nearby = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        nearby.disconnect();
+        warmNeighbours();
+      },
+      { rootMargin: '160px 0px' },
+    );
+    nearby.observe(viewport);
+  }
+  images.forEach((items) =>
+    items.forEach((img) =>
       img.addEventListener(
         'load',
         () => {

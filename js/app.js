@@ -1,28 +1,5 @@
-import { renderVF5 } from './vf5.js';
-import { destinations } from '../data/destinations.js';
-import { renderDestination } from './destinations.js';
-import { renderViper } from './viper.js';
-import { renderPremia } from './premia.js';
-import { renderVF7 } from './vf7.js';
-import { renderLargeSUV } from './large-suv.js';
-import { renderNewCar } from './new-cars.js';
-import { renderWild } from './vf-wild.js';
-import { renderEvoGrand } from './evo-grand.js';
 import { initHorizontalScroll } from './swipe.js';
-import { renderVingroup, renderScooterWarranty } from './company-pages.js';
-import {
-  renderAbout,
-  renderMaintenance,
-  renderRepair,
-  renderScooterBattery,
-  renderServiceBooking,
-} from './support-pages.js';
-import { renderAccessories, renderAccessory } from './accessories.js';
-import { renderRescue } from './rescue.js';
-import { renderVF3 } from './vf3.js';
 import { localizeLinks } from './routes.js';
-import { renderReference } from './reference.js';
-import { renderHome } from './home.js';
 import { mountNavigation, prefix, pageURL } from './navigation.js';
 import {
   initTabs,
@@ -31,11 +8,6 @@ import {
   tabsMarkup,
   accordionMarkup,
 } from './components.js';
-import { products, money } from '../data/products.js';
-import { card, renderCatalog } from './catalog.js';
-import { renderDataStatus } from './data-status.js';
-import { renderProduct } from './product.js';
-import { renderTestDrive } from './forms.js';
 import { initFavoriteButtons } from './favorite-store.js';
 
 mountNavigation();
@@ -130,36 +102,49 @@ function battery() {
 }
 
 const renderers = {
-  ...Object.fromEntries(
-    destinations.map((page) => [page.id, () => renderDestination(main, page)]),
-  ),
-  vf2: () => renderNewCar(main, 'vf2'),
-  'vf8-new': () => renderNewCar(main, 'vf8-new'),
-  'vf-mpv7': () => renderNewCar(main, 'vf-mpv7'),
-  'vf-wild': () => renderWild(main),
-  vf8: () => renderLargeSUV(main, 'vf8'),
-  vf9: () => renderLargeSUV(main, 'vf9'),
-  vf7: () => renderVF7(main),
-  'evo-grand': () => renderEvoGrand(main),
-  'evo-grand-premia': () => renderPremia(main),
-  vf5: () => renderVF5(main),
-  viper: () => renderViper(main),
-  vingroup: () => renderVingroup(main),
-  'scooter-warranty': () => renderScooterWarranty(main),
-  about: () => renderAbout(main),
-  maintenance: () => renderMaintenance(main),
-  repair: () => renderRepair(main),
-  'scooter-battery': () => renderScooterBattery(main),
-  'service-booking': () => renderServiceBooking(main),
-  accessories: () => renderAccessories(main),
-  accessory: () => renderAccessory(main),
-  rescue: () => renderRescue(main),
-  vf3: () => renderVF3(main),
-  reference: () => renderReference(main),
-  home: () => renderHome(main),
-  catalog: () => renderCatalog(main),
-  'data-status': () => renderDataStatus(main),
-  product: () => renderProduct(main),
+  vf2: () => import('./new-cars.js').then((m) => m.renderNewCar(main, 'vf2')),
+  'vf8-new': () =>
+    import('./new-cars.js').then((m) => m.renderNewCar(main, 'vf8-new')),
+  'vf-mpv7': () =>
+    import('./new-cars.js').then((m) => m.renderNewCar(main, 'vf-mpv7')),
+  'vf-wild': () => import('./vf-wild.js').then((m) => m.renderWild(main)),
+  vf8: () =>
+    import('./large-suv.js').then((m) => m.renderLargeSUV(main, 'vf8')),
+  vf9: () =>
+    import('./large-suv.js').then((m) => m.renderLargeSUV(main, 'vf9')),
+  vf7: () => import('./vf7.js').then((m) => m.renderVF7(main)),
+  'evo-grand': () =>
+    import('./evo-grand.js').then((m) => m.renderEvoGrand(main)),
+  'evo-grand-premia': () =>
+    import('./premia.js').then((m) => m.renderPremia(main)),
+  vf5: () => import('./vf5.js').then((m) => m.renderVF5(main)),
+  viper: () => import('./viper.js').then((m) => m.renderViper(main)),
+  vingroup: () =>
+    import('./company-pages.js').then((m) => m.renderVingroup(main)),
+  'scooter-warranty': () =>
+    import('./company-pages.js').then((m) => m.renderScooterWarranty(main)),
+  about: () => import('./support-pages.js').then((m) => m.renderAbout(main)),
+  maintenance: () =>
+    import('./support-pages.js').then((m) => m.renderMaintenance(main)),
+  repair: () => import('./support-pages.js').then((m) => m.renderRepair(main)),
+  'scooter-battery': () =>
+    import('./support-pages.js').then((m) => m.renderScooterBattery(main)),
+  'service-booking': () =>
+    import('./support-pages.js').then((m) => m.renderServiceBooking(main)),
+  accessories: () =>
+    import('./accessories.js').then((m) => m.renderAccessories(main)),
+  accessory: () =>
+    import('./accessories.js').then((m) => m.renderAccessory(main)),
+  rescue: () => import('./rescue.js').then((m) => m.renderRescue(main)),
+  vf3: () => import('./vf3.js').then((m) => m.renderVF3(main)),
+  reference: () =>
+    import('./reference.js').then((m) => m.renderReference(main)),
+  home: () => import('./home.js').then((m) => m.renderHome(main)),
+  catalog: () => import('./catalog.js').then((m) => m.renderCatalog(main)),
+  'data-status': () =>
+    import('./data-status.js').then((m) => m.renderDataStatus(main)),
+  product: () => import('./product.js').then((m) => m.renderProduct(main)),
+  'test-drive': () => import('./forms.js').then((m) => m.renderTestDrive(main)),
   warranty,
   battery,
   compare: async () => {
@@ -173,18 +158,32 @@ const renderers = {
         '<section class="container"><p role="alert">Chưa tải được bảng so sánh. Vui lòng tải lại trang.</p></section>';
     }
   },
-  'test-drive': () => renderTestDrive(main),
 };
-const render = renderers[document.body.dataset.page];
-if (render) render();
-else
-  main.innerHTML = /* HTML */ `<section class="container">
-    <h1>404 — Không tìm thấy trang</h1>
-    <a class="button" href="${prefix}index.html">Về trang chủ</a>
-  </section>`;
-initTabs();
-initAccordions();
-initSlider();
-localizeLinks();
-initHorizontalScroll();
-initFavoriteButtons();
+
+async function renderPage() {
+  const id = document.body.dataset.page;
+  const render = Object.hasOwn(renderers, id) && renderers[id];
+  if (render) await render();
+  else {
+    const { destinations } = await import('../data/destinations.js');
+    const page = destinations.find((item) => item.id === id);
+    if (page) {
+      const { renderDestination } = await import('./destinations.js');
+      await renderDestination(main, page);
+    } else {
+      main.innerHTML = /* HTML */ `<section class="container">
+        <h1>404 — Không tìm thấy trang</h1>
+        <a class="button" href="${prefix}index.html">Về trang chủ</a>
+      </section>`;
+    }
+  }
+
+  initTabs(main);
+  initAccordions(main);
+  initSlider(main);
+  localizeLinks();
+  initHorizontalScroll(main);
+  initFavoriteButtons();
+}
+
+export const pageReady = renderPage();

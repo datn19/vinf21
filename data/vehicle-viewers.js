@@ -58,9 +58,9 @@ const sketchfab = (uid, slug, author, license = 'Nhúng xem trực tuyến Sketc
 });
 
 // Use the user-supplied model on loopback while its redistribution rights are pending.
-const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(
-  globalThis.location?.hostname,
-);
+const localPreview =
+  typeof __VINF_PUBLIC_BUILD__ === 'undefined' &&
+  ['localhost', '127.0.0.1', '[::1]'].includes(globalThis.location?.hostname);
 const luxA20Preview = {
   src: 'assets/models/lux-a20.glb',
   source: 'https://3dwarehouse.sketchup.com/model/aaf2b87a-9dcf-4e04-9fd0-999e6a544619/VINFAST-LUX-A20',

@@ -356,7 +356,8 @@ body.shared-chrome .has-tools [role='tablist'] {
 
 @font-face {
   font-family: Mulish;
-  src: url(../assets/fonts/Mulish.ttf) format('truetype');
+  src: url('../assets/fonts/Mulish.woff2') format('woff2'),
+    url('../assets/fonts/Mulish.ttf') format('truetype');
   font-weight: 200 1000;
   font-display: swap;
 }

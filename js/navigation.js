@@ -9,7 +9,6 @@ import {
   toggleTheme,
   themeIconMarkup,
 } from './theme.js';
-import { mountQuickSearch } from './quick-search.js';
 import { languageMarkup, mountLanguageSelector } from './language-selector.js';
 import { localizeText } from './language.js';
 
@@ -89,7 +88,7 @@ export function mountNavigation() {
         href="${prefix}index.html"
         aria-label="VinFast mô phỏng - Trang chủ"
         ><img
-          src="${prefix}assets/shared/VinFast-logo.webp"
+          src="${prefix}assets/shared/VinFast-logo-header.webp"
           alt="VinFast"
           width="125"
           height="40"
@@ -365,10 +364,36 @@ export function mountNavigation() {
     activePanel = { kind, trigger, close };
   }
   const searchTrigger = document.querySelector('[data-quick-search-trigger]');
-  mountQuickSearch(searchTrigger, (searchDialog) => {
-    closeMobile();
-    activatePanel('search', searchTrigger, () => searchDialog.close());
-  }, () => dismissPanel('search'));
+  let search;
+  let searchRequest;
+  async function showSearch(toggle = false) {
+    if (!search) {
+      if (searchRequest) return;
+      searchRequest = import('./quick-search.js');
+      searchTrigger.setAttribute('aria-busy', 'true');
+      try {
+        const { mountQuickSearch } = await searchRequest;
+        search = mountQuickSearch((searchDialog) => {
+          closeMobile();
+          activatePanel('search', searchTrigger, () => searchDialog.close());
+        }, () => dismissPanel('search'));
+      } catch {
+        return;
+      } finally {
+        searchRequest = null;
+        searchTrigger.removeAttribute('aria-busy');
+      }
+    }
+    if (toggle) search.toggle();
+    else search.open();
+  }
+  searchTrigger.addEventListener('click', () => showSearch());
+  document.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      showSearch(true);
+    }
+  });
   mountLanguageSelector(document.querySelector('[data-language-selector]'), {
     onOpen(trigger, close) {
       closeMobile();

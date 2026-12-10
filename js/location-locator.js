@@ -175,23 +175,6 @@ export async function mountLocator(main) {
   const indexed = new Map(
     locations.map((x) => [x.id, normalize(searchText(x))]),
   );
-  for (const file of [
-    'assets/vendor/leaflet/leaflet.css',
-    'assets/vendor/leaflet/cluster.css',
-    'assets/vendor/leaflet/cluster-default.css',
-    'css/location-locator.css',
-  ]) {
-    if (
-      [...document.querySelectorAll('link[rel=stylesheet]')].some(
-        (link) => link.href === localURL(file),
-      )
-    )
-      continue;
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = localURL(file);
-    document.head.append(link);
-  }
   const categories = unique(locations.map((item) => item.category));
   main.innerHTML = `<section class="container locator-heading"><h1>Tìm Showroom & Trạm sạc</h1><p>${locations.length} địa điểm tham khảo có nguồn, gồm ${locations.filter(hasCoordinates).length} điểm bản đồ. Độ phủ còn thiếu; chưa có trạng thái sạc trực tiếp. Xem nhãn địa chỉ và nguồn trước khi đi. <a href="https://vinfastauto.com/vn_vi/tim-kiem-showroom-tram-sac" target="_blank" rel="noopener">Tra cứu chính thức VinFast</a>.</p>${fallback ? '<p role="status" data-locator-fallback>Không tải được danh mục JSON. Đang dùng dữ liệu dự phòng của website.</p>' : ''}</section>
   <section class="container locator"><div class="locator-switch"><button type="button" data-view="list" aria-pressed="true">Danh sách</button><button type="button" data-view="map" aria-pressed="false">Bản đồ</button></div><aside class="locator-sidebar"><form class="locator-filters" role="search"><label>Tên hoặc địa chỉ<input name="query" type="search" placeholder="Tìm địa điểm" maxlength="150"></label><label>Tỉnh/thành phố<select name="province"><option value="">Tất cả khu vực có dữ liệu</option>${unique(

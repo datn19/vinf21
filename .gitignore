@@ -1,5 +1,7 @@
 node_modules/
 .format-work/
+/dist/
+/.vinf-build-*/
 
 # Local 3D research: source photos, manifests, scripts and experimental models.
 /research/vehicle-3d/

@@ -1,6 +1,7 @@
 {
   "private": true,
   "scripts": {
+    "build": "node scripts/build.cjs",
     "i18n:audit": "node scripts/audit-i18n.cjs",
     "locator:export": "node scripts/export-locator-public.cjs",
     "locator:check": "node scripts/export-locator-public.cjs --check",
@@ -8,6 +9,7 @@
     "format:check": "prettier --check \"**/*.{html,css,js,cjs,mjs}\""
   },
   "devDependencies": {
+    "esbuild": "0.25.12",
     "prettier": "3.9.10"
   }
 }

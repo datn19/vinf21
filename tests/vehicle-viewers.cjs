@@ -48,6 +48,7 @@ const { start } = require('./static-server.cjs');
             const images = [...document.querySelectorAll('main img')];
             images.forEach((image) => {
               image.loading = 'eager';
+              if (image.dataset.swipeSrc) image.src = image.dataset.swipeSrc;
             });
             await Promise.all(
               images.map((image) => image.decode().catch(() => {})),
@@ -210,11 +211,18 @@ const { start } = require('./static-server.cjs');
             await session.detach();
             await viewer.locator('[data-viewer-reset]').tap();
           }
+          const modes = await viewer
+            .locator('[data-viewer-mode-button]')
+            .evaluateAll((buttons) =>
+              buttons.map((button) => button.dataset.viewerModeButton),
+            );
+          const hasModel = Boolean(vehicle.model?.src || vehicle.model?.embed);
           assert.equal(
-            await viewer.locator('[data-viewer-mode-button]').count(),
-            0,
-            'No fake rotation options',
+            modes.includes('3d'),
+            hasModel,
+            '3D has a configured source',
           );
+          assert.equal(modes.includes('2d'), modes.length > 0);
           const gallery = page.locator('main [data-slider]').first();
           if (
             (await gallery.count()) &&

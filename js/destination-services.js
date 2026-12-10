@@ -1,4 +1,3 @@
-import { mountLocator } from './location-locator.js';
 import {
   serviceContent,
   documentCatalogs,
@@ -48,10 +47,6 @@ export function renderDocuments(main, page) {
       `<article class="destination-card"><p class="eyebrow">${item.category} · PDF</p><h2>${item.model}</h2><p>Kiểm tra tên và mã phiên bản bên trong tài liệu trước khi sử dụng.</p>${officialLink(item.url, 'Mở ' + item.title)}</article>`,
     items,
   );
-}
-
-export function renderLocations(main, page) {
-  mountLocator(main, page);
 }
 
 export function renderPolicy(main, page) {

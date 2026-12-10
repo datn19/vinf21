@@ -122,6 +122,18 @@ node tests/location-locator.cjs
 node tests/course-upgrades.cjs
 ```
 
+### Bản production tùy chọn
+
+```bash
+npm ci
+npm run build
+python -m http.server 8000 --directory dist
+```
+
+Bản build trong `dist/` gộp và minify JavaScript/CSS, giữ module tải theo nhu cầu, đặt tên có hash và giữ đường dẫn tương đối khi phục vụ dưới `/vinf21/`. Lệnh build loại mô hình Lux A2.0 chỉ dùng để xem thử local. Có thể tiếp tục phát triển trực tiếp từ mã nguồn bằng Live Server.
+
+Nếu dữ liệu danh mục đổi ảnh, chạy `python scripts/prepare-catalog-thumbnails.py` với Pillow để tạo lại ảnh thẻ đủ điều kiện. Ảnh gốc được giữ trong `assets/`.
+
 ## 7. Hạn chế và hướng phát triển
 
 - Website hoàn toàn tĩnh, không có backend/CSDL máy chủ; các chức năng tài khoản, đăng ký lái thử, đặt lịch và mua xe chỉ ở dạng mô phỏng cục bộ.
