@@ -228,6 +228,16 @@ body.shared-chrome .has-tools [role='tablist'] {
   body.shared-chrome #main-nav {
     gap: 8px;
   }
+  html[lang]:not([lang='vi']) body.shared-chrome #main-nav {
+    min-width: 0;
+  }
+  html[lang]:not([lang='vi']) body.shared-chrome
+    #main-nav :is(.nav-trigger, .nav-direct > a) {
+    padding-block: 14px;
+    line-height: 1.25;
+    text-align: center;
+    white-space: normal;
+  }
 }
 @media (max-width: 1050px) {
   body.shared-chrome .mega-body > [data-tabs] {
@@ -318,11 +328,6 @@ body.shared-chrome .has-tools [role='tablist'] {
   }
   body.shared-chrome .account-trigger [data-account-label] {
     display: none;
-  }
-}
-@media (min-width: 1051px) and (max-width: 1160px) {
-  body.shared-chrome .header-language {
-    width: 76px;
   }
 }
 @media (max-width: 1050px) {
@@ -511,9 +516,6 @@ body.shared-chrome .nav-indicator {
   body.shared-chrome .brand img {
     width: clamp(68px, 21vw, 100px);
     height: 34px;
-  }
-  body.shared-chrome .header-language {
-    width: clamp(62px, 19vw, 88px);
   }
   body.shared-chrome :is(.theme-toggle, .quick-search-trigger) {
     justify-content: center;

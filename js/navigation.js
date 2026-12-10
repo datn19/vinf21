@@ -10,7 +10,7 @@ import {
   themeIconMarkup,
 } from './theme.js';
 import { mountQuickSearch } from './quick-search.js';
-import { mountLanguage } from './language.js';
+import { languageMarkup, mountLanguageSelector } from './language-selector.js';
 
 export const prefix = location.pathname.includes('/pages/') ? '../' : './';
 export const pageURL = (page, query = '') =>
@@ -102,13 +102,8 @@ export function mountNavigation() {
           <path d="M4 12 12 4M6 4h6v6" />
         </svg>
       </a>
-      <span id="language-status" class="language-status" role="status" translate="no"></span>
       <div class="header-utilities">
-        <div class="header-language" data-language-toggle data-active-language="vi"
-          role="group" aria-label="Ngôn ngữ" translate="no">
-          <button type="button" data-language="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
-          <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
-        </div>
+        ${languageMarkup()}
         <button
           type="button"
           class="quick-search-trigger"
@@ -373,7 +368,13 @@ export function mountNavigation() {
     closeMobile();
     activatePanel('search', searchTrigger, () => searchDialog.close());
   }, () => dismissPanel('search'));
-  mountLanguage(document.querySelector('[data-language-toggle]'));
+  mountLanguageSelector(document.querySelector('[data-language-selector]'), {
+    onOpen(trigger, close) {
+      closeMobile();
+      activatePanel('language', trigger, close);
+    },
+    onClose: () => dismissPanel('language'),
+  });
 
   function syncThemeControls() {
     const dark = getTheme() === 'dark';
@@ -731,6 +732,8 @@ export function mountNavigation() {
       closeMobile();
     } else if (activePanel?.kind === 'member' && !e.target.closest('.account-area')) {
       dismissPanel('member');
+    } else if (activePanel?.kind === 'language' && !e.target.closest('[data-language-selector]')) {
+      dismissPanel('language');
     } else if (activePanel?.kind === 'mega' && !activePanel.trigger.closest('.nav-item').contains(e.target)) {
       dismissPanel('mega');
     }

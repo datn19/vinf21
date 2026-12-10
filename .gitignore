@@ -10,3 +10,7 @@ node_modules/
 
 # Chromium log from local viewer tests.
 /debug.log
+
+# Draft machine translations and local Python cache.
+/locales/drafts/
+/scripts/__pycache__/

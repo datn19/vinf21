@@ -1,4 +1,5 @@
 node_modules/
+assets/vendor/i18n/
 backups/
 # Captured reference documents are evidence, not application source.
 research/**/*.html

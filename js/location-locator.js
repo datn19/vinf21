@@ -19,6 +19,13 @@ const mounted = new WeakMap();
 const libraries = new Map();
 const PAGE_SIZE = 30;
 const unique = (values) => [...new Set(values.filter(Boolean))];
+function addressMarkup(item) {
+  const text = addressText(item);
+  const separator = text.indexOf(': ');
+  if (separator === -1) return esc(text);
+  return `${esc(text.slice(0, separator + 1))} <span translate="no">${esc(text.slice(separator + 2))}</span>`;
+}
+
 function locationDetails(item) {
   const coordinates = hasCoordinates(item)
     ? '<p class="locator-note">' +
@@ -46,7 +53,7 @@ function locationDetails(item) {
     '<p data-address-confidence="' +
     esc(item.addressConfidence) +
     '">' +
-    esc(addressText(item)) +
+    addressMarkup(item) +
     '</p><p>' +
     esc(item.province) +
     '</p>' +
@@ -241,7 +248,7 @@ export async function mountLocator(main) {
       ? slice
           .map(
             (x) =>
-              `<article data-id="${esc(x.id)}" ${hasCoordinates(x) ? 'tabindex="0" aria-label="' + esc(x.name) + ' — xem trên bản đồ"' : ''} class="${x.id === selected ? 'is-selected' : ''}"><h2>${esc(x.name)}</h2><p class="locator-category">${categoryIcon(x.category).html}${esc(x.category)}</p><p data-address-confidence="${esc(x.addressConfidence)}">${esc(addressText(x))}</p>${origin && hasCoordinates(x) ? `<p>Khoảng ${distance(origin, x).toFixed(1)} km đường chim bay</p>` : ''}<div class="locator-actions">${hasCoordinates(x) ? `<button type="button" data-focus="${esc(x.id)}">Xem trên bản đồ</button>` : '<span>Chưa có tọa độ xác minh</span>'}${directionLink(x)}</div>${provenance(x)}</article>`,
+              `<article data-id="${esc(x.id)}" ${hasCoordinates(x) ? 'tabindex="0" aria-label="' + esc(x.name) + ' — xem trên bản đồ"' : ''} class="${x.id === selected ? 'is-selected' : ''}"><h2>${esc(x.name)}</h2><p class="locator-category">${categoryIcon(x.category).html}${esc(x.category)}</p><p data-address-confidence="${esc(x.addressConfidence)}">${addressMarkup(x)}</p>${origin && hasCoordinates(x) ? `<p>Khoảng ${distance(origin, x).toFixed(1)} km đường chim bay</p>` : ''}<div class="locator-actions">${hasCoordinates(x) ? `<button type="button" data-focus="${esc(x.id)}">Xem trên bản đồ</button>` : '<span>Chưa có tọa độ xác minh</span>'}${directionLink(x)}</div>${provenance(x)}</article>`,
           )
           .join('')
       : '<p class="locator-empty">Không tìm thấy địa điểm phù hợp. Hãy xóa hoặc đổi bộ lọc.</p>';
