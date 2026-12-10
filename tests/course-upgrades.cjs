@@ -27,6 +27,7 @@ async function profileAndHistory(page, base) {
     await page.locator('[data-vehicle-technical] table').first().waitFor();
   }
   await page.goto(base + '/pages/catalog.html');
+  await page.locator('[data-recent-list] [data-favorite]').first().waitFor();
   assert.deepEqual(
     await page
       .locator('[data-recent-list] [data-favorite]')

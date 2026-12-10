@@ -162,6 +162,7 @@ const renderers = {
 
 async function renderPage() {
   const id = document.body.dataset.page;
+  const initialHash = location.hash;
   const render = Object.hasOwn(renderers, id) && renderers[id];
   if (render) await render();
   else {
@@ -184,6 +185,22 @@ async function renderPage() {
   localizeLinks();
   initHorizontalScroll(main);
   initFavoriteButtons();
+  if (
+    initialHash &&
+    performance.getEntriesByType('navigation')[0]?.type === 'navigate'
+  ) {
+    // A lazy renderer can insert the fragment target after native navigation.
+    requestAnimationFrame(() => {
+      if (location.hash !== initialHash || window.scrollY !== 0) return;
+      let anchor = initialHash.slice(1);
+      try {
+        anchor = decodeURIComponent(anchor);
+      } catch {}
+      const target = document.getElementById(anchor);
+      if (target && target !== main && main.contains(target))
+        target.scrollIntoView({ behavior: 'instant' });
+    });
+  }
 }
 
 export const pageReady = renderPage();

@@ -1,4 +1,5 @@
 import { homeMenuMarkup, homeFooterMarkup } from './home-chrome.js';
+import { initTabs } from './components.js';
 import { products } from '../data/products.js';
 import { checkDemoAccount } from './demo-account.js';
 import { favoriteIds } from './favorite-store.js';
@@ -711,6 +712,7 @@ export function mountNavigation() {
     nav = header.querySelector('nav'),
     toggle = header.querySelector('.menu-toggle'),
     triggers = [...header.querySelectorAll('.nav-trigger')];
+  initTabs(nav);
   function closeMobile() {
     toggle.setAttribute('aria-expanded', 'false');
     nav.classList.remove('is-open');
