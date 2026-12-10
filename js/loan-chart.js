@@ -14,7 +14,8 @@ export function mountLoanChart(figure, schedule) {
     canvas.width = width * scale;
     canvas.height = height * scale;
     context.setTransform(scale, 0, 0, scale, 0, 0);
-    context.font = `12px ${getComputedStyle(figure).fontFamily}`;
+    const style = getComputedStyle(figure);
+    context.font = `12px ${style.fontFamily}`;
     context.textBaseline = 'middle';
     const left = 68;
     const top = 16;
@@ -23,8 +24,8 @@ export function mountLoanChart(figure, schedule) {
     const plotHeight = bottom - top;
 
     const dark = document.documentElement.dataset.theme === 'dark';
-    const labelColor = dark ? '#9aa7bd' : '#536271';
-    const gridColor = dark ? '#273349' : '#dce4ed';
+    const labelColor = dark ? style.getPropertyValue('--secondary').trim() : '#536271';
+    const gridColor = dark ? style.getPropertyValue('--line').trim() : '#dce4ed';
     const interestColor = dark ? '#64748b' : '#516781';
 
     for (let tick = 0; tick <= 4; tick++) {
@@ -35,8 +36,7 @@ export function mountLoanChart(figure, schedule) {
       context.fillRect(left, y, width - left - 12, 1);
     }
 
-    const blue =
-      getComputedStyle(figure).getPropertyValue('--blue').trim() || '#1464f4';
+    const blue = style.getPropertyValue('--action').trim() || '#1464f4';
     schedule.forEach((row, index) => {
       const x = left + index * barWidth;
       const principal = (row.principal / maxPayment) * plotHeight;

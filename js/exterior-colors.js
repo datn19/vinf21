@@ -1,6 +1,7 @@
 import { localURL } from './routes.js';
 import { paintMasks } from '../data/paint-masks.js';
 import { colorAuditDate } from '../data/exterior-colors.js';
+import { studioImages } from '../data/vehicle-studio-images.js';
 
 const images = new Map();
 function loadImage(path) {
@@ -9,7 +10,13 @@ function loadImage(path) {
     image.src = localURL(path);
     images.set(
       path,
-      image.decode().then(() => image),
+      image.decode().then(
+        () => image,
+        (error) => {
+          images.delete(path);
+          throw error;
+        },
+      ),
     );
   }
   return images.get(path);
@@ -114,7 +121,7 @@ export function mountExteriorColors(root, config, palette, elements) {
     stage.append(next);
     if (previous.naturalWidth && previous.src !== src && !motion.matches) {
       fade = next.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 350,
+        duration: 300,
         easing: 'cubic-bezier(.22,.61,.36,1)',
       });
       await fade.finished.catch(() => {});
@@ -124,7 +131,8 @@ export function mountExteriorColors(root, config, palette, elements) {
     picture = next;
     return current === ticket;
   }
-  const reference = palette.reference || config.image;
+  const sourceReference = palette.reference || config.image;
+  const reference = studioImages[sourceReference] || sourceReference;
   const previews = new Map();
   const buttons = palette.colors.map((color, index) => {
     const button = document.createElement('button');
@@ -162,11 +170,17 @@ export function mountExteriorColors(root, config, palette, elements) {
     try {
       let src;
       if (color?.mask) {
-        if (!previews.has(index)) previews.set(index, paintPreview(color));
+        if (!previews.has(index)) {
+          previews.set(index, paintPreview(color).catch((error) => {
+            previews.delete(index);
+            throw error;
+          }));
+        }
         src = await previews.get(index);
       } else {
-        await loadImage(color?.image || reference);
-        src = localURL(color?.image || reference);
+        const source = studioImages[color?.image] || color?.image || reference;
+        await loadImage(source);
+        src = localURL(source);
       }
       if (current !== ticket) return;
       if (

@@ -72,6 +72,9 @@
   [data-page='vf9'] .verified-car-hero > div {
     color: #17212b;
   }
+  html[data-theme='dark'] :is([data-page='vf8'], [data-page='vf9']) .verified-car-hero > div {
+    color: var(--ink);
+  }
 }
 .version-picker {
   justify-content: center;
@@ -187,6 +190,9 @@
   top: 6%;
   left: 7%;
   color: #1b2a36;
+}
+html[data-theme='dark'] .vf5-source-hero > div {
+  color: var(--ink);
 }
 .vf5-source-hero h1 {
   margin-bottom: 10px;

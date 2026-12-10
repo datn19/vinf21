@@ -96,8 +96,11 @@
   margin: 0;
 }
 .premia-warranty {
-  background: #f6f7f8;
+  background: var(--premia-warranty-background, #f6f7f8);
   text-align: center;
+}
+html[data-theme='dark'] {
+  --premia-warranty-background: var(--surface-2);
 }
 .premia-warranty strong {
   color: var(--blue);

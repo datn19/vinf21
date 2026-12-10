@@ -1,3 +1,9 @@
+html[data-theme='dark'] {
+  --locator-note-ink: var(--secondary);
+  --locator-line: var(--line);
+  --locator-field-border: var(--muted);
+  --locator-map-background: var(--surface-2);
+}
 .locator-heading {
   padding-block: 20px;
 }
@@ -6,7 +12,7 @@
 }
 .locator-heading p,
 .locator-note {
-  color: #596b7a;
+  color: var(--locator-note-ink, #596b7a);
   font-size: 13px;
 }
 .locator {
@@ -23,9 +29,9 @@
   display: flex;
   flex-direction: column;
   height: 780px;
-  border: 1px solid #e1e6ec;
+  border: 1px solid var(--locator-line, #e1e6ec);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
   overflow: hidden;
 }
 .locator-filters {
@@ -45,11 +51,11 @@
   width: 100%;
   min-height: 42px;
   padding: 8px;
-  border: 1px solid #ccd5df;
-  background: white;
+  border: 1px solid var(--locator-field-border, #ccd5df);
+  background: var(--surface);
 }
 .locator-filters fieldset {
-  border: 1px solid #e1e6ec;
+  border: 1px solid var(--locator-line, #e1e6ec);
   padding: 10px;
 }
 .locator-filters fieldset label {
@@ -68,9 +74,9 @@
 .locator button {
   padding: 9px 12px;
   min-height: 42px;
-  background: #fff;
-  color: #1464f4;
-  border: 1px solid #ccd5df;
+  background: var(--surface);
+  color: var(--blue);
+  border: 1px solid var(--locator-field-border, #ccd5df);
   border-radius: 4px;
   cursor: pointer;
 }
@@ -82,14 +88,14 @@
   padding-inline: 10px;
 }
 .locator-results article {
-  border: 1px solid #e1e6ec;
+  border: 1px solid var(--locator-line, #e1e6ec);
   padding: 12px;
   margin-bottom: 8px;
   border-radius: 6px;
   overflow-wrap: anywhere;
 }
 .locator-results article.is-selected {
-  border-color: #1464f4;
+  border-color: var(--blue);
   background: #f3f7ff;
 }
 .locator-results h2 {
@@ -103,7 +109,7 @@
   font-size: 13px;
 }
 .locator-category {
-  color: #1464f4;
+  color: var(--blue);
   font-size: 13px;
 }
 .locator-map-panel {
@@ -116,7 +122,7 @@
 #locator-map {
   height: 100%;
   width: 100%;
-  background: #edf1f5;
+  background: var(--locator-map-background, #edf1f5);
   z-index: 0;
 }
 .locator-pin {
@@ -162,7 +168,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 8px 14px;
-  border-top: 1px solid #e1e6ec;
+  border-top: 1px solid var(--locator-line, #e1e6ec);
 }
 .locator button:disabled {
   opacity: 0.45;
@@ -183,12 +189,12 @@
 .locator-provenance {
   font-size: 12px;
   margin-top: 10px;
-  color: #596b7a;
+  color: var(--locator-note-ink, #596b7a);
 }
 .locator-provenance summary,
 .locator-sources summary {
   cursor: pointer;
-  color: #1464f4;
+  color: var(--blue);
 }
 .locator-results article[tabindex] {
   cursor: pointer;
@@ -211,7 +217,7 @@
   z-index: 2;
   margin: 0;
   padding: 8px 12px;
-  background: #fff;
+  background: var(--surface);
   border-radius: 4px;
   font-size: 12px;
   pointer-events: none;

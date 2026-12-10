@@ -71,7 +71,7 @@
   margin-top: 22px;
 }
 .vf3-wide {
-  background: #f5f6f8;
+  background: var(--surface-2);
 }
 @media (max-width: 768px) {
   .vf3-hero > img {

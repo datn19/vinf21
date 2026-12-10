@@ -102,13 +102,13 @@ export function mountNavigation() {
           <path d="M4 12 12 4M6 4h6v6" />
         </svg>
       </a>
-      <button type="button" class="header-language" data-language-toggle
-        aria-label="Chuyển sang tiếng Anh" aria-pressed="false" translate="no">
-        <span data-language="vi">VI</span>
-        <span data-language="en">EN</span>
-      </button>
       <span id="language-status" class="language-status" role="status" translate="no"></span>
       <div class="header-utilities">
+        <div class="header-language" data-language-toggle data-active-language="vi"
+          role="group" aria-label="Ngôn ngữ" translate="no">
+          <button type="button" data-language="vi" lang="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button>
+          <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
         <button
           type="button"
           class="quick-search-trigger"
@@ -226,8 +226,12 @@ export function mountNavigation() {
           class="menu-toggle"
           aria-expanded="false"
           aria-controls="main-nav"
+          aria-label="Menu"
         >
-          Menu ☰
+          <span aria-hidden="true">Menu ☰</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
       </div>
     </div>
@@ -346,7 +350,29 @@ export function mountNavigation() {
   const accountTrigger = document.querySelector('.account-trigger');
   const headerThemeBtn = document.querySelector('[data-theme-toggle]');
   const menuThemeSwitch = accountMenu.querySelector('[data-theme-toggle-menu]');
-  mountQuickSearch(document.querySelector('[data-quick-search-trigger]'));
+  let activePanel = null;
+  let hoverTimer;
+  function dismissPanel(kind) {
+    if (kind && activePanel?.kind !== kind) return;
+    clearTimeout(hoverTimer);
+    if (!activePanel) return;
+    const previous = activePanel;
+    activePanel = null;
+    previous.close();
+  }
+  function activatePanel(kind, trigger, close) {
+    if (activePanel?.trigger === trigger) {
+      clearTimeout(hoverTimer);
+      return;
+    }
+    dismissPanel();
+    activePanel = { kind, trigger, close };
+  }
+  const searchTrigger = document.querySelector('[data-quick-search-trigger]');
+  mountQuickSearch(searchTrigger, (searchDialog) => {
+    closeMobile();
+    activatePanel('search', searchTrigger, () => searchDialog.close());
+  }, () => dismissPanel('search'));
   mountLanguage(document.querySelector('[data-language-toggle]'));
 
   function syncThemeControls() {
@@ -438,20 +464,29 @@ export function mountNavigation() {
 
   accountTrigger.addEventListener('click', () => {
     if (signedIn) {
-      accountMenu.hidden = !accountMenu.hidden;
+      if (activePanel?.kind === 'member') dismissPanel('member');
+      else {
+        closeMobile();
+        activatePanel('member', accountTrigger, () => {
+          accountMenu.hidden = true;
+          accountTrigger.setAttribute('aria-expanded', 'false');
+        });
+        accountMenu.hidden = false;
+      }
       renderAccountMenu();
-    } else dialog.showModal();
-  });
-  document.addEventListener('click', (event) => {
-    if (!event.target.closest('.account-area, #account-notice')) {
-      accountMenu.hidden = true;
-      accountTrigger.setAttribute('aria-expanded', 'false');
+    } else {
+      closeMobile();
+      dismissPanel();
+      dialog.showModal();
     }
+  });
+  accountTrigger.closest('.account-area').addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'touch') dismissPanel('mega');
   });
   window.addEventListener('favoriteschange', renderAccountMenu);
   accountMenu.querySelector('[data-signout]').addEventListener('click', () => {
     setSignedIn(false);
-    accountMenu.hidden = true;
+    dismissPanel('member');
     renderAccountMenu();
     accountTrigger.focus();
   });
@@ -645,64 +680,68 @@ export function mountNavigation() {
     nav = header.querySelector('nav'),
     toggle = header.querySelector('.menu-toggle'),
     triggers = [...header.querySelectorAll('.nav-trigger')];
-  function closeMenus() {
-    triggers.forEach((t) => {
-      t.setAttribute('aria-expanded', 'false');
-      document.getElementById(t.getAttribute('aria-controls')).hidden = true;
-    });
-  }
   function closeMobile() {
     toggle.setAttribute('aria-expanded', 'false');
     nav.classList.remove('is-open');
-    closeMenus();
+    dismissPanel('mega');
   }
   const finePointer = matchMedia('(hover: hover) and (min-width: 1051px)');
-  triggers.forEach((t) =>
-    t.addEventListener('click', (e) => {
-      const open = t.getAttribute('aria-expanded') === 'true';
-      const pointerOpened = e.detail > 0 && finePointer.matches;
-      closeMenus();
-      t.setAttribute('aria-expanded', String(pointerOpened || !open));
-      document.getElementById(t.getAttribute('aria-controls')).hidden =
-        pointerOpened ? false : open;
-    }),
-  );
-  triggers.forEach((t) =>
-    t.closest('.nav-item').addEventListener('mouseenter', () => {
-      if (!finePointer.matches) return;
-      closeMenus();
-      t.setAttribute('aria-expanded', 'true');
-      document.getElementById(t.getAttribute('aria-controls')).hidden = false;
-    }),
-  );
-  header.addEventListener('mouseleave', () => {
-    if (finePointer.matches) closeMenus();
+  triggers.forEach((trigger) => {
+    const panel = document.getElementById(trigger.getAttribute('aria-controls'));
+    const item = trigger.closest('.nav-item');
+    const open = () => {
+      activatePanel('mega', trigger, () => {
+        trigger.setAttribute('aria-expanded', 'false');
+        panel.hidden = true;
+        syncActiveIndicator();
+      });
+      trigger.setAttribute('aria-expanded', 'true');
+      panel.hidden = false;
+      moveIndicator(trigger);
+    };
+    trigger.addEventListener('click', (event) => {
+      if (activePanel?.trigger === trigger && !(event.detail > 0 && finePointer.matches))
+        dismissPanel('mega');
+      else open();
+    });
+    item.addEventListener('pointerenter', (event) => {
+      if (finePointer.matches && event.pointerType !== 'touch') open();
+    });
+    item.addEventListener('pointerleave', (event) => {
+      if (!finePointer.matches || event.pointerType === 'touch' || activePanel?.trigger !== trigger) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => {
+        if (activePanel?.trigger === trigger && !panel.contains(document.activeElement))
+          dismissPanel('mega');
+      }, 140);
+    });
   });
   toggle.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') === 'true';
     closeMobile();
+    dismissPanel();
     if (!open) {
       toggle.setAttribute('aria-expanded', 'true');
       nav.classList.add('is-open');
     }
   });
   document.addEventListener('click', (e) => {
-    if (!header.contains(e.target)) closeMobile();
+    if (!header.contains(e.target)) {
+      if (activePanel?.kind !== 'search') dismissPanel();
+      closeMobile();
+    } else if (activePanel?.kind === 'member' && !e.target.closest('.account-area')) {
+      dismissPanel('member');
+    } else if (activePanel?.kind === 'mega' && !activePanel.trigger.closest('.nav-item').contains(e.target)) {
+      dismissPanel('mega');
+    }
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (!accountMenu.hidden) {
-        accountMenu.hidden = true;
-        accountTrigger.setAttribute('aria-expanded', 'false');
-        accountTrigger.focus();
-        return;
-      }
-      const active = triggers.find(
-        (t) => t.getAttribute('aria-expanded') === 'true',
-      );
-      if (active) {
-        closeMenus();
-        active.focus();
+      if (activePanel?.kind === 'search') return;
+      if (activePanel) {
+        const { trigger } = activePanel;
+        dismissPanel();
+        trigger.focus();
       } else if (toggle.getAttribute('aria-expanded') === 'true') {
         closeMobile();
         toggle.focus();
@@ -711,7 +750,10 @@ export function mountNavigation() {
   });
   header.addEventListener('focusout', () =>
     setTimeout(() => {
-      if (!header.contains(document.activeElement)) closeMobile();
+      if (!header.contains(document.activeElement) && activePanel?.kind !== 'search') {
+        dismissPanel();
+        closeMobile();
+      }
     }, 0),
   );
   matchMedia('(min-width: 1051px)').addEventListener('change', closeMobile);

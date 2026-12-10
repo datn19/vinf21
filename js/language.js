@@ -106,7 +106,7 @@ function loadEnglish() {
   return request;
 }
 
-export function mountLanguage(button) {
+export function mountLanguage(control) {
   const status = document.querySelector('#language-status');
   const observer = new MutationObserver((records) => {
     for (const record of records) {
@@ -119,14 +119,17 @@ export function mountLanguage(button) {
   async function change(next) {
     const version = ++switchVersion;
     requestedLanguage = next;
-    button.setAttribute('aria-busy', 'true');
+    control.setAttribute('aria-busy', 'true');
     try {
       if (next === 'en') dictionary ??= await loadEnglish();
       if (version !== switchVersion) return;
       language = next;
       document.documentElement.lang = next;
-      button.setAttribute('aria-label', next === 'en' ? 'Switch to Vietnamese' : 'Chuyển sang tiếng Anh');
-      button.setAttribute('aria-pressed', String(next === 'en'));
+      control.dataset.activeLanguage = next;
+      control.setAttribute('aria-label', next === 'en' ? 'Language' : 'Ngôn ngữ');
+      control.querySelectorAll('[data-language]').forEach((segment) => {
+        segment.setAttribute('aria-pressed', String(segment.dataset.language === next));
+      });
       try { localStorage.setItem(storageKey, next); } catch {}
       if (next === 'en') {
         translateTree(document.documentElement);
@@ -145,9 +148,12 @@ export function mountLanguage(button) {
         status.textContent = 'Không tải được bản tiếng Anh. Vui lòng thử lại.';
       }
     } finally {
-      if (version === switchVersion) button.removeAttribute('aria-busy');
+      if (version === switchVersion) control.removeAttribute('aria-busy');
     }
   }
-  button.addEventListener('click', () => change(requestedLanguage === 'vi' ? 'en' : 'vi'));
+  control.addEventListener('click', (event) => {
+    const next = event.target.closest('[data-language]')?.dataset.language;
+    if (next && next !== requestedLanguage) change(next);
+  });
   try { if (localStorage.getItem(storageKey) === 'en') change('en'); } catch {}
 }

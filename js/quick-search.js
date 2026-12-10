@@ -117,7 +117,7 @@ function getIndex() {
   return indexCache;
 }
 
-export function mountQuickSearch(trigger) {
+export function mountQuickSearch(trigger, beforeOpen, afterClose) {
   let dialog = document.querySelector('#quick-search-dialog');
   if (!dialog) {
     dialog = document.createElement('dialog');
@@ -204,11 +204,15 @@ export function mountQuickSearch(trigger) {
     activeKind = '';
     input.value = '';
     renderList('', '');
+    beforeOpen?.(dialog);
     dialog.showModal();
     input.focus();
   }
 
   trigger?.addEventListener('click', openSearch);
+  dialog.addEventListener('close', () => {
+    if (!dialog.open) afterClose?.();
+  });
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
   });

@@ -91,9 +91,11 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
   stage.after(interactive);
   root.append(controls, status, note, credit);
   const modeButtons = [];
+  let modes;
   if (hasSequence || hasModel) {
-    const modes = document.createElement('div');
+    modes = document.createElement('div');
     modes.className = 'viewer-modes';
+    modes.setAttribute('role', 'group');
     modes.setAttribute('aria-label', 'Chế độ xem xe');
     for (const [value, label] of [
       ['2d', 'Ảnh 2D'],
@@ -109,6 +111,7 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
       modeButtons.push(button);
       modes.append(button);
     }
+    modes.style.setProperty('--viewer-mode-count', modeButtons.length);
     stage.before(modes);
     const rotate = document.createElement('button');
     rotate.type = 'button';
@@ -232,6 +235,10 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
     }
     stage.hidden = next !== '2d';
     interactive.hidden = next === '2d';
+    modes.style.setProperty(
+      '--viewer-mode-index',
+      modeButtons.findIndex((button) => button.dataset.viewerModeButton === next),
+    );
     modeButtons.forEach((button) =>
       button.setAttribute(
         'aria-pressed',
@@ -252,8 +259,10 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
       const iframe = document.createElement('iframe');
       iframe.className = 'viewer-embed';
       iframe.title = `${config.name} — mô hình 3D Sketchfab`;
-      iframe.src =
-        config.model.embed + (dark ? '&ui_theme=dark' : '&ui_theme=default');
+      const embed = new URL(config.model.embed);
+      embed.searchParams.set('transparent', '1');
+      embed.searchParams.set('ui_theme', dark ? 'dark' : 'default');
+      iframe.src = embed.href;
       iframe.allow = 'autoplay; fullscreen; xr-spatial-tracking';
       iframe.loading = 'eager';
       interactive.replaceChildren(iframe);

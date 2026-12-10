@@ -116,7 +116,7 @@
   padding: 2px 8px;
 }
 .loan-principal {
-  background: var(--blue);
+  background: var(--action);
 }
 .loan-interest {
   background: #516781;

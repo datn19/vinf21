@@ -1,6 +1,6 @@
 .kinet-source-hero {
   position: relative;
-  background: #eef0f2;
+  background: var(--kinet-hero, #eef0f2);
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
@@ -48,10 +48,10 @@
 }
 .kinet-warranty {
   text-align: center;
-  background: #f6f7f9;
+  background: var(--kinet-warranty, #f6f7f9);
 }
 .kinet-details p {
-  color: #656970;
+  color: var(--muted);
 }
 @media (max-width: 768px) {
   .kinet-source-hero {
@@ -89,4 +89,9 @@
 .vehicle-stage img {
   object-fit: contain;
   object-position: 50% 50%;
+}
+
+html[data-theme='dark'] {
+  --kinet-hero: var(--surface);
+  --kinet-warranty: var(--surface-2);
 }
