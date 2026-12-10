@@ -89,6 +89,7 @@ function getIndex() {
     title: p.name,
     subtitle: `${groupLabels[p.group] || p.group} · ${p.segment}${Number.isFinite(p.price) && p.group !== 'historical' ? ' · ' + money(p.price) : ''}`,
     category: 'Mẫu xe',
+    kind: p.group === 'scooter' ? 'scooter' : 'car',
     image: p.image ? localURL('assets/' + p.image) : '',
     href: localURL(
       p.detailPath ? `pages/${p.detailPath}.html` : `pages/product.html?id=${p.id}`,
@@ -99,12 +100,14 @@ function getIndex() {
     title: a.name,
     subtitle: `${a.category}${a.price ? ' · ' + money(a.price) : ''}`,
     category: 'Phụ kiện',
+    kind: 'accessory',
     image: a.image ? localURL('assets/accessories/' + a.image) : '',
     href: localURL(`pages/accessory.html?id=${encodeURIComponent(a.id)}`),
     search: normalize(`${a.name} ${a.category} phu kien ${a.id}`),
   }));
   const toolEntries = TOOL_ITEMS.map((item) => ({
     ...item,
+    kind: 'tool',
     image: '',
     href: localURL(item.href),
     search: normalize(`${item.title} ${item.subtitle} ${item.keywords}`),
@@ -126,8 +129,8 @@ export function mountQuickSearch(trigger) {
         <kbd class="qs-kbd">ESC</kbd>
       </div>
       <div class="qs-chips" aria-label="Gợi ý nhanh">
-        <button type="button" data-qs-chip="VF">Ô tô VF</button>
-        <button type="button" data-qs-chip="Xe máy">Xe máy điện</button>
+        <button type="button" data-qs-chip="VF" data-qs-kind="car">Ô tô VF</button>
+        <button type="button" data-qs-chip="Xe máy" data-qs-kind="scooter">Xe máy điện</button>
         <button type="button" data-qs-chip="lăn bánh">Lăn bánh</button>
         <button type="button" data-qs-chip="trả góp">Trả góp</button>
         <button type="button" data-qs-chip="trạm sạc">Trạm sạc</button>
@@ -146,16 +149,18 @@ export function mountQuickSearch(trigger) {
   const countEl = dialog.querySelector('[data-qs-count]');
   let matches = [];
   let activeIndex = 0;
+  let activeKind = '';
 
-  function renderList(rawQuery = '') {
+  function renderList(rawQuery = '', kind = activeKind) {
     const entries = getIndex();
     const q = normalize(rawQuery.trim());
     const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    const pool = kind ? entries.filter((item) => item.kind === kind) : entries;
     matches = tokens.length
-      ? entries
+      ? pool
           .filter((item) => tokens.every((t) => item.search.includes(t)))
           .slice(0, 12)
-      : entries.slice(0, 8);
+      : pool.slice(0, 8);
     activeIndex = 0;
     countEl.textContent = matches.length
       ? `${matches.length} kết quả`
@@ -190,8 +195,9 @@ export function mountQuickSearch(trigger) {
 
   function openSearch() {
     if (dialog.open) return;
+    activeKind = '';
     input.value = '';
-    renderList('');
+    renderList('', '');
     dialog.showModal();
     input.focus();
   }
@@ -202,12 +208,16 @@ export function mountQuickSearch(trigger) {
   });
   dialog.querySelectorAll('[data-qs-chip]').forEach((chip) => {
     chip.addEventListener('click', () => {
+      activeKind = chip.dataset.qsKind || '';
       input.value = chip.dataset.qsChip;
-      renderList(input.value);
+      renderList(input.value, activeKind);
       input.focus();
     });
   });
-  input.addEventListener('input', () => renderList(input.value));
+  input.addEventListener('input', () => {
+    activeKind = '';
+    renderList(input.value, '');
+  });
   input.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
@@ -231,3 +241,4 @@ export function mountQuickSearch(trigger) {
     }
   });
 }
+
