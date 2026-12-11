@@ -139,28 +139,28 @@ body.shared-chrome .mega-body [role='tab'][aria-selected='true'] {
   box-shadow: none;
 }
 body.shared-chrome .mega-body [role='tabpanel'] {
-  padding: 24px 40px;
+  padding: 20px 28px;
   border-left: 1px solid #e7eaef;
   min-height: 480px;
 }
 body.shared-chrome .mega-product-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 body.shared-chrome .mega-product-card {
   display: flex;
   flex-direction: column;
   text-align: center;
   background: #f7f8fa;
-  padding: 8px 12px 16px;
+  padding: 8px 12px 12px;
   color: #222;
-  font-size: 15px;
+  font-size: 14px;
 }
 body.shared-chrome .mega-product-card img {
   transition: transform 350ms cubic-bezier(0.22, 0.61, 0.36, 1);
   width: 100%;
-  height: 150px;
+  height: 120px;
   object-fit: contain;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -177,13 +177,14 @@ body.shared-chrome .mega-product-card img {
   }
 }
 body.shared-chrome .mega-product-card strong {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
 }
+
 body.shared-chrome .mega-product-card span {
   color: #737982;
   font-size: 12px;
-  margin-top: 7px;
+  margin-top: 5px;
 }
 body.shared-chrome .mega-text-card {
   text-align: left;
@@ -622,4 +623,23 @@ body.shared-chrome .mega-product-card:hover img {
     transition: none !important;
     animation: none !important;
   }
+}
+/* Compact vehicle cards */
+@media (min-width: 1280px) {
+    #site-header .mega-product-card {
+        min-height: 200px;
+        padding: 16px 12px;
+        gap: 6px;
+    }
+
+    #site-header .mega-product-card img {
+        width: 100%;
+        height: 110px;
+        object-fit: contain;
+    }
+
+    #site-header .mega-product-card h3 {
+        font-size: 16px;
+        margin: 4px 0;
+    }
 }
