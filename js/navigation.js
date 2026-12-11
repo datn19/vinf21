@@ -378,7 +378,8 @@ export function mountNavigation() {
           closeMobile();
           activatePanel('search', searchTrigger, () => searchDialog.close());
         }, () => dismissPanel('search'));
-      } catch {
+      } catch (error) {
+        console.error('Quick Search failed to initialize.', error);
         return;
       } finally {
         searchRequest = null;

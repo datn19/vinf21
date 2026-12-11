@@ -11,15 +11,16 @@ import {
 } from '../data/vehicle-highlights.js';
 import { localURL } from './routes.js';
 import { localizeText } from './language.js';
-import {
+import * as recommendation from './vehicle-recommendation.js';
+
+const {
   readSearchHistory,
   saveSearchHistory,
   removeSearchHistory,
   clearSearchHistory,
   recommendVehicles,
-  hasRecommendationProfile,
   autocompleteKeywords,
-} from './vehicle-recommendation.js';
+} = recommendation;
 
 const TOOL_ITEMS = [
   {
@@ -422,7 +423,7 @@ function renderRecommendations() {
 
   recommendationsEl.innerHTML = `
     <div class="qs-section-heading">
-      <strong>${hasRecommendationProfile()
+      <strong>${recommendation.hasRecommendationProfile?.()
   ? 'Gợi ý cho bạn'
   : 'Xe nổi bật'}</strong>
     </div>
