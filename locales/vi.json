@@ -107,5 +107,13 @@
   "compact.control.supportFind": "Tra cứu xưởng dịch vụ",
   "compact.control.supportBook": "Đặt lịch dịch vụ",
   "compact.control.carCharging": "Pin và trạm sạc Ô tô điện",
-  "compact.control.scooterCharging": "Pin và trạm sạc Xe máy điện"
+  "compact.control.scooterCharging": "Pin và trạm sạc Xe máy điện",
+  "compact.badge.bestseller": "Bán chạy",
+  "compact.badge.new": "Mới ra mắt",
+  "compact.badge.fleet": "Chuyên doanh nghiệp",
+  "compact.need.family": "Gia đình",
+  "compact.need.business": "Doanh nghiệp",
+  "compact.need.city": "Đô thị",
+  "compact.need.longrange": "Đường dài",
+  "compact.need.student": "Tiết kiệm"
 }

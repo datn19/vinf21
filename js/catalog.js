@@ -1,4 +1,10 @@
 import { products, money, normalize } from '../data/products.js';
+import {
+  NEED_OPTIONS,
+  PRICE_RANGES,
+  getVehicleHighlights,
+  needLabelById,
+} from '../data/vehicle-highlights.js';
 import { catalogThumbnails } from '../data/catalog-thumbnails.js';
 import {
   vehicleSpecifications,
@@ -71,10 +77,28 @@ function productCard(p, favorites, compareSet = new Set()) {
       } />`
     : '';
 
+  const highlights = getVehicleHighlights(p);
+  const badgeMarkup = highlights.badge
+    ? `<span class="product-badge is-${highlights.badge.tone}" data-i18n-compact>${highlights.badge.label}</span>`
+    : '';
+  const needTagsMarkup = highlights.needs.length
+    ? `<div class="product-tags" aria-label="Phù hợp với">${highlights.needs
+        .slice(0, 3)
+        .map(
+          (id) =>
+            `<span class="product-tag" data-i18n-compact>${needLabelById(id)}</span>`,
+        )
+        .join('')}</div>`
+    : '';
+
   return /* HTML */ `<article class="product-card">
     ${image}
-    <p class="eyebrow">${p.segment}</p>
+    <div class="product-card-meta">
+      <p class="eyebrow">${p.segment}</p>
+      ${badgeMarkup}
+    </div>
     <h3>${p.name}</h3>
+    ${needTagsMarkup}
     <div class="product-price-row">
       <p>
         ${
@@ -304,6 +328,22 @@ export function renderCatalog(main) {
               .join('')}
           </select></label
         ><label
+          >Nhu cầu<select id="need">
+            <option value="">Tất cả nhu cầu</option>
+            <option value="bestseller">Xe bán chạy nhất</option>
+            ${NEED_OPTIONS.map(
+              (opt) =>
+                /* HTML */ `<option value="${opt.id}">${opt.label}</option>`,
+            ).join('')}
+          </select></label
+        ><label
+          >Khoảng giá nhanh<select id="price-preset">
+            <option value="">Mọi mức giá</option>
+            ${PRICE_RANGES.map(
+              (r) => /* HTML */ `<option value="${r.id}">${r.label}</option>`,
+            ).join('')}
+          </select></label
+        ><label
           >Giá từ (triệu đồng)<input
             id="price-min"
             type="number"
@@ -322,6 +362,7 @@ export function renderCatalog(main) {
         ><label
           >Sắp xếp<select id="catalog-sort">
             <option value="">Mặc định</option>
+            <option value="bestseller">Bán chạy nhất</option>
             <option value="name-asc">Tên A–Z</option>
             <option value="price-asc">Giá thấp đến cao</option>
             <option value="price-desc">Giá cao đến thấp</option>
@@ -543,6 +584,8 @@ export function renderCatalog(main) {
     group = main.querySelector('#group'),
     segment = main.querySelector('#segment'),
     seats = main.querySelector('#seats'),
+    need = main.querySelector('#need'),
+    pricePreset = main.querySelector('#price-preset'),
     priceMin = main.querySelector('#price-min'),
     priceMax = main.querySelector('#price-max'),
     sort = main.querySelector('#catalog-sort');
@@ -550,11 +593,38 @@ export function renderCatalog(main) {
   group.value = params.get('group') || '';
   segment.value = params.get('segment') || '';
   seats.value = params.get('seats') || '';
+  need.value = params.get('need') || '';
   priceMin.value = params.get('pmin') || '';
   priceMax.value = params.get('pmax') || '';
   const initialSort = params.get('sort') || '';
   sort.value = initialSort === 'name' ? 'name-asc' : initialSort;
   search.value = params.get('q') || '';
+
+  function syncPricePresetFromInputs() {
+    const minStr = priceMin.value.trim();
+    const maxStr = priceMax.value.trim();
+    const matched = PRICE_RANGES.find(
+      (r) =>
+        (r.minM === 0 ? minStr === '' || minStr === '0' : minStr === String(r.minM)) &&
+        (r.maxM === null ? maxStr === '' : maxStr === String(r.maxM)),
+    );
+    pricePreset.value = minStr || maxStr ? matched?.id || '' : '';
+  }
+  syncPricePresetFromInputs();
+
+  pricePreset.addEventListener('change', () => {
+    const range = PRICE_RANGES.find((r) => r.id === pricePreset.value);
+    if (!range) {
+      priceMin.value = '';
+      priceMax.value = '';
+    } else {
+      priceMin.value = range.minM > 0 ? String(range.minM) : '';
+      priceMax.value = range.maxM !== null ? String(range.maxM) : '';
+    }
+    filter();
+  });
+  priceMin.addEventListener('input', syncPricePresetFromInputs);
+  priceMax.addEventListener('input', syncPricePresetFromInputs);
 
   const collator = new Intl.Collator('vi', {
     numeric: true,
@@ -571,11 +641,29 @@ export function renderCatalog(main) {
       ? product.price
       : null;
 
+  const highlightsById = new Map(
+    products.map((product) => [product.id, getVehicleHighlights(product)]),
+  );
+
   const searchIndex = new Map(
-    products.map((product) => [
-      product.id,
-      normalize([product.name, product.segment].join(' ')).replace(/\s+/g, ''),
-    ]),
+    products.map((product) => {
+      const info = highlightsById.get(product.id);
+      const needWords = info.needs
+        .map((id) => NEED_OPTIONS.find((opt) => opt.id === id)?.label || id)
+        .join(' ');
+      return [
+        product.id,
+        normalize(
+          [
+            product.name,
+            product.segment,
+            needWords,
+            info.badge?.label || '',
+            info.bestseller ? 'ban chay' : '',
+          ].join(' '),
+        ).replace(/\s+/g, ''),
+      ];
+    }),
   );
 
   function filter() {
@@ -584,14 +672,23 @@ export function renderCatalog(main) {
       max = toVND(priceMax),
       priceActive = min !== null || max !== null,
       seatsActive = seats.value !== '',
+      needActive = need.value !== '',
       invalidRange = min !== null && max !== null && min > max;
 
-    const base = products.filter(
-      (p) =>
+    const base = products.filter((p) => {
+      const info = highlightsById.get(p.id);
+      const matchNeed =
+        !needActive ||
+        (need.value === 'bestseller'
+          ? info.bestseller
+          : info.needs.includes(need.value));
+      return (
         (!group.value || p.group === group.value) &&
         (!segment.value || p.segment === segment.value) &&
-        searchIndex.get(p.id).includes(searchKey),
-    );
+        matchNeed &&
+        searchIndex.get(p.id).includes(searchKey)
+      );
+    });
 
     const result = invalidRange
       ? []
@@ -606,7 +703,17 @@ export function renderCatalog(main) {
           );
         });
 
-    if (sort.value === 'name-asc') {
+    if (sort.value === 'bestseller') {
+      result.sort((a, b) => {
+        const left = highlightsById.get(a.id);
+        const right = highlightsById.get(b.id);
+        return (
+          Number(right.bestseller) - Number(left.bestseller) ||
+          left.rank - right.rank ||
+          collator.compare(a.name, b.name)
+        );
+      });
+    } else if (sort.value === 'name-asc') {
       result.sort((a, b) => collator.compare(a.name, b.name));
     } else if (sort.value && sort.value.startsWith('price-')) {
       const order = sort.value === 'price-asc' ? 1 : -1;
@@ -644,6 +751,7 @@ export function renderCatalog(main) {
       'group',
       'segment',
       'seats',
+      'need',
       'pmin',
       'pmax',
       'q',
@@ -654,6 +762,7 @@ export function renderCatalog(main) {
     if (group.value) query.set('group', group.value);
     if (segment.value) query.set('segment', segment.value);
     if (seats.value) query.set('seats', seats.value);
+    if (need.value) query.set('need', need.value);
     if (priceMin.value.trim()) query.set('pmin', priceMin.value.trim());
     if (priceMax.value.trim()) query.set('pmax', priceMax.value.trim());
     if (search.value.trim()) query.set('q', search.value.trim());
@@ -667,8 +776,16 @@ export function renderCatalog(main) {
   }
 
   form.addEventListener('submit', (e) => e.preventDefault());
-  form.addEventListener('input', filter);
-  form.addEventListener('reset', () => setTimeout(filter, 0));
+  form.addEventListener('input', (event) => {
+    if (event.target === pricePreset) return;
+    filter();
+  });
+  form.addEventListener('reset', () =>
+    setTimeout(() => {
+      pricePreset.value = '';
+      filter();
+    }, 0),
+  );
   filter();
   syncCompareUI();
 }
