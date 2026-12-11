@@ -29,7 +29,7 @@ export function renderService(main, page) {
     `<div class="container support-layout"><nav aria-label="Mục lục">${content.sections.map(([title], index) => `<a href="#service-${index}">${title}</a>`).join('')}${link(content.docs, 'Tài liệu xe')}</nav><article>
     ${content.sections.map(([title, text], index) => `<section id="service-${index}"><h2>${title}</h2><p>${text}</p></section>`).join('')}
     ${content.milestones ? `<section><h2>Một số mốc trong lịch nguồn</h2>${specTableMarkup(content.milestones)}<p>Chọn mốc đến trước; mở lịch chính thức để xem đầy đủ hạng mục cho từng kỳ.</p></section>` : ''}
-    <section><h2>Chuẩn bị sử dụng dịch vụ</h2>${accordionMarkup(page.id + '-prepare', 'Tra cứu đúng hồ sơ', `<p>Chọn mẫu xe và loại tài liệu trước khi trao đổi với đơn vị dịch vụ.</p>${link(content.docs, 'Mở danh mục tài liệu')}`)}${accordionMarkup(page.id + '-simulation', 'Đặt lịch trong bản mô phỏng', `<p>Chức năng đặt lịch chỉ kiểm tra lựa chọn, không gửi yêu cầu tới VinFast.</p>${link('service-booking', 'Thử đặt lịch mô phỏng')}`)}<div class="detail-links">${link('locations', 'Tra cứu xưởng dịch vụ')}${link(content.docs, 'Tra cứu tài liệu')}</div></section></article></div>${sourceMarkup(page)}`;
+    <section><h2>Chuẩn bị sử dụng dịch vụ</h2>${accordionMarkup(page.id + '-prepare', 'Tra cứu đúng hồ sơ', `<p>Chọn mẫu xe và loại tài liệu trước khi trao đổi với đơn vị dịch vụ.</p>${link(content.docs, 'Mở danh mục tài liệu')}`)}${accordionMarkup(page.id + '-simulation', 'Đặt lịch mô phỏng', `<p>Chức năng đặt lịch chỉ kiểm tra lựa chọn, không gửi yêu cầu tới VinFast.</p>${link('service-booking', 'Thử đặt lịch mô phỏng')}`)}<div class="detail-links">${link('locations', 'Tra cứu xưởng dịch vụ')}${link(content.docs, 'Tra cứu tài liệu')}</div></section></article></div>${sourceMarkup(page)}`;
 }
 
 export function renderDocuments(main, page) {
@@ -60,7 +60,7 @@ export function renderPolicy(main, page) {
     <h2>Nội dung chính từ nguồn</h2><p>${content.summary}</p>${content.version ? `<p class="muted">${content.version}</p>` : ''}
     <h2>Lưu ý khi sử dụng</h2><ul>${content.points.map((point) => `<li>${point}</li>`).join('')}</ul>
     <h2>Trong website mô phỏng này</h2><p>Công cụ tính toán và chọn xe chạy trong trình duyệt. Không tạo tài khoản, không gửi hồ sơ mua xe, không xử lý thanh toán. Tệp tải về do bạn chủ động lưu trên thiết bị.</p>
-    ${accordionMarkup(page.id + '-original', 'Đọc văn bản đầy đủ ở đâu?', `<p>Bản gốc có điều kiện, phạm vi và ngoại lệ không được chép lại đầy đủ tại đây.</p>${officialLink(page.source, 'Đọc văn bản chính thức đúng mục')}`)}
+    ${accordionMarkup(page.id + '-original', 'Đọc văn bản đầy đủ', `<p>Bản gốc có điều kiện, phạm vi và ngoại lệ không được chép lại đầy đủ tại đây.</p>${officialLink(page.source, 'Đọc văn bản chính thức đúng mục')}`)}
     <div class="detail-links">${link('contracts', 'Hợp đồng và chính sách')}${link('complaints', 'Hướng dẫn kênh phản ánh')}${link('privacy', 'Thông tin dữ liệu cá nhân')}</div>
     </section>${sourceMarkup(page)}`;
 }
@@ -131,7 +131,7 @@ export function renderEnergy(main, page) {
             '<h3>Lưu trữ dạng container</h3><p>Nhóm hệ thống container 20FT trong danh mục nguồn; thông số dự án, vị trí và điều kiện vận hành cần được nhà cung cấp xác nhận.</p>',
         },
       ],
-    )}</section><section class="container"><h2>Chuẩn bị trao đổi cấu hình</h2><p>Gợi ý: xác định phụ tải, thời gian cần dự phòng, nguồn năng lượng kết nối và điều kiện lắp đặt. Đây không phải hướng dẫn thi công hoặc thiết kế điện.</p>${accordionMarkup('energy-details', 'Xem thông số và tư vấn chính thức', `<p>Không có bảng giá hay cấu hình được đặt mua trong bản mô phỏng.</p>${officialLink(page.source, 'Mở VF Energy')}`)}</section>${sourceMarkup(page)}`;
+    )}</section><section class="container"><h2>Chuẩn bị trao đổi cấu hình</h2><p>Gợi ý: xác định phụ tải, thời gian cần dự phòng, nguồn năng lượng kết nối và điều kiện lắp đặt. Đây không phải hướng dẫn thi công hoặc thiết kế điện.</p>${accordionMarkup('energy-details', 'Thông số và tư vấn', `<p>Không có bảng giá hay cấu hình được đặt mua trong bản mô phỏng.</p>${officialLink(page.source, 'Mở VF Energy')}`)}</section>${sourceMarkup(page)}`;
 }
 
 export function renderEstore(main, page) {

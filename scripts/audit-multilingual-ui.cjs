@@ -101,8 +101,69 @@ async function measure(page) {
         ];
       });
     }
+    const controls = [];
+    const controlSelector = [
+      'button',
+      '[role=tab]',
+      '.button',
+      '.nav-direct > a',
+      '.support-layout > nav > a',
+      '.inline-links > a',
+      '.mega-tools > a',
+      '.mega-text-card strong',
+      '.account-shortcut-chip',
+      '.qs-badge',
+      '.ev-advisor-pill',
+      '.ev-match-badge',
+      '.compare-tray-chip',
+      '.compare-best-tag',
+      '.ds-group',
+      '.ds-badge',
+      '.home-price',
+    ].join(', ');
+    for (const control of document.querySelectorAll(controlSelector)) {
+      if (
+        !control.checkVisibility({
+          opacityProperty: true,
+          visibilityProperty: true,
+        }) ||
+        control.closest('[hidden], [inert]')
+      )
+        continue;
+      const label = control.textContent.trim().replace(/\s+/g, ' ');
+      if (!label || label.length > 55) continue;
+      const frame = control.getBoundingClientRect();
+      if (frame.width <= 1 || frame.height <= 1) continue;
+      const walker = document.createTreeWalker(control, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      const lines = [];
+      let spills = false;
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (
+          !node.textContent.trim() ||
+          node.parentElement.closest(
+            'svg, [aria-hidden=true], .visually-hidden, .sr-only',
+          )
+        )
+          continue;
+        range.selectNodeContents(node);
+        for (const box of range.getClientRects()) {
+          if (!box.width || !box.height) continue;
+          const center = (box.top + box.bottom) / 2;
+          if (!lines.some((line) => Math.abs(line - center) < 8))
+            lines.push(center);
+          spills ||= box.left < frame.left - 2 || box.right > frame.right + 2;
+        }
+      }
+      if (lines.length > 1 || spills) {
+        const name = control.id || control.className || control.tagName;
+        controls.push({ name, label, lines: lines.length, spills });
+      }
+    }
     return {
       rows,
+      controls,
       scrollY,
       height: document.documentElement.scrollHeight,
       overflow: document.documentElement.scrollWidth - innerWidth,
@@ -194,6 +255,20 @@ async function setLanguage(page, language) {
 
 async function states(page, route, width, theme, language) {
   const results = { page: await measure(page) };
+  if (screenshots && route === 'index.html') {
+    await page
+      .locator('.home-scooters [role=tablist]')
+      .evaluate((element) =>
+        element.scrollIntoView({ block: 'center', behavior: 'instant' }),
+      );
+    await page.screenshot({
+      path: path.join(
+        screenshots,
+        'scooter-tiers-' + [width, theme, language].join('-') + '.png',
+      ),
+    });
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  }
   if (screenshots && screenshotRoutes.has(route)) {
     await page.screenshot({
       path: path.join(
@@ -219,6 +294,36 @@ async function states(page, route, width, theme, language) {
   }
   if (process.env.UI_INTERACTIVE === '1') {
     if (route === 'index.html') {
+      for (const id of await page
+        .locator('.nav-trigger')
+        .evaluateAll((nodes) =>
+          nodes.map((node) => node.getAttribute('aria-controls')),
+        )) {
+        const trigger = page.locator(
+          '.nav-trigger[aria-controls="' + id + '"]',
+        );
+        if (width < 1051) {
+          await page.locator('.menu-toggle').click();
+          await trigger.click();
+        } else {
+          await trigger.hover();
+        }
+        const panel = page.locator('#' + id);
+        await panel.waitFor();
+        results[id] = await measure(page);
+        const tabs = panel.getByRole('tab');
+        for (let index = 1; index < (await tabs.count()); index++) {
+          await tabs.nth(index).click();
+          results[id + '-tab' + index] = await measure(page);
+        }
+        await tabs.first().click();
+        await page.keyboard.press('Escape');
+        if (width < 1051) await page.keyboard.press('Escape');
+        await page.mouse.move(width / 2, 850);
+      }
+      await page.locator('.language-trigger').click();
+      results.language = await measure(page);
+      await page.keyboard.press('Escape');
       await page.locator('.quick-search-trigger').click();
       await page.locator('.qs-input').fill('VF 9');
       await page
@@ -227,11 +332,23 @@ async function states(page, route, width, theme, language) {
         .first()
         .waitFor();
       results.search = await measure(page);
+      await page.locator('.qs-chips [data-qs-chip]').nth(2).click();
+      await page.locator('.qs-results .qs-badge').first().waitFor();
+      results.searchTools = await measure(page);
       await page.keyboard.press('Escape');
       await page.locator('.account-trigger').click();
       await page.locator('#account-notice[open]').waitFor();
       results.account = await measure(page);
       await page.keyboard.press('Escape');
+      const scooterTiers = page.locator('.home-scooters [role=tab]');
+      for (const index of [1, 2]) {
+        const tier = scooterTiers.nth(index);
+        await tier.click();
+        if ((await tier.getAttribute('aria-selected')) !== 'true')
+          throw new Error('The scooter tier did not activate');
+        results['scooterTier' + index] = await measure(page);
+      }
+      await scooterTiers.first().click();
     }
     const featureTabs = page.locator('.vehicle-feature-tabs button');
     if ((await featureTabs.count()) > 1) {
@@ -282,7 +399,22 @@ async function states(page, route, width, theme, language) {
     );
   const results = [],
     findings = [],
+    controlIssues = [],
     errors = [];
+  function recordControls(job, language, samples) {
+    for (const [state, sample] of Object.entries(samples)) {
+      if (sample.overflow > 2)
+        findings.push({
+          ...job,
+          language,
+          state,
+          type: 'document-overflow',
+          pixels: sample.overflow,
+        });
+      for (const control of sample.controls)
+        controlIssues.push({ ...job, language, state, ...control });
+    }
+  }
   const server = await start('/vinf21');
   const site = server.base + '/vinf21/';
   const browser = await chromium.launch();
@@ -343,6 +475,7 @@ async function states(page, route, width, theme, language) {
               links.add(url.pathname.slice('/vinf21/'.length) + url.search);
             }
             const baseline = await states(page, route, width, theme, 'vi');
+            recordControls(job, 'vi', baseline);
             results.push({
               ...job,
               language: 'vi',
@@ -353,6 +486,7 @@ async function states(page, route, width, theme, language) {
             for (const lang of locales.slice(1)) {
               await setLanguage(page, lang);
               const localized = await states(page, route, width, theme, lang);
+              recordControls(job, lang, localized);
               for (const [state, sample] of Object.entries(localized)) {
                 findings.push(
                   ...compare(
@@ -395,6 +529,7 @@ async function states(page, route, width, theme, language) {
         links: [...links].sort(),
         results,
         findings,
+        controlIssues,
         errors,
       },
       null,
@@ -406,12 +541,15 @@ async function states(page, route, width, theme, language) {
     'renders;',
     findings.length,
     'comparisons flagged;',
+    controlIssues.length,
+    'wrapping or overflowing controls;',
     errors.length,
     'errors;',
     output,
   );
   const blocking = new Set([
     'page-overflow',
+    'document-overflow',
     'nav-overlap',
     'nav-wrap',
     'clipping',
@@ -419,7 +557,7 @@ async function states(page, route, width, theme, language) {
   if (
     errors.length ||
     (process.argv.includes('--strict') &&
-      findings.some(({ type }) => blocking.has(type)))
+      (controlIssues.length || findings.some(({ type }) => blocking.has(type))))
   )
     process.exitCode = 1;
 })().catch((error) => {

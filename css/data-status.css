@@ -80,11 +80,20 @@
 }
 @media (max-width: 680px) {
   .ds-row summary {
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .ds-group {
-    grid-column: 1 / -1;
-    order: 3;
+    grid-row: 2;
+  }
+  .ds-progress {
+    grid-row: 2;
+    justify-self: end;
+  }
+  .ds-badge {
+    grid-area: 1 / 2;
+  }
+  .ds-meter i {
+    width: 10px;
   }
 }
 html[data-theme='dark'] .ds-badge.is-ok {

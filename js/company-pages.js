@@ -140,7 +140,7 @@ export function renderScooterWarranty(main) {
         </section>
         <section id="faq">
           <h2>Câu hỏi thường gặp</h2>
-          ${accordionMarkup('warranty-old', 'Xe mua trước có áp dụng chính sách mới?', '<p>Áp dụng chính sách có hiệu lực tại thời điểm mua theo nguồn.</p>')}${accordionMarkup('warranty-aging', 'Pin chai có được bảo hành?', '<p>Chai pin thông thường được phân loại là hao mòn tự nhiên.</p>')}
+          ${accordionMarkup('warranty-old', 'Bảo hành xe đã mua', '<p>Áp dụng chính sách có hiệu lực tại thời điểm mua theo nguồn.</p>')}${accordionMarkup('warranty-aging', 'Bảo hành khi pin chai?', '<p>Chai pin thông thường được phân loại là hao mòn tự nhiên.</p>')}
         </section>
         <p class="muted">
           Bản tóm tắt tham chiếu, không thay thế sổ bảo hành và không xác định

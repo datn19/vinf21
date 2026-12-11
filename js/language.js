@@ -62,8 +62,11 @@ export function readLocalizationSource(node, attribute) {
 
 const semanticKeys = new Map();
 const compactKeys = new Map();
+const headingKeys = new Map();
 for (const [key, source] of Object.entries(vietnameseKeys)) {
-  (key.startsWith('compact.') ? compactKeys : semanticKeys).set(source, key);
+  if (key.startsWith('compact.heading.')) headingKeys.set(source, key);
+  else if (key.startsWith('compact.')) compactKeys.set(source, key);
+  else semanticKeys.set(source, key);
 }
 
 function normalize(value) {
@@ -121,11 +124,10 @@ export function localizeText(value) {
   return translateCopy(value);
 }
 
-function translateCopy(value, compact = false) {
+function translateCopy(value, contextKey) {
   if (!lookup) return value;
   const key = normalize(value);
-  let translation =
-    compact && compactKeys.has(key) && lookup(compactKeys.get(key));
+  let translation = contextKey && lookup(contextKey);
   if (!translation) translation = textCache.get(key);
   if (translation === undefined) {
     translation = translateKey(key);
@@ -238,12 +240,15 @@ function translateText(node) {
   const previous = originalText.get(node);
   const source =
     previous?.output === node.nodeValue ? previous.source : node.nodeValue;
-  const output = translateCopy(
-    source,
+  const compact =
     parent.hasAttribute('data-i18n-compact') ||
-      (parent.matches('main h1') &&
-        compactKeys.get(normalize(source))?.startsWith('compact.heading.')),
-  );
+    parent.matches(
+      'button, .button, .inline-links > a, .account-shortcut-chip',
+    );
+  const contextKey = parent.matches('main h1')
+    ? headingKeys.get(normalize(source))
+    : compact && compactKeys.get(normalize(source));
+  const output = translateCopy(source, contextKey || undefined);
   originalText.set(node, { source, output });
   if (output === node.nodeValue) return;
   // Giá trị gửi của option mặc định lấy từ nhãn. Ghim giá trị gốc trước khi đổi nhãn.

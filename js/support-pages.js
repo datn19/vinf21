@@ -244,7 +244,7 @@ export function renderScooterBattery(main) {
             content:
               '<h3>Chính sách theo thời điểm hợp đồng</h3><p>Nhóm pin LFP có các chính sách riêng theo ngày mua và kích hoạt hợp đồng. Không áp dụng cùng một gói cho mọi xe.</p>',
           },
-        ])}${accordionMarkup('battery-existing', 'Khách hàng đã có hợp đồng', '<p>Điều kiện phụ thuộc mẫu xe, pin, ngày ký và chương trình tại thời điểm kích hoạt.</p>')}${accordionMarkup('battery-docs', 'Tài liệu sử dụng pin', `<p>Chọn đúng mẫu xe và cấu hình pin khi đọc hướng dẫn.</p><a href="${localURL('pages/scooter-documents.html')}">Tìm hướng dẫn xe máy điện</a>`)}
+        ])}${accordionMarkup('battery-existing', 'Hợp đồng hiện có', '<p>Điều kiện phụ thuộc mẫu xe, pin, ngày ký và chương trình tại thời điểm kích hoạt.</p>')}${accordionMarkup('battery-docs', 'Tài liệu sử dụng pin', `<p>Chọn đúng mẫu xe và cấu hình pin khi đọc hướng dẫn.</p><a href="${localURL('pages/scooter-documents.html')}">Tìm hướng dẫn xe máy điện</a>`)}
         <p class="muted">
           Biểu phí phụ thuộc loại pin và thời điểm hợp đồng. Không ký hợp đồng
           hoặc thanh toán tại đây.

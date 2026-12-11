@@ -28,7 +28,8 @@ export function extendVF6(main) {
     <p><a class="button secondary"
       href="https://3dmodels.org/vi/360-view/?id=231717"
       target="_blank" rel="noopener noreferrer"
-    >Xem VF 6 360° trên 3DModels.org (mở thẻ mới)</a></p>
+      title="Xem VF 6 360° trên 3DModels.org (mở thẻ mới)"
+    >Xem VF 6 360°</a></p>
     <div class="detail-feature-images">
       <article>
         ${photo('led', 'Dải đèn định vị LED VF 6')}

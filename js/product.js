@@ -115,7 +115,7 @@ export function renderProduct(main) {
         },
       ])}${accordionMarkup(
         'source-note',
-        'Nguồn dữ liệu và giới hạn bản mô phỏng',
+        'Nguồn và giới hạn',
         /* HTML */ `<p>
             Dữ liệu đọc ngày 07/11/2026. Giá trong đồ án không phải báo giá.
             Chưa tái tạo toàn bộ section và hiệu ứng của sản phẩm.

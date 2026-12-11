@@ -71,9 +71,9 @@ function row(v) {
   return /* HTML */ `<details class="ds-row">
     <summary>
       <span class="ds-name">${esc(v.name)}</span>
-      <span class="ds-group">${GROUPS[v.group] || ''}</span>
+      <span class="ds-group" data-i18n-compact>${GROUPS[v.group] || ''}</span>
       <span class="ds-progress">${progress}</span>
-      <span class="ds-badge ${v.complete ? 'is-ok' : ''}"
+      <span class="ds-badge ${v.complete ? 'is-ok' : ''}" data-i18n-compact
         >${v.complete ? 'Đầy đủ' : 'Còn thiếu'}</span
       >
     </summary>

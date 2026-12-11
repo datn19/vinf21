@@ -126,7 +126,6 @@ body.shared-chrome .mega-body [role='tablist'] {
 body.shared-chrome .mega-body [role='tab'] {
   font-size: 16px;
   text-align: left;
-  white-space: normal;
   border: 0;
   border-radius: 0;
   padding: 14px 18px;
@@ -193,6 +192,7 @@ body.shared-chrome .mega-text-card {
 }
 body.shared-chrome .mega-text-card strong {
   font-size: 15px;
+  white-space: nowrap;
 }
 body.shared-chrome .mega-tools {
   position: absolute;
@@ -215,6 +215,9 @@ body.shared-chrome .has-tools [role='tablist'] {
   padding-bottom: 360px;
 }
 @media (min-width: 1051px) {
+  body.shared-chrome .mega-product-grid:has(> .mega-text-card:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   body.shared-chrome .header-inner {
     height: var(--header-height, 60px);
     padding-inline: 30px;
@@ -255,7 +258,6 @@ body.shared-chrome .has-tools [role='tablist'] {
     padding: 12px 0;
   }
   body.shared-chrome .mega-body [role='tab'] {
-    white-space: nowrap;
     font-size: 14px;
     padding: 10px 12px;
     min-height: 44px;
@@ -268,6 +270,9 @@ body.shared-chrome .has-tools [role='tablist'] {
   body.shared-chrome .mega-product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+  body.shared-chrome .mega-product-grid:has(> .mega-text-card) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   }
   body.shared-chrome .mega-tools {
     position: static;

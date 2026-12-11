@@ -60,7 +60,7 @@ function warranty() {
             Nội dung dưới đây được diễn giải cho đồ án; chưa xác minh hành vi
             accordion của trang gốc.
           </p>
-          ${accordionMarkup('warranty-book', 'Tra cứu sổ bảo hành ở đâu?', '<p>Trang tham chiếu cho biết VinFast sử dụng sổ bảo hành điện tử. Khách hàng được đại lý hướng dẫn khi bàn giao xe.</p>')}${accordionMarkup('warranty-conditions', 'Có áp dụng cùng một thời hạn cho mọi xe không?', '<p>Không. Mẫu xe và mục đích sử dụng có thể có điều kiện khác nhau. Hãy xem toàn bộ chính sách tại nguồn chính thức.</p>')}
+          ${accordionMarkup('warranty-book', 'Tra cứu sổ bảo hành', '<p>Trang tham chiếu cho biết VinFast sử dụng sổ bảo hành điện tử. Khách hàng được đại lý hướng dẫn khi bàn giao xe.</p>')}${accordionMarkup('warranty-conditions', 'Thời hạn theo mẫu xe', '<p>Không. Mẫu xe và mục đích sử dụng có thể có điều kiện khác nhau. Hãy xem toàn bộ chính sách tại nguồn chính thức.</p>')}
         </section>
         ${sourceLink('https://vinfastauto.com/vn_vi/chinh-sach-bao-hanh-oto')}
       </article>

@@ -95,7 +95,7 @@ function megaContent(menu, index) {
       tools
         ? /* HTML */ `<aside class="mega-tools">
             <h3>Công cụ hỗ trợ khách hàng</h3>
-            ${tools.items.map(referenceLink).join('')}
+            ${tools.items.map((item) => referenceLink(item, true)).join('')}
           </aside>`
         : ''
     }

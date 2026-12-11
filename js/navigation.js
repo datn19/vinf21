@@ -305,11 +305,11 @@ export function mountNavigation() {
       </form>
       <div class="account-alt-section" data-alt-section>
         <div class="account-divider"><span>Hoặc tiếp tục nhanh</span></div>
-        <button type="button" class="account-quick-demo" data-quick-demo>
+        <button type="button" class="account-quick-demo" data-quick-demo title="Trải nghiệm nhanh (không cần tạo tài khoản)">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z" />
           </svg>
-          <span>Trải nghiệm nhanh (không cần tạo tài khoản)</span>
+          <span data-i18n-compact>Trải nghiệm nhanh</span>
         </button>
         <div class="account-social-row" aria-label="Đăng nhập liên kết mô phỏng">
           <button type="button" class="account-social-btn" data-social-provider="Google">

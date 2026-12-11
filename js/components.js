@@ -96,7 +96,7 @@ export function accordionMarkup(id, title, content) {
         aria-controls="${id}"
         id="${id}-label"
       >
-        ${title}<span aria-hidden="true">＋</span>
+        <span data-i18n-compact>${title}</span><span aria-hidden="true">＋</span>
       </button>
     </h3>
     <div id="${id}" role="region" aria-labelledby="${id}-label" hidden>

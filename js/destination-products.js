@@ -85,7 +85,7 @@ export function renderDestinationProduct(main, page) {
     </section>
     <section class="container"><h2>Sử dụng và chăm sóc xe</h2>
       ${accordionMarkup(page.id + '-documents', 'Chọn đúng tài liệu cho xe', `<p>Đối chiếu tên xe, phiên bản, năm sản xuất và cấu hình pin trước khi dùng tài liệu. Sổ bảo hành và hướng dẫn sử dụng có mục đích khác nhau.</p><a href="${localURL('pages/' + docs + '.html')}">Tra cứu tài liệu ${scooter ? 'xe máy điện' : bus ? 'EBus' : 'ô tô'}</a>`)}
-      ${accordionMarkup(page.id + '-warranty', 'Kiểm tra bảo hành và dịch vụ', `<p>Phạm vi bảo hành phụ thuộc hồ sơ xe, ngày kích hoạt và điều kiện sử dụng. Hãy đối chiếu sổ bảo hành, nhất là với xe lịch sử hoặc xe sử dụng cho dịch vụ.</p><a href="${localURL('pages/' + warranty + '.html')}">Thông tin bảo hành</a> · <a href="${localURL('pages/locations.html')}">Tra cứu đơn vị dịch vụ</a>`)}
+      ${accordionMarkup(page.id + '-warranty', 'Bảo hành và dịch vụ', `<p>Phạm vi bảo hành phụ thuộc hồ sơ xe, ngày kích hoạt và điều kiện sử dụng. Hãy đối chiếu sổ bảo hành, nhất là với xe lịch sử hoặc xe sử dụng cho dịch vụ.</p><a href="${localURL('pages/' + warranty + '.html')}">Thông tin bảo hành</a> · <a href="${localURL('pages/locations.html')}">Tra cứu đơn vị dịch vụ</a>`)}
       <div class="detail-links"><a class="button secondary" href="${localURL('pages/' + docs + '.html')}">Tài liệu xe</a>
       ${historical || bus ? `<a class="button" href="${localURL('pages/service-booking.html')}">Đặt lịch dịch vụ mô phỏng</a>` : `<a class="button" href="${localURL('pages/' + (scooter ? 'buy-scooter' : 'buy-car') + '.html?model=' + page.productId)}">Trải nghiệm chọn xe — mô phỏng</a>`}</div>
     </section>
