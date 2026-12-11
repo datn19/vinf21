@@ -328,11 +328,15 @@ async function inspectRoutes(languages) {
                   'form submission',
                   1,
                 );
-              if (/compare/.test(route))
+              if (/compare/.test(route)) {
+                await step('[data-add-vehicle]:enabled', 'add third vehicle', 1);
+                await step('[data-add-vehicle]:enabled', 'add fourth vehicle', 1);
                 await step(
-                  '[data-toggle-third], [data-swap-sides], #compare-diff-only',
-                  'comparison controls',
+                  '[data-swap]:not([hidden]), [data-group-toggle]',
+                  'compare swaps and categories',
                 );
+                await step('[data-remove]:not([hidden])', 'remove comparison vehicle', 1);
+              }
               if (route === 'pages/locations.html') {
                 const nextPage = page.locator('[data-page="next"]:enabled');
                 while (await nextPage.count()) {

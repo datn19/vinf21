@@ -1002,6 +1002,7 @@
   "Độ dày": "Thickness",
   "Đỗ xe ngang dốc": "Hill Parking",
   "Đối chiếu 2–3 cấu hình, tô sáng điểm vượt trội": "Compare 2–3 configurations and highlight standout advantages",
+  "Đối chiếu 2–4 cấu hình, làm nổi bật các chỉ số có thể so sánh": "Compare 2–4 configurations and highlight comparable values",
   "Đối chiếu 2026-11-15:": "Verified 2026-11-15:",
   "Đối chiếu bản ghi OSM; chưa xác nhận hoạt động thực địa": "Cross-referenced with OSM records; on-site operations unverified",
   "Đối chiếu đối tượng OSM và địa giới; chưa xác minh độc lập hiện trạng.": "Cross-referenced with OSM features and boundaries; current status not independently verified.",
@@ -3961,5 +3962,18 @@
   "compact.need.business": "Business",
   "compact.need.city": "City",
   "compact.need.longrange": "Long range",
-  "compact.need.student": "Budget"
+  "compact.need.student": "Budget",
+  "So sánh": "Compare",
+  "mẫu xe": "vehicles",
+  "Thêm xe thứ 3": "Add 3rd vehicle",
+  "Thêm xe thứ 4": "Add 4th vehicle",
+  "Tối đa 4 xe": "4 vehicles maximum",
+  "Ảnh tham chiếu": "Reference image",
+  "Thông số tham chiếu theo phiên bản": "Reference specifications by trim",
+  "Không được trang bị": "Not equipped",
+  "Chỉ số nổi bật": "Highlighted value",
+  "Đổi chỗ với xe bên cạnh": "Swap with the next vehicle",
+  "Bỏ xe khỏi so sánh": "Remove vehicle from comparison",
+  "So sánh ngay": "Compare now",
+  "Chọn thêm 1 xe để so sánh": "Add one more vehicle"
 }

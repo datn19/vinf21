@@ -220,7 +220,7 @@ async function catalogAndCompare(page, base) {
   await page.goto(base + '/pages/compare.html');
   await page.locator('#left').selectOption('vf7');
   await page.locator('#right').selectOption('vf7');
-  assert.equal(await page.locator('#comparison table').count(), 0);
+  assert.equal(await page.locator('#comparison tbody:visible').count(), 0);
   await page.locator('#right-variant').selectOption('plus');
   assert.match(
     await page.locator('#comparison thead').textContent(),

@@ -1,7 +1,12 @@
 import { normalize } from '../data/products.js';
 
-export const typePicker =
-  '<label>Loại phương tiện<select name="vehicleType"><option value="car">Ô tô</option><option value="scooter">Xe máy điện</option></select></label>';
+export const maxComparisonVehicles = 4;
+
+export function vehicleTypePicker(hideLabel = false) {
+  return `<label>${hideLabel ? '<span class="visually-hidden">Loại phương tiện</span>' : 'Loại phương tiện'}<select name="vehicleType"><option value="car">Ô tô</option><option value="scooter">Xe máy điện</option></select></label>`;
+}
+
+export const typePicker = vehicleTypePicker();
 export const vehicleType = (product) =>
   product.group === 'scooter' ? 'scooter' : 'car';
 

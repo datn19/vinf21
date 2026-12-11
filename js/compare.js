@@ -1,154 +1,224 @@
-import { typePicker, fillModels, vehicleType } from './tool-vehicle-picker.js';
+import {
+  vehicleTypePicker,
+  fillModels,
+  vehicleType,
+  maxComparisonVehicles as maxVehicles,
+} from './tool-vehicle-picker.js';
 import { products, money } from '../data/products.js';
 import {
   vehicleSpecifications,
   getSpecificationFields,
   specificationGroupOrder,
 } from '../data/vehicle-specifications.js';
+import { catalogThumbnails } from '../data/catalog-thumbnails.js';
 import { escapeHTML as esc } from './destination-shared.js';
 import { localURL } from './routes.js';
 
+const minVehicles = 2;
+const ids = ['left', 'right', 'third', 'fourth'];
+const general = 'Thông tin chung';
 const missing = 'Chưa có dữ liệu';
+const measurement =
+  /^(\d+(?:[.,]\d+)*)\s*(km\/h|km|mm|kg|kWh|kW|W|Nm|N·m|L|lít|phút|giây)(?:\s*\((NEDC|WLTP)\))?$/iu;
+const paths = {
+  swap: 'M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4',
+  chevron: 'm6 9 6 6 6-6',
+  remove: 'm6 6 12 12M6 18 18 6',
+  dimensions: 'M4 8h16v8H4zM8 8v4m4-4v3m4-3v4',
+  power: 'm13 2-8 12h6l-1 8 9-12h-6z',
+  road: 'M5 21 9 3m10 18L15 3m-3 2v3m0 3v3m0 3v3',
+  battery: 'M3 7h16v10H3zm18 3v4m-13-4v4m-2-2h4m4 0h2',
+  chassis: 'M3 12h5m8 0h5M8 6h8v12H8z',
+  safety: 'M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Zm-3-10 2 2 4-4',
+  screen: 'M3 4h18v13H3zm5 17h8m-4-4v4',
+  equipment: 'M4 6h16v12H4zm5 0v12m6-12v12',
+  info: 'M12 16v-4m0-4h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z',
+};
+const groupIcons = {
+  'Kích thước': 'dimensions',
+  'Động cơ và vận hành': 'power',
+  'Quãng đường': 'road',
+  Pin: 'battery',
+  Sạc: 'power',
+  'Khung gầm': 'chassis',
+  'An toàn': 'safety',
+  'Công nghệ': 'screen',
+  'Tiện nghi': 'equipment',
+};
 
-function selectedVariant(select, model) {
-  const index = model.variants.findIndex(
-    (variant) => variant.id === select.value,
-  );
-  return Math.max(0, index);
+function icon(name) {
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${paths[name]}"/></svg>`;
 }
 
-function metricDirection(label) {
-  if (/giá tham chiếu|thời gian sạc|tăng tốc/i.test(label)) return 'min';
+function measurementOf(value) {
+  const match = measurement.exec(String(value ?? '').trim());
+  if (!match) return null;
+  const [, text, unit, cycle = ''] = match;
+  const normalized = text.replace(/\.(?=\d{3}\b)/gu, '').replace(',', '.');
+  const number = Number(normalized);
+  return Number.isFinite(number) ? { text, unit, cycle, number } : null;
+}
+
+function metricDirection(id) {
   if (
-    /quãng đường|phạm vi|nedc|wltp|công suất|mô-men|dung lượng pin|cốp|tốc độ tối đa|khoảng sáng gầm|tải trọng/i.test(
-      label,
+    id === 'reference_price' ||
+    /^acceleration_\d+$|^charge_time_\d+_\d+$/.test(id)
+  )
+    return 'min';
+  if (
+    /^(?:range_(?:nedc|wltp)(?:_one_battery|_with_optional_battery)?|power_(?:peak|rated)|torque|battery_(?:usable|gross)|storage(?:_two_batteries)?)$/.test(
+      id,
     )
   )
     return 'max';
   return null;
 }
 
-function parseComparableNumber(raw, label) {
-  if (raw == null || raw === missing) return null;
-  const text = String(raw).trim();
-  if (!text || /chưa|theo cấu hình|đang cập nhật/i.test(text)) return null;
-  if (/giá tham chiếu/i.test(label)) {
-    const digits = text.replace(/[^\d]/g, '');
-    return digits ? Number(digits) : null;
-  }
-  const normalized = text.replace(/\.(?=\d{3}\b)/g, '').replace(',', '.');
-  const match = normalized.match(/-?\d+(?:\.\d+)?/);
-  return match ? Number(match[0]) : null;
-}
-
-function bestIndexes(label, values) {
-  const dir = metricDirection(label);
-  if (!dir) return new Set();
-  const nums = values.map((v) => parseComparableNumber(v, label));
-  const valid = nums.filter((n) => Number.isFinite(n));
-  if (valid.length < 2) return new Set();
-  const best = dir === 'max' ? Math.max(...valid) : Math.min(...valid);
-  const worst = dir === 'max' ? Math.min(...valid) : Math.max(...valid);
-  if (best === worst) return new Set();
+function bestIndexes(id, values, measured) {
+  const direction = metricDirection(id);
+  if (!direction) return new Set();
+  const numbers =
+    id === 'reference_price'
+      ? values.map((value) => (typeof value === 'number' ? value : null))
+      : measured.map((entry) => entry?.number);
+  const valid = numbers.filter(Number.isFinite);
+  const scale = new Set(
+    measured.filter(Boolean).map(({ unit, cycle }) => `${unit}/${cycle}`),
+  );
+  // Mỗi ô có số phải cùng đơn vị và phép đo. Bỏ qua giá trị có nhiều con số hoặc điều kiện riêng.
+  if (
+    valid.length < 2 ||
+    scale.size > 1 ||
+    Math.min(...valid) === Math.max(...valid)
+  )
+    return new Set();
+  const best = (direction === 'min' ? Math.min : Math.max)(...valid);
   return new Set(
-    nums.map((n, i) => (n === best ? i : -1)).filter((i) => i >= 0),
+    numbers.flatMap((number, index) => (number === best ? [index] : [])),
   );
 }
 
-function rowsMarkup(group, rows, colCount, diffOnly) {
-  const visible = diffOnly
-    ? rows.filter(([, ...vals]) => {
-        const normalized = vals.map((v) => String(v ?? missing).trim());
-        return new Set(normalized).size > 1;
-      })
-    : rows;
-  if (!visible.length) return '';
-  return `<tbody><tr><th scope="rowgroup" colspan="${colCount + 1}">${esc(group)}</th></tr>
-    ${visible
-      .map(([label, ...vals]) => {
-        const winners = bestIndexes(label, vals);
-        const cells = vals
-          .map((val, idx) => {
-            const win = winners.has(idx);
-            return `<td class="${win ? 'is-best' : ''}">${esc(val ?? missing)}${win ? ' <span class="compare-best-tag">Nổi bật</span>' : ''}</td>`;
-          })
-          .join('');
-        return `<tr><th scope="row">${esc(label)}</th>${cells}</tr>`;
-      })
-      .join('')}
-  </tbody>`;
+function absence(value) {
+  if (
+    value == null ||
+    /^(?:|[—–-]|chưa có dữ liệu[.]?|chưa công bố[.]?|chưa xác minh[.]?)$/iu.test(
+      String(value).trim(),
+    )
+  )
+    return missing;
+  if (/^không áp dụng[.]?$/iu.test(value)) return 'Không áp dụng';
+  if (/^không(?: có| trang bị| hỗ trợ)?[.]?$/iu.test(value))
+    return 'Không được trang bị';
+  return '';
 }
 
-function comparisonTable(sides, diffOnly) {
-  const colCount = sides.length;
+function missingMarkup(reason) {
+  return `<span class="compare-missing" title="${esc(reason)}"><span aria-hidden="true">—</span><span class="visually-hidden">${esc(reason)}</span></span>`;
+}
+
+function rowsMarkup(rows) {
+  return rows
+    .map(({ id, label, values }) => {
+      const measured = values.map(measurementOf);
+      const present = values.filter((value) => !absence(value));
+      const scales = new Set(
+        measured.filter(Boolean).map(({ unit, cycle }) => `${unit}/${cycle}`),
+      );
+      const unit =
+        scales.size === 1 &&
+        measured.filter(Boolean).length === present.length &&
+        measured.find(Boolean)?.cycle === ''
+          ? measured.find(Boolean).unit
+          : '';
+      const winners = bestIndexes(id, values, measured);
+      const cells = values.map((value, index) => {
+        const reason = absence(value);
+        const display = reason
+          ? missingMarkup(reason)
+          : esc(
+              id === 'reference_price'
+                ? money(value)
+                : unit
+                  ? measured[index].text
+                  : value,
+            );
+        return `<td class="${winners.has(index) ? 'is-best' : ''}">${display}${winners.has(index) ? '<span class="compare-best-mark" title="Chỉ số nổi bật"><span class="visually-hidden">Chỉ số nổi bật</span></span>' : ''}</td>`;
+      });
+      return `<tr data-field="${esc(id)}"><th scope="row"><span>${esc(label)}</span>${unit && !label.includes(`(${unit})`) ? ` <span class="compare-unit">(${esc(unit)})</span>` : ''}</th>${cells.join('')}</tr>`;
+    })
+    .join('');
+}
+
+function specificationRows(sides) {
   const maps = sides.map(
     (side) => new Map(side.fields.map((field) => [field.id, field])),
   );
-  const allFields = new Map();
-  for (const map of [...maps].reverse()) {
-    for (const [id, field] of map) allFields.set(id, field);
+  const fields = new Map();
+  for (const map of maps) {
+    for (const [id, field] of map) {
+      if (!fields.has(id)) fields.set(id, field);
+    }
   }
-  const general = rowsMarkup(
-    'Thông tin chung',
+  const groups = new Map([
     [
-      ['Phân khúc', ...sides.map((side) => side.product.segment)],
+      general,
       [
-        'Giá tham chiếu',
-        ...sides.map((side) =>
-          Number.isFinite(side.variant.price)
-            ? money(side.variant.price)
-            : null,
-        ),
+        {
+          id: 'segment',
+          label: 'Phân khúc',
+          values: sides.map(({ product }) => product.segment),
+        },
+        {
+          id: 'reference_price',
+          label: 'Giá tham chiếu',
+          values: sides.map(({ variant }) => variant.price),
+        },
       ],
     ],
-    colCount,
-    diffOnly,
-  );
-  const specifications = specificationGroupOrder
-    .map((group) =>
-      rowsMarkup(
-        group,
-        [...allFields.values()]
-          .filter((field) => field.group === group)
-          .map((field) => [
-            field.label,
-            ...maps.map((map) => map.get(field.id)?.value),
-          ]),
-        colCount,
-        diffOnly,
-      ),
-    )
-    .join('');
+  ]);
+  for (const group of specificationGroupOrder) groups.set(group, []);
+  for (const { id, label, group } of fields.values())
+    groups
+      .get(group)
+      ?.push({ id, label, values: maps.map((map) => map.get(id)?.value) });
+  return groups;
+}
 
-  const quickActions = sides
-    .map(({ product }) => {
-      const q = '?model=' + encodeURIComponent(product.id);
-      return `<td><div class="compare-cell-links"><a href="${localURL('pages/on-road-cost.html' + q)}">Tính lăn bánh</a> · <a href="${localURL('pages/installment.html' + q)}">Trả góp</a></div></td>`;
-    })
-    .join('');
-
-  const sources = sides.map(({ model, fields }) => {
-    const urls = [
-      ...new Set(
-        [model.source, ...fields.map((field) => field.source)].filter(Boolean),
-      ),
-    ];
-    return `<td>${esc(model.sourceDate)} · ${urls.map((url, index) => `<a data-official href="${esc(url)}" target="_blank" rel="noopener noreferrer">Nguồn ${index + 1}</a>`).join(' · ')}</td>`;
+function footerMarkup(sides) {
+  const actions = sides.map(({ product }) => {
+    const query = '?model=' + encodeURIComponent(product.id);
+    return `<td><div class="compare-cell-links"><a href="${localURL('pages/on-road-cost.html' + query)}">Tính lăn bánh</a><a href="${localURL('pages/installment.html' + query)}">Trả góp</a></div></td>`;
   });
+  const sources = sides.map(({ model, fields }) => {
+    const urls = new Set(
+      [model.source, ...fields.map((field) => field.source)].filter(Boolean),
+    );
+    return `<td><time datetime="${esc(model.sourceDate)}">${esc(model.sourceDate)}</time><div class="compare-cell-links">${[...urls].map((url, index) => `<a data-official href="${esc(url)}" target="_blank" rel="noopener noreferrer">Nguồn ${index + 1}</a>`).join('')}</div></td>`;
+  });
+  return `<tr><th scope="row">Dự toán chi phí</th>${actions.join('')}</tr><tr><th scope="row">Nguồn và ngày tham chiếu</th>${sources.join('')}</tr>`;
+}
 
-  return `<table>
-    <caption>Thông số tham chiếu theo phiên bản · Tự động tô sáng chỉ số nổi bật hơn</caption>
-    <colgroup span="1"></colgroup><colgroup span="${colCount}"></colgroup>
-    <thead>
-      <tr><th scope="col" rowspan="2">Tiêu chí</th><th scope="colgroup" colspan="${colCount}">Mẫu xe và phiên bản</th></tr>
-      <tr>${sides.map(({ model, variant }) => `<th scope="col">${esc(model.name)} · ${esc(variant.name)}</th>`).join('')}</tr>
-    </thead>
-    ${general}${specifications}
-    <tfoot>
-      <tr><th scope="row">Dự toán chi phí</th>${quickActions}</tr>
-      <tr><th scope="row">Nguồn và ngày tham chiếu</th>${sources.join('')}</tr>
-    </tfoot>
-  </table>`;
+function vehicleCell(id, index) {
+  return `<td class="compare-vehicle" data-slot="${index}">
+    <div class="compare-picture">
+      <img width="360" height="160" decoding="async" alt="">
+      <span class="compare-reference" hidden>Ảnh tham chiếu</span>
+      <button type="button" class="compare-icon compare-remove" data-remove="${index}" aria-label="Bỏ xe khỏi so sánh" hidden>${icon('remove')}</button>
+      <button type="button" class="compare-icon compare-swap" data-swap="${index}" aria-label="Đổi chỗ với xe bên cạnh" hidden>${icon('swap')}</button>
+    </div>
+    <div class="compare-pickers">
+      <label><span class="visually-hidden">Mẫu xe</span><select id="${id}" data-model></select></label>
+      <label><span class="visually-hidden">Phiên bản</span><select id="${id}-variant" data-variant></select></label>
+    </div>
+  </td>`;
+}
+
+function renderCounter(region, count, previous) {
+  if (count === previous) return;
+  region.querySelector('[data-count]').textContent = count;
+  region
+    .querySelector('.compare-digit')
+    .style.setProperty('--digit-offset', count - minVehicles);
 }
 
 export function renderCompare(main) {
@@ -159,163 +229,272 @@ export function renderCompare(main) {
     models.has(product.detailPath || product.id),
   );
   const byId = new Map(eligible.map((product) => [product.id, product]));
-
-  const urlModels = (new URLSearchParams(location.search).get('models') || '')
+  const modelOf = (product) => models.get(product.detailPath || product.id);
+  const presets = (new URLSearchParams(location.search).get('models') || '')
     .split(',')
-    .map((id) => id.trim())
-    .filter((id) => byId.has(id))
-    .slice(0, 3);
+    .map((id) => byId.get(id.trim()))
+    .filter(Boolean)
+    .slice(0, maxVehicles);
+  const openGroups = new Set([general, 'Kích thước']);
+  const groups = new Map();
+  const renderedRows = new WeakMap();
+  let selections = [];
+  let previousCount = 0;
 
-  main.innerHTML = `<section class="container">
-    <p class="eyebrow">So sánh thông minh</p>
-    <h1>So sánh cấu hình xe</h1>
-    <p>Chọn 2 hoặc 3 mẫu xe và phiên bản để đối chiếu trực tiếp. Các chỉ số vượt trội hơn được tự động tô sáng; NEDC, WLTP và các điều kiện đo khác được trình bày riêng.</p>
+  main.innerHTML = `<section class="container compare-page">
     <div class="compare-toolbar">
-      ${typePicker}
-      <label class="compare-diff-toggle"><input type="checkbox" id="compare-diff-only" /> Chỉ hiện điểm khác nhau</label>
-      <div class="compare-toolbar-actions">
-        <button type="button" class="secondary" data-swap-sides>Đổi chỗ Xe 1 ↔ 2</button>
-        <button type="button" class="secondary" data-toggle-third>+ Thêm xe thứ 3</button>
-      </div>
+      ${vehicleTypePicker(true)}
+      <button type="button" data-add-vehicle>Thêm xe thứ 3</button>
     </div>
-    <div class="filters compare-selectors">
-      ${['left', 'right', 'third']
-        .map(
-          (side, index) => `<div class="compare-side-group" data-side-group="${side}" ${side === 'third' ? 'hidden' : ''}>
-        <label>Xe ${index + 1}<select id="${side}"></select></label>
-        <label>Phiên bản xe ${index + 1}<select id="${side}-variant"></select></label>
-      </div>`,
-        )
-        .join('')}
+    <p id="compare-status" class="compare-status" role="status"></p>
+    <div id="comparison" class="table-scroll compare-scroll" role="region" aria-label="Bảng so sánh xe" tabindex="0">
+      <table class="compare-table" aria-describedby="compare-status">
+        <caption class="visually-hidden">Thông số tham chiếu theo phiên bản</caption>
+        <colgroup><col class="compare-label-column"><col span="2" class="compare-car-columns"></colgroup>
+        <thead>
+          <tr class="compare-vehicles">
+            <td class="compare-intro"><h1 class="compare-counter">
+              <span class="compare-counter-start">So sánh</span>
+              <span class="visually-hidden" data-count aria-live="polite"></span>
+              <span class="compare-digit" aria-hidden="true">
+                <span class="compare-digit-track"><span>2</span><span>3</span><span>4</span></span>
+              </span>
+              <span class="compare-counter-end">mẫu xe</span>
+            </h1></td>
+          </tr>
+          <tr class="compare-sticky"><th scope="col">Tiêu chí</th></tr>
+        </thead>
+        <tfoot></tfoot>
+      </table>
     </div>
-    <p id="compare-status" role="status"></p>
-    <div class="table-scroll" id="comparison" role="region" aria-label="Bảng so sánh xe" tabindex="0"></div>
   </section>`;
 
-  const region = main.querySelector('#comparison');
-  const status = main.querySelector('#compare-status');
-  const diffCheckbox = main.querySelector('#compare-diff-only');
-  const toggleThirdBtn = main.querySelector('[data-toggle-third]');
-  const swapBtn = main.querySelector('[data-swap-sides]');
-  const thirdGroup = main.querySelector('[data-side-group="third"]');
-
-  const allSides = ['left', 'right', 'third'].map((id) => ({
-    id,
-    product: main.querySelector('#' + id),
-    variant: main.querySelector('#' + id + '-variant'),
-  }));
-  let showThird = urlModels.length === 3;
-
-  function activeSides() {
-    return showThird ? allSides : allSides.slice(0, 2);
-  }
-
-  function syncThirdUI() {
-    thirdGroup.hidden = !showThird;
-    toggleThirdBtn.textContent = showThird ? '− Bỏ xe thứ 3' : '+ Thêm xe thứ 3';
-  }
-
-  function updateOptions(side) {
-    const product = byId.get(side.product.value);
-    if (!product) return;
-    const model = models.get(product.detailPath || product.id);
-    side.variant.innerHTML = model.variants
-      .map(
-        (variant) =>
-          `<option value="${esc(variant.id)}">${esc(variant.name)}</option>`,
-      )
-      .join('');
-    side.variant.disabled = model.variants.length <= 1;
-  }
-
-  function compare() {
-    const current = activeSides().map((side) => {
-      const product = byId.get(side.product.value);
-      const model = models.get(product.detailPath || product.id);
-      const index = selectedVariant(side.variant, model);
-      return {
-        product,
-        model,
-        variant: model.variants[index],
-        fields: getSpecificationFields(model, index),
-      };
-    });
-    const keys = current.map((s) => `${s.model.id}::${s.variant.id}`);
-    const duplicate = new Set(keys).size !== keys.length;
-    region.hidden = duplicate;
-    region.innerHTML = duplicate
-      ? ''
-      : comparisonTable(current, diffCheckbox.checked);
-    status.textContent = duplicate
-      ? 'Hãy chọn các cấu hình khác nhau.'
-      : `Đang so sánh ${current.map((s) => `${s.model.name} · ${s.variant.name}`).join(' / ')}.`;
-  }
-
   const type = main.querySelector('[name=vehicleType]');
-  if (urlModels.length) {
-    const first = byId.get(urlModels[0]);
-    if (first) type.value = vehicleType(first);
+  const add = main.querySelector('[data-add-vehicle]');
+  const status = main.querySelector('#compare-status');
+  const region = main.querySelector('#comparison');
+  const table = region.querySelector('table');
+  const vehicles = table.querySelector('.compare-vehicles');
+  const sticky = table.querySelector('.compare-sticky');
+  const footer = table.querySelector('tfoot');
+
+  function config(product, variantId = modelOf(product).variants[0].id) {
+    return { product, variantId };
   }
 
-  function refreshModels(presetIds = []) {
-    const defaults = type.value === 'car' ? ['vf3', 'vf5', 'vf7'] : [];
-    allSides.forEach((side, index) => {
-      fillModels(side.product, eligible, type.value);
-      const desired = presetIds[index] || defaults[index];
-      if (
-        desired &&
-        [...side.product.options].some((option) => option.value === desired)
-      ) {
-        side.product.value = desired;
-      } else {
-        side.product.selectedIndex = Math.min(
-          index,
-          side.product.options.length - 1,
-        );
-      }
-      updateOptions(side);
-    });
-    syncThirdUI();
-    compare();
+  function reset(preset = [], count = minVehicles) {
+    const matching = eligible.filter(
+      (product) => vehicleType(product) === type.value,
+    );
+    const defaults = ['vf3', 'vf5', 'vf7', 'vf8'].map((id) => byId.get(id));
+    selections = [];
+    for (let index = 0; index < count; index++) {
+      const desired = preset[index] || defaults[index];
+      const next = matching.includes(desired)
+        ? desired
+        : matching.find(
+            (product) => !selections.some((side) => side.product === product),
+          );
+      selections.push(config(next));
+    }
+    update();
   }
 
-  type.addEventListener('change', () => refreshModels());
-  diffCheckbox.addEventListener('change', compare);
-  toggleThirdBtn.addEventListener('click', () => {
-    showThird = !showThird;
-    syncThirdUI();
-    if (showThird) {
-      const used = new Set([allSides[0].product.value, allSides[1].product.value]);
-      const thirdOption = [...allSides[2].product.options].find(
-        (opt) => !used.has(opt.value),
+  function updateVehicle({ product, model, variant }, index) {
+    const cell = vehicles.cells[index + 1];
+    const heading = sticky.cells[index + 1];
+    const selectionKey = `${product.id}:${variant.id}`;
+    cell.querySelector('[data-remove]').hidden =
+      selections.length <= minVehicles;
+    cell.querySelector('[data-swap]').hidden = index === selections.length - 1;
+    if (cell.dataset.selection === selectionKey) return;
+
+    const picker = cell.querySelector('[data-model]');
+    if (picker.dataset.type !== type.value) {
+      fillModels(picker, eligible, type.value);
+      picker.dataset.type = type.value;
+    }
+    picker.value = product.id;
+    const variantPicker = cell.querySelector('[data-variant]');
+    if (variantPicker.dataset.product !== product.id) {
+      variantPicker.replaceChildren(
+        ...model.variants.map(({ id, name }) => new Option(name, id)),
       );
-      if (thirdOption) {
-        allSides[2].product.value = thirdOption.value;
-        updateOptions(allSides[2]);
+      variantPicker.disabled = model.variants.length <= 1;
+      variantPicker.dataset.product = product.id;
+    }
+    variantPicker.value = variant.id;
+    heading.innerHTML = `<span>${esc(product.name)}</span><small>${esc(variant.name)}</small>`;
+    const image = cell.querySelector('img');
+    const thumbnail = catalogThumbnails[product.image]?.[0];
+    const referenceImage = 'assets/' + (thumbnail || product.image);
+    const src = localURL(variant.image || referenceImage);
+    const fallback = localURL(referenceImage);
+    image.alt = product.name;
+    if (image.src !== src && image.dataset.src !== src) {
+      image.onerror = () => {
+        image.onerror = null;
+        if (image.src !== fallback) image.src = fallback;
+        cell.querySelector('.compare-reference').hidden = false;
+      };
+      image.src = src;
+      image.dataset.src = src;
+    }
+    cell.querySelector('.compare-reference').hidden = !(
+      !variant.image && model.variants.length > 1
+    );
+    cell.dataset.selection = selectionKey;
+  }
+
+  function renderGroups(sides, duplicate) {
+    for (const [groupIndex, [group, rows]] of [
+      ...specificationRows(sides),
+    ].entries()) {
+      let body = groups.get(group);
+      if (!rows.length && !body) continue;
+      const expanded = openGroups.has(group);
+      const colSpan = sides.length + 1;
+      if (!body) {
+        body = document.createElement('tbody');
+        body.dataset.group = group;
+        const id = 'compare-group-' + groupIndex;
+        body.innerHTML = `<tr class="compare-group"><th scope="rowgroup" colspan="${colSpan}"><button type="button" id="${id}" data-group-toggle aria-expanded="${expanded}"><span class="compare-group-label">${icon(groupIcons[group] || 'info')}<span>${esc(group)}</span>${icon('chevron')}</span></button></th></tr>`;
+        const next = [...groups.values()].find(
+          (node) =>
+            specificationGroupOrder.indexOf(node.dataset.group) >
+            specificationGroupOrder.indexOf(group),
+        );
+        table.insertBefore(body, next || footer);
+        groups.set(group, body);
+      }
+      body.hidden = duplicate || !rows.length;
+      body.rows[0].cells[0].colSpan = colSpan;
+      const markup = rowsMarkup(rows);
+      if (renderedRows.get(body) !== markup) {
+        while (body.rows.length > 1) body.deleteRow(1);
+        body.insertAdjacentHTML('beforeend', markup);
+        for (const row of body.querySelectorAll('[data-field]'))
+          row.hidden = !expanded;
+        renderedRows.set(body, markup);
       }
     }
-    compare();
+  }
+
+  function update() {
+    const count = selections.length;
+    region.style.setProperty('--compare-count', count);
+    table.querySelector('.compare-car-columns').span = count;
+    renderCounter(region, count, previousCount);
+    previousCount = count;
+    add.disabled = count >= maxVehicles;
+    const addText =
+      count === 2
+        ? 'Thêm xe thứ 3'
+        : count === 3
+          ? 'Thêm xe thứ 4'
+          : 'Tối đa 4 xe';
+    if (add.dataset.label !== addText) {
+      add.textContent = addText;
+      add.dataset.label = addText;
+    }
+
+    while (vehicles.cells.length < count + 1) {
+      const index = vehicles.cells.length - 1;
+      vehicles.insertAdjacentHTML('beforeend', vehicleCell(ids[index], index));
+      sticky.insertAdjacentHTML('beforeend', '<th scope="col"></th>');
+    }
+    while (vehicles.cells.length > count + 1) {
+      vehicles.deleteCell(-1);
+      sticky.deleteCell(-1);
+    }
+
+    const sides = selections.map(({ product, variantId }, index) => {
+      const model = modelOf(product);
+      const variantIndex = model.variants.findIndex(
+        ({ id }) => id === variantId,
+      );
+      const side = {
+        product,
+        model,
+        variant: model.variants[variantIndex],
+        fields: getSpecificationFields(model, variantIndex),
+      };
+      updateVehicle(side, index);
+      return side;
+    });
+    const duplicate =
+      new Set(sides.map(({ model, variant }) => `${model.id}:${variant.id}`))
+        .size < count;
+    const message = duplicate ? 'Hãy chọn các cấu hình khác nhau.' : '';
+    if (status.dataset.message !== message) {
+      status.textContent = message;
+      status.dataset.message = message;
+    }
+    status.hidden = !duplicate;
+    footer.hidden = duplicate;
+    renderGroups(sides, duplicate);
+    const markup = footerMarkup(sides);
+    if (renderedRows.get(footer) !== markup) {
+      footer.innerHTML = markup;
+      renderedRows.set(footer, markup);
+    }
+  }
+
+  type.addEventListener('change', () => reset([], selections.length));
+  add.addEventListener('click', () => {
+    if (selections.length >= maxVehicles) return;
+    const product = eligible.find(
+      (product) =>
+        vehicleType(product) === type.value &&
+        !selections.some((side) => side.product === product),
+    );
+    selections.push(config(product));
+    update();
+    if (add.disabled)
+      vehicles.cells[selections.length]
+        .querySelector('[data-model]')
+        .focus({ preventScroll: true });
   });
-  swapBtn.addEventListener('click', () => {
-    const p0 = allSides[0].product.value;
-    const v0 = allSides[0].variant.value;
-    const p1 = allSides[1].product.value;
-    const v1 = allSides[1].variant.value;
-    allSides[0].product.value = p1;
-    updateOptions(allSides[0]);
-    allSides[0].variant.value = v1;
-    allSides[1].product.value = p0;
-    updateOptions(allSides[1]);
-    allSides[1].variant.value = v0;
-    compare();
+  region.addEventListener('change', ({ target }) => {
+    const cell = target.closest('[data-slot]');
+    if (!cell) return;
+    const index = Number(cell.dataset.slot);
+    selections[index] = target.matches('[data-model]')
+      ? config(byId.get(target.value))
+      : config(selections[index].product, target.value);
+    update();
+  });
+  region.addEventListener('click', ({ target }) => {
+    const button = target.closest('button');
+    if (!button) return;
+    if (button.hasAttribute('data-group-toggle')) {
+      const body = button.closest('tbody');
+      const expanded = button.getAttribute('aria-expanded') === 'true';
+      if (expanded) openGroups.delete(body.dataset.group);
+      else openGroups.add(body.dataset.group);
+      button.setAttribute('aria-expanded', String(!expanded));
+      for (const row of body.querySelectorAll('[data-field]'))
+        row.hidden = expanded;
+    } else if (button.hasAttribute('data-swap')) {
+      const index = Number(button.dataset.swap);
+      [selections[index], selections[index + 1]] = [
+        selections[index + 1],
+        selections[index],
+      ];
+      update();
+    } else if (
+      button.hasAttribute('data-remove') &&
+      selections.length > minVehicles
+    ) {
+      const index = Number(button.dataset.remove);
+      selections.splice(index, 1);
+      update();
+      vehicles.cells[Math.min(index + 1, selections.length)]
+        .querySelector('[data-model]')
+        .focus({ preventScroll: true });
+    }
   });
 
-  refreshModels(urlModels);
-  for (const side of allSides) {
-    side.product.addEventListener('change', () => {
-      updateOptions(side);
-      compare();
-    });
-    side.variant.addEventListener('change', compare);
-  }
+  if (presets.length) type.value = vehicleType(presets[0]);
+  reset(presets, Math.max(minVehicles, presets.length));
 }

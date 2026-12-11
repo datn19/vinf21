@@ -24,7 +24,7 @@ import {
 const TOOL_ITEMS = [
   {
     title: 'So sánh xe VinFast',
-    subtitle: 'Đối chiếu 2–3 cấu hình, tô sáng điểm vượt trội',
+    subtitle: 'Đối chiếu 2–4 cấu hình, làm nổi bật các chỉ số có thể so sánh',
     category: 'Công cụ',
     href: 'pages/compare.html',
     keywords: 'so sanh compare cau hinh thong so',

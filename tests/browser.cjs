@@ -164,7 +164,7 @@ async function run() {
     await go('/pages/compare.html');
     assert(await page.locator('table').isVisible());
     await page.locator('#right').selectOption('vf3');
-    assert.equal(await page.locator('table').count(), 0);
+    assert.equal(await page.locator('#comparison tbody:visible').count(), 0);
     assert.match(
       await page.locator('#compare-status').textContent(),
       /khác nhau/,

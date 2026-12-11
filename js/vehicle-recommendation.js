@@ -173,6 +173,10 @@ function buildUserProfile() {
   return profile;
 }
 
+export function hasRecommendationProfile() {
+  return buildUserProfile().size > 0;
+}
+
 // Gợi ý mẫu xe dựa trên Content-based Filtering
 export function recommendVehicles(limit = 4) {
   const profile = buildUserProfile();
