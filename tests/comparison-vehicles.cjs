@@ -151,6 +151,51 @@ async function check(page, url, width, theme, locale) {
     assert.equal(await add.isDisabled(), size === 4);
     assert.equal((await add.textContent()).trim(), languages[locale][size - 2]);
     assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
+    await images.evaluateAll((nodes) =>
+      Promise.all(nodes.map((image) => image.decode())),
+    );
+    const pictures = await region
+      .locator('.compare-vehicle')
+      .evaluateAll((cells) =>
+        cells.map((cell) => {
+          const image = cell.querySelector('img');
+          const box = image.getBoundingClientRect();
+          const frame = cell
+            .querySelector('.compare-picture')
+            .getBoundingClientRect();
+          const model = cell
+            .querySelector('[data-model]')
+            .getBoundingClientRect();
+          const variant = cell
+            .querySelector('[data-variant]')
+            .getBoundingClientRect();
+          return {
+            contained:
+              box.top >= frame.top &&
+              box.bottom <= frame.bottom &&
+              box.left >= frame.left &&
+              box.right <= frame.right &&
+              box.bottom < model.top,
+            fit: getComputedStyle(image).objectFit,
+            width: box.width,
+            height: box.height,
+            modelTop: model.top,
+            variantTop: variant.top,
+          };
+        }),
+      );
+    assert.ok(
+      pictures.every(
+        (picture) =>
+          picture.contained &&
+          picture.fit === 'contain' &&
+          picture.width <= 250 &&
+          picture.height <= 140 &&
+          picture.modelTop === pictures[0].modelTop &&
+          picture.variantTop === pictures[0].variantTop,
+      ),
+      JSON.stringify(pictures),
+    );
   }
 
   async function capture(name) {
@@ -252,10 +297,22 @@ async function check(page, url, width, theme, locale) {
   if (captures && width === 390 && theme === 'dark' && locale === 'de')
     await capture('comparison-mobile.png');
 
-  await region.evaluate((element) => element.scrollTo({ top: 360, left: 60 }));
+  await region.evaluate((element) => {
+    element.scrollTo({ top: 360, left: 60, behavior: 'instant' });
+    const row = element.querySelector('.compare-sticky');
+    window.scrollTo({
+      top: window.scrollY + row.getBoundingClientRect().top + 40,
+      behavior: 'instant',
+    });
+  });
+  const pinnedHeader = page.locator('.compare-pinned.is-visible table');
+  await pinnedHeader.waitFor();
   const pinned = await region.evaluate((element) => {
-    const top = element.getBoundingClientRect().top;
-    const headers = element.querySelectorAll('.compare-sticky th');
+    const top = document
+      .querySelector('#site-header')
+      .getBoundingClientRect().bottom;
+    const headers = element.previousElementSibling.querySelectorAll('th');
+    const sourceHeaders = element.querySelectorAll('.compare-sticky th');
     return [
       Math.abs(headers[1].getBoundingClientRect().top - top),
       element.scrollLeft,
@@ -264,6 +321,11 @@ async function check(page, url, width, theme, locale) {
         headers[0].getBoundingClientRect().left -
           element.getBoundingClientRect().left,
       ),
+      Math.abs(
+        headers[1].getBoundingClientRect().left -
+          sourceHeaders[1].getBoundingClientRect().left,
+      ),
+      window.scrollY,
     ];
   });
   assert.ok(
@@ -271,6 +333,13 @@ async function check(page, url, width, theme, locale) {
     'Trim headers should stay visible when scrolled vertically',
   );
   if (width === 390) assert.ok(pinned[1] > 0 && pinned[3] <= 2);
+  assert.equal(pinned[2], 0, 'Only the page scrolls vertically');
+  assert.ok(pinned[4] <= 2 && pinned[5] > 0);
+  if (captures && width === 390 && theme === 'dark' && locale === 'de') {
+    await page.screenshot({
+      path: join(captures, 'comparison-mobile-pinned.png'),
+    });
+  }
   const prior = await state();
   const nextLocale = locale === 'fr' ? 'de' : 'fr';
   await language(page, nextLocale);
@@ -326,6 +395,35 @@ async function check(page, url, width, theme, locale) {
   if (captures && width === 768 && theme === 'light' && locale === 'vi')
     await capture('comparison-4-scooters.png');
   if (width === 1440 && theme === 'light' && locale === 'vi') {
+    await type.selectOption('car');
+    await models.nth(0).selectOption('vf3');
+    await models.nth(1).selectOption('vf8-new');
+    await models.nth(2).selectOption('vf-mpv7');
+    await models.nth(3).selectOption('fadil');
+    const range = region.locator('[data-field=range_nedc]');
+    assert.equal(await range.locator('.is-best').count(), 1);
+    assert.match(await range.locator('.is-best').textContent(), /480 km/);
+    assert.equal(
+      await range.locator('td').nth(3).textContent(),
+      'Không áp dụng',
+    );
+    await models.nth(3).selectOption('vf8');
+    await group('Tiện nghi').click();
+    assert.equal(
+      await region
+        .locator('[data-field=den_suong_mu_truoc] td')
+        .nth(3)
+        .textContent(),
+      'Không được trang bị',
+    );
+    await variants.nth(3).selectOption('plus');
+    assert.equal(
+      await region
+        .locator('[data-field=den_suong_mu_truoc] td')
+        .nth(3)
+        .textContent(),
+      'Có',
+    );
     assert.equal(
       await track.evaluate(
         (element) => getComputedStyle(element).transitionDuration,

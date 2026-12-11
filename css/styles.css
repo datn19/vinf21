@@ -3133,7 +3133,7 @@ html:has(body[data-page='catalog']) {
   opacity: 0.55;
 }
 
-/* One scrolling table keeps headers and data on the same column tracks. */
+/* The table scrolls with the page. The pinned heading follows its horizontal scroll. */
 .compare-page {
   max-width: 1360px;
   padding-block: 26px 56px;
@@ -3192,18 +3192,20 @@ html:has(body[data-page='catalog']) {
   color: var(--muted);
   font-size: 0.875rem;
 }
-.compare-scroll {
+.compare-frame {
   --compare-label: 13.5rem;
   --compare-min-car: 11rem;
   --compare-pad: 16px;
+}
+.compare-scroll {
   position: relative;
-  max-height: min(78dvh, 800px);
+  overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
   scrollbar-width: thin;
 }
-.compare-scroll .compare-table {
+.compare-frame .compare-table {
   width: 100%;
   min-width: calc(var(--compare-label) + var(--compare-count) * var(--compare-min-car));
   margin: 0;
@@ -3211,6 +3213,23 @@ html:has(body[data-page='catalog']) {
   border-collapse: separate;
   border-spacing: 0;
   background: var(--surface);
+}
+.compare-pinned {
+  position: sticky;
+  top: var(--compare-header-top, 78px);
+  z-index: 5;
+  height: 0;
+  margin-inline: 1px;
+  visibility: hidden;
+  pointer-events: none;
+}
+.compare-pinned.is-visible {
+  visibility: visible;
+}
+.compare-pinned > div {
+  overflow: hidden;
+  background: var(--surface-2);
+  box-shadow: 0 1px 0 var(--line);
 }
 .compare-label-column {
   width: var(--compare-label);
@@ -3308,11 +3327,17 @@ html:has(body[data-page='catalog']) {
 }
 .compare-picture {
   position: relative;
-  display: grid;
-  align-items: center;
   height: 140px;
 }
-.compare-picture img {
+.compare-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: 250px;
+  margin-inline: auto;
+}
+.compare-image img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -3390,9 +3415,6 @@ html:has(body[data-page='catalog']) {
   background: var(--surface-2);
 }
 .compare-sticky > th {
-  position: sticky;
-  top: 0;
-  z-index: 2;
   background: var(--surface-2);
   text-align: center;
   vertical-align: top;
@@ -3455,7 +3477,7 @@ html:has(body[data-page='catalog']) {
   outline-offset: -2px;
 }
 @media (max-width: 900px) {
-  .compare-scroll {
+  .compare-frame {
     --compare-label: 9rem;
     --compare-pad: 12px;
   }
@@ -3484,8 +3506,8 @@ html:has(body[data-page='catalog']) {
   .compare-toolbar :is(select, button) {
     padding-inline: 9px;
   }
-  .compare-scroll {
-    --compare-label: 7rem;
+  .compare-frame {
+    --compare-label: 8rem;
     --compare-min-car: 10rem;
   }
   .compare-counter {

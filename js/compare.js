@@ -11,6 +11,7 @@ import {
   specificationGroupOrder,
 } from '../data/vehicle-specifications.js';
 import { catalogThumbnails } from '../data/catalog-thumbnails.js';
+import { studioImages } from '../data/vehicle-studio-images.js';
 import { escapeHTML as esc } from './destination-shared.js';
 import { localURL } from './routes.js';
 
@@ -18,8 +19,25 @@ const minVehicles = 2;
 const ids = ['left', 'right', 'third', 'fourth'];
 const general = 'Thông tin chung';
 const missing = 'Chưa có dữ liệu';
+// Ảnh studio cùng mẫu xe, dùng làm tham chiếu khi ảnh phiên bản có chữ quảng bá.
+const comparisonImages = {
+  vf2: 'assets/vf2/white.webp',
+  vf3: 'assets/vf3.webp',
+  vf5: 'assets/vf5/white.webp',
+  vf6: { eco: 'assets/vf6-eco.webp', plus: 'assets/vf6-white.webp' },
+  vf7: {
+    eco: 'assets/vf7.webp',
+    plus: 'assets/colors/vf7/CE18.webp',
+    awd: 'assets/vf7.webp',
+  },
+  vf8: { eco: 'assets/colors/vf8/base.webp', plus: 'assets/vf8.webp' },
+  vf9: { eco: 'assets/colors/vf9/CE18.webp', plus: 'assets/vf9.webp' },
+  'vf-wild': 'assets/colors/vf-wild/CE18.webp',
+  'vf8-new': 'assets/vf8-new/white.webp',
+  'vf-mpv7': 'assets/vf-mpv7/white.webp',
+};
 const measurement =
-  /^(\d+(?:[.,]\d+)*)\s*(km\/h|km|mm|kg|kWh|kW|W|Nm|N·m|L|lít|phút|giây)(?:\s*\((NEDC|WLTP)\))?$/iu;
+  /^(\d+(?:[.,]\d+)*)\s*(km\/h|km|mm|kg|kWh|kW|W|HP|Nm|N·m|L|lít|phút|giây)(?:\s*\((NEDC|WLTP)\))?$/iu;
 const paths = {
   swap: 'M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4',
   chevron: 'm6 9 6 6 6-6',
@@ -77,17 +95,31 @@ function metricDirection(id) {
 function bestIndexes(id, values, measured) {
   const direction = metricDirection(id);
   if (!direction) return new Set();
+  const scales = measured.map((entry) => {
+    if (!entry) return null;
+    const cycle =
+      entry.cycle.toUpperCase() ||
+      id.match(/^range_(nedc|wltp)/)?.[1].toUpperCase() ||
+      '';
+    const unit = { W: 'kW', 'N·m': 'Nm', lít: 'L' }[entry.unit] || entry.unit;
+    return {
+      unit,
+      cycle,
+      number: entry.unit === 'W' ? entry.number / 1000 : entry.number,
+    };
+  });
   const numbers =
     id === 'reference_price'
       ? values.map((value) => (typeof value === 'number' ? value : null))
-      : measured.map((entry) => entry?.number);
+      : scales.map((entry) => entry?.number);
   const valid = numbers.filter(Number.isFinite);
   const scale = new Set(
-    measured.filter(Boolean).map(({ unit, cycle }) => `${unit}/${cycle}`),
+    scales.filter(Boolean).map(({ unit, cycle }) => `${unit}/${cycle}`),
   );
   // Mỗi ô có số phải cùng đơn vị và phép đo. Bỏ qua giá trị có nhiều con số hoặc điều kiện riêng.
   if (
     valid.length < 2 ||
+    valid.length !== values.filter((value) => !absence(value)).length ||
     scale.size > 1 ||
     Math.min(...valid) === Math.max(...valid)
   )
@@ -101,7 +133,7 @@ function bestIndexes(id, values, measured) {
 function absence(value) {
   if (
     value == null ||
-    /^(?:|[—–-]|chưa có dữ liệu[.]?|chưa công bố[.]?|chưa xác minh[.]?)$/iu.test(
+    /^(?:|[—–-]|(?:chưa|không) có dữ liệu[.]?|chưa công bố[.]?|chưa xác minh[.]?)$/iu.test(
       String(value).trim(),
     )
   )
@@ -113,6 +145,8 @@ function absence(value) {
 }
 
 function missingMarkup(reason) {
+  if (reason !== missing)
+    return `<span class="compare-missing">${esc(reason)}</span>`;
   return `<span class="compare-missing" title="${esc(reason)}"><span aria-hidden="true">—</span><span class="visually-hidden">${esc(reason)}</span></span>`;
 }
 
@@ -178,9 +212,18 @@ function specificationRows(sides) {
   ]);
   for (const group of specificationGroupOrder) groups.set(group, []);
   for (const { id, label, group } of fields.values())
-    groups
-      .get(group)
-      ?.push({ id, label, values: maps.map((map) => map.get(id)?.value) });
+    groups.get(group)?.push({
+      id,
+      label,
+      values: maps.map(
+        (map, index) =>
+          map.get(id)?.value ??
+          (sides[index].model.historical &&
+          ['Pin', 'Sạc', 'Quãng đường'].includes(group)
+            ? 'Không áp dụng'
+            : undefined),
+      ),
+    });
   return groups;
 }
 
@@ -201,7 +244,7 @@ function footerMarkup(sides) {
 function vehicleCell(id, index) {
   return `<td class="compare-vehicle" data-slot="${index}">
     <div class="compare-picture">
-      <img width="360" height="160" decoding="async" alt="">
+      <div class="compare-image"><img width="360" height="160" decoding="async" alt=""></div>
       <span class="compare-reference" hidden>Ảnh tham chiếu</span>
       <button type="button" class="compare-icon compare-remove" data-remove="${index}" aria-label="Bỏ xe khỏi so sánh" hidden>${icon('remove')}</button>
       <button type="button" class="compare-icon compare-swap" data-swap="${index}" aria-label="Đổi chỗ với xe bên cạnh" hidden>${icon('swap')}</button>
@@ -247,7 +290,9 @@ export function renderCompare(main) {
       <button type="button" data-add-vehicle>Thêm xe thứ 3</button>
     </div>
     <p id="compare-status" class="compare-status" role="status"></p>
-    <div id="comparison" class="table-scroll compare-scroll" role="region" aria-label="Bảng so sánh xe" tabindex="0">
+    <div class="compare-frame">
+    <div class="compare-pinned" aria-hidden="true"><div></div></div>
+    <div id="comparison" class="compare-scroll" role="region" aria-label="Bảng so sánh xe" tabindex="0">
       <table class="compare-table" aria-describedby="compare-status">
         <caption class="visually-hidden">Thông số tham chiếu theo phiên bản</caption>
         <colgroup><col class="compare-label-column"><col span="2" class="compare-car-columns"></colgroup>
@@ -267,16 +312,41 @@ export function renderCompare(main) {
         <tfoot></tfoot>
       </table>
     </div>
+    </div>
   </section>`;
 
   const type = main.querySelector('[name=vehicleType]');
   const add = main.querySelector('[data-add-vehicle]');
   const status = main.querySelector('#compare-status');
   const region = main.querySelector('#comparison');
+  const frame = region.parentElement;
+  const pinned = frame.querySelector('.compare-pinned');
+  const pinnedViewport = pinned.firstElementChild;
+  const siteHeader = document.querySelector('#site-header');
   const table = region.querySelector('table');
   const vehicles = table.querySelector('.compare-vehicles');
   const sticky = table.querySelector('.compare-sticky');
   const footer = table.querySelector('tfoot');
+
+  function syncPinnedHeader() {
+    pinnedViewport.scrollLeft = region.scrollLeft;
+    pinned.classList.toggle(
+      'is-visible',
+      sticky.getBoundingClientRect().top <
+        siteHeader.getBoundingClientRect().bottom,
+    );
+  }
+
+  const headerSize = new ResizeObserver(() => {
+    frame.style.setProperty(
+      '--compare-header-top',
+      `${siteHeader.offsetHeight}px`,
+    );
+    syncPinnedHeader();
+  });
+  headerSize.observe(siteHeader);
+  window.addEventListener('scroll', syncPinnedHeader, { passive: true });
+  region.addEventListener('scroll', syncPinnedHeader, { passive: true });
 
   function config(product, variantId = modelOf(product).variants[0].id) {
     return { product, variantId };
@@ -327,22 +397,35 @@ export function renderCompare(main) {
     heading.innerHTML = `<span>${esc(product.name)}</span><small>${esc(variant.name)}</small>`;
     const image = cell.querySelector('img');
     const thumbnail = catalogThumbnails[product.image]?.[0];
-    const referenceImage = 'assets/' + (thumbnail || product.image);
-    const src = localURL(variant.image || referenceImage);
+    const productImage = `assets/${product.image}`;
+    const referenceImage =
+      studioImages[productImage] ||
+      (thumbnail ? `assets/${thumbnail}` : productImage);
+    const studio = comparisonImages[model.id];
+    const reference =
+      typeof studio === 'string' ? studio : studio?.[variant.id];
+    const src = localURL(
+      reference ||
+        studioImages[variant.image] ||
+        variant.image ||
+        referenceImage,
+    );
     const fallback = localURL(referenceImage);
     image.alt = product.name;
-    if (image.src !== src && image.dataset.src !== src) {
+    const referenceLabel = cell.querySelector('.compare-reference');
+    referenceLabel.hidden = !(
+      model.variants.length > 1 &&
+      (reference || !variant.image)
+    );
+    if (image.dataset.src !== src) {
       image.onerror = () => {
         image.onerror = null;
         if (image.src !== fallback) image.src = fallback;
-        cell.querySelector('.compare-reference').hidden = false;
+        referenceLabel.hidden = false;
       };
       image.src = src;
       image.dataset.src = src;
     }
-    cell.querySelector('.compare-reference').hidden = !(
-      !variant.image && model.variants.length > 1
-    );
     cell.dataset.selection = selectionKey;
   }
 
@@ -382,7 +465,7 @@ export function renderCompare(main) {
 
   function update() {
     const count = selections.length;
-    region.style.setProperty('--compare-count', count);
+    frame.style.setProperty('--compare-count', count);
     table.querySelector('.compare-car-columns').span = count;
     renderCounter(region, count, previousCount);
     previousCount = count;
@@ -438,6 +521,8 @@ export function renderCompare(main) {
       footer.innerHTML = markup;
       renderedRows.set(footer, markup);
     }
+    pinnedViewport.innerHTML = `<table class="compare-table">${table.querySelector('colgroup').outerHTML}<thead>${sticky.outerHTML}</thead></table>`;
+    syncPinnedHeader();
   }
 
   type.addEventListener('change', () => reset([], selections.length));

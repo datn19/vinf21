@@ -58,6 +58,12 @@
     field('Khối lượng không tải', '').id,
     field('Khối lượng toàn bộ', '').id,
   );
+  assert.equal(field('Khoảng cách trục bánh trước - sau', '').id, 'wheelbase');
+  assert.equal(field('Hệ thống chống bó cứng phanh (ABS)', 'Có').id, 'abs');
+  assert.notEqual(
+    field('Khoang hành lý khi gập ghế sau', '285 L').id,
+    field('Khoang hành lý sau', '36 L').id,
+  );
   for (const model of models)
     for (let i = 0; i < model.variants.length; i++) {
       const data = fields(model, i);
@@ -81,6 +87,19 @@
         .value,
     );
   }
+  const spec = (model, fieldId, trim = 0) =>
+    fields(
+      models.find(({ id }) => id === model),
+      trim,
+    ).find(({ id }) => id === fieldId);
+  assert.equal(spec('vf3', 'wheelbase').value, '2.075 mm');
+  assert.match(spec('vf3', 'rear_camera', 1).source, /20261202/);
+  assert.equal(spec('vf3', 'rear_camera'), undefined);
+  assert.equal(spec('vf8', 'den_suong_mu_truoc').value, 'Không');
+  assert.equal(spec('vf8-new', 'charge_time_10_70').value, 'Dưới 30 phút');
+  assert.equal(spec('vf-mpv7', 'curb_weight').value, '1.875 kg');
+  assert.equal(spec('vf5', 'cargo_folded').value, '1.015 L');
+  assert.match(spec('feliz-ii', 'payload').source, /OWNER_MANUAL/);
   console.log(
     `PASS ${models.length} models / ${variants} configurations; aliases, units, distinct measurements and provenance`,
   );

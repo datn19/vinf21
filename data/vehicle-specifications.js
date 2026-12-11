@@ -516,20 +516,33 @@ export function specificationField(label, value) {
   const key = normalizeFieldText(label),
     text = normalizeFieldText(label + ' ' + value);
   const field = (id, group, name = label) => ({ id, group, label: name });
+  if (/^bao hanh (pin|ac quy)/.test(key))
+    return field('battery_warranty', 'Pin');
+  if (/^bao hanh xe/.test(key)) return field('vehicle_warranty', 'Tiện nghi');
+  if (/dien ap.*pin|^dien ap danh dinh/.test(key))
+    return field('battery_voltage', 'Pin');
+  if (/dung luong danh dinh.*pin/.test(key))
+    return field('battery_rated_charge', 'Pin');
+  if (/chong nuoc/.test(key)) return field('water_resistance', 'An toàn');
   if (/kich thuoc khoang/.test(key))
     return field('cargo_dimensions', 'Kích thước');
   if (/(khoi|trong) luong.*(khong tai|ban than)/.test(key))
     return field('curb_weight', 'Kích thước', 'Khối lượng không tải');
   if (/(khoi|trong) luong.*toan bo/.test(key))
     return field('gross_weight', 'Kích thước', 'Khối lượng toàn bộ');
-  if (/^tai trong$/.test(key)) return field('payload', 'Kích thước');
+  if (/^tai trong(?: cho phep)?$/.test(key))
+    return field('payload', 'Kích thước', 'Tải trọng');
   if (/ban kinh quay/.test(key)) return field('turning_radius', 'Khung gầm');
   if (/duong kinh quay/.test(key))
     return field('turning_diameter', 'Khung gầm');
   if (/tro luc lai/.test(key)) return field('steering_assist', 'Khung gầm');
   if (/khoang hanh ly/.test(key))
     return field(
-      /truoc/.test(key) ? 'cargo_front' : 'cargo_rear',
+      /gap/.test(key)
+        ? 'cargo_folded'
+        : /truoc/.test(key)
+          ? 'cargo_front'
+          : 'cargo_rear',
       'Kích thước',
     );
   if (/thong tin pin|xac thuc pin/.test(key))
@@ -538,6 +551,7 @@ export function specificationField(label, value) {
     return field('pedal_torque_sensor', 'Công nghệ');
   if (/gi(am|a)m xoc|treo/.test(key))
     return field('suspension', 'Khung gầm', 'Hệ thống treo / giảm xóc');
+  if (/^phanh (tay|do)/.test(key)) return field('parking_brake', 'Khung gầm');
   if (/^phanh$|^he thong phanh$|phanh truoc/.test(key))
     return field('brakes', 'Khung gầm', 'Phanh trước / sau');
   if (/\busb\b/.test(text)) return field('usb', 'Công nghệ', 'Cổng USB');
@@ -546,12 +560,14 @@ export function specificationField(label, value) {
     return field('tires', 'Khung gầm', 'Lốp');
   if (/dai.*rong.*cao|^kich thuoc/.test(key) && !/lop|la.zang/.test(key))
     return field('dimensions', 'Kích thước', 'Dài × rộng × cao');
-  if (/chieu dai co so/.test(key)) return field('wheelbase', 'Kích thước');
+  if (/chieu dai co so|khoang cach truc banh/.test(key))
+    return field('wheelbase', 'Kích thước', 'Chiều dài cơ sở');
   if (/khoang sang|gam cao/.test(key))
     return field('ground_clearance', 'Kích thước', 'Khoảng sáng gầm');
   if (/chieu cao yen|yen cao/.test(key))
     return field('seat_height', 'Kích thước', 'Chiều cao yên');
-  if (/so cho/.test(key)) return field('seats', 'Kích thước', 'Số chỗ');
+  if (/so cho|so nguoi cho phep/.test(key))
+    return field('seats', 'Kích thước', 'Số chỗ');
   if (/cop/.test(key) && !/dien|dong|mo/.test(key))
     return field(
       /2 pin|hai pin/.test(key) ? 'storage_two_batteries' : 'storage',
@@ -586,7 +602,8 @@ export function specificationField(label, value) {
     );
   if (/toc do toi da/.test(key))
     return field('top_speed', 'Động cơ và vận hành');
-  if (/dan dong/.test(key)) return field('drivetrain', 'Động cơ và vận hành');
+  if (/dan dong|bo truyen dong/.test(key))
+    return field('drivetrain', 'Động cơ và vận hành', 'Dẫn động');
   if (/hop so/.test(key)) return field('transmission', 'Động cơ và vận hành');
   if (/loai dong co/.test(key))
     return field('motor_type', 'Động cơ và vận hành');
@@ -624,15 +641,19 @@ export function specificationField(label, value) {
     const percentages = text.match(/(\d+)\s*[%]?\s*[–-]\s*(\d+)\s*%/);
     const id = percentages
       ? `charge_time_${percentages[1]}_${percentages[2]}`
-      : /\bac\b.*\bdc\b/.test(key)
-        ? 'charge_ac_dc'
-        : /\bac\b/.test(key)
-          ? 'charge_ac'
-          : /\bdc\b/.test(key)
-            ? 'charge_dc'
-            : /cong/.test(key)
-              ? 'charge_connector'
-              : 'charger';
+      : /^day sac di dong/.test(key)
+        ? 'mobile_charger'
+        : /^bo sac tai nha/.test(key)
+          ? 'home_charger'
+          : /\bac\b.*\bdc\b/.test(key)
+            ? 'charge_ac_dc'
+            : /\bac\b/.test(key)
+              ? 'charge_ac'
+              : /\bdc\b/.test(key)
+                ? 'charge_dc'
+                : /cong/.test(key)
+                  ? 'charge_connector'
+                  : 'charger';
     return field(id, 'Sạc');
   }
   if (/loai pin/.test(key)) return field('battery_chemistry', 'Pin');
@@ -649,6 +670,18 @@ export function specificationField(label, value) {
     return field(key.replace(/\W+/g, '_'), 'Nhiên liệu và khí thải');
   if (/phanh truoc|treo|lop|la.zang|quay dau/.test(key))
     return field(key.replace(/\W+/g, '_'), 'Khung gầm');
+  const safety = key.match(
+    /(?:^|[\s(])(abs|ebd|ba|esc|tcs|hsa|rom|ess|hdc)\)?$/,
+  );
+  if (safety) return field(safety[1], 'An toàn', safety[1].toUpperCase());
+  if (/^ho tro khoi hanh ngang doc$/.test(key))
+    return field('hsa', 'An toàn', 'HSA');
+  if (/^camera (lui|sau)$/.test(key))
+    return field('rear_camera', 'An toàn', 'Camera lùi');
+  if (/^camera 360/.test(key))
+    return field('surround_camera', 'An toàn', 'Camera 360°');
+  if (/adas|giu lan|cao toc|ga tu dong|hanh trinh thich ung|isofix/.test(key))
+    return field(key.replace(/\W+/g, '_'), 'An toàn');
   if (
     /abs|hsa|ebd|esc|tcs|rom|ba$|hdc|tui khi|an toan|canh bao|camera|cam bien|ngang doc/.test(
       key,
@@ -673,11 +706,21 @@ export function specificationField(label, value) {
     return field('key', 'Công nghệ', 'Khóa xe');
   if (/ung dung|dinh vi|ket noi/.test(key))
     return field(key.replace(/\W+/g, '_'), 'Công nghệ');
+  if (/^chat lieu (boc )?ghe$/.test(key))
+    return field('seat_material', 'Tiện nghi', 'Chất liệu bọc ghế');
   if (/loc.*(cabin|khong khi)/.test(key))
     return field('cabin_filter', 'Tiện nghi', 'Lọc không khí cabin');
   return field(key.replace(/\W+/g, '_'), 'Tiện nghi');
 }
 function splitSpecification(label, value) {
+  if (label === 'Khoang hành lý sau' && typeof value === 'string') {
+    const cargo = value.match(/^(.+? L);\s*(.+? L) khi gập hàng ghế cuối$/);
+    if (cargo)
+      return [
+        [label, cargo[1]],
+        ['Khoang hành lý khi gập ghế sau', cargo[2]],
+      ];
+  }
   if (/\(mm\)/.test(label) && !/mm/.test(value)) value += ' mm';
   if (label === 'Pin' && /^LFP/.test(value))
     return [
@@ -767,7 +810,12 @@ function splitSpecification(label, value) {
 export function getSpecificationFields(model, variantIndex = 0) {
   const selected = model.variants[variantIndex];
   const fields = new Map();
-  const insert = (row, variantSpecific, source = model.source) => {
+  const insert = (
+    row,
+    priority,
+    source = model.source,
+    verifiedDate = model.baseSourceDate || model.sourceDate,
+  ) => {
     source = row[2] || source;
     for (let [label, value] of splitSpecification(...row)) {
       if (value == null || /Theo cấu hình xe/.test(value)) continue;
@@ -779,28 +827,39 @@ export function getSpecificationFields(model, variantIndex = 0) {
       // Phiên bản là thẩm quyền cao nhất; bản tóm tắt không sinh thêm dòng trùng.
       if (
         !existing ||
-        variantSpecific ||
-        String(value).length > String(existing.value).length
+        priority > existing.priority ||
+        (priority === existing.priority &&
+          String(value).length > String(existing.value).length)
       )
         fields.set(meta.id, {
           ...meta,
           value,
           source,
-          verifiedDate: model.sourceDate,
+          verifiedDate,
           variant: selected.id,
           alternatives,
+          priority,
         });
       else existing.alternatives = alternatives;
     }
   };
   model.groups.forEach((group) =>
     group.rows.forEach((row) =>
-      insert(row, false, group.source || model.source),
+      insert(
+        row,
+        group.date ? -1 : 0,
+        group.source || model.source,
+        group.date,
+      ),
     ),
   );
-  selected.quick.forEach((row) => insert(row, true));
-  selected.rows.forEach((row) => insert(row, true));
-  return [...fields.values()];
+  selected.quick.forEach((row) =>
+    insert(row, model.variants.length > 1 ? 1 : -2),
+  );
+  selected.rows.forEach((row) => insert(row, 2));
+  for (const group of selected.sourcedGroups || [])
+    group.rows.forEach((row) => insert(row, 3, group.source, group.date));
+  return [...fields.values()].map(({ priority, ...field }) => field);
 }
 export const specificationGroupOrder = [
   'Kích thước',
@@ -1029,29 +1088,63 @@ get('ec-van').missing.push(
   'Trang bị theo bản cơ bản, nâng cao và nâng cao có cửa trượt chưa đối chiếu đầy đủ',
 );
 // Thông số bổ sung có nguồn hãng (data/spec-additions.js), áp dụng trước khi tính trạng thái.
-for (const { id, rows, source, date } of specAdditions) {
+for (const { id, rows, source, date, variant } of specAdditions) {
   const model = get(id);
   if (!model) throw new Error(`spec-additions: không có xe "${id}"`);
-  model.groups.push({
+  const group = {
     title: 'Thông tin bổ sung đã đối chiếu',
     source,
+    date,
     rows,
-  });
+  };
+  if (variant) {
+    const selected = model.variants.find((item) => item.id === variant);
+    if (!selected)
+      throw new Error(`spec-additions: không có phiên bản "${id}/${variant}"`);
+    (selected.sourcedGroups ||= []).push(group);
+  } else model.groups.push(group);
+  if (source !== model.source && !model.additionalSources?.includes(source))
+    (model.additionalSources ||= []).push(source);
+  model.baseSourceDate ||= model.sourceDate;
   if (!model.sourceDate || date > model.sourceDate) model.sourceDate = date;
 }
+get('vf8').conflicts.push(
+  'Brochure VF 8 tháng 11/2026 ghi 562 km NEDC (Eco) và 457 km WLTP (Plus). Bảng giữ quãng đường NEDC theo trang sản phẩm.',
+);
+get('vf2').conflicts.push(
+  'Trang sản phẩm VF 2 ghi thời hạn bảo hành khác nhau giữa phần đầu trang và FAQ; cần đối chiếu sổ bảo hành.',
+);
 // Dữ liệu giữ nguyên chưa đồng nghĩa hồ sơ kỹ thuật toàn diện đã hoàn tất.
 for (const model of vehicleSpecifications) {
-  const fields = getSpecificationFields(model);
-  const missing = [...model.missing];
-  if (!fields.some((field) => field.id === 'top_speed'))
+  const fieldSets = model.variants.map((_, index) =>
+    getSpecificationFields(model, index),
+  );
+  const allVariantsHave = (check) =>
+    fieldSets.every((fields) => fields.some(check));
+  const hasChargingWindow = allVariantsHave(({ id }) =>
+    id.startsWith('charge_time_'),
+  );
+  const missing = model.missing.map((note) =>
+    hasChargingWindow
+      ? note.replace(
+          /^Thời gian sạc và cấu hình bộ sạc.*$|^Thời gian sạc, cấu hình bộ sạc$/,
+          'Cấu hình bộ sạc',
+        )
+      : note,
+  );
+  if (!allVariantsHave(({ id }) => id === 'top_speed'))
     missing.push('Tốc độ tối đa theo cấu hình hiện tại');
-  if (!fields.some((field) => field.id.startsWith('acceleration_')))
+  if (!allVariantsHave(({ id }) => id.startsWith('acceleration_')))
     missing.push('Gia tốc và điều kiện đo theo cấu hình');
-  if (!fields.some((field) => field.group === 'Khung gầm'))
+  if (
+    !['suspension', 'brakes', 'tires'].every((id) =>
+      allVariantsHave((field) => field.id === id),
+    )
+  )
     missing.push('Thông số treo, phanh và lốp chi tiết');
   if (model.historical)
     missing.push('Khối lượng, CO₂ và năm áp dụng theo hồ sơ lịch sử');
-  else if (!fields.some((field) => field.id.startsWith('charge_time_')))
+  else if (!hasChargingWindow)
     missing.push('Thời gian sạc và phần trăm pin đầu/cuối');
   model.missing = [...new Set(missing)];
   model.status =
