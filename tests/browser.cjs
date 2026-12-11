@@ -155,8 +155,9 @@ async function run() {
     await page.waitForFunction(
       () => document.querySelectorAll('.product-card').length === 13,
     );
-    await page.locator('#group').selectOption('scooter');
+    await page.locator('[data-catalog-group="scooter"]').click();
     assert.equal(await page.locator('.product-card').count(), 5);
+    await page.locator('.catalog-filter-toggle').click();
     await page.locator('#segment').selectOption('Trung cấp');
     assert.equal(await page.locator('.product-card').count(), 1);
   });

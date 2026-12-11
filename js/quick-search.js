@@ -11,6 +11,7 @@ import {
 } from '../data/vehicle-highlights.js';
 import { localURL } from './routes.js';
 import { localizeText } from './language.js';
+import { VEHICLE_SORT_OPTIONS, sortVehicleResults } from './vehicle-sort.js';
 import * as recommendation from './vehicle-recommendation.js';
 
 const {
@@ -94,11 +95,6 @@ const TOOL_ITEMS = [
     keywords: 'pin tram sac giai phap sac',
   },
 ];
-
-const collator = new Intl.Collator('vi', {
-  numeric: true,
-  sensitivity: 'base',
-});
 
 let indexCache = null;
 function getIndex() {
@@ -238,11 +234,7 @@ export function mountQuickSearch(beforeOpen, afterClose) {
     </select>
 
     <select class="qs-select" data-qs-sort aria-label="Sắp xếp">
-      <option value="featured">Nổi bật</option>
-      <option value="bestseller">Bán chạy nhất</option>
-      <option value="price-asc">Giá thấp đến cao</option>
-      <option value="price-desc">Giá cao đến thấp</option>
-      <option value="name-asc">Tên A–Z</option>
+      ${VEHICLE_SORT_OPTIONS.map(([id, label]) => `<option value="${id}">${label}</option>`).join('')}
     </select>
 
     <button type="button" class="qs-reset"
@@ -321,10 +313,10 @@ export function mountQuickSearch(beforeOpen, afterClose) {
     // Đồng bộ liên kết mở thẳng sang Danh mục xe với cùng bộ lọc hiện tại.
     const url = new URL(localURL('pages/catalog.html'));
     if (activeKind === 'car') {
-  url.searchParams.set('kind', 'car');
-} else if (activeKind === 'scooter') {
-  url.searchParams.set('group', 'scooter');
-}
+      url.searchParams.set('kind', 'car');
+    } else if (activeKind === 'scooter') {
+      url.searchParams.set('group', 'scooter');
+    }
     if (input.value.trim()) url.searchParams.set('q', input.value.trim());
     if (needSelect.value) url.searchParams.set('need', needSelect.value);
     else if (bestsellerOnly) url.searchParams.set('need', 'bestseller');
@@ -333,12 +325,7 @@ export function mountQuickSearch(beforeOpen, afterClose) {
       if (range.minM > 0) url.searchParams.set('pmin', String(range.minM));
       if (range.maxM !== null) url.searchParams.set('pmax', String(range.maxM));
     }
-    url.searchParams.set(
-  'sort',
-  sortSelect.value === 'featured'
-    ? 'bestseller'
-    : sortSelect.value
-);
+    url.searchParams.set('sort', sortSelect.value);
     catalogLink.href = url.href;
     catalogLink.hidden = activeKind === 'tool';
   }
@@ -494,40 +481,17 @@ return (
       });
     }
 
-    const sorted = [...pool];
-    if (selectedSort === 'price-asc' || selectedSort === 'price-desc') {
-      const dir = selectedSort === 'price-asc' ? 1 : -1;
-      sorted.sort((a, b) => {
-        if (a.price === null) return b.price === null ? a.rank - b.rank : 1;
-        if (b.price === null) return -1;
-        return (a.price - b.price) * dir || a.rank - b.rank;
-      });
-    } else if (selectedSort === 'name-asc') {
-      sorted.sort((a, b) => collator.compare(a.title, b.title));
-    } else if (selectedSort === 'bestseller' || selectedSort === 'featured') {
-  const relevance = (item) => {
-    if (!q) return 0;
-
-    const title = normalize(item.title).replace(/\s+/g, '');
-    const keyword = q.replace(/\s+/g, '');
-
-    if (title === keyword) return 3;
-    if (title.startsWith(keyword)) return 2;
-    if (title.includes(keyword)) return 1;
-
-    return 0;
-  };
-
-  sorted.sort(
-    (a, b) =>
-      (selectedSort === 'featured'
-        ? relevance(b) - relevance(a)
-        : 0) ||
-      Number(b.bestseller) - Number(a.bestseller) ||
-      a.rank - b.rank ||
-      collator.compare(a.title, b.title),
-  );
-}
+    const sorted = sortVehicleResults(
+      pool,
+      selectedSort,
+      (item) => ({
+        name: item.title,
+        price: item.price,
+        rank: item.rank,
+        bestseller: item.bestseller,
+      }),
+      rawQuery,
+    );
 
     const limit = vehicleFilterActive || tokens.length ? 16 : 8;
     matches = sorted.slice(0, limit);

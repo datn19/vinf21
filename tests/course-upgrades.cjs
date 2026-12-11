@@ -198,16 +198,17 @@ async function catalogAndCompare(page, base) {
     prices.length > 1 &&
       prices.every((value, i) => i === 0 || prices[i - 1] >= value),
   );
-  await page.locator('#catalog-sort').selectOption('price-asc');
+  await page.locator('#catalog-sort').click();
+  await page.locator('[data-sort-option="price-asc"]').click();
   prices = await priceList();
   assert.ok(prices.every((value, i) => i === 0 || prices[i - 1] <= value));
   await page.reload();
-  assert.equal(await page.locator('#catalog-sort').inputValue(), 'price-asc');
+  await page.locator('[data-sort-option="price-asc"][aria-selected="true"]').waitFor({ state: 'attached' });
   await page.locator('#search').fill('vf 3');
   assert.equal(await page.locator('#results article').count(), 1);
   await page.locator('#search').fill('xe khong ton tai');
   assert.equal(await page.locator('#results article').count(), 0);
-  await page.locator('button[type=reset]').click();
+  await page.locator('.catalog-active button[type=reset]').click();
   await page.waitForFunction(
     () => !new URL(location.href).searchParams.has('sort'),
   );

@@ -14,6 +14,7 @@ import { prefix, pageURL } from './navigation.js';
 import { favoriteIds } from './favorite-store.js';
 import { recentVehicles } from './recent-vehicles.js';
 import { maxComparisonVehicles } from './tool-vehicle-picker.js';
+import { VEHICLE_SORT_OPTIONS, sortVehicleResults } from './vehicle-sort.js';
 
 const COMPARE_KEY = 'vinfast-compare-tray';
 const specModelIds = new Set(vehicleSpecifications.map((m) => m.id));
@@ -216,6 +217,145 @@ function scoreVehicle(product, { kind, budgetM, need, dailyKm }) {
   };
 }
 
+const catalogGroups = [
+  ['', 'Tất cả'],
+  ['car', 'Tất cả ô tô'],
+  ['personal', 'Xe cá nhân'],
+  ['service', 'Xe dịch vụ'],
+  ['scooter', 'Xe máy điện'],
+  ['historical', 'Xe xăng lịch sử'],
+];
+
+const catalogNeeds = [
+  ...NEED_OPTIONS.map(({ id, shortLabel }) => [id, shortLabel]),
+  ['bestseller', 'Bán chạy'],
+];
+
+const filterIcons = {
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+  filters:
+    '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+};
+
+function filterIcon(name) {
+  return `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${filterIcons[name]}</svg>`;
+}
+
+function filterMarkup(seatOptions) {
+  return /* HTML */ `<form class="catalog-filter" role="search">
+    <div class="catalog-categories" role="group" aria-label="Nhóm xe">
+      ${catalogGroups.map(([id, label]) => `<button type="button" data-catalog-group="${id}" aria-pressed="false" data-i18n-compact>${label}</button>`).join('')}
+    </div>
+    <div class="catalog-search-row">
+      <label class="catalog-search">
+        ${filterIcon('search')}
+        <input
+          id="search"
+          type="search"
+          maxlength="80"
+          placeholder="Ví dụ: VF 6, Kinet"
+          aria-label="Tìm mẫu xe"
+          autocomplete="off"
+        />
+      </label>
+      <button
+        type="button"
+        class="catalog-filter-toggle"
+        aria-expanded="false"
+        aria-controls="catalog-filter-panel"
+      >
+        ${filterIcon('filters')}<span>Bộ lọc</span>
+      </button>
+    </div>
+    <div class="catalog-filter-panel" id="catalog-filter-panel" inert>
+      <div class="catalog-filter-clip">
+        <div class="catalog-filter-content">
+          <fieldset class="catalog-needs">
+            <legend>Nhu cầu</legend>
+            <div class="catalog-need-chips">
+              ${catalogNeeds.map(([id, label]) => `<button type="button" data-catalog-need="${id}" aria-pressed="false">${label}</button>`).join('')}
+            </div>
+          </fieldset>
+          <div class="catalog-filter-fields">
+            <label
+              >Phân khúc<select id="segment">
+                <option value="">Tất cả</option>
+                ${[...new Set(products.map((p) => p.segment))].map((name) => `<option>${name}</option>`).join('')}
+              </select></label
+            >
+            <label
+              >Số chỗ<select id="seats">
+                <option value="">Tất cả</option>
+                ${seatOptions.map((n) => `<option value="${n}">${n} chỗ</option>`).join('')}
+              </select></label
+            >
+            <label
+              >Khoảng giá nhanh<select id="price-preset">
+                <option value="">Mọi mức giá</option>
+                ${PRICE_RANGES.map(({ id, label }) => `<option value="${id}">${label}</option>`).join('')}
+              </select></label
+            >
+            <label
+              >Giá từ (triệu đồng)<input
+                id="price-min"
+                type="number"
+                min="0"
+                step="1"
+                inputmode="numeric"
+                placeholder="Ví dụ: 20"
+            /></label>
+            <label
+              >Giá đến (triệu đồng)<input
+                id="price-max"
+                type="number"
+                min="0"
+                step="1"
+                inputmode="numeric"
+                placeholder="Ví dụ: 800"
+            /></label>
+          </div>
+          <div class="catalog-filter-actions">
+            <button type="reset" class="catalog-clear">Xóa bộ lọc</button>
+            <button type="button" class="catalog-view-results"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="catalog-active" hidden>
+      <div class="catalog-active-chips"></div>
+      <button type="reset" class="catalog-clear">Xóa bộ lọc</button>
+    </div>
+    <div class="catalog-results-bar">
+      <p id="result-count" role="status"></p>
+      <div class="catalog-sort">
+        <span id="catalog-sort-purpose" class="catalog-filter-sr">Sắp xếp</span>
+        <button
+          id="catalog-sort"
+          type="button"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-controls="catalog-sort-options"
+          aria-describedby="catalog-sort-purpose"
+        >
+          <span>Xe nổi bật</span>${filterIcon('chevron')}
+        </button>
+        <div
+          id="catalog-sort-options"
+          class="catalog-sort-list"
+          role="listbox"
+          aria-label="Sắp xếp"
+          inert
+        >
+          ${VEHICLE_SORT_OPTIONS.map(([id, label]) => `<button type="button" role="option" data-sort-option="${id}" aria-selected="false" tabindex="-1"><span>${label}</span>${filterIcon('check')}</button>`).join('')}
+        </div>
+      </div>
+    </div>
+    <p class="catalog-filter-note" role="status" hidden></p>
+  </form>`;
+}
+
 export function renderCatalog(main) {
   const params = new URLSearchParams(location.search);
   const seatOptions = [
@@ -298,80 +438,7 @@ export function renderCatalog(main) {
         </div>
       </details>
 
-      <form class="filters" role="search">
-        <label
-          >Tìm mẫu xe<input
-            id="search"
-            type="search"
-            maxlength="80"
-            placeholder="Ví dụ: VF 6, Kinet"
-            autocomplete="off" /></label
-        ><label
-          >Nhóm xe<select id="group">
-            <option value="">Tất cả</option>
-            <option value="car">Tất cả ô tô</option>
-            <option value="personal">Xe cá nhân</option>
-            <option value="service">Xe dịch vụ</option>
-            <option value="scooter">Xe máy điện</option>
-            <option value="historical">Xe xăng lịch sử</option>
-          </select></label
-        ><label
-          >Phân khúc<select id="segment">
-            <option value="">Tất cả</option>
-            ${[...new Set(products.map((p) => p.segment))]
-              .map((s) => /* HTML */ `<option>${s}</option>`)
-              .join('')}
-          </select></label
-        ><label
-          >Số chỗ<select id="seats">
-            <option value="">Tất cả</option>
-            ${seatOptions
-              .map((n) => /* HTML */ `<option value="${n}">${n} chỗ</option>`)
-              .join('')}
-          </select></label
-        ><label
-          >Nhu cầu<select id="need">
-            <option value="">Tất cả nhu cầu</option>
-            <option value="bestseller">Xe bán chạy nhất</option>
-            ${NEED_OPTIONS.map(
-              (opt) =>
-                /* HTML */ `<option value="${opt.id}">${opt.label}</option>`,
-            ).join('')}
-          </select></label
-        ><label
-          >Khoảng giá nhanh<select id="price-preset">
-            <option value="">Mọi mức giá</option>
-            ${PRICE_RANGES.map(
-              (r) => /* HTML */ `<option value="${r.id}">${r.label}</option>`,
-            ).join('')}
-          </select></label
-        ><label
-          >Giá từ (triệu đồng)<input
-            id="price-min"
-            type="number"
-            min="0"
-            step="1"
-            inputmode="numeric"
-            placeholder="Ví dụ: 20" /></label
-        ><label
-          >Giá đến (triệu đồng)<input
-            id="price-max"
-            type="number"
-            min="0"
-            step="1"
-            inputmode="numeric"
-            placeholder="Ví dụ: 800" /></label
-        ><label
-          >Sắp xếp<select id="catalog-sort">
-            <option value="">Mặc định</option>
-            <option value="bestseller">Bán chạy nhất</option>
-            <option value="name-asc">Tên A–Z</option>
-            <option value="price-asc">Giá thấp đến cao</option>
-            <option value="price-desc">Giá cao đến thấp</option>
-          </select></label
-        ><button type="reset" class="secondary">Xóa bộ lọc</button>
-      </form>
-      <p id="result-count" role="status"></p>
+      ${filterMarkup(seatOptions)}
       <div id="results" class="product-grid"></div>
     </section>
     <section
@@ -579,35 +646,174 @@ export function renderCatalog(main) {
     });
   renderRecent();
 
-  const form = main.querySelector('form.filters'),
-    search = main.querySelector('#search'),
-    group = main.querySelector('#group'),
-    segment = main.querySelector('#segment'),
-    seats = main.querySelector('#seats'),
-    need = main.querySelector('#need'),
-    pricePreset = main.querySelector('#price-preset'),
-    priceMin = main.querySelector('#price-min'),
-    priceMax = main.querySelector('#price-max'),
-    sort = main.querySelector('#catalog-sort');
+  const form = main.querySelector('.catalog-filter');
+  const input = (selector) => form.querySelector(selector);
+  const search = input('#search');
+  const segment = input('#segment');
+  const seats = input('#seats');
+  const pricePreset = input('#price-preset');
+  const priceMin = input('#price-min');
+  const priceMax = input('#price-max');
+  const groupButtons = [...form.querySelectorAll('[data-catalog-group]')];
+  const needButtons = [...form.querySelectorAll('[data-catalog-need]')];
+  const panel = input('#catalog-filter-panel');
+  const toggle = input('.catalog-filter-toggle');
+  const viewResults = input('.catalog-view-results');
+  const active = input('.catalog-active');
+  const chips = input('.catalog-active-chips');
+  const resultCount = input('#result-count');
+  const note = input('.catalog-filter-note');
+  const sortControl = input('.catalog-sort');
+  const sortTrigger = input('#catalog-sort');
+  const sortLabel = sortTrigger.querySelector('span');
+  const sortList = input('#catalog-sort-options');
+  const sortOptions = [...sortList.querySelectorAll('[data-sort-option]')];
+  const requestedGroup =
+    params.get('kind') === 'car' ? 'car' : params.get('group');
+  const requestedNeed = params.get('need');
+  const requestedSort =
+    params.get('sort') === 'name' ? 'name-asc' : params.get('sort');
+  let group = catalogGroups.some(([value]) => value === requestedGroup)
+    ? requestedGroup
+    : '';
+  let need = catalogNeeds.some(([value]) => value === requestedNeed)
+    ? requestedNeed
+    : '';
+  let sortExplicit = VEHICLE_SORT_OPTIONS.some(
+    ([value]) => value === requestedSort,
+  );
+  let sort = sortExplicit ? requestedSort : 'featured';
 
-  group.value = params.get('kind') === 'car'
-  ? 'car'
-  : params.get('group') || '';
   segment.value = params.get('segment') || '';
   seats.value = params.get('seats') || '';
-  need.value = params.get('need') || '';
+  if (segment.selectedIndex < 0) segment.selectedIndex = 0;
+  if (seats.selectedIndex < 0) seats.selectedIndex = 0;
   priceMin.value = params.get('pmin') || '';
   priceMax.value = params.get('pmax') || '';
-  const initialSort = params.get('sort') || '';
-  sort.value = initialSort === 'name' ? 'name-asc' : initialSort;
   search.value = params.get('q') || '';
+
+  function setPanel(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.inert = !open;
+  }
+
+  function setSortMenu(
+    open,
+    restoreFocus = false,
+    index = sortOptions.findIndex(
+      (option) => option.dataset.sortOption === sort,
+    ),
+  ) {
+    if (open) {
+      const bounds = sortTrigger.getBoundingClientRect();
+      const headerBottom = document
+        .querySelector('#site-header')
+        .getBoundingClientRect().bottom;
+      const above = Math.max(0, bounds.top - headerBottom);
+      const below = window.innerHeight - bounds.bottom;
+      const opensUp = below < sortList.scrollHeight + 6 && above > below;
+      sortControl.classList.toggle('opens-up', opensUp);
+      sortList.style.maxHeight = `${Math.max(44, (opensUp ? above : below) - 8)}px`;
+    }
+    sortTrigger.setAttribute('aria-expanded', String(open));
+    sortList.inert = !open;
+    if (open) focusSortOption(index);
+    else if (restoreFocus) sortTrigger.focus({ preventScroll: true });
+  }
+
+  function focusSortOption(index) {
+    const target =
+      sortOptions[(index + sortOptions.length) % sortOptions.length];
+    sortOptions.forEach((option) => {
+      option.tabIndex = option === target ? 0 : -1;
+    });
+    target.focus({ preventScroll: true });
+    const start = target.offsetTop;
+    if (start < sortList.scrollTop) {
+      sortList.scrollTop = start;
+    } else if (start + target.offsetHeight > sortList.scrollTop + sortList.clientHeight) {
+      sortList.scrollTop = start + target.offsetHeight - sortList.clientHeight;
+    }
+  }
+
+  function renderControls() {
+    groupButtons.forEach((button) =>
+      button.setAttribute(
+        'aria-pressed',
+        String(button.dataset.catalogGroup === group),
+      ),
+    );
+    needButtons.forEach((button) =>
+      button.setAttribute(
+        'aria-pressed',
+        String(button.dataset.catalogNeed === need),
+      ),
+    );
+    sortOptions.forEach((option) =>
+      option.setAttribute(
+        'aria-selected',
+        String(option.dataset.sortOption === sort),
+      ),
+    );
+    if (sortLabel.dataset.sort !== sort) {
+      sortLabel.textContent = VEHICLE_SORT_OPTIONS.find(
+        ([id]) => id === sort,
+      )[1];
+      sortLabel.dataset.sort = sort;
+    }
+
+    const range = PRICE_RANGES.find(({ id }) => id === pricePreset.value);
+    const selections = [
+      ['search', search.value.trim()],
+      ['group', group && catalogGroups.find(([id]) => id === group)[1]],
+      ['segment', segment.value],
+      ['seats', seats.value && `${seats.value} chỗ`],
+      ['need', need && catalogNeeds.find(([id]) => id === need)[1]],
+      ...(range
+        ? [['price', range.label]]
+        : [
+            [
+              'priceMin',
+              priceMin.value && `Giá từ (triệu đồng) · ${priceMin.value}`,
+            ],
+            [
+              'priceMax',
+              priceMax.value && `Giá đến (triệu đồng) · ${priceMax.value}`,
+            ],
+          ]),
+    ].filter(([, label]) => label);
+    const signature = JSON.stringify(selections);
+    if (chips.dataset.selection === signature) return;
+    chips.dataset.selection = signature;
+    chips.replaceChildren(
+      ...selections.map(([key, label]) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.removeFilter = key;
+        const action = document.createElement('span');
+        action.className = 'catalog-filter-sr visually-hidden';
+        action.textContent = 'Bỏ bộ lọc';
+        const text = document.createElement('span');
+        text.textContent = label;
+        if (key === 'search') text.translate = false;
+        const remove = document.createElement('span');
+        remove.setAttribute('aria-hidden', 'true');
+        remove.textContent = '×';
+        button.append(action, text, remove);
+        return button;
+      }),
+    );
+    active.hidden = !selections.length;
+  }
 
   function syncPricePresetFromInputs() {
     const minStr = priceMin.value.trim();
     const maxStr = priceMax.value.trim();
     const matched = PRICE_RANGES.find(
       (r) =>
-        (r.minM === 0 ? minStr === '' || minStr === '0' : minStr === String(r.minM)) &&
+        (r.minM === 0
+          ? minStr === '' || minStr === '0'
+          : minStr === String(r.minM)) &&
         (r.maxM === null ? maxStr === '' : maxStr === String(r.maxM)),
     );
     pricePreset.value = minStr || maxStr ? matched?.id || '' : '';
@@ -627,11 +833,6 @@ export function renderCatalog(main) {
   });
   priceMin.addEventListener('input', syncPricePresetFromInputs);
   priceMax.addEventListener('input', syncPricePresetFromInputs);
-
-  const collator = new Intl.Collator('vi', {
-    numeric: true,
-    sensitivity: 'base',
-  });
 
   const toVND = (input) =>
     input.value.trim() === '' ? null : Number(input.value) * 1e6;
@@ -670,35 +871,29 @@ export function renderCatalog(main) {
 
   function filter() {
     const searchKey = normalize(search.value).replace(/[\s-]+/g, '');
-const searchTokens = normalize(search.value).split(/\s+/).filter(Boolean);
+    const searchTokens = normalize(search.value).split(/\s+/).filter(Boolean);
     const min = toVND(priceMin),
       max = toVND(priceMax),
       priceActive = min !== null || max !== null,
       seatsActive = seats.value !== '',
-      needActive = need.value !== '',
+      needActive = need !== '',
       invalidRange = min !== null && max !== null && min > max;
 
     const base = products.filter((p) => {
       const info = highlightsById.get(p.id);
       const matchNeed =
         !needActive ||
-        (need.value === 'bestseller'
-          ? info.bestseller
-          : info.needs.includes(need.value));
+        (need === 'bestseller' ? info.bestseller : info.needs.includes(need));
       return (
-        (!group.value ||
-  (group.value === 'car'
-    ? p.group !== 'scooter'
-    : p.group === group.value)) &&
+        (!group ||
+          (group === 'car' ? p.group !== 'scooter' : p.group === group)) &&
         (!segment.value || p.segment === segment.value) &&
         matchNeed &&
-        (
-  searchIndex.get(p.id).includes(searchKey) ||
-  normalize(p.name).replace(/[\s-]+/g, '').includes(searchKey) ||
-  searchTokens.every((token) =>
-    searchIndex.get(p.id).includes(token)
-  )
-)
+        (searchIndex.get(p.id).includes(searchKey) ||
+          normalize(p.name)
+            .replace(/[\s-]+/g, '')
+            .includes(searchKey) ||
+          searchTokens.every((token) => searchIndex.get(p.id).includes(token)))
       );
     });
 
@@ -715,28 +910,17 @@ const searchTokens = normalize(search.value).split(/\s+/).filter(Boolean);
           );
         });
 
-    if (sort.value === 'bestseller') {
-      result.sort((a, b) => {
-        const left = highlightsById.get(a.id);
-        const right = highlightsById.get(b.id);
-        return (
-          Number(right.bestseller) - Number(left.bestseller) ||
-          left.rank - right.rank ||
-          collator.compare(a.name, b.name)
-        );
-      });
-    } else if (sort.value === 'name-asc') {
-      result.sort((a, b) => collator.compare(a.name, b.name));
-    } else if (sort.value && sort.value.startsWith('price-')) {
-      const order = sort.value === 'price-asc' ? 1 : -1;
-      result.sort((a, b) => {
-        const left = validPrice(a);
-        const right = validPrice(b);
-        if (left === null) return right === null ? 0 : 1;
-        if (right === null) return -1;
-        return (left - right) * order;
-      });
-    }
+    const sorted = sortVehicleResults(
+      result,
+      sort,
+      (product) => ({
+        name: product.name,
+        price: validPrice(product),
+        rank: highlightsById.get(product.id).rank,
+        bestseller: highlightsById.get(product.id).bestseller,
+      }),
+      search.value,
+    );
 
     const notes = [];
     if (invalidRange) notes.push('Giá tối thiểu đang lớn hơn giá tối đa.');
@@ -745,15 +929,26 @@ const searchTokens = normalize(search.value).split(/\s+/).filter(Boolean);
         ? base.filter((p) => validPrice(p) === null).length
         : 0;
     const noSeats = seatsActive ? base.filter((p) => !p.seats).length : 0;
-    if (noPrice) notes.push(`Chưa tính ${noPrice} mẫu chưa có giá snapshot.`);
+    if (noPrice) notes.push(`Chưa tính ${noPrice} mẫu chưa có giá tham chiếu.`);
     if (noSeats) notes.push(`Chưa tính ${noSeats} mẫu chưa có dữ liệu số chỗ.`);
 
     const favorites = favoriteIds();
     const compareSet = new Set(compareIds);
-    main.querySelector('#result-count').textContent =
-      `${result.length} mẫu xe phù hợp. ${notes.join(' ')}`.trim();
-    main.querySelector('#results').innerHTML = result.length
-      ? result
+    renderControls();
+    resultCount.textContent = `${result.length} kết quả`;
+    viewResults.textContent =
+      result.length === 1 ? 'Xem 1 mẫu xe' : `Hiển thị ${result.length} mẫu xe`;
+    note.hidden = !notes.length;
+    note.replaceChildren(
+      ...notes.map((text) => {
+        const message = document.createElement('span');
+        message.textContent = text;
+        return message;
+      }),
+    );
+    priceMax.setAttribute('aria-invalid', String(invalidRange));
+    main.querySelector('#results').innerHTML = sorted.length
+      ? sorted
           .map((product) => productCard(product, favorites, compareSet))
           .join('')
       : '<p>Không tìm thấy mẫu xe. Hãy thử tên khác hoặc xóa bộ lọc.</p>';
@@ -772,14 +967,14 @@ const searchTokens = normalize(search.value).split(/\s+/).filter(Boolean);
     ]) {
       query.delete(key);
     }
-    if (group.value) query.set('group', group.value);
+    if (group) query.set('group', group);
     if (segment.value) query.set('segment', segment.value);
     if (seats.value) query.set('seats', seats.value);
-    if (need.value) query.set('need', need.value);
+    if (need) query.set('need', need);
     if (priceMin.value.trim()) query.set('pmin', priceMin.value.trim());
     if (priceMax.value.trim()) query.set('pmax', priceMax.value.trim());
     if (search.value.trim()) query.set('q', search.value.trim());
-    if (sort.value) query.set('sort', sort.value);
+    if (sortExplicit) query.set('sort', sort);
 
     history.replaceState(
       null,
@@ -788,17 +983,113 @@ const searchTokens = normalize(search.value).split(/\s+/).filter(Boolean);
     );
   }
 
-  form.addEventListener('submit', (e) => e.preventDefault());
-  form.addEventListener('input', (event) => {
-    if (event.target === pricePreset) return;
+  toggle.addEventListener('click', () => setPanel(panel.inert));
+  viewResults.addEventListener('click', () => {
+    setPanel(false);
+    toggle.focus({ preventScroll: true });
+  });
+  form.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && panel.contains(event.target)) {
+      setPanel(false);
+      toggle.focus({ preventScroll: true });
+    }
+  });
+
+  groupButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      if (group === button.dataset.catalogGroup) return;
+      group = button.dataset.catalogGroup;
+      filter();
+    });
+  });
+  needButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const value = button.dataset.catalogNeed;
+      need = need === value ? '' : value;
+      filter();
+    });
+  });
+
+  sortTrigger.addEventListener('click', () => setSortMenu(sortList.inert));
+  sortControl.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !sortList.inert) {
+      event.preventDefault();
+      event.stopPropagation();
+      setSortMenu(false, true);
+    } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+      event.preventDefault();
+      const index = sortOptions.indexOf(document.activeElement);
+      const last = sortOptions.length - 1;
+      const next =
+        event.key === 'Home'
+          ? 0
+          : event.key === 'End'
+            ? last
+            : index === -1
+              ? event.key === 'ArrowUp'
+                ? last
+                : 0
+              : index + (event.key === 'ArrowUp' ? -1 : 1);
+      if (sortList.inert) setSortMenu(true, false, next);
+      else focusSortOption(next);
+    }
+  });
+  sortControl.addEventListener('focusout', (event) => {
+    if (!sortList.inert && !sortControl.contains(event.relatedTarget))
+      setSortMenu(false);
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!sortList.inert && !sortControl.contains(event.target))
+      setSortMenu(false);
+  });
+  sortList.addEventListener('click', (event) => {
+    const option = event.target.closest('[data-sort-option]');
+    if (!option) return;
+    sort = option.dataset.sortOption;
+    sortExplicit = true;
+    setSortMenu(false, true);
     filter();
   });
-  form.addEventListener('reset', () =>
-    setTimeout(() => {
-      pricePreset.value = '';
-      filter();
-    }, 0),
-  );
+
+  chips.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-remove-filter]');
+    if (!button) return;
+    const key = button.dataset.removeFilter;
+    if (key === 'group') group = '';
+    else if (key === 'need') need = '';
+    else if (key === 'price') {
+      priceMin.value = '';
+      priceMax.value = '';
+    } else {
+      ({ search, segment, seats, priceMin, priceMax })[key].value = '';
+    }
+    syncPricePresetFromInputs();
+    filter();
+    (chips.querySelector('button') || search).focus({ preventScroll: true });
+  });
+  form.addEventListener('submit', (event) => event.preventDefault());
+  form.addEventListener('input', (event) => {
+    if (event.target !== pricePreset) filter();
+  });
+  form.addEventListener('reset', (event) => {
+    event.preventDefault();
+    for (const field of [
+      search,
+      segment,
+      seats,
+      pricePreset,
+      priceMin,
+      priceMax,
+    ])
+      field.value = '';
+    group = '';
+    need = '';
+    sort = 'featured';
+    sortExplicit = false;
+    if (active.contains(document.activeElement))
+      search.focus({ preventScroll: true });
+    filter();
+  });
   filter();
   syncCompareUI();
 }

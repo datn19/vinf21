@@ -3587,7 +3587,7 @@
   "Open Charge Map — CC BY 4.0; địa chỉ đối chiếu VinFast": "Open Charge Map — CC BY 4.0; vs. VinFast",
   "Không phải báo giá. Không thanh toán hoặc tạo đơn hàng.": "No payments, no orders.",
   "OSM admin_level=4 polygon; không phải xác nhận của hãng": "OSMU_level=4 polygon; not the firm's certification",
-  "Không tìm thấy mẫu xe. Hãy thử tên khác hoặc xóa bộ lọc.": "Unable to find the template. Please try another name or delete the filter.",
+  "Không tìm thấy mẫu xe. Hãy thử tên khác hoặc xóa bộ lọc.": "No vehicles found. Try another name or clear the filters.",
   "Các nguồn ghi phường khác nhau; cần xác nhận lại địa chỉ.": "Different source of record; the address needs to be confirmed.",
   "Không tìm thấy địa điểm phù hợp. Hãy xóa hoặc đổi bộ lọc.": "The location is not found. Delete or change the filter.",
   "Ảnh Lux SA2.0 tại Paris 2018 — VinFast, đăng trên Dân trí": "Lux SA2.0 at the 2018 Paris Motor Show — VinFast photo published by Dân trí",
@@ -3975,5 +3975,13 @@
   "Đổi chỗ với xe bên cạnh": "Swap with the next vehicle",
   "Bỏ xe khỏi so sánh": "Remove vehicle from comparison",
   "So sánh ngay": "Compare now",
-  "Chọn thêm 1 xe để so sánh": "Add one more vehicle"
+  "Chọn thêm 1 xe để so sánh": "Add one more vehicle",
+  "Xe nổi bật": "Featured",
+  "Tên Z–A": "Name: Z–A",
+  "Tất cả ô tô": "All Cars",
+  "Bỏ bộ lọc": "Remove filter",
+  "Hiển thị 2 mẫu xe": "View 2 vehicles",
+  "Xem 1 mẫu xe": "View 1 vehicle",
+  "Chưa tính 2 mẫu chưa có giá tham chiếu.": "2 models without reference prices are excluded.",
+  "Chưa tính 2 mẫu chưa có dữ liệu số chỗ.": "2 models without seating data are excluded."
 }
