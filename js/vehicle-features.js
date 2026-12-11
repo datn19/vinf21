@@ -142,8 +142,12 @@ export function mountVehicleFeatures(main, viewer) {
     buttons = [];
     panels = [];
     groups.forEach((group, i) => {
-      const button = node('button', group.name);
+      const button = node('button');
       button.type = 'button';
+      const label = node('span', group.name);
+      label.setAttribute('data-i18n-compact', '');
+      button.append(label);
+      button.dataset.tabReference = group.name;
       button.setAttribute('role', 'tab');
       button.id = `${model.id}-feature-tab-${i}`;
       button.setAttribute(

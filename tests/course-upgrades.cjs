@@ -183,6 +183,7 @@ async function simulations(page, base) {
 
 async function catalogAndCompare(page, base) {
   await page.goto(base + '/pages/catalog.html?group=personal&sort=price-desc');
+  await page.locator('#results .product-price-row p').first().waitFor();
   const priceList = () =>
     page
       .locator('#results .product-price-row p')

@@ -4,11 +4,12 @@ import { carGroups, scooterGroups } from '../data/home-products.js';
 import { extendedProducts } from '../data/extended-products.js';
 import { tabsMarkup } from './components.js';
 
-export function referenceLink(item) {
+export function referenceLink(item, compact = false) {
   const url = resolveRoute(item.url),
     external = new URL(url, location.href).origin !== location.origin;
   return /* HTML */ `<a
     href="${url}"
+    ${compact ? 'data-i18n-compact' : ''}
     ${external ? 'target="_blank" rel="noopener noreferrer" title="Mở trang chính thức; trang này chưa được dựng cục bộ"' : ''}
     >${item.name}${external ? ' <span class="external-marker" aria-label="trang chính thức, tab mới">↗</span>' : ''}</a
   >`;
@@ -45,7 +46,7 @@ function menuDetails(product) {
       ? '7 chỗ'
       : product.stats.find(([label]) => label === 'Số chỗ ngồi')?.[1] || '';
   return /* HTML */ `<span>${seats}</span
-    ><span>${carDescriptions[product.name] || ''}</span>`;
+    ><span data-i18n-compact>${carDescriptions[product.name] || ''}</span>`;
 }
 // Khung sidebar + danh sách sản phẩm dựa trên DOM/header shop chính thức.
 // Chưa đối chiếu được với trang chủ production.
@@ -82,7 +83,7 @@ function megaContent(menu, index) {
               class="mega-product-card ${image ? '' : 'mega-text-card'}"
               href="${url}"
               ${external ? 'target="_blank" rel="noopener noreferrer" title="Trang chính thức, tab mới"' : ''}
-              >${image ? /* HTML */ `<img src="${localURL(image)}" alt="" width="340" height="180" loading="lazy" />` : ''}<strong>${item.name}${external ? ' ↗' : ''}</strong>${p ? menuDetails(p) : ''}</a
+              >${image ? /* HTML */ `<img src="${localURL(image)}" alt="" width="340" height="180" loading="lazy" />` : ''}<strong data-i18n-compact>${item.name}${external ? ' ↗' : ''}</strong>${p ? menuDetails(p) : ''}</a
             >`;
           })
           .join('')}
@@ -106,12 +107,13 @@ export function homeMenuMarkup() {
     .map((menu, i) =>
       menu.url
         ? /* HTML */ `<div class="nav-item nav-direct">
-            ${referenceLink(menu)}
+            ${referenceLink(menu, true)}
           </div>`
         : /* HTML */ `<div class="nav-item">
             <button
               type="button"
               class="nav-trigger"
+              data-i18n-compact
               aria-expanded="false"
               aria-controls="menu-${i}"
             >

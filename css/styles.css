@@ -351,6 +351,17 @@ p {
   color: var(--blue);
   border-color: var(--blue);
 }
+main [data-tab-reference]:not(.home-section *) {
+  display: inline-grid;
+}
+main [data-tab-reference]:not(.home-section *) > span,
+main [data-tab-reference]:not(.home-section *)::after {
+  grid-area: 1 / 1;
+}
+main [data-tab-reference]:not(.home-section *)::after {
+  content: attr(data-tab-reference) / '';
+  visibility: hidden;
+}
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -648,6 +659,9 @@ dialog::backdrop {
 }
 main {
   min-height: 60vh;
+}
+main :is(h1, h2, h3, p, dd, dt, th, td) {
+  overflow-wrap: anywhere;
 }
 @media (max-width: 1200px) {
   .header-inner {
@@ -1969,6 +1983,7 @@ html[data-theme='dark'] .vehicle-feature-card {
 }
 .qs-input {
   flex: 1;
+  min-inline-size: 0;
   min-height: 36px !important;
   margin: 0 !important;
   padding: 6px 4px !important;
@@ -2337,6 +2352,17 @@ html[data-theme='dark'] .ev-match-badge {
   flex-wrap: wrap;
   gap: 8px;
   margin-left: auto;
+}
+@media (max-width: 600px) {
+  .compare-toolbar > label:has(> select),
+  .compare-toolbar-actions {
+    width: min(100%, 15rem);
+    min-width: 0;
+    margin-inline: 0;
+  }
+  .compare-toolbar-actions {
+    display: grid;
+  }
 }
 .compare-selectors {
   display: grid;

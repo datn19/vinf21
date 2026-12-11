@@ -98,7 +98,7 @@ export function mountNavigation() {
         <span class="nav-indicator" aria-hidden="true"></span>${homeMenuMarkup()}
       </nav>
       <a class="button header-cta" href="${pageURL('test-drive')}">
-        <span>Đăng ký lái thử</span>
+        <span data-i18n-compact>Đăng ký lái thử</span>
         <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
           <path d="M4 12 12 4M6 4h6v6" />
         </svg>
@@ -144,7 +144,7 @@ export function mountNavigation() {
               <circle cx="12" cy="8" r="4" />
               <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
             </svg>
-            <span data-account-label>Tài khoản</span>
+            <span data-account-label data-i18n-compact>Tài khoản</span>
           </button>
           <section
             class="account-menu"
@@ -490,18 +490,20 @@ export function mountNavigation() {
       renderAccountMenu();
     });
 
+  function openAccountMenu() {
+    closeMobile();
+    activatePanel('member', accountTrigger, () => {
+      accountMenu.hidden = true;
+      accountTrigger.setAttribute('aria-expanded', 'false');
+    });
+    accountMenu.hidden = false;
+    renderAccountMenu();
+  }
+
   accountTrigger.addEventListener('click', () => {
     if (signedIn) {
       if (activePanel?.kind === 'member') dismissPanel('member');
-      else {
-        closeMobile();
-        activatePanel('member', accountTrigger, () => {
-          accountMenu.hidden = true;
-          accountTrigger.setAttribute('aria-expanded', 'false');
-        });
-        accountMenu.hidden = false;
-      }
-      renderAccountMenu();
+      else openAccountMenu();
     } else {
       closeMobile();
       dismissPanel();
@@ -642,8 +644,7 @@ export function mountNavigation() {
     event.stopPropagation();
     setSignedIn(true, Boolean(remember?.checked));
     dialog.close();
-    accountMenu.hidden = false;
-    renderAccountMenu();
+    openAccountMenu();
     accountTrigger.focus();
   });
 
@@ -693,8 +694,7 @@ export function mountNavigation() {
       }
       setSignedIn(true, mode === 'login' && Boolean(remember?.checked));
       dialog.close();
-      accountMenu.hidden = false;
-      renderAccountMenu();
+      openAccountMenu();
       accountTrigger.focus();
     } catch {
       if (current === revision)

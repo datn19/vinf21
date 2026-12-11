@@ -41,7 +41,7 @@ export function mountLanguageSelector(control, { onOpen, onClose }) {
   const open = (option = selected()) => {
     onOpen(trigger, () => setOpen(false));
     setOpen(true);
-    option.focus();
+    option.focus({ preventScroll: true });
   };
   const change = mountLanguage({
     busy(loading) {
@@ -96,7 +96,7 @@ export function mountLanguageSelector(control, { onOpen, onClose }) {
   options.forEach((option) =>
     option.addEventListener('click', () => {
       onClose();
-      trigger.focus();
+      trigger.focus({ preventScroll: true });
       change(option.dataset.language);
     }),
   );

@@ -679,20 +679,28 @@ html {
   border-color: transparent;
 }
 .home-section [role='tablist'] {
-  width: fit-content;
-  max-width: 100%;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  inline-size: min(100%, 18.5rem);
   margin-inline: auto;
   padding: 6px;
   gap: 6px;
   background: #f3f3f3;
   border-radius: 8px;
 }
+.home-section [role='tablist']:has(> :nth-child(3)) {
+  inline-size: min(100%, 21rem);
+}
 .home-section [role='tab'] {
   border: 0;
   border-radius: 5px;
-  padding: 12px 24px;
+  padding: 12px 18px;
   color: #85888d;
   font-size: 18px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   transition:
     background-color 0.3s,
     color 0.3s,
@@ -706,7 +714,7 @@ html {
 }
 @media (max-width: 768px) {
   .home-section [role='tab'] {
-    padding: 10px 16px;
+    padding: 10px;
     font-size: 16px;
   }
 }

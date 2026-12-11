@@ -73,9 +73,14 @@ export function initSlider(root = document) {
 }
 
 export function tabsMarkup(id, items) {
+  const reference = (title) =>
+    title
+      .replaceAll('&', '&amp;')
+      .replaceAll('"', '&quot;')
+      .replaceAll('<', '&lt;');
   return /* HTML */ `<div data-tabs>
     <div role="tablist" aria-label="${id}">
-      ${items.map((item, i) => /* HTML */ `<button type="button" role="tab" id="${id}-tab-${i}" aria-controls="${id}-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${item.title}</button>`).join('')}
+      ${items.map((item, i) => /* HTML */ `<button type="button" role="tab" data-tab-reference="${reference(item.title)}" id="${id}-tab-${i}" aria-controls="${id}-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span data-i18n-compact>${item.title}</span></button>`).join('')}
     </div>
     ${items.map((item, i) => /* HTML */ `<div role="tabpanel" tabindex="0" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}" ${i ? 'hidden' : ''}>${item.content}</div>`).join('')}
   </div>`;

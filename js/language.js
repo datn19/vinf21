@@ -60,9 +60,11 @@ export function readLocalizationSource(node, attribute) {
   return previous?.output === current ? previous.source : current;
 }
 
-const semanticKeys = new Map(
-  Object.entries(vietnameseKeys).map(([key, source]) => [source, key]),
-);
+const semanticKeys = new Map();
+const compactKeys = new Map();
+for (const [key, source] of Object.entries(vietnameseKeys)) {
+  (key.startsWith('compact.') ? compactKeys : semanticKeys).set(source, key);
+}
 
 function normalize(value) {
   return value.trim().replace(/\s+/g, ' ').normalize('NFC');
@@ -116,9 +118,15 @@ const patterns = [
 ];
 
 export function localizeText(value) {
+  return translateCopy(value);
+}
+
+function translateCopy(value, compact = false) {
   if (!lookup) return value;
   const key = normalize(value);
-  let translation = textCache.get(key);
+  let translation =
+    compact && compactKeys.has(key) && lookup(compactKeys.get(key));
+  if (!translation) translation = textCache.get(key);
   if (translation === undefined) {
     translation = translateKey(key);
     if (textCache.size >= 4096) textCache.clear();
@@ -230,7 +238,12 @@ function translateText(node) {
   const previous = originalText.get(node);
   const source =
     previous?.output === node.nodeValue ? previous.source : node.nodeValue;
-  const output = localizeText(source);
+  const output = translateCopy(
+    source,
+    parent.hasAttribute('data-i18n-compact') ||
+      (parent.matches('main h1') &&
+        compactKeys.get(normalize(source))?.startsWith('compact.heading.')),
+  );
   originalText.set(node, { source, output });
   if (output === node.nodeValue) return;
   // Giá trị gửi của option mặc định lấy từ nhãn. Ghim giá trị gốc trước khi đổi nhãn.
@@ -269,6 +282,17 @@ function translateTree(root) {
   root.querySelectorAll(selector).forEach(translateAttributes);
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) translateText(walker.currentNode);
+}
+
+function readingAnchor() {
+  if (window.scrollY === 0) return null;
+  const headerBottom =
+    document.querySelector('#site-header')?.getBoundingClientRect().bottom || 0;
+  const y = Math.max(0, headerBottom) + 16;
+  const target = document
+    .elementFromPoint(window.innerWidth / 2, y)
+    ?.closest('main :is(h1, h2, h3, p, li, tr, figure, article, section)');
+  return target && { target, top: target.getBoundingClientRect().top };
 }
 
 export function mountLanguage({ busy, selected, error }) {
@@ -311,6 +335,7 @@ export function mountLanguage({ busy, selected, error }) {
     try {
       const translator = await loadTranslator(next);
       if (version !== switchVersion) return;
+      const anchor = readingAnchor();
       observer.disconnect();
       language = next;
       lookup = translator;
@@ -320,6 +345,11 @@ export function mountLanguage({ busy, selected, error }) {
         localStorage.setItem(storageKey, next);
       } catch {}
       translateTree(document.documentElement);
+      if (anchor?.target.isConnected) {
+        const delta = anchor.target.getBoundingClientRect().top - anchor.top;
+        if (Math.abs(delta) > 1)
+          window.scrollBy({ top: delta, behavior: 'instant' });
+      }
       if (lookup) {
         document
           .querySelectorAll(

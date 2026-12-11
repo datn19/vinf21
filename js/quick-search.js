@@ -134,12 +134,12 @@ export function mountQuickSearch(beforeOpen, afterClose) {
         <kbd class="qs-kbd">ESC</kbd>
       </div>
       <div class="qs-chips" aria-label="Gợi ý nhanh">
-        <button type="button" data-qs-chip="VF" data-qs-kind="car">Ô tô VF</button>
-        <button type="button" data-qs-chip="Xe máy" data-qs-kind="scooter">Xe máy điện</button>
-        <button type="button" data-qs-chip="lăn bánh">Lăn bánh</button>
-        <button type="button" data-qs-chip="trả góp">Trả góp</button>
-        <button type="button" data-qs-chip="trạm sạc">Trạm sạc</button>
-        <button type="button" data-qs-chip="Phụ kiện">Phụ kiện</button>
+        <button type="button" data-i18n-compact data-qs-chip="VF" data-qs-kind="car">Ô tô VF</button>
+        <button type="button" data-i18n-compact data-qs-chip="Xe máy" data-qs-kind="scooter">Xe máy điện</button>
+        <button type="button" data-i18n-compact data-qs-chip="lăn bánh">Lăn bánh</button>
+        <button type="button" data-i18n-compact data-qs-chip="trả góp">Trả góp</button>
+        <button type="button" data-i18n-compact data-qs-chip="trạm sạc">Trạm sạc</button>
+        <button type="button" data-i18n-compact data-qs-chip="Phụ kiện">Phụ kiện</button>
       </div>
       <div class="qs-results" role="listbox" aria-label="Kết quả tìm kiếm"></div>
       <div class="qs-footer">

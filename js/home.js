@@ -50,7 +50,7 @@ function displayPrice(price) {
 function showcase(id, group) {
   return /* HTML */ `<div class="home-showcase" data-showcase="${id}">
     <div class="model-picker" aria-label="Chọn mẫu xe">
-      ${group.items.map((p, i) => /* HTML */ `<button type="button" data-model="${i}" aria-pressed="${i === 0}">${p.name}</button>`).join('')}
+      ${group.items.map((p, i) => /* HTML */ `<button type="button" data-model="${i}" data-i18n-compact aria-pressed="${i === 0}">${p.name}</button>`).join('')}
     </div>
     <div class="showcase-vehicle">
       <button type="button" data-model-prev aria-label="Mẫu xe trước">
