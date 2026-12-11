@@ -13,6 +13,7 @@ import {
 import { prefix, pageURL } from './navigation.js';
 import { favoriteIds } from './favorite-store.js';
 import { recentVehicles } from './recent-vehicles.js';
+import { maxComparisonVehicles } from './tool-vehicle-picker.js';
 
 const COMPARE_KEY = 'vinfast-compare-tray';
 const specModelIds = new Set(vehicleSpecifications.map((m) => m.id));
@@ -21,11 +22,11 @@ function readCompareTray() {
   try {
     const raw = JSON.parse(sessionStorage.getItem(COMPARE_KEY) || '[]');
     if (!Array.isArray(raw)) return [];
-    return [...new Set(raw)].filter((id) =>
-      products.some(
-        (p) => p.id === id && specModelIds.has(p.detailPath || p.id),
-      ),
-    );
+    return [...new Set(raw)]
+      .filter((id) =>
+        products.some((p) => p.id === id && specModelIds.has(p.detailPath || p.id)),
+      )
+      .slice(0, maxComparisonVehicles);
   } catch {
     return [];
   }
@@ -33,7 +34,7 @@ function readCompareTray() {
 
 function writeCompareTray(ids) {
   try {
-    sessionStorage.setItem(COMPARE_KEY, JSON.stringify(ids.slice(0, 3)));
+    sessionStorage.setItem(COMPARE_KEY, JSON.stringify(ids.slice(0, maxComparisonVehicles)));
   } catch {}
 }
 
@@ -308,6 +309,7 @@ export function renderCatalog(main) {
         ><label
           >Nhóm xe<select id="group">
             <option value="">Tất cả</option>
+            <option value="car">Tất cả ô tô</option>
             <option value="personal">Xe cá nhân</option>
             <option value="service">Xe dịch vụ</option>
             <option value="scooter">Xe máy điện</option>
@@ -426,10 +428,8 @@ export function renderCatalog(main) {
       'compare',
       '?models=' + encodeURIComponent(compareIds.join(',')),
     );
-    trayLaunch.textContent =
-      compareIds.length >= 2
-        ? `So sánh ngay (${compareIds.length}/3) →`
-        : `Chọn thêm 1 xe để so sánh (${compareIds.length}/3)`;
+    const label = compareIds.length >= 2 ? 'So sánh ngay' : 'Chọn thêm 1 xe để so sánh';
+    trayLaunch.innerHTML = `<span>${label}</span>&nbsp; <span>(${compareIds.length}/${maxComparisonVehicles})</span>`;
     trayLaunch.classList.toggle('is-disabled', compareIds.length < 2);
 
     main.querySelectorAll('[data-compare-toggle]').forEach((btn) => {
@@ -451,7 +451,7 @@ export function renderCatalog(main) {
         (existing) =>
           (productById.get(existing)?.group === 'scooter') === targetIsScooter,
       );
-      compareIds = [...compatible.slice(-2), id];
+      compareIds = [...compatible.slice(1 - maxComparisonVehicles), id];
     }
     writeCompareTray(compareIds);
     syncCompareUI();
@@ -590,7 +590,9 @@ export function renderCatalog(main) {
     priceMax = main.querySelector('#price-max'),
     sort = main.querySelector('#catalog-sort');
 
-  group.value = params.get('group') || '';
+  group.value = params.get('kind') === 'car'
+  ? 'car'
+  : params.get('group') || '';
   segment.value = params.get('segment') || '';
   seats.value = params.get('seats') || '';
   need.value = params.get('need') || '';
@@ -667,7 +669,8 @@ export function renderCatalog(main) {
   );
 
   function filter() {
-    const searchKey = normalize(search.value).replace(/\s+/g, '');
+    const searchKey = normalize(search.value).replace(/[\s-]+/g, '');
+const searchTokens = normalize(search.value).split(/\s+/).filter(Boolean);
     const min = toVND(priceMin),
       max = toVND(priceMax),
       priceActive = min !== null || max !== null,
@@ -683,10 +686,19 @@ export function renderCatalog(main) {
           ? info.bestseller
           : info.needs.includes(need.value));
       return (
-        (!group.value || p.group === group.value) &&
+        (!group.value ||
+  (group.value === 'car'
+    ? p.group !== 'scooter'
+    : p.group === group.value)) &&
         (!segment.value || p.segment === segment.value) &&
         matchNeed &&
-        searchIndex.get(p.id).includes(searchKey)
+        (
+  searchIndex.get(p.id).includes(searchKey) ||
+  normalize(p.name).replace(/[\s-]+/g, '').includes(searchKey) ||
+  searchTokens.every((token) =>
+    searchIndex.get(p.id).includes(token)
+  )
+)
       );
     });
 
@@ -748,6 +760,7 @@ export function renderCatalog(main) {
 
     const query = new URLSearchParams(location.search);
     for (const key of [
+      'kind',
       'group',
       'segment',
       'seats',
