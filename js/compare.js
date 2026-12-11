@@ -8,6 +8,7 @@ import { products, money } from '../data/products.js';
 import {
   vehicleSpecifications,
   getSpecificationFields,
+  isMissingSpecification,
   specificationGroupOrder,
 } from '../data/vehicle-specifications.js';
 import { catalogThumbnails } from '../data/catalog-thumbnails.js';
@@ -131,15 +132,13 @@ function bestIndexes(id, values, measured) {
 }
 
 function absence(value) {
+  if (isMissingSpecification(value)) return missing;
+  const text = String(value).trim();
+  if (/^không áp dụng\.?$/iu.test(text)) return 'Không áp dụng';
   if (
-    value == null ||
-    /^(?:|[—–-]|(?:chưa|không) có dữ liệu[.]?|chưa công bố[.]?|chưa xác minh[.]?)$/iu.test(
-      String(value).trim(),
-    )
+    value === false ||
+    /^không(?: có| (?:được )?trang bị| hỗ trợ)?\.?$/iu.test(text)
   )
-    return missing;
-  if (/^không áp dụng[.]?$/iu.test(value)) return 'Không áp dụng';
-  if (/^không(?: có| trang bị| hỗ trợ)?[.]?$/iu.test(value))
     return 'Không được trang bị';
   return '';
 }

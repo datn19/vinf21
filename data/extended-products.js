@@ -87,7 +87,9 @@ const facts = {
     ],
     [
       ['An toàn', '2 túi khí'],
-      ['Tiện nghi', 'Màn hình 8 inch; điều hòa chỉnh cơ một vùng; lọc PM2.5'],
+      ['Màn hình cảm ứng', '8 inch'],
+      ['Điều hòa', 'Chỉnh cơ 1 vùng'],
+      ['Lọc không khí cabin', 'PM 2.5'],
     ],
     { gallery: ['exterior.webp', 'interior.webp'] },
   ),
@@ -109,7 +111,9 @@ const facts = {
       ['Sạc 10–70%', '27 phút'],
     ],
     [
-      ['Ngoại thất', 'Mâm 18 inch; đèn LED; cốp điện'],
+      ['La-zăng', '18 inch'],
+      ['Đèn pha', 'LED'],
+      ['Cốp điện', 'Có'],
       ['Nội thất', 'Màn hình 10 inch; 6 loa; điều hòa tự động một vùng'],
     ],
     {
@@ -179,7 +183,7 @@ const facts = {
     ],
     [
       ['Pin LFP', '179,5 kWh'],
-      ['Quãng đường công bố', 'Tới 340 km'],
+      ['Quãng đường NEDC', 'Tới 340 km (NEDC)'],
       ['Sạc DC', '120 kW'],
       ['Sạc 20–80%', '70 phút'],
     ],

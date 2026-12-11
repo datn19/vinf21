@@ -100,6 +100,45 @@
   assert.equal(spec('vf-mpv7', 'curb_weight').value, '1.875 kg');
   assert.equal(spec('vf5', 'cargo_folded').value, '1.015 L');
   assert.match(spec('feliz-ii', 'payload').source, /OWNER_MANUAL/);
+  assert.equal(spec('vf9', 'passenger_display', 1).value, '8 inch');
+  assert.equal(spec('ebus', 'range_nedc').value, 'Tới 340 km (NEDC)');
+  assert.equal(spec('evo-grand', 'battery_swap').value, 'Không');
+  assert.equal(spec('evo-grand-lite', 'charger_power').value, '210 W');
+  assert.equal(spec('evo-grand', 'charger_power').value, '400 W');
+  assert.equal(spec('vf7', 'tui_khi', 2).value, '7');
+  assert.equal(spec('vf7', 'tui_khi', 1).value, '7');
+  const fixture = {
+    source: 'https://example.com/',
+    variants: [{ id: 'test', rows: [], quick: [] }],
+    groups: [
+      {
+        rows: [
+          ['Số chỗ', 0],
+          ['Đổi pin', false],
+          ['Chiều dài cơ sở', '—'],
+          ['Tải trọng', '300 kg'],
+        ],
+      },
+      {
+        fillOnly: true,
+        rows: [
+          ['Số chỗ', 4],
+          ['Đổi pin', 'Có'],
+          ['Chiều dài cơ sở', '2.000 mm'],
+          ['Tải trọng', '400 kg'],
+        ],
+      },
+    ],
+  };
+  const fixtureFields = Object.fromEntries(
+    fields(fixture).map(({ id, value }) => [id, value]),
+  );
+  assert.deepEqual(fixtureFields, {
+    seats: 0,
+    battery_swap: false,
+    wheelbase: '2.000 mm',
+    payload: '300 kg',
+  });
   console.log(
     `PASS ${models.length} models / ${variants} configurations; aliases, units, distinct measurements and provenance`,
   );

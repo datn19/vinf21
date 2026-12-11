@@ -72,8 +72,21 @@ const { start } = require('./static-server.cjs');
                 model.variants[index].name,
               ),
             );
-            for (const [, value] of model.variants[index].rows)
-              assert.ok((await technical.textContent()).includes(value));
+            for (const field of getSpecificationFields(model, index).filter(
+              ({ id }) =>
+                [
+                  'power_peak',
+                  'torque',
+                  'range_nedc',
+                  'range_wltp',
+                  'passenger_display',
+                ].includes(id),
+            )) {
+              const row = technical.locator(
+                '[data-spec-field="' + field.id + '"]',
+              );
+              assert.ok((await row.textContent()).includes(field.value));
+            }
             await checkFields(index);
           }
           await buttons.evaluateAll((buttons) => {

@@ -511,11 +511,34 @@ const normalizeFieldText = (text) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/đ/g, 'd');
+
+export function isMissingSpecification(value) {
+  return (
+    value == null ||
+    /^(?:|[—–-]|(?:chưa|không) có dữ liệu\.?|chưa công bố\.?|chưa xác minh\.?)$/iu.test(
+      String(value).trim(),
+    )
+  );
+}
 // Mỗi phép đo có ID và một nhóm duy nhất; không nhập công suất danh định vào cực đại.
 export function specificationField(label, value) {
   const key = normalizeFieldText(label),
     text = normalizeFieldText(label + ' ' + value);
   const field = (id, group, name = label) => ({ id, group, label: name });
+  if (/^cong suat bo sac$/.test(key)) return field('charger_power', 'Sạc');
+  if (/^doi pin$/.test(key)) return field('battery_swap', 'Pin');
+  if (/^sac khong day cho dien thoai$/.test(key))
+    return field('wireless_phone_charging', 'Công nghệ');
+  if (/^ket noi (apple carplay|dien thoai)|^apple carplay/.test(key))
+    return field(
+      'phone_projection',
+      'Công nghệ',
+      'Apple CarPlay / Android Auto',
+    );
+  if (/^dung tich dong co$/.test(key))
+    return field('engine_displacement', 'Động cơ và vận hành');
+  if (/^(den pha|den chieu sang phia truoc)/.test(key))
+    return field('den_pha', 'Tiện nghi', 'Đèn pha');
   if (/^bao hanh (pin|ac quy)/.test(key))
     return field('battery_warranty', 'Pin');
   if (/^bao hanh xe/.test(key)) return field('vehicle_warranty', 'Tiện nghi');
@@ -695,9 +718,9 @@ export function specificationField(label, value) {
     );
   if (/man hinh|hien thi/.test(key))
     return field(
-      /sau vo lang/.test(key)
+      /sau vo lang|nguoi lai/.test(key)
         ? 'driver_display'
-        : /led/.test(key)
+        : /hang ghe sau|phia sau|^man hinh led$/.test(key)
           ? 'passenger_display'
           : 'display',
       'Công nghệ',
@@ -713,6 +736,32 @@ export function specificationField(label, value) {
   return field(key.replace(/\W+/g, '_'), 'Tiện nghi');
 }
 function splitSpecification(label, value) {
+  if (/^(Màn hình|Hiển thị)$/.test(label) && typeof value === 'string') {
+    const displays = value.match(/^([^;]+) phía trước;\s*([^;]+) phía sau$/);
+    if (displays)
+      return [
+        ['Màn hình', displays[1] + ' phía trước'],
+        ['Màn hình hàng ghế sau', displays[2]],
+      ];
+    const dashboard = value.match(/^Màn hình người lái (.+)$/);
+    if (dashboard) return [['Màn hình sau vô lăng', dashboard[1]]];
+  }
+  if (/^Sạc 0\s*[–-]\s*100%$/.test(label) && typeof value === 'string') {
+    const charge = value.match(/^(.+), bộ sạc (\d+ W)$/);
+    if (charge)
+      return [
+        [label, charge[1]],
+        ['Công suất bộ sạc', charge[2]],
+      ];
+  }
+  if (label === 'Bộ sạc' && typeof value === 'string') {
+    const charger = value.match(/^(\d+ W);\s*(.+)$/);
+    if (charger)
+      return [
+        ['Công suất bộ sạc', charger[1]],
+        ['Thời gian sạc đầy', charger[2]],
+      ];
+  }
   if (label === 'Khoang hành lý sau' && typeof value === 'string') {
     const cargo = value.match(/^(.+? L);\s*(.+? L) khi gập hàng ghế cuối$/);
     if (cargo)
@@ -815,18 +864,26 @@ export function getSpecificationFields(model, variantIndex = 0) {
     priority,
     source = model.source,
     verifiedDate = model.baseSourceDate || model.sourceDate,
+    fillOnly = false,
   ) => {
     source = row[2] || source;
     for (let [label, value] of splitSpecification(...row)) {
       if (value == null || /Theo cấu hình xe/.test(value)) continue;
       const meta = specificationField(label, value);
       const existing = fields.get(meta.id);
+      if (
+        fillOnly &&
+        (isMissingSpecification(value) ||
+          (existing && !isMissingSpecification(existing.value)))
+      )
+        continue;
       const alternatives = existing
         ? [...(existing.alternatives || []), { label, value, source }]
         : [];
       // Phiên bản là thẩm quyền cao nhất; bản tóm tắt không sinh thêm dòng trùng.
       if (
         !existing ||
+        fillOnly ||
         priority > existing.priority ||
         (priority === existing.priority &&
           String(value).length > String(existing.value).length)
@@ -843,22 +900,30 @@ export function getSpecificationFields(model, variantIndex = 0) {
       else existing.alternatives = alternatives;
     }
   };
-  model.groups.forEach((group) =>
-    group.rows.forEach((row) =>
-      insert(
-        row,
-        group.date ? -1 : 0,
-        group.source || model.source,
-        group.date,
+  model.groups.forEach(
+    (group) =>
+      !group.fillOnly &&
+      group.rows.forEach((row) =>
+        insert(
+          row,
+          group.date ? -1 : 0,
+          group.source || model.source,
+          group.date,
+        ),
       ),
-    ),
   );
   selected.quick.forEach((row) =>
     insert(row, model.variants.length > 1 ? 1 : -2),
   );
   selected.rows.forEach((row) => insert(row, 2));
   for (const group of selected.sourcedGroups || [])
-    group.rows.forEach((row) => insert(row, 3, group.source, group.date));
+    if (!group.fillOnly)
+      group.rows.forEach((row) => insert(row, 3, group.source, group.date));
+  for (const group of [...(selected.sourcedGroups || []), ...model.groups])
+    if (group.fillOnly)
+      group.rows.forEach((row) =>
+        insert(row, 0, group.source, group.date, true),
+      );
   return [...fields.values()].map(({ priority, ...field }) => field);
 }
 export const specificationGroupOrder = [
@@ -1088,7 +1153,7 @@ get('ec-van').missing.push(
   'Trang bị theo bản cơ bản, nâng cao và nâng cao có cửa trượt chưa đối chiếu đầy đủ',
 );
 // Thông số bổ sung có nguồn hãng (data/spec-additions.js), áp dụng trước khi tính trạng thái.
-for (const { id, rows, source, date, variant } of specAdditions) {
+for (const { id, rows, source, date, variant, fillOnly } of specAdditions) {
   const model = get(id);
   if (!model) throw new Error(`spec-additions: không có xe "${id}"`);
   const group = {
@@ -1096,6 +1161,7 @@ for (const { id, rows, source, date, variant } of specAdditions) {
     source,
     date,
     rows,
+    fillOnly,
   };
   if (variant) {
     const selected = model.variants.find((item) => item.id === variant);
