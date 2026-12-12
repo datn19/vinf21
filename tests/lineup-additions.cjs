@@ -9,6 +9,7 @@ const expected = {
     count: 5,
     variant: 'green',
     type: 'car',
+    colors: ['ce18', 'ce17', 'ce11', 'ce2q', 'ce1p'],
     compare: ['vf5', 'vf6', 'vf7'],
   },
   rasad: {
@@ -17,6 +18,7 @@ const expected = {
     count: 4,
     variant: 'dual-battery',
     type: 'scooter',
+    colors: ['den-bong', 'xanh-cam-thach', 'trang-sua', 'nau-titanium'],
     compare: ['sadie', 'kinet', 'viper'],
   },
   sadie: {
@@ -25,6 +27,7 @@ const expected = {
     count: 6,
     variant: 'dual-battery',
     type: 'scooter',
+    colors: ['nau-titanium', 'den-bong', 'do-tuoi', 'trang-sua', 'xanh-cam-thach', 'xam-xi-mang'],
     compare: ['rasad', 'kyo', 'viper'],
   },
 };
@@ -95,7 +98,7 @@ async function checkDetail(page, base, width, theme, locale, withMedia) {
     if (response.url().startsWith(base) && response.status() >= 400)
       errors.push(response.url() + ' ' + response.status());
   });
-  for (const [id, { name, count }] of Object.entries(expected)) {
+  for (const [id, { name, count, colors }] of Object.entries(expected)) {
     await page.goto(base + '/pages/' + id + '.html');
     const viewer = page.locator('[data-vehicle-viewer="' + id + '"]');
     await viewer.waitFor();
@@ -137,7 +140,7 @@ async function checkDetail(page, base, width, theme, locale, withMedia) {
         );
         const src = await image.last().getAttribute('src');
         imageSources.add(src);
-        assert.ok(src.includes('/model-preview/'));
+        assert.ok(src.endsWith(`/model-preview/${id}/${colors[i]}.webp`), src);
       } else assert.equal(await image.count(), 0);
       assert.match(
         await viewer.locator('a[href*=".webp"]').getAttribute('href'),
@@ -145,6 +148,18 @@ async function checkDetail(page, base, width, theme, locale, withMedia) {
       );
     }
     assert.equal(imageSources.size, withMedia ? count : 0);
+    const hero = page.locator('.vehicle-showroom-banner img');
+    assert.equal(await hero.count(), withMedia ? (id === 'vf5-green' ? 1 : 2) : 0);
+    for (const image of await hero.all()) {
+      assert.ok(await image.evaluate((img) => img.decode().then(() => img.naturalWidth > 0)));
+    }
+    const gallery = page.locator('main .detail-gallery');
+    if (withMedia) {
+      assert.ok((await gallery.locator('[data-slide] img').count()) >= 4);
+      assert.doesNotMatch(await gallery.textContent(), /\bundefined\b/);
+    } else {
+      assert.equal(await gallery.count(), 0);
+    }
     const technical = page.locator('[data-vehicle-technical="' + id + '"]');
     await technical.locator('[data-spec-field]').first().waitFor();
     assert.ok((await technical.locator('[data-spec-field]').count()) >= 30);

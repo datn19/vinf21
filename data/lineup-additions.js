@@ -19,6 +19,7 @@ const greenShop =
 import { localVehicleMedia } from './vehicle-media.js';
 
 const photo = (id, file) => `assets/model-preview/${id}/${file}.webp`;
+const rasadMedia = cdn + 'statics/e-scooter/rasad/hinh-anh-vinfast-rasad-';
 function palette(id, definitions, variantId) {
   return definitions.map(([name, hex, file, imageSource, surcharge]) => ({
     name,
@@ -33,6 +34,7 @@ function palette(id, definitions, variantId) {
 function vehicle(id, data) {
   const colors = palette(id, data.paint, data.variantId);
   const image = colors[0].image;
+  const [heroSource, backgroundSource] = data.heroArtwork;
   return {
     id,
     ...data,
@@ -41,14 +43,23 @@ function vehicle(id, data) {
     cardImage: localVehicleMedia ? photo(id, 'card') : null,
     sourceDate: '2026-12-12',
     source: official + data.slug,
+    hero: localVehicleMedia
+      ? {
+          image: photo(id, 'hero'),
+          background: backgroundSource ? photo(id, 'hero-background') : null,
+        }
+      : null,
     gallery: localVehicleMedia
-      ? data.photos.map(([file, title]) => ({
+      ? data.photos.map(([file, title, , features = []]) => ({
           path: photo(id, file),
           alt: title,
           title,
+          features,
         }))
       : [],
     imageSources: [
+      { title: data.title, url: heroSource },
+      ...(backgroundSource ? [{ title: data.title, url: backgroundSource }] : []),
       ...data.photos.map(([, title, url]) => ({ title, url })),
       ...colors.map(({ name, imageSource: url }) => ({ title: name, url })),
     ],
@@ -62,10 +73,9 @@ const titanium = ['Nâu Titanium', '#78685f', 'nau-titanium'];
 const scooterPaint = (id, colors) =>
   colors.map((color) => [
     ...color,
-    cdn +
-      (id === 'rasad'
-        ? `statics/e-scooter/rasad/hinh-anh-vinfast-rasad-color-${color[2]}-hq-20261118.webp`
-        : `vinfast-sadie-color-${color[2]}-v3.webp`),
+    id === 'rasad'
+      ? rasadMedia + `color-${color[2]}-hq-20261118.webp`
+      : cdn + `vinfast-sadie-color-${color[2]}-v3.webp`,
     null,
   ]);
 const testRange = '160 km (2 pin, thử ở 30 km/h)';
@@ -241,6 +251,9 @@ export const lineupAdditions = {
       { title: 'Bảng giá và phụ phí màu', url: greenPrices },
       { title: 'Cấu hình và ảnh màu chính thức', url: greenShop },
     ],
+    heroArtwork: [
+      cdn + 'statics/car/vf5green/vinfast-vf5-green-banner-desktop-0412-hd.webp',
+    ],
     photos: [
       [
         'exterior',
@@ -252,6 +265,17 @@ export const lineupAdditions = {
         'Nội thất',
         cdn +
           'statics/car/vf5-green/hinh-anh-vinfast-vf5-green-noi-that-day-desktop.webp',
+        ['Màn hình'],
+      ],
+      [
+        'front',
+        'Đèn pha',
+        cdn + 'vinfast-vf5-green-ngoai-that-the-2-desktop-0112.webp',
+      ],
+      [
+        'rear',
+        'Phía sau',
+        cdn + 'vinfast-vf5-green-ngoai-that-the-3-desktop-0112.webp',
       ],
     ],
     faq: [
@@ -285,24 +309,37 @@ export const lineupAdditions = {
       ['Khối lượng không tải', '155 kg (gồm pin)'],
     ],
     missing: ['Chiều dài cơ sở của Rasad', 'Phụ phí theo màu, nếu có'],
+    heroArtwork: [
+      rasadMedia + '360-desktop-01-hq-20261118.webp',
+      rasadMedia + 'hero-bg-desktop-hq-20261118.webp',
+    ],
     photos: [
       [
         'exterior',
         'Ngoại thất',
-        cdn +
-          'statics/e-scooter/rasad/hinh-anh-vinfast-rasad-feature-desktop-hq-20261118.webp',
+        rasadMedia + 'feature-desktop-hq-20261118.webp',
       ],
       [
         'storage',
         'Dung tích cốp',
-        cdn +
-          'statics/e-scooter/rasad/hinh-anh-vinfast-rasad-highlight-01-cop-xe-20261117.webp',
+        rasadMedia + 'highlight-01-cop-xe-20261117.webp',
       ],
       [
         'display',
         'Màn hình',
-        cdn +
-          'statics/e-scooter/rasad/hinh-anh-vinfast-rasad-highlight-02-dong-ho-20261117.webp',
+        rasadMedia + 'highlight-02-dong-ho-20261117.webp',
+      ],
+      ['key', 'Khóa xe', rasadMedia + 'highlight-03-o-khoa-20261117.webp'],
+      [
+        'front-brake',
+        'ABS',
+        rasadMedia + 'highlight-04-banh-truoc-20261117.webp',
+        ['Phanh trước / sau'],
+      ],
+      [
+        'headlight',
+        'Đèn pha',
+        rasadMedia + 'highlight-05-den-truoc-20261117.webp',
       ],
     ],
   }),
@@ -333,10 +370,23 @@ export const lineupAdditions = {
       'Kích thước lốp và cấu hình giảm xóc chi tiết',
       'Phụ phí theo màu, nếu có',
     ],
+    heroArtwork: [
+      cdn + 'vinfast-sadie-intro-bike-v4.webp',
+      cdn + 'vinfast-sadie-intro-bg.webp',
+    ],
     photos: [
       ['exterior', 'Ngoại thất', cdn + 'vinfast-sadie-feature-front-v4.webp'],
       ['rear', 'Phía sau', cdn + 'vinfast-sadie-feature-rear-v4.webp'],
       ['display', 'Màn hình', cdn + 'vinfast-sadie-slide-3-v3.webp'],
+      ['headlight', 'Đèn pha', cdn + 'vinfast-sadie-slide-5-v3.webp'],
+      [
+        'front-brake',
+        'ABS',
+        cdn + 'vinfast-sadie-slide-1-v3.webp',
+        ['Phanh trước / sau'],
+      ],
+      ['seat', 'Chiều cao yên', cdn + 'vinfast-sadie-slide-6-v3.webp'],
+      ['reverse', 'Số lùi', cdn + 'vinfast-sadie-slide-4-v3.webp'],
     ],
   }),
 };

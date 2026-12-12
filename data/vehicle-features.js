@@ -66,7 +66,9 @@ detailImages.kinet['Dung tích cốp'] = detailImages.kinet.Cốp;
 function featureImage(id, title, category, fallback) {
   const addition = lineupAdditions[id];
   if (addition) {
-    const detail = addition.gallery.find((image) => image.title === title);
+    const detail = addition.gallery.find(
+      (image) => image.title === title || image.features.includes(title),
+    );
     return detail
       ? { image: detail.path, imageKind: 'detail', imageNote: 'Ảnh chi tiết tham khảo' }
       : {};

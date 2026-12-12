@@ -29,7 +29,7 @@ export function imageGalleryMarkup(label, items, className = '') {
             <img src="${item.image}" alt="${item.alt}" loading="lazy" />${
               item.title
                 ? /* HTML */ `<h3>${item.title}</h3>
-                    <p>${item.description}</p>`
+                    ${item.description ? `<p>${item.description}</p>` : ''}`
                 : ''
             }
           </article>`,

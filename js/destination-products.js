@@ -22,8 +22,12 @@ function showroomMarkup(model, scooter) {
       </div>
       <p class="muted">${escapeHTML(model.status)}</p>
     </div>
+    ${model.hero ? `<div class="vehicle-showroom-banner${model.hero.background ? ' vehicle-showroom-banner-layered' : ''}">
+      ${model.hero.background ? `<img src="${localURL(model.hero.background)}" alt="" />` : ''}
+      <img src="${localURL(model.hero.image)}" alt="${escapeHTML(model.title)}" fetchpriority="high" />
+    </div>` : ''}
     <div class="vehicle-showroom-viewer" data-showroom-viewer>
-      <div class="vehicle-still">${model.image ? `<img src="${localURL(model.image)}" alt="${escapeHTML(model.title)}" fetchpriority="high" />` : ''}</div>
+      <div class="vehicle-still">${model.image ? `<img src="${localURL(model.image)}" alt="${escapeHTML(model.title)}"${model.hero ? '' : ' fetchpriority="high"'} />` : ''}</div>
     </div>
     <div class="destination-product-hero vehicle-showroom-details">
       <p>${escapeHTML(model.summary)}</p>
