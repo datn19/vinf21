@@ -1,5 +1,5 @@
 import { initHorizontalScroll } from './swipe.js';
-import { localizeLinks } from './routes.js';
+import { localizeLinks, siteRoot } from './routes.js';
 import { mountNavigation, prefix, pageURL } from './navigation.js';
 import {
   initTabs,
@@ -9,6 +9,15 @@ import {
   accordionMarkup,
 } from './components.js';
 import { initFavoriteButtons } from './favorite-store.js';
+import { photoFallbacks } from '../data/lineup-additions.js';
+
+if (photoFallbacks.size) {
+  document.addEventListener('error', ({ target }) => {
+    if (!(target instanceof HTMLImageElement) || !target.src.startsWith(siteRoot.href)) return;
+    const fallback = photoFallbacks.get(target.src.slice(siteRoot.href.length));
+    if (fallback) target.src = fallback;
+  }, true);
+}
 
 mountNavigation();
 const main = document.querySelector('main');

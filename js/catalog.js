@@ -1,3 +1,4 @@
+import { vehicleAsset } from '../data/vehicle-media.js';
 import { products, money, normalize } from '../data/products.js';
 import {
   NEED_OPTIONS,
@@ -50,9 +51,9 @@ function productCard(p, favorites, compareSet = new Set()) {
     : pageURL('product', '?id=' + p.id);
   const thumbnail = catalogThumbnails[p.image];
   const image = p.image
-    ? `<img src="${prefix}assets/${p.image}" alt="${p.name}" loading="lazy" decoding="async"${
+    ? `<img src="${vehicleAsset(p.image, prefix)}" alt="${p.name}" loading="lazy" decoding="async"${
         thumbnail
-          ? ` srcset="${prefix}assets/${thumbnail[0]} 1x, ${prefix}assets/${p.image} 2x" width="${thumbnail[1]}" height="${thumbnail[2]}"`
+          ? ` srcset="${prefix}assets/${thumbnail[0]} 1x, ${vehicleAsset(p.image, prefix)} 2x" width="${thumbnail[1]}" height="${thumbnail[2]}"`
           : ''
       } />`
     : '';
@@ -325,7 +326,7 @@ export function renderCatalog(main) {
     trayItemsEl.innerHTML = items
       .map(
         (p) => `<span class="compare-tray-chip">
-          ${p.image ? `<img src="${prefix}assets/${p.image}" alt="" />` : ''}
+          ${p.image ? `<img src="${vehicleAsset(p.image, prefix)}" alt="" />` : ''}
           <strong>${p.name}</strong>
           <button type="button" data-compare-remove="${p.id}" aria-label="Bỏ ${p.name}">×</button>
         </span>`,

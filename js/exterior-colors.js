@@ -222,8 +222,14 @@ export function mountExteriorColors(root, config, palette, elements) {
         src = await previews.get(index);
       } else {
         const source = studioImages[color?.image] || color?.image || reference;
-        await loadImage(source);
-        src = localURL(source);
+        try {
+          await loadImage(source);
+          src = localURL(source);
+        } catch (error) {
+          if (!color?.imageSource || color.imageSource === source) throw error;
+          await loadImage(color.imageSource);
+          src = color.imageSource;
+        }
       }
       if (current !== ticket) return;
       if (

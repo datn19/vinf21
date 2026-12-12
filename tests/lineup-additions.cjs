@@ -129,37 +129,31 @@ async function checkDetail(page, base, width, theme, locale, withMedia) {
         .waitFor({ state: 'attached' });
       assert.equal(
         await viewer.getAttribute('data-preview-state'),
-        withMedia ? 'original' : 'unavailable',
+        'original',
       );
       const image = viewer.locator('.exterior-stage img');
-      if (withMedia) {
-        assert.ok(
-          await image
-            .last()
-            .evaluate((img) => img.decode().then(() => img.naturalWidth > 0)),
-        );
-        const src = await image.last().getAttribute('src');
-        imageSources.add(src);
+      assert.ok(
+        await image.last().evaluate((img) => img.decode().then(() => img.naturalWidth > 0)),
+      );
+      const src = await image.last().getAttribute('src');
+      imageSources.add(src);
+      if (withMedia || src.startsWith(base))
         assert.ok(src.endsWith(`/model-preview/${id}/${colors[i]}.webp`), src);
-      } else assert.equal(await image.count(), 0);
+      else assert.equal(src, await viewer.locator('a[href*=".webp"]').getAttribute('href'));
       assert.match(
         await viewer.locator('a[href*=".webp"]').getAttribute('href'),
         /^https:\/\//,
       );
     }
-    assert.equal(imageSources.size, withMedia ? count : 0);
+    assert.equal(imageSources.size, count);
     const hero = page.locator('.vehicle-showroom-banner img');
-    assert.equal(await hero.count(), withMedia ? (id === 'vf5-green' ? 1 : 2) : 0);
+    assert.equal(await hero.count(), id === 'vf5-green' ? 1 : 2);
     for (const image of await hero.all()) {
       assert.ok(await image.evaluate((img) => img.decode().then(() => img.naturalWidth > 0)));
     }
     const gallery = page.locator('main .detail-gallery');
-    if (withMedia) {
-      assert.ok((await gallery.locator('[data-slide] img').count()) >= 4);
-      assert.doesNotMatch(await gallery.textContent(), /\bundefined\b/);
-    } else {
-      assert.equal(await gallery.count(), 0);
-    }
+    assert.ok((await gallery.locator('[data-slide] img').count()) >= 4);
+    assert.doesNotMatch(await gallery.textContent(), /\bundefined\b/);
     const technical = page.locator('[data-vehicle-technical="' + id + '"]');
     await technical.locator('[data-spec-field]').first().waitFor();
     assert.ok((await technical.locator('[data-spec-field]').count()) >= 30);

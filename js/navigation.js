@@ -1,3 +1,4 @@
+import { vehicleAsset } from '../data/vehicle-media.js';
 import { homeMenuMarkup, homeFooterMarkup } from './home-chrome.js';
 import { initTabs } from './components.js';
 import { products } from '../data/products.js';
@@ -75,7 +76,7 @@ function vehicleThumbLink(product) {
   const href = product.detailPath
     ? pageURL(product.detailPath)
     : pageURL('product', '?id=' + encodeURIComponent(product.id));
-  return `<a class="favorite-menu-item" href="${href}">${product.image ? `<img src="${prefix}assets/${product.image}" alt="" loading="lazy">` : ''}<span>${product.name}</span><span class="favorite-item-arrow" aria-hidden="true">→</span></a>`;
+  return `<a class="favorite-menu-item" href="${href}">${product.image ? `<img src="${vehicleAsset(product.image, prefix)}" alt="" loading="lazy">` : ''}<span>${product.name}</span><span class="favorite-item-arrow" aria-hidden="true">→</span></a>`;
 }
 
 export function mountNavigation() {

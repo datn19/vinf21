@@ -19,6 +19,7 @@ const carDescriptions = {
   'VF 2': 'Xe đô thị cỡ nhỏ',
   'VF 3': 'Xe đô thị cỡ nhỏ',
   'VF 5': 'Xe gia đình',
+  'VF 5 Green': 'Xe dịch vụ',
   'VF 6': 'Xe gia đình',
   'VF 7': 'Xe cá nhân thể thao',
   'VF MPV 7': 'Xe đô thị 7 chỗ',

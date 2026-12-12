@@ -1,3 +1,4 @@
+import { vehicleAsset } from '../data/vehicle-media.js';
 import {
   vehicleTypePicker,
   fillModels,
@@ -35,7 +36,6 @@ const comparisonImages = {
   },
   vf8: { eco: 'assets/colors/vf8/base.webp', plus: 'assets/vf8.webp' },
   vf9: { eco: 'assets/colors/vf9/CE18.webp', plus: 'assets/vf9.webp' },
-  'vf-wild': 'assets/colors/vf-wild/CE18.webp',
   'vf8-new': 'assets/vf8-new/white.webp',
   'vf-mpv7': 'assets/vf-mpv7/white.webp',
 };
@@ -415,7 +415,7 @@ export function renderCompare(main) {
     heading.innerHTML = `<span>${esc(product.name)}</span><small>${esc(variant.name)}</small>`;
     const image = cell.querySelector('img');
     const thumbnail = catalogThumbnails[product.image]?.[0];
-    const productImage = product.image ? `assets/${product.image}` : '';
+    const productImage = vehicleAsset(product.image);
     const referenceImage =
       studioImages[productImage] ||
       (thumbnail ? `assets/${thumbnail}` : productImage);

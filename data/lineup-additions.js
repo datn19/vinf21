@@ -18,7 +18,15 @@ const greenShop =
 
 import { localVehicleMedia } from './vehicle-media.js';
 
-const photo = (id, file) => `assets/model-preview/${id}/${file}.webp`;
+// Only ship files explicitly included in the public asset inventory.
+const publicPhotos = typeof __VINF_LINEUP_MEDIA__ === 'undefined' ? [] : __VINF_LINEUP_MEDIA__;
+export const photoFallbacks = new Map();
+function photo(id, file, officialURL) {
+  const path = `assets/model-preview/${id}/${file}.webp`;
+  if (!localVehicleMedia && !publicPhotos.includes(path)) return officialURL;
+  photoFallbacks.set(path, officialURL);
+  return path;
+}
 const rasadMedia = cdn + 'statics/e-scooter/rasad/hinh-anh-vinfast-rasad-';
 function palette(id, definitions, variantId) {
   return definitions.map(([name, hex, file, imageSource, surcharge]) => ({
@@ -28,7 +36,7 @@ function palette(id, definitions, variantId) {
     variantIds: [variantId],
     imageSource,
     surcharge,
-    image: localVehicleMedia ? photo(id, file) : null,
+    image: photo(id, file, imageSource),
   }));
 }
 function vehicle(id, data) {
@@ -40,23 +48,19 @@ function vehicle(id, data) {
     ...data,
     colors,
     image,
-    cardImage: localVehicleMedia ? photo(id, 'card') : null,
+    cardImage: image,
     sourceDate: '2026-12-12',
     source: official + data.slug,
-    hero: localVehicleMedia
-      ? {
-          image: photo(id, 'hero'),
-          background: backgroundSource ? photo(id, 'hero-background') : null,
-        }
-      : null,
-    gallery: localVehicleMedia
-      ? data.photos.map(([file, title, , features = []]) => ({
-          path: photo(id, file),
-          alt: title,
-          title,
-          features,
-        }))
-      : [],
+    hero: {
+      image: photo(id, 'hero', heroSource),
+      background: backgroundSource ? photo(id, 'hero-background', backgroundSource) : null,
+    },
+    gallery: data.photos.map(([file, title, source, features = []]) => ({
+      path: photo(id, file, source),
+      alt: title,
+      title,
+      features,
+    })),
     imageSources: [
       { title: data.title, url: heroSource },
       ...(backgroundSource ? [{ title: data.title, url: backgroundSource }] : []),

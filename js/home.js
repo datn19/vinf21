@@ -1,6 +1,6 @@
 import { createSwipe } from './swipe.js';
 import { initScrollMotion } from './motion.js';
-import { resolveRoute } from './routes.js';
+import { localURL, resolveRoute } from './routes.js';
 import { carGroups, scooterGroups } from '../data/home-products.js';
 import { homeMenus } from '../data/home-menu.js';
 import { tabsMarkup } from './components.js';
@@ -62,7 +62,7 @@ function showcase(id, group) {
             <div class="showcase-image">
               <img
                 data-model-image
-                src="./${group.items[0].image}"
+                src="${localURL(group.items[0].image)}"
                 alt="${group.items[0].name}"
                 width="1200"
                 height="637"

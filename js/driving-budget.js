@@ -1,3 +1,4 @@
+import { vehicleAsset } from '../data/vehicle-media.js';
 import { localizeText } from './language.js';
 import { products, money } from '../data/products.js';
 import { vehicleSpecifications } from '../data/vehicle-specifications.js';
@@ -311,7 +312,7 @@ export function renderDrivingBudget(main, page) {
     const variant = road && versions[f.variant.value];
     const color = road && colors[f.color.value];
     const image = main.querySelector('[data-preview]');
-    const path = color?.image || variant?.image || (product.image ? 'assets/' + product.image : '');
+    const path = color?.image || variant?.image || vehicleAsset(product.image);
     image.hidden = !path;
     if (!path) image.removeAttribute('src');
     else if (image.src !== localURL(path)) image.src = localURL(path);

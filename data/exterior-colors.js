@@ -122,9 +122,7 @@ for (const model of Object.values(lineupAdditions)) {
     date: model.sourceDate,
     mediaReference: true,
     scope: model.variantName,
-    limitation: model.colors[0].image
-      ? 'Ảnh tham chiếu của VinFast, xem cục bộ.'
-      : 'Ảnh màu có tại nguồn VinFast. Quyền phân phối lại chưa được xác minh.',
+    limitation: 'Ảnh màu chính thức để tham khảo; màu hiển thị có thể khác thực tế.',
   });
 }
 for (const [id, names] of Object.entries(scooterPalettes)) {
@@ -222,7 +220,7 @@ const carPalettes = {
     'CE32',
     'CE2O',
   ],
-  'vf-wild': ['CE11', 'CE18', 'CE2Q', 'CE31'],
+  'vf-wild': ['CE31', 'CE11', 'CE18', 'CE2Q'],
   'herio-green': ['CE11', 'CE17', 'CE2Q', 'CE18'],
   'limo-green': ['CE18', 'CE17', 'CE11', 'CE2Q'],
   'ec-van': ['CE1W', 'CE18', 'CE1U', 'CE2Q'],

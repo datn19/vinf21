@@ -25,7 +25,7 @@ export const products = [
     seats: 5,
     range: 'Tới 1.000 km (kết hợp, NEDC)',
     price: 860000000,
-    image: 'vf-wild/hero.webp',
+    image: 'home/vinfast-vf-wild-mau-xam-home.webp',
     detailPath: 'vf-wild',
     source: 'https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild',
   },

@@ -17,6 +17,7 @@ function relative(file, target) {
   return url.startsWith('.') ? url : './' + url;
 }
 
+const lineupMedia = /^assets\/model-preview\/(?:vf5-green|rasad|sadie)\/[a-z0-9-]+\.webp$/;
 function publicFiles() {
   const paths = execFileSync(
     'git',
@@ -40,7 +41,7 @@ function publicFiles() {
   return [...new Set(paths.split('\0').filter(Boolean))].filter(
     (file) =>
       file !== 'assets/models/lux-a20.glb' &&
-      !file.startsWith('assets/model-preview/') &&
+      (!file.startsWith('assets/model-preview/') || lineupMedia.test(file)) &&
       !file.startsWith('locales/drafts/') &&
       file !== 'locales/coverage-provenance.json' &&
       !file.endsWith('.md'),
@@ -76,7 +77,10 @@ async function generate(staging) {
     minify: true,
     entryNames: '[name]-[hash]',
     chunkNames: '[name]-[hash]',
-    define: { __VINF_PUBLIC_BUILD__: 'true' },
+    define: {
+      __VINF_PUBLIC_BUILD__: 'true',
+      __VINF_LINEUP_MEDIA__: JSON.stringify(files.filter(file => lineupMedia.test(file))),
+    },
     metafile: true,
   });
   const scripts = new Map();

@@ -1,3 +1,4 @@
+import { vehicleAsset } from '../data/vehicle-media.js';
 import { money } from '../data/products.js';
 import { catalogThumbnails } from '../data/catalog-thumbnails.js';
 import { escapeHTML as escape } from './destination-shared.js';
@@ -130,7 +131,7 @@ function resultCard(
         : null;
   return `<article class="ev-advisor-card">
     <div class="ev-advisor-card-top"><strong>#${index + 1}</strong><span class="ev-match-badge"><span>Điểm phù hợp</span> ${Math.round(score)}/100</span></div>
-    ${thumb ? `<img src="${prefix}assets/${escape(thumb)}" alt="${escape(product.name)}" loading="lazy">` : ''}
+    ${thumb ? `<img src="${escape(vehicleAsset(thumb, prefix))}" alt="${escape(product.name)}" loading="lazy">` : ''}
     <h3>${escape(product.name)}</h3>
     ${product.preorder ? `<p class="muted">${escape(product.availability)}</p>` : ''}
     ${variant.id === 'reference' ? '' : `<p>${escape(variant.name)}</p>`}

@@ -10,3 +10,9 @@ export const studioCards = {
   kinet: 'assets/studio/kinet/kinet-do.webp',
   viper: 'assets/studio/viper/red.webp',
 };
+
+// Catalog paths are relative to assets/. Official URLs already include their origin.
+export function vehicleAsset(image, prefix = '') {
+  if (!image || image.startsWith('https://')) return image || '';
+  return prefix + (image.startsWith('assets/') ? image : 'assets/' + image);
+}

@@ -1,3 +1,4 @@
+import { vehicleAsset } from '../data/vehicle-media.js';
 // Tìm kiếm nhanh toàn trang (Ctrl + K): tìm xuyên suốt 42 mẫu xe, phụ kiện, công cụ và dịch vụ,
 // hỗ trợ lọc theo nhu cầu (gia đình / doanh nghiệp / đô thị...), khoảng giá, sắp xếp & nhãn bán chạy.
 import { products, money, normalize } from '../data/products.js';
@@ -126,7 +127,7 @@ function getIndex() {
       badge: info.badge,
       bestseller: info.bestseller,
       rank: info.rank,
-      image: p.image ? localURL('assets/' + p.image) : '',
+      image: p.image ? localURL(vehicleAsset(p.image)) : '',
       href: localURL(
         p.detailPath
           ? `pages/${p.detailPath}.html`

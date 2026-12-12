@@ -18,7 +18,9 @@ const homeAddition = (id, stats) => {
     image: model.cardImage,
     stats: stats.map(([section, label]) => [
       label, model[section].find(([name]) => name === label)[1],
-    ]).map(([label, value]) => [label, String(value)]),
+    ]).map(([label, value]) =>
+      label === 'Số chỗ' ? ['Số chỗ ngồi', value + ' chỗ'] : [label, String(value)],
+    ),
     price: model.price / 1e6,
   };
 };
@@ -159,11 +161,11 @@ export const carGroups = [
   {
     title: 'Xe dịch vụ',
     items: [
-      ...(lineupAdditions['vf5-green'].image ? [homeAddition('vf5-green', [
+      homeAddition('vf5-green', [
         ['dimensions', 'Số chỗ'],
         ['battery', 'Quãng đường NEDC'],
         ['performance', 'Công suất tối đa'],
-      ])] : []),
+      ]),
       item(
         'minio',
         'Minio Green',
@@ -241,7 +243,7 @@ export const scooterGroups = [
   {
     title: 'Cao cấp',
     items: [
-      ...['rasad', 'sadie'].filter((id) => lineupAdditions[id].image).map((id) =>
+      ...['rasad', 'sadie'].map((id) =>
         homeAddition(id, [
           ['performance', 'Tốc độ tối đa'],
           ['battery', 'Quãng đường thử nghiệm'],
