@@ -49,6 +49,8 @@ function table(rows, headingId) {
       : [item.label, item.value];
     const row = element('tr');
     if (item.id) row.dataset.specField = item.id;
+    if (item.status) row.dataset.status = item.status;
+    if (item.status === 'conflicted') row.title = 'Cần xác nhận';
     const heading = element('th', label);
     heading.scope = 'row';
     row.append(heading, element('td', value));

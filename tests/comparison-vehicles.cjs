@@ -414,7 +414,7 @@ async function check(page, url, width, theme, locale) {
         .locator('[data-field=den_suong_mu_truoc] td')
         .nth(3)
         .textContent(),
-      'Không được trang bị',
+      'Không',
     );
     await variants.nth(3).selectOption('plus');
     assert.equal(
@@ -439,6 +439,29 @@ async function check(page, url, width, theme, locale) {
       button.click();
     });
     await geometry(4);
+    for (const [index, id] of ['ecvan', 'ebus', 'vf5-green', 'vf8'].entries())
+      await models.nth(index).selectOption(id);
+    const cells = (id) => region.locator('[data-field="' + id + '"] td');
+    assert.equal(await cells('seats').nth(1).textContent(), 'Cần xác nhận');
+    assert.equal(await cells('tro_ly_ao').nth(2).textContent(), 'Không');
+    assert.equal(
+      await cells('range_nedc').nth(3).getAttribute('data-status'),
+      'conflicted',
+    );
+    assert.equal(
+      await region.locator('[data-field=range_nedc] .is-best').count(),
+      0,
+    );
+    await type.selectOption('scooter');
+    for (const [index, id] of ['drgnfly', 'sadie', 'rasad', 'kinet'].entries())
+      await models.nth(index).selectOption(id);
+    assert.match(await cells('wheelbase').first().textContent(), /1\.143/);
+    assert.match(await cells('tires').nth(1).textContent(), /90\/90-14/);
+    assert.match(await cells('tires').nth(2).textContent(), /110\/80-14/);
+    assert.equal(
+      await cells('charger_power').nth(1).getAttribute('data-status'),
+      'unverified',
+    );
     assert.equal(
       await track.evaluate(
         (element) => getComputedStyle(element).transitionDuration,

@@ -1,0 +1,4001 @@
+{
+  "summary": {
+    "before": {
+      "verified": 1669,
+      "conflicted": 38,
+      "not_equipped": 11,
+      "mapping_error": 5,
+      "unverified": 453,
+      "not_applicable": 97
+    },
+    "after": {
+      "verified": 1961,
+      "conflicted": 39,
+      "not_equipped": 35,
+      "unverified": 141,
+      "not_applicable": 97
+    },
+    "applicable": 2176,
+    "emptyBefore": 471,
+    "emptyAfter": 157,
+    "missingBefore": 496,
+    "missingAfter": 180,
+    "completenessPct": 91.73
+  },
+  "byVehicle": {
+    "evo-grand-premia": 1,
+    "vf6": 15,
+    "vf7": 23,
+    "vf8": 7,
+    "vf9": 3,
+    "kinet": 3,
+    "viper": 2,
+    "feliz-ii": 1,
+    "evo-grand": 1,
+    "nerio-green": 2,
+    "ec-van": 4,
+    "ebus": 10,
+    "amio": 3,
+    "amio-s": 2,
+    "flazz-max": 1,
+    "drgnfly": 3,
+    "vf8-new": 6,
+    "vf-mpv7": 5,
+    "vf2": 4,
+    "vf-wild": 9,
+    "vf3": 5,
+    "herio-green": 2,
+    "limo-green": 4,
+    "lux-a": 6,
+    "lux-sa": 15,
+    "president": 3,
+    "evo-grand-lite": 2,
+    "minio-green": 1,
+    "fadil": 3,
+    "feliz-2027": 2,
+    "vf5-green": 17,
+    "rasad": 8,
+    "sadie": 7
+  },
+  "byVariant": {
+    "evo-grand-premia/reference": 1,
+    "vf6/eco": 7,
+    "vf6/plus": 8,
+    "vf7/plus": 7,
+    "vf7/awd": 9,
+    "vf8/eco": 5,
+    "vf9/eco": 2,
+    "kinet/reference": 3,
+    "viper/reference": 2,
+    "feliz-ii/reference": 1,
+    "evo-grand/reference": 1,
+    "nerio-green/reference": 2,
+    "ec-van/reference": 4,
+    "ebus/reference": 10,
+    "amio/reference": 3,
+    "amio-s/reference": 2,
+    "flazz-max/reference": 1,
+    "drgnfly/reference": 3,
+    "vf8-new/reference": 6,
+    "vf-mpv7/reference": 5,
+    "vf2/reference": 4,
+    "vf-wild/reference": 9,
+    "vf3/eco": 3,
+    "vf3/plus": 2,
+    "vf7/eco": 7,
+    "vf8/plus": 2,
+    "herio-green/reference": 2,
+    "limo-green/reference": 4,
+    "lux-a/228-rwd": 4,
+    "lux-sa/228-rwd": 8,
+    "lux-sa/228-awd": 7,
+    "president/reference": 3,
+    "evo-grand-lite/reference": 2,
+    "vf9/plus": 1,
+    "minio-green/reference": 1,
+    "fadil/reference": 3,
+    "lux-a/174-rwd": 2,
+    "feliz-2027/reference": 2,
+    "vf5-green/green": 17,
+    "rasad/dual-battery": 8,
+    "sadie/dual-battery": 7
+  },
+  "byGroup": {
+    "Thông tin chung": 8,
+    "Kích thước": 56,
+    "Khung gầm": 24,
+    "Tiện nghi": 11,
+    "An toàn": 11,
+    "Quãng đường": 7,
+    "Pin": 13,
+    "Sạc": 13,
+    "Động cơ và vận hành": 30,
+    "Công nghệ": 1,
+    "Nhiên liệu và khí thải": 6
+  },
+  "records": [
+    {
+      "vehicleId": "evo-grand-premia",
+      "vehicleName": "Evo Grand Premia",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "reference_price",
+      "fieldLabel": "Giá tham chiếu",
+      "specificationGroup": "Thông tin chung",
+      "currentValue": 27900000,
+      "expectedUnit": "VNĐ",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-premia",
+        "https://vinfastauto.com/vn_vi"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Cập nhật giá niêm yết từ trang chủ VinFast Việt Nam tháng 12/2026.",
+        "Candidate only — 24.900.000"
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "cargo_folded",
+      "fieldLabel": "Khoang hành lý khi gập ghế sau",
+      "specificationGroup": "Kích thước",
+      "currentValue": "1.275 L",
+      "expectedUnit": "L",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/dwb2a4c157/Document/VF6_Brochure_T072025.pdf#page=12",
+        "https://static-cms-prod.vinfastauto.com/brochure/11112026/11112026-Brochure-VF-6.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Brochure 11/2026 công bố 1.576 L khi gập hàng ghế sau (lệch với 1.275 L của đời trước do chuẩn đo hoặc cập nhật thông số).",
+        "Candidate only — 1.576 L (brochure 11/2026) vs 1.275 L (brochure cũ / spec-additions.js)"
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "plus",
+      "variantName": "Plus",
+      "fieldName": "wheels",
+      "fieldLabel": "La-zăng",
+      "specificationGroup": "Khung gầm",
+      "currentValue": "19 inch",
+      "expectedUnit": "inch",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/dwb2a4c157/Document/VF6_Brochure_T072025.pdf#page=12",
+        "https://vinfastauto.com/vn_vi/cau-hoi-thuong-gap/cau-hoi-xe-o-to/san-pham/vf-6",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6",
+        "https://static-cms-prod.vinfastauto.com/brochure/11112026/11112026-Brochure-VF-6.pdf#page=11"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Candidate only — Hợp kim 19 inch",
+        "The November brochure specifies 18 inch wheels. Confirm the exact Plus package before changing 19 inch."
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "plus",
+      "variantName": "Plus",
+      "fieldName": "cargo_folded",
+      "fieldLabel": "Khoang hành lý khi gập ghế sau",
+      "specificationGroup": "Kích thước",
+      "currentValue": "1.275 L",
+      "expectedUnit": "L",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/dwb2a4c157/Document/VF6_Brochure_T072025.pdf#page=12",
+        "https://static-cms-prod.vinfastauto.com/brochure/11112026/11112026-Brochure-VF-6.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Cùng xung đột dung tích cốp gập 1.576 L vs 1.275 L với bản Eco.",
+        "Candidate only — 1.576 L (brochure 11/2026) vs 1.275 L (brochure cũ / spec-additions.js)"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "plus",
+      "variantName": "Plus FWD",
+      "fieldName": "cop_sau_dong_mo",
+      "fieldLabel": "Cốp sau đóng/mở",
+      "specificationGroup": "Tiện nghi",
+      "currentValue": "Chỉnh điện, mở rảnh tay",
+      "expectedUnit": null,
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/statics/shared/10042026-Brochur-%20VF-7.pdf",
+        "https://vov.gov.vn/danh-gia-vinfast-vf-7-349-ma-luc-cua-hiem-trong-phan-khuc-dtnew-1038455",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "spec-additions.js ghi có mở rảnh tay, nhưng VOV thử xe thực tế ghi nhận chưa tích hợp đá cốp rảnh tay.",
+        "Candidate only — Chỉnh điện (tranh cãi mở rảnh tay/đá cốp)"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "awd",
+      "variantName": "Plus AWD",
+      "fieldName": "cop_sau_dong_mo",
+      "fieldLabel": "Cốp sau đóng/mở",
+      "specificationGroup": "Tiện nghi",
+      "currentValue": "Chỉnh điện, mở rảnh tay",
+      "expectedUnit": null,
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/statics/shared/10042026-Brochur-%20VF-7.pdf",
+        "https://vov.gov.vn/danh-gia-vinfast-vf-7-349-ma-luc-cua-hiem-trong-phan-khuc-dtnew-1038455",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Cùng xung đột tính năng đá cốp rảnh tay như Plus FWD.",
+        "Candidate only — Chỉnh điện (tranh cãi mở rảnh tay/đá cốp)"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "awd",
+      "variantName": "Plus AWD",
+      "fieldName": "reference_price",
+      "fieldLabel": "Giá tham chiếu",
+      "specificationGroup": "Thông tin chung",
+      "currentValue": null,
+      "expectedUnit": "VNĐ",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7",
+        "https://static-cms-prod.vinfastauto.com/20261202_thong-bao-chinh-sach-gia-ban-cac-dong-xe-vinfast-thang-12.2026.pdf"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Bảng giá 12/2026 công bố Eco (740 triệu) và Plus FWD (830/850 triệu), chưa niêm yết giá tách riêng cho cấu hình Plus AWD 2026.",
+        "Thông báo chính sách giá chính thức ngày 02/12/2026 (đã gồm VAT và pin; tùy chọn gói AWD +49.000.000 VNĐ).",
+        "Candidate only — 889.000.000 (Nâng cấp AWD trần thép; trần kính 909.000.000; TC3 CATL AWD 920.000.000)"
+      ]
+    },
+    {
+      "vehicleId": "vf8",
+      "vehicleName": "VF 8",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "tui_khi",
+      "fieldLabel": "Túi khí",
+      "specificationGroup": "An toàn",
+      "currentValue": "11",
+      "expectedUnit": "túi khí",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
+        "https://static-cms-prod.vinfastauto.com/brochure/11112026/11112026-Brochure-VF-8.pdf#page=20"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "The November brochure lists 10 airbags on Eco. Existing product data lists 11."
+      ]
+    },
+    {
+      "vehicleId": "vf8",
+      "vehicleName": "VF 8",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "range_nedc",
+      "fieldLabel": "Quãng đường NEDC",
+      "specificationGroup": "Quãng đường",
+      "currentValue": "635 km (NEDC)",
+      "expectedUnit": "km",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
+        "https://vinfastauto.com/vn_vi/cau-hoi-thuong-gap/cau-hoi-xe-o-to/san-pham/vf-8"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Xung đột nội bộ giữa trang dat-coc-xe-vf8 (635 km NEDC) và brochure 11/2026 + FAQ (562 km NEDC; 531 km WLTP trên đại lý).",
+        "Candidate only — 635 km (trang đặt cọc) vs 562 km (brochure 11/2026 & FAQ chính thức)"
+      ]
+    },
+    {
+      "vehicleId": "vf9",
+      "vehicleName": "VF 9",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "he_thong_loa",
+      "fieldLabel": "Hệ thống loa",
+      "specificationGroup": "Tiện nghi",
+      "currentValue": "13",
+      "expectedUnit": "loa",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://storage.googleapis.com/vinfast-data-01/brochure/VF%209_%20Brochure.pdf",
+        "https://vinfast.win/so-sanh-vinfast-vf-9-eco-va-plus/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "spec-additions.js gán chung 13 loa; bảng so sánh Eco vs Plus tách Eco 11 loa còn Plus 13 loa + loa trầm. Cần đối chiếu trang âm thanh brochure CATL.",
+        "Candidate only — 11 loa (đại lý tách bản Eco) vs 13 loa (backfill chung spec-additions.js)"
+      ]
+    },
+    {
+      "vehicleId": "kinet",
+      "vehicleName": "Kinet",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "reference_price",
+      "fieldLabel": "Giá tham chiếu",
+      "specificationGroup": "Thông tin chung",
+      "currentValue": 40000000,
+      "expectedUnit": "VNĐ",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-kinet",
+        "https://vinfastauto.com/vn_vi"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Cập nhật giá niêm yết từ trang chủ VinFast Việt Nam tháng 12/2026.",
+        "Candidate only — 34.000.000"
+      ]
+    },
+    {
+      "vehicleId": "viper",
+      "vehicleName": "Viper",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "reference_price",
+      "fieldLabel": "Giá tham chiếu",
+      "specificationGroup": "Thông tin chung",
+      "currentValue": 35000000,
+      "expectedUnit": "VNĐ",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-viper",
+        "https://vinfastauto.com/vn_vi"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Cập nhật giá niêm yết từ trang chủ VinFast Việt Nam tháng 12/2026.",
+        "Candidate only — 29.000.000"
+      ]
+    },
+    {
+      "vehicleId": "feliz-ii",
+      "vehicleName": "Feliz II",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "reference_price",
+      "fieldLabel": "Giá tham chiếu",
+      "specificationGroup": "Thông tin chung",
+      "currentValue": 23000000,
+      "expectedUnit": "VNĐ",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-feliz-II",
+        "https://vinfastauto.com/vn_vi"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Cập nhật giá niêm yết từ trang chủ VinFast Việt Nam tháng 12/2026.",
+        "Candidate only — 19.000.000"
+      ]
+    },
+    {
+      "vehicleId": "evo-grand",
+      "vehicleName": "Evo Grand",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "reference_price",
+      "fieldLabel": "Giá tham chiếu",
+      "specificationGroup": "Thông tin chung",
+      "currentValue": 22500000,
+      "expectedUnit": "VNĐ",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand",
+        "https://vinfastauto.com/vn_vi"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Cập nhật giá niêm yết từ trang chủ VinFast Việt Nam tháng 12/2026.",
+        "Candidate only — 19.500.000"
+      ]
+    },
+    {
+      "vehicleId": "nerio-green",
+      "vehicleName": "Nerio Green",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "reference_price",
+      "fieldLabel": "Giá tham chiếu",
+      "specificationGroup": "Thông tin chung",
+      "currentValue": 668000000,
+      "expectedUnit": "VNĐ",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/nerio-green.html",
+        "https://static-cms-prod.vinfastauto.com/20261202_thong-bao-chinh-sach-gia-ban-cac-dong-xe-vinfast-thang-12.2026.pdf"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Chênh 40 triệu giữa hiển thị trang chủ vinfastauto.com/vn_vi và PDF thông báo giá 02/12/2026; cần đồng bộ theo chính sách mới nhất.",
+        "Candidate only — 668.000.000 VNĐ (trang chủ) vs 628.000.000 VNĐ (Thông báo giá 02/12/2026)"
+      ]
+    },
+    {
+      "vehicleId": "ec-van",
+      "vehicleName": "EC Van",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "battery_usable",
+      "fieldLabel": "Dung lượng pin khả dụng",
+      "specificationGroup": "Pin",
+      "currentValue": "18,23 kWh",
+      "expectedUnit": "kWh",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/vinfast-ecvan",
+        "https://static-cms-prod.vinfastauto.com/brochure-ec-van-040726-e.pdf"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Giữ nhãn conflicted theo nguyên tắc không tự suy luận là làm tròn; phân biệt với cấu hình ra mắt 2025 (17 kWh).",
+        "Candidate only — 18,23 kWh (trang sản phẩm) vs 18,3 kWh (brochure 07/2026 & tóm tắt HDSD)"
+      ]
+    },
+    {
+      "vehicleId": "ebus",
+      "vehicleName": "EBus",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "dimensions",
+      "fieldLabel": "Dài × rộng × cao",
+      "specificationGroup": "Kích thước",
+      "currentValue": "6.200 × 2.200 × 2.900 mm",
+      "expectedUnit": "mm",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/ebus.html",
+        "https://vi.wikipedia.org/wiki/VinBus_EB_6"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Chiều dài thương mại EB 6 (6.350 mm trên Wikipedia & Whatcar) lớn hơn 150 mm so với trang shop.vinfastauto.com.",
+        "Candidate only — 6.200 × 2.200 × 2.900 mm (trang shop) vs 6.350 × 2.200 × 2.900 mm (EB 6 thương mại)"
+      ]
+    },
+    {
+      "vehicleId": "ebus",
+      "vehicleName": "EBus",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "range_nedc",
+      "fieldLabel": "Quãng đường NEDC",
+      "specificationGroup": "Quãng đường",
+      "currentValue": "Tới 340 km (NEDC)",
+      "expectedUnit": "km",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/ebus.html"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Cùng pin LFP 179,5 kWh nhưng trang shop ghi tới 340 km còn thông cáo ra mắt EB 6 ghi >250 km.",
+        "Candidate only — Tới 340 km (trang shop) vs >250 km (EB 6 thương mại)"
+      ]
+    },
+    {
+      "vehicleId": "ebus",
+      "vehicleName": "EBus",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "reference_price",
+      "fieldLabel": "Giá tham chiếu",
+      "specificationGroup": "Thông tin chung",
+      "currentValue": null,
+      "expectedUnit": "VNĐ",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/ebus.html"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Xe buýt điện bán theo dự án B2B, không có giá bán lẻ niêm yết công khai.",
+        "Sản phẩm thương mại B2B/đấu thầu qua GSM và VinBus, không niêm yết giá bán lẻ công khai."
+      ]
+    },
+    {
+      "vehicleId": "amio",
+      "vehicleName": "Amio",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "dimensions",
+      "fieldLabel": "Dài × rộng × cao",
+      "specificationGroup": "Kích thước",
+      "currentValue": "1850 × 675 × 1130 mm",
+      "expectedUnit": "mm",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
+        "https://giaxe.2banh.vn/thi-truong/thong-so-xe-dien-amio-690.html"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Nghi ngờ extended-products.js lấy nhầm kích thước của Evo Lite (1.850 × 675 × 1.130 mm); cần xác minh bằng mục 9.2 HDSD Amio.",
+        "Candidate only — 1.850 × 675 × 1.130 mm (extended-products.js, trùng Evo Lite) vs 1.715 × 690 × 1.050 mm (giaxe.2banh.vn, khớp Amio S/S2)"
+      ]
+    },
+    {
+      "vehicleId": "amio-s",
+      "vehicleName": "Amio S",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "range_manufacturer",
+      "fieldLabel": "Quãng đường thử nghiệm",
+      "specificationGroup": "Quãng đường",
+      "currentValue": "Khoảng 65 km",
+      "expectedUnit": "km",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio-s"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Chú thích nguồn ghi thử quãng đường ở 30 km/h nhưng tốc độ tối đa 25 km/h; chưa xác nhận điều kiện đo."
+      ]
+    },
+    {
+      "vehicleId": "flazz-max",
+      "vehicleName": "Flazz Max",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "dimensions",
+      "fieldLabel": "Dài × rộng × cao",
+      "specificationGroup": "Kích thước",
+      "currentValue": "1568 × 662 × 1007 mm",
+      "expectedUnit": "mm",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-flazz-max",
+        "https://autopro.com.vn/can-canh-xe-may-dien-vinfast-flazz-max-vua-ra-mat-nhin-thuc-te-noi-bat-hon-khoi-pin-12-kg-co-the-doi-de-dang-gia-re-hon-wave-alpha-177260618082813894.chn"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Xung đột kích thước tổng thể giữa bản ghi cũ và bài trải nghiệm thực tế AutoPro + bảng đại lý; cần đối chiếu HDSD Flazz Max.",
+        "Candidate only — 1.568 × 662 × 1.007 mm (extended-products.js & danhgiaxe) vs 1.745 × 700 × 1.050 mm (AutoPro & nhiều đại lý)"
+      ]
+    },
+    {
+      "vehicleId": "drgnfly",
+      "vehicleName": "VF DrgnFly",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "seat_height",
+      "fieldLabel": "Chiều cao yên",
+      "specificationGroup": "Kích thước",
+      "currentValue": "79,5 cm",
+      "expectedUnit": "mm",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-dap-dien-drgnfly",
+        "https://static-cms-prod.vinfastauto.com/bol00011007-user-manual-e-bike-vie.pdf"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Chênh 3 mm giữa trang shop và HDSD chính thức.",
+        "Candidate only — 795 mm (trang shop) vs 792 mm (HDSD mục 9.2)"
+      ]
+    },
+    {
+      "vehicleId": "drgnfly",
+      "vehicleName": "VF DrgnFly",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "battery_configuration",
+      "fieldLabel": "Dung lượng pin",
+      "specificationGroup": "Pin",
+      "currentValue": "Lithium-ion 47,2 V / 13,6 Ah / 640 Wh",
+      "expectedUnit": "Wh",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-dap-dien-drgnfly",
+        "https://static-cms-prod.vinfastauto.com/bol00011007-user-manual-e-bike-vie.pdf"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Khác biệt điện áp/Ah danh định giữa trang shop (47,2 V / 13,6 Ah ≈ 642 Wh) và HDSD chính thức (48 V / 13,2 Ah ≈ 634 Wh).",
+        "Candidate only — 47,2 V / 13,6 Ah / 640 Wh (trang shop) vs 48 V / 13,2 Ah (HDSD mục 9.2)"
+      ]
+    },
+    {
+      "vehicleId": "drgnfly",
+      "vehicleName": "VF DrgnFly",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "charge_time_0_100",
+      "fieldLabel": "Sạc 0–100%",
+      "specificationGroup": "Sạc",
+      "currentValue": "hơn 5 giờ để sạc đầy",
+      "expectedUnit": "giờ",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-dap-dien-drgnfly",
+        "https://shop.vinfastauto.com/vn_vi/xe-dap-dien-drgnfly.html"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Tách thành hàng riêng ['Sạc 0–100%', 'Hơn 5 giờ'].",
+        "Candidate only — Hơn 5 giờ",
+        "Trang sản phẩm ghi sạc 5 giờ, dữ liệu shop ghi hơn 5 giờ; giữ ghi chú nguồn, chưa coi là một điều kiện sạc thống nhất."
+      ]
+    },
+    {
+      "vehicleId": "vf8-new",
+      "vehicleName": "VF 8 Thế hệ mới",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "top_speed",
+      "fieldLabel": "Tốc độ tối đa",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "km/h",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://bonbanh.com/chi-tiet-thong-so-ky-thuat-xe-vinfast-vf8-plus-2026-19022",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8-the-all-new-2026"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Nguồn thứ cấp Bonbanh khớp đúng thông số VF 8 All New 2026 (4.701 mm, 170 kW, 1.870 kg, pin 60,13 kWh); cần đối chiếu lại khi có brochure chính thức.",
+        "Candidate only — 160 km/h"
+      ]
+    },
+    {
+      "vehicleId": "vf8-new",
+      "vehicleName": "VF 8 Thế hệ mới",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "acceleration_100",
+      "fieldLabel": "Tăng tốc 0–100 km/h",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "giây",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://bonbanh.com/chi-tiet-thong-so-ky-thuat-xe-vinfast-vf8-plus-2026-19022",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8-the-all-new-2026"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Nguồn thứ cấp Bonbanh khớp cấu hình All New 2026.",
+        "Candidate only — 8 giây"
+      ]
+    },
+    {
+      "vehicleId": "vf8-new",
+      "vehicleName": "VF 8 Thế hệ mới",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "battery_chemistry",
+      "fieldLabel": "Loại pin",
+      "specificationGroup": "Pin",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://bonbanh.com/chi-tiet-thong-so-ky-thuat-xe-vinfast-vf8-plus-2026-19022",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8-the-all-new-2026"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — LFP"
+      ]
+    },
+    {
+      "vehicleId": "vf-mpv7",
+      "vehicleName": "VF MPV 7",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "top_speed",
+      "fieldLabel": "Tốc độ tối đa",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "km/h",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://www.vinfastmiennam.vn/vinfast-vf-mpv-7-car24",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-mpv7"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 140 km/h"
+      ]
+    },
+    {
+      "vehicleId": "vf-mpv7",
+      "vehicleName": "VF MPV 7",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "turning_radius",
+      "fieldLabel": "Bán kính quay vòng",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": "m",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://www.vinfastmiennam.vn/vinfast-vf-mpv-7-car24",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-mpv7"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 5,815 m"
+      ]
+    },
+    {
+      "vehicleId": "vf-mpv7",
+      "vehicleName": "VF MPV 7",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "cargo_rear",
+      "fieldLabel": "Khoang hành lý sau",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "L",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://www.vinfastmiennam.vn/vinfast-vf-mpv-7-car24",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-mpv7"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 126 L (dựng hàng 3); 606 L (gập hàng 3)"
+      ]
+    },
+    {
+      "vehicleId": "vf2",
+      "vehicleName": "VF 2",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "display",
+      "fieldLabel": "Màn hình cảm ứng",
+      "specificationGroup": "Công nghệ",
+      "currentValue": null,
+      "expectedUnit": "inch",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/brochure_vf_2.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf2"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Chỉ trang bị màn hình thông tin lái 7 inch và giải trí FM; lưu ý brochure VF 2 ghi đèn pha Halogen/đèn hậu LED (khác spec-additions.js, không ghi đè).",
+        "Candidate only — Không"
+      ]
+    },
+    {
+      "vehicleId": "vf-wild",
+      "vehicleName": "VF Wild",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "ground_clearance",
+      "fieldLabel": "Khoảng sáng gầm",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "mm",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfasthoangmai.com/bai-viet/thong-so-ky-thuat-vinfast-vf-wild/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Theo bảng thông số từ đại lý VinFast Hoàng Mai; chưa xuất hiện trên trang đặt cọc chính thức.",
+        "Candidate only — 222 mm"
+      ]
+    },
+    {
+      "vehicleId": "vf-wild",
+      "vehicleName": "VF Wild",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "suspension",
+      "fieldLabel": "Hệ thống treo / giảm xóc",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfasthoangmai.com/bai-viet/thong-so-ky-thuat-vinfast-vf-wild/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Theo thông tin đại lý; chưa ghi rõ trên trang đặt cọc chính thức.",
+        "Candidate only — Tay đòn kép / đa liên kết"
+      ]
+    },
+    {
+      "vehicleId": "vf-wild",
+      "vehicleName": "VF Wild",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "brakes",
+      "fieldLabel": "Phanh trước / sau",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfasthoangmai.com/bai-viet/thong-so-ky-thuat-vinfast-vf-wild/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Theo thông tin đại lý; chưa ghi rõ trên trang đặt cọc chính thức.",
+        "Candidate only — Đĩa / đĩa"
+      ]
+    },
+    {
+      "vehicleId": "vf-wild",
+      "vehicleName": "VF Wild",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "dong_co_xang_mo_rong_pham_vi",
+      "fieldLabel": "Động cơ xăng mở rộng phạm vi",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfasthoangmai.com/bai-viet/thong-so-ky-thuat-vinfast-vf-wild/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Khớp nhiều đại lý (VinFast Hoàng Mai, Quảng Ninh, Hùng Sơn); chưa nêu dung tích động cơ trên trang đặt cọc chính thức.",
+        "Candidate only — Xăng 1,5 L (máy phát điện REEV)"
+      ]
+    },
+    {
+      "vehicleId": "vf-wild",
+      "vehicleName": "VF Wild",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "cap_dien_ra_ngoai_v2l",
+      "fieldLabel": "Cấp điện ra ngoài (V2L)",
+      "specificationGroup": "Sạc",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastquangninh.com.vn/san-pham/vinfast-vf-wild/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Khớp đại lý VinFast Quảng Ninh và Hoàng Mai; chưa ghi trên trang đặt cọc chính thức.",
+        "Candidate only — Có"
+      ]
+    },
+    {
+      "vehicleId": "vf3",
+      "vehicleName": "VF 3",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "gross_weight",
+      "fieldLabel": "Khối lượng toàn bộ",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://bonbanh.com/chi-tiet-thong-so-ky-thuat-xe-vinfast-vf3-plus-2026-18369",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf3"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Tương ứng khối lượng không tải 857 kg + tải trọng 300 kg + tải trọng nóc 50 kg.",
+        "Candidate only — 1.207 kg"
+      ]
+    },
+    {
+      "vehicleId": "vf3",
+      "vehicleName": "VF 3",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "acceleration_100",
+      "fieldLabel": "Tăng tốc 0–100 km/h",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "giây",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://bonbanh.com/chi-tiet-thong-so-ky-thuat-xe-vinfast-vf3-plus-2026-18369",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf3"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Thông số ghi nhận từ cấu hình VF 3 32 kW (2024–2025) trên Bonbanh/đại lý; bản 30 kW 2026 chưa công bố riêng.",
+        "Candidate only — 19,3 giây"
+      ]
+    },
+    {
+      "vehicleId": "vf3",
+      "vehicleName": "VF 3",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "rear_camera",
+      "fieldLabel": "Camera lùi",
+      "specificationGroup": "An toàn",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://chungauto.vn/vinfast-vf3-plus-2026-ra-mat-2447.html",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf3"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Xác nhận bản Eco không có camera lùi theo cấu hình tiêu chuẩn; chỉ bản Plus được trang bị.",
+        "Candidate only — Không"
+      ]
+    },
+    {
+      "vehicleId": "vf3",
+      "vehicleName": "VF 3",
+      "variantId": "plus",
+      "variantName": "Plus",
+      "fieldName": "gross_weight",
+      "fieldLabel": "Khối lượng toàn bộ",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://bonbanh.com/chi-tiet-thong-so-ky-thuat-xe-vinfast-vf3-plus-2026-18369",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf3"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Tương ứng khối lượng không tải 857 kg + tải trọng 300 kg + tải trọng nóc 50 kg.",
+        "Candidate only — 1.207 kg"
+      ]
+    },
+    {
+      "vehicleId": "vf3",
+      "vehicleName": "VF 3",
+      "variantId": "plus",
+      "variantName": "Plus",
+      "fieldName": "acceleration_100",
+      "fieldLabel": "Tăng tốc 0–100 km/h",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "giây",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://bonbanh.com/chi-tiet-thong-so-ky-thuat-xe-vinfast-vf3-plus-2026-18369",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf3"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Thông số ghi nhận từ cấu hình VF 3 32 kW (2024–2025) trên Bonbanh/đại lý; bản 30 kW 2026 chưa công bố riêng.",
+        "Candidate only — 19,3 giây"
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://vnexpress.net/oto-xe-may/v-car/phien-ban-xe/vinfast-vf-6-2023-eco-753",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Khớp VnExpress V-Car và Oto.com.vn (đời 2023–2025).",
+        "Candidate only — 1.550 kg"
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "payload",
+      "fieldLabel": "Tải trọng",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://oto.com.vn/thong-so-ky-thuat/xe-vinfast-vf6-2025-articleid-7o05j8e",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Candidate only — 427 kg"
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "battery_chemistry",
+      "fieldLabel": "Loại pin",
+      "specificationGroup": "Pin",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://oto.com.vn/thong-so-ky-thuat/xe-vinfast-vf6-2025-articleid-7o05j8e",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Candidate only — LFP"
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "range_wltp",
+      "fieldLabel": "Quãng đường WLTP",
+      "specificationGroup": "Quãng đường",
+      "currentValue": null,
+      "expectedUnit": "km",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://oto.com.vn/thong-so-ky-thuat/xe-vinfast-vf6-2025-articleid-7o05j8e",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Candidate only — 399 km (WLTP)"
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "cabin_filter",
+      "fieldLabel": "Lọc không khí cabin",
+      "specificationGroup": "Tiện nghi",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://oto.com.vn/thong-so-ky-thuat/xe-vinfast-vf6-2025-articleid-7o05j8e",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Candidate only — Bụi / phấn hoa"
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "plus",
+      "variantName": "Plus",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://oto.com.vn/thong-so-ky-thuat/xe-vinfast-vf6-2025-articleid-7o05j8e",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Candidate only — 1.743 kg"
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "plus",
+      "variantName": "Plus",
+      "fieldName": "payload",
+      "fieldLabel": "Tải trọng",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://oto.com.vn/thong-so-ky-thuat/xe-vinfast-vf6-2025-articleid-7o05j8e",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Candidate only — 485 kg"
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "plus",
+      "variantName": "Plus",
+      "fieldName": "battery_chemistry",
+      "fieldLabel": "Loại pin",
+      "specificationGroup": "Pin",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://oto.com.vn/thong-so-ky-thuat/xe-vinfast-vf6-2025-articleid-7o05j8e",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Candidate only — LFP"
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "plus",
+      "variantName": "Plus",
+      "fieldName": "range_wltp",
+      "fieldLabel": "Quãng đường WLTP",
+      "specificationGroup": "Quãng đường",
+      "currentValue": null,
+      "expectedUnit": "km",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://oto.com.vn/thong-so-ky-thuat/xe-vinfast-vf6-2025-articleid-7o05j8e",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Candidate only — 381 km (WLTP)"
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "plus",
+      "variantName": "Plus",
+      "fieldName": "tires",
+      "fieldLabel": "Lốp",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://thanhanautocare.com/vinfast-vf-8-nen-thay-lop-gi-chi-phi-bao-nhieu",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 235/45 R19"
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "plus",
+      "variantName": "Plus",
+      "fieldName": "top_speed",
+      "fieldLabel": "Tốc độ tối đa",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "km/h",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastquangninh.com.vn/tin-tuc/so-sanh-chi-tiet-vinfast-vf-6-eco-va-vf-6-plus/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 175 km/h"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "cargo_rear",
+      "fieldLabel": "Khoang hành lý sau",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "L",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfast-vinhlong.vn/xe-vinfast/vinfast-vf7/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 403 L"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "acceleration_100",
+      "fieldLabel": "Tăng tốc 0–100 km/h",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "giây",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfaststore.vn/san-pham/vinfast-vf-7-mau-xam",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 9,12 giây"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "plus",
+      "variantName": "Plus FWD",
+      "fieldName": "cargo_rear",
+      "fieldLabel": "Khoang hành lý sau",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "L",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfast-vinhlong.vn/xe-vinfast/vinfast-vf7/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 403 L"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "plus",
+      "variantName": "Plus FWD",
+      "fieldName": "cargo_folded",
+      "fieldLabel": "Khoang hành lý khi gập ghế sau",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "L",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/statics/shared/10042026-Brochur-%20VF-7.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Candidate only — 1.576 L"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "awd",
+      "variantName": "Plus AWD",
+      "fieldName": "cargo_rear",
+      "fieldLabel": "Khoang hành lý sau",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "L",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfast-vinhlong.vn/xe-vinfast/vinfast-vf7/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 403 L"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "awd",
+      "variantName": "Plus AWD",
+      "fieldName": "cargo_folded",
+      "fieldLabel": "Khoang hành lý khi gập ghế sau",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "L",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/statics/shared/10042026-Brochur-%20VF-7.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Candidate only — 1.576 L"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "awd",
+      "variantName": "Plus AWD",
+      "fieldName": "top_speed",
+      "fieldLabel": "Tốc độ tối đa",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "km/h",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://bonbanh.com/chi-tiet-thong-so-ky-thuat-xe-vinfast-vf7-plus-awd-2026-18403",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Theo bảng kỹ thuật bản Plus AWD 260 kW trên Bonbanh (ghi nhận từ cấu hình pin 75,3 kWh); cần đối chiếu nếu bản pin 70 kWh có giới hạn khác.",
+        "Candidate only — 175 km/h"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "awd",
+      "variantName": "Plus AWD",
+      "fieldName": "acceleration_100",
+      "fieldLabel": "Tăng tốc 0–100 km/h",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "giây",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfaststore.vn/san-pham/vinfast-vf-7-mau-xam",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Candidate only — 5,8 giây"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "awd",
+      "variantName": "Plus AWD",
+      "fieldName": "tires",
+      "fieldLabel": "Lốp",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://bonbanh.com/chi-tiet-thong-so-ky-thuat-xe-vinfast-vf7-plus-awd-2026-18403",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 235/45 R20"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "awd",
+      "variantName": "Plus AWD",
+      "fieldName": "charge_connector",
+      "fieldLabel": "Cổng sạc",
+      "specificationGroup": "Sạc",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://bonbanh.com/chi-tiet-thong-so-ky-thuat-xe-vinfast-vf7-plus-awd-2026-18403",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — Type 2 (AC) / CCS2 (DC)"
+      ]
+    },
+    {
+      "vehicleId": "vf8",
+      "vehicleName": "VF 8",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "range_wltp",
+      "fieldLabel": "Quãng đường WLTP",
+      "specificationGroup": "Quãng đường",
+      "currentValue": null,
+      "expectedUnit": "km",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://www.vinfastmiennam.vn/so-sanh-vf8-eco-va-vf8-plus-p56",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Candidate only — 531 km (WLTP)"
+      ]
+    },
+    {
+      "vehicleId": "vf8",
+      "vehicleName": "VF 8",
+      "variantId": "plus",
+      "variantName": "Plus",
+      "fieldName": "top_speed",
+      "fieldLabel": "Tốc độ tối đa",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "km/h",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://tinhte.vn/thread/vinfast-vf8-2024-danh-gia-thong-so-ky-thuat-va-gia-ban-10-2024.3839994/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Ghi nhận từ cấu hình Plus AWD 300 kW / 620 Nm / pin 87,7 kWh CATL.",
+        "Candidate only — 200 km/h"
+      ]
+    },
+    {
+      "vehicleId": "herio-green",
+      "vehicleName": "Herio Green",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vnexpress.net/oto-xe-may/v-car/phien-ban-xe/vinfast-herio-green-2025-tieu-chuan-1089",
+        "https://vinfastauto.com/vn_vi/herio-green"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Theo hồ sơ VnExpress V-Car 2025.",
+        "Candidate only — 1.360 kg"
+      ]
+    },
+    {
+      "vehicleId": "herio-green",
+      "vehicleName": "Herio Green",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "cargo_rear",
+      "fieldLabel": "Khoang hành lý sau",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "L",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vnexpress.net/oto-xe-may/v-car/phien-ban-xe/vinfast-herio-green-2025-tieu-chuan-1089",
+        "https://vinfastauto.com/vn_vi/herio-green"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Theo hồ sơ VnExpress V-Car 2025.",
+        "Candidate only — 260 L"
+      ]
+    },
+    {
+      "vehicleId": "limo-green",
+      "vehicleName": "Limo Green",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "cargo_rear",
+      "fieldLabel": "Khoang hành lý sau",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "L",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://www.vinfastmiennam.vn/vinfast-vf-mpv-7-car24",
+        "https://vinfastauto.com/vn_vi/limo-green"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 126 L"
+      ]
+    },
+    {
+      "vehicleId": "limo-green",
+      "vehicleName": "Limo Green",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "top_speed",
+      "fieldLabel": "Tốc độ tối đa",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "km/h",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://www.vinfastmiennam.vn/vinfast-vf-mpv-7-car24",
+        "https://vinfastauto.com/vn_vi/limo-green"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 140 km/h"
+      ]
+    },
+    {
+      "vehicleId": "limo-green",
+      "vehicleName": "Limo Green",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "turning_radius",
+      "fieldLabel": "Bán kính quay vòng",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": "m",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://www.vinfastmiennam.vn/vinfast-vf-mpv-7-car24",
+        "https://vinfastauto.com/vn_vi/limo-green"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 5,815 m"
+      ]
+    },
+    {
+      "vehicleId": "ec-van",
+      "vehicleName": "EC Van",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "dieu_hoa",
+      "fieldLabel": "Điều hòa",
+      "specificationGroup": "Tiện nghi",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/brochure-ec-van-040726-e.pdf",
+        "https://vinfastauto.com/vn_vi/vinfast-ecvan"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Lệch mô tả điều hòa trên bản Nâng cao giữa brochure 07/2026 và bảng giá 12/2026.",
+        "Candidate only — Quạt gió (Nâng cao); điều hòa 2 chiều (Nâng cao có cửa trượt)",
+        "Candidate only — Tiêu chuẩn: Không; Nâng cao: Chỉ quạt gió (brochure 07/2026) vs Có điều hòa (bảng giá 12/2026); Nâng cao cửa trượt: Điều hòa 2 chiều"
+      ]
+    },
+    {
+      "vehicleId": "lux-a",
+      "vehicleName": "VinFast Lux A2.0",
+      "variantId": "228-rwd",
+      "variantName": "228 HP · RWD",
+      "fieldName": "wheels",
+      "fieldLabel": "La-zăng",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": "inch",
+      "missingReason": "Standard trim source does not establish this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vnexpress.net/oto-xe-may/v-car/phien-ban-xe/vinfast-lux-a2-0-2021-tieu-chuan-333",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-a.html"
+      ],
+      "researchNotes": [
+        "Standard trim source does not establish this configuration",
+        "Candidate only — Hợp kim nhôm 19 inch"
+      ]
+    },
+    {
+      "vehicleId": "lux-a",
+      "vehicleName": "VinFast Lux A2.0",
+      "variantId": "228-rwd",
+      "variantName": "228 HP · RWD",
+      "fieldName": "tires",
+      "fieldLabel": "Lốp",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Standard trim source does not establish this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vnexpress.net/oto-xe-may/v-car/phien-ban-xe/vinfast-lux-a2-0-2021-tieu-chuan-333",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-a.html"
+      ],
+      "researchNotes": [
+        "Standard trim source does not establish this configuration",
+        "Candidate only — Trước: 245/40 R19; sau: 275/35 R19"
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-rwd",
+      "variantName": "228 HP · RWD",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Standard trim source does not establish this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vnexpress.net/oto-xe-may/v-car/phien-ban-xe/vinfast-lux-sa2-0-2021-tieu-chuan-336",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "Standard trim source does not establish this configuration",
+        "Candidate only — 2.140 kg"
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-rwd",
+      "variantName": "228 HP · RWD",
+      "fieldName": "gross_weight",
+      "fieldLabel": "Khối lượng toàn bộ",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Standard trim source does not establish this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vnexpress.net/oto-xe-may/v-car/phien-ban-xe/vinfast-lux-sa2-0-2021-tieu-chuan-336",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "Standard trim source does not establish this configuration",
+        "Candidate only — 2.850 kg"
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-rwd",
+      "variantName": "228 HP · RWD",
+      "fieldName": "acceleration_100",
+      "fieldLabel": "Tăng tốc 0–100 km/h",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "giây",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastotominhdao.vn/vinfast/lux-sa2-0/",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 8,9 giây"
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-rwd",
+      "variantName": "228 HP · RWD",
+      "fieldName": "wheels",
+      "fieldLabel": "La-zăng",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": "inch",
+      "missingReason": "Standard trim source does not establish this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vnexpress.net/oto-xe-may/v-car/phien-ban-xe/vinfast-lux-sa2-0-2021-tieu-chuan-336",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "Standard trim source does not establish this configuration",
+        "Candidate only — Hợp kim nhôm 19 inch"
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-rwd",
+      "variantName": "228 HP · RWD",
+      "fieldName": "tires",
+      "fieldLabel": "Lốp",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Standard trim source does not establish this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vnexpress.net/oto-xe-may/v-car/phien-ban-xe/vinfast-lux-sa2-0-2021-tieu-chuan-336",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "Standard trim source does not establish this configuration",
+        "Candidate only — Trước: 255/50 R19; sau: 285/45 R19"
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-awd",
+      "variantName": "228 HP · AWD",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Standard trim source does not establish this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vnexpress.net/oto-xe-may/v-car/phien-ban-xe/vinfast-lux-sa2-0-2021-tieu-chuan-336",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "Standard trim source does not establish this configuration",
+        "Candidate only — 2.140 kg"
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-awd",
+      "variantName": "228 HP · AWD",
+      "fieldName": "gross_weight",
+      "fieldLabel": "Khối lượng toàn bộ",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Standard trim source does not establish this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vnexpress.net/oto-xe-may/v-car/phien-ban-xe/vinfast-lux-sa2-0-2021-tieu-chuan-336",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "Standard trim source does not establish this configuration",
+        "Candidate only — 2.850 kg"
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-awd",
+      "variantName": "228 HP · AWD",
+      "fieldName": "acceleration_100",
+      "fieldLabel": "Tăng tốc 0–100 km/h",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "giây",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastotominhdao.vn/vinfast/lux-sa2-0/",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 9,1 giây"
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-awd",
+      "variantName": "228 HP · AWD",
+      "fieldName": "wheels",
+      "fieldLabel": "La-zăng",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": "inch",
+      "missingReason": "Standard trim source does not establish this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vnexpress.net/oto-xe-may/v-car/phien-ban-xe/vinfast-lux-sa2-0-2021-tieu-chuan-336",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "Standard trim source does not establish this configuration",
+        "Candidate only — Hợp kim nhôm 20 inch"
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-awd",
+      "variantName": "228 HP · AWD",
+      "fieldName": "tires",
+      "fieldLabel": "Lốp",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Standard trim source does not establish this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vnexpress.net/oto-xe-may/v-car/phien-ban-xe/vinfast-lux-sa2-0-2021-tieu-chuan-336",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "Standard trim source does not establish this configuration",
+        "Candidate only — Trước: 275/40 R20; sau: 315/35 R20"
+      ]
+    },
+    {
+      "vehicleId": "president",
+      "vehicleName": "VinFast President",
+      "variantId": "reference",
+      "variantName": "Hồ sơ lịch sử",
+      "fieldName": "cargo_rear",
+      "fieldLabel": "Khoang hành lý sau",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "L",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastvinhphuc.vn/san-pham/vinfast-president/",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 263 L (dựng hàng ghế 3)"
+      ]
+    },
+    {
+      "vehicleId": "kinet",
+      "vehicleName": "Kinet",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "hsa",
+      "fieldLabel": "HSA",
+      "specificationGroup": "An toàn",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-kinet"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Candidate only — Có"
+      ]
+    },
+    {
+      "vehicleId": "kinet",
+      "vehicleName": "Kinet",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://giaxe.2banh.vn/thi-truong/thong-so-xe-may-dien-vinfast-kinet-731.html",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-kinet"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 98 kg (không pin); 110 kg (1 pin); 122 kg (2 pin)"
+      ]
+    },
+    {
+      "vehicleId": "viper",
+      "vehicleName": "Viper",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "storage",
+      "fieldLabel": "Dung tích cốp",
+      "specificationGroup": "Tiện nghi",
+      "currentValue": null,
+      "expectedUnit": "L",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://giaxe.2banh.vn/thi-truong/thong-so-xe-dien-vinfast-viper-670.html",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-viper"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 16 L (1 pin)"
+      ]
+    },
+    {
+      "vehicleId": "amio",
+      "vehicleName": "Amio",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "power_rated",
+      "fieldLabel": "Công suất danh định",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "W",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastecoxe.vn/vinfast-amio-amio-s-amio-s2-nen-chon-mau-nao/",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Hai nhóm nguồn đại lý/chuyên ngành công bố mức công suất danh định khác nhau cho Amio bản tiêu chuẩn 30 km/h.",
+        "Candidate only — Khoảng 400 W",
+        "Candidate only — ~350 W (2banh, banggiavinfast) vs ~400 W (hiku, vinfastecoxe)"
+      ]
+    },
+    {
+      "vehicleId": "evo-grand-lite",
+      "vehicleName": "Evo Grand Lite",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "battery_voltage",
+      "fieldLabel": "Điện áp danh định của pin",
+      "specificationGroup": "Pin",
+      "currentValue": null,
+      "expectedUnit": "V",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://humipro.vn/vinfast_doc/thong-so-ky-thuat-xe-may-dien-vinfast-evo-grand-lite/",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-lite"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 64 V"
+      ]
+    },
+    {
+      "vehicleId": "evo-grand-lite",
+      "vehicleName": "Evo Grand Lite",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "battery_rated_charge",
+      "fieldLabel": "Dung lượng danh định của pin",
+      "specificationGroup": "Pin",
+      "currentValue": null,
+      "expectedUnit": "Ah",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://humipro.vn/vinfast_doc/thong-so-ky-thuat-xe-may-dien-vinfast-evo-grand-lite/",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-lite"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Candidate only — 20 Ah"
+      ]
+    },
+    {
+      "vehicleId": "vf8-new",
+      "vehicleName": "VF 8 Thế hệ mới",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "tires",
+      "fieldLabel": "Lốp",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/brochure/26052026/VF%208%20The%20he%20moi_Brochure_final%2020.05.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8-the-all-new-2026"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Chỉ xác nhận mâm 19 inch; cỡ lốp chính thức theo lô giao xe 2026 chưa được hãng công bố công khai.",
+        "Brochure 20/05/2026 và trang đặt cọc chỉ nêu mâm 19 inch, chưa công bố quy cách lốp; các trang đại lý trộn cỡ lốp VF 8 cũ (225/55 R19)."
+      ]
+    },
+    {
+      "vehicleId": "vf8-new",
+      "vehicleName": "VF 8 Thế hệ mới",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "payload",
+      "fieldLabel": "Tải trọng",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/brochure/26052026/VF%208%20The%20he%20moi_Brochure_final%2020.05.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8-the-all-new-2026"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Chưa có số liệu tải trọng từ VinFast hoặc hồ sơ đăng kiểm công khai.",
+        "Brochure 20/05/2026 ghi nguyên văn 'Tùy điều kiện vận hành', không công bố tải trọng bằng kg."
+      ]
+    },
+    {
+      "vehicleId": "vf8-new",
+      "vehicleName": "VF 8 Thế hệ mới",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "cargo_rear",
+      "fieldLabel": "Khoang hành lý sau",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "L",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8-the-all-new-2026"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "VnExpress V-Car ghi chưa công bố; số 376/1.373 L ở một số trang thứ cấp nghi sao chép từ VF 8 đời cũ (4.750 mm).",
+        "Cả trang đặt cọc lẫn brochure 20/05/2026 đều không công bố dung tích khoang hành lý sau."
+      ]
+    },
+    {
+      "vehicleId": "vf-mpv7",
+      "vehicleName": "VF MPV 7",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "acceleration_100",
+      "fieldLabel": "Tăng tốc 0–100 km/h",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "giây",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastquocoai.vn/product/vinfast-mpv-7/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-mpv7"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Brochure chính thức 05/02/2026 không công bố thời gian tăng tốc 0–100 km/h (không lấy tùy tiện từ Limo Green).",
+        "Brochure 05/02/2026 không ghi tăng tốc; số liệu đại lý (~9 giây) nhất quán với Limo Green cùng hệ truyền động 150 kW/280 Nm/1.875 kg (<10 giây).",
+        "Candidate only — ~9 giây"
+      ]
+    },
+    {
+      "vehicleId": "vf-mpv7",
+      "vehicleName": "VF MPV 7",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "payload",
+      "fieldLabel": "Tải trọng",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastquocoai.vn/product/vinfast-mpv-7/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-mpv7"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Brochure 05/02/2026 chỉ công bố khối lượng không tải 1.875 kg, không công bố tải trọng.",
+        "Trùng khớp trên bảng đại lý (Tự trọng/Tải trọng 1.875/455 kg; đối chiếu vinfastotomydinh.vn); brochure 05/02/2026 chỉ ghi tự trọng 1.875 kg.",
+        "Candidate only — 455"
+      ]
+    },
+    {
+      "vehicleId": "vf2",
+      "vehicleName": "VF 2",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://anhthinhvuong.com/xe/vf-2",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf2"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Brochure VF 2 chính thức không ghi khối lượng; các nguồn đại lý mâu thuẫn giữa 738 kg và 820 kg.",
+        "Xung đột giữa 820 kg (tài liệu VF 2 07/2026, pin 18,3 kWh: anhthinhvuong.com, vinfasthungthinhphat.vn) và 738 kg (nhiều đại lý: vinfastgiare.com.vn, vinfastmiennam.vn); brochure_vf_2.pdf bỏ trống.",
+        "Candidate only — 738 kg vs 820 kg"
+      ]
+    },
+    {
+      "vehicleId": "vf2",
+      "vehicleName": "VF 2",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "tires",
+      "fieldLabel": "Lốp",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://anhthinhvuong.com/xe/vf-2",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf2"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Brochure chính thức chỉ ghi kích thước la-zăng 13 inch, chưa ghi thông số bề rộng/tỷ lệ lốp.",
+        "Tài liệu 07/2026 (anhthinhvuong.com) và vinfast-saigon.com.vn ghi 155/65 R13; thanhanautocare.com ghi 165/70 R13 Sailun; brochure_vf_2.pdf chỉ ghi mâm 13 inch.",
+        "Candidate only — 155/65 R13 vs 165/70 R13"
+      ]
+    },
+    {
+      "vehicleId": "vf2",
+      "vehicleName": "VF 2",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "turning_radius",
+      "fieldLabel": "Bán kính quay vòng",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": "m",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/cau-hoi-thuong-gap",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf2"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Brochure chính thức VF 2 không công bố bán kính quay vòng (FAQ chung ghi 4,45 m nhưng gắn với cấu hình sạc AC 3,3 kW của Minio Green, chưa xác minh riêng cho VF 2).",
+        "FAQ chính thức VinFast nêu 4,45 m (cho cấu hình 30 kW/65 Nm/80 km/h, gầm ~166 mm); vinfasthungthinhphat.vn ghi 4,0 m. Khuyến nghị ưu tiên 4,45 m.",
+        "Candidate only — 4,45 m (FAQ chính thức) vs 4,0 m (đại lý)"
+      ]
+    },
+    {
+      "vehicleId": "vf-wild",
+      "vehicleName": "VF Wild",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfast-saigon.com.vn/xe-ban-tai-vinfast-wild-ra-mat/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Trang đặt cọc chính thức VinFast chưa công bố khối lượng không tải.",
+        "Trang chính thức bỏ trống tự trọng; vinfast-saigon.com.vn ghi 2.330 kg (tải 730 kg, toàn bộ 3.060 kg), còn vinfastdanang3s.com.vn và vfxauto.com ghi 2.390 kg (tải 750 kg).",
+        "Candidate only — 2.330 kg vs 2.390 kg"
+      ]
+    },
+    {
+      "vehicleId": "vf-wild",
+      "vehicleName": "VF Wild",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "top_speed",
+      "fieldLabel": "Tốc độ tối đa",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "km/h",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfast-saigon.com.vn/xe-ban-tai-vinfast-wild-ra-mat/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Trang đặt cọc chính thức VinFast chưa công bố tốc độ tối đa.",
+        "Ghi nhận từ bảng thông số chi tiết đại lý cho bản VF Wild Comfort; trang đặt cọc chính thức chưa nêu con số tốc độ tối đa.",
+        "Candidate only — 170"
+      ]
+    },
+    {
+      "vehicleId": "vf-wild",
+      "vehicleName": "VF Wild",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "acceleration_100",
+      "fieldLabel": "Tăng tốc 0–100 km/h",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "giây",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfast-saigon.com.vn/xe-ban-tai-vinfast-wild-ra-mat/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Trang đặt cọc chính thức VinFast chưa công bố thời gian tăng tốc 0–100 km/h.",
+        "Bảng thông số đại lý cho VF Wild Comfort (160 kW/280 Nm); trang chính thức chỉ mô tả tăng tốc tức thì.",
+        "Candidate only — ≤ 10 giây"
+      ]
+    },
+    {
+      "vehicleId": "vf6",
+      "vehicleName": "VF 6",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "tires",
+      "fieldLabel": "Lốp",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfast-vinhlong.vn/xe-vinfast/vinfast-vf6/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Đời cũ dùng mâm 17 inch (225/60 R17), FAQ mới cập nhật lên mâm 18 inch nhưng chưa có cỡ lốp 18 inch xác minh.",
+        "Lệch giữa cấu hình mâm 17 inch (225/60 R17 theo HDSD/Ấn Độ; 215/60 R17 theo Thanh An) và đời 2026 VN nâng lên mâm 18 inch; brochure 11/2026 bị mã hóa font ở bảng số.",
+        "Candidate only — 225/60 R17 (mâm 17\") vs 215/60 R17 vs 215/55 R18 / 225/55 R18 (mâm 18\")"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vov.gov.vn/danh-gia-vinfast-vf-7-349-ma-luc-cua-hiem-trong-phan-khuc-dtnew-1038455",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Brochure VF 7 04/2026 không liệt kê khối lượng không tải bản Eco.",
+        "Khớp bảng thông số VOV, vinfastcantho3s.vn và vinfastbacninh.net; brochure 04/2026 không công bố tự trọng.",
+        "Candidate only — 2.085 (mục tiêu)"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "plus",
+      "variantName": "Plus FWD",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://www.scribd.com/document/1052753777/Vf7-Plus-m5cf01",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Brochure VF 7 04/2026 không liệt kê khối lượng không tải bản Plus FWD.",
+        "GCNCL Cục Đăng kiểm M5CF01 cho VF 7 Plus ghi 2.090 kg (phù hợp bản Plus FWD mới 70 kWh); nhiều trang đại lý vẫn giữ 2.205 kg của bản Plus AWD cũ.",
+        "Candidate only — 2.090 kg (GCNCL M5CF01) vs 2.205 kg (mục tiêu AWD cũ)"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "awd",
+      "variantName": "Plus AWD",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://www.scribd.com/document/1065866599/GCNCL-VF7-PLUS-L5BE01-TC3",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Brochure 04/2026 không công bố khối lượng; mức 2.020 kg trên Bonbanh gắn với cấu hình pin 75,3 kWh cũ (khác pin 70 kWh năm 2026).",
+        "GCNCL Cục Đăng kiểm L5BE01 TC3 (CATL AWD) ghi 2.187 kg, chênh nhẹ 18 kg so với bảng thông số mục tiêu 2.205 kg (VOV, vinfasthalongxanh.vn).",
+        "Candidate only — 2.187 kg (GCNCL L5BE01 TC3) vs 2.205 kg (mục tiêu)"
+      ]
+    },
+    {
+      "vehicleId": "vf8",
+      "vehicleName": "VF 8",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "top_speed",
+      "fieldLabel": "Tốc độ tối đa",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "km/h",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastquangninh.com.vn/san-pham/vinfast-vf-8-eco/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Bản Eco mới chuyển sang 1 cầu FWD 150 kW; không dùng lại mức 200 km/h của đời AWD 260 kW cũ.",
+        "Đời 2026 VF 8 Eco chuyển sang FWD 150 kW; bảng đại lý mới để trống tốc độ tối đa ('–'), không dùng lại 200 km/h của bản AWD 260 kW cũ."
+      ]
+    },
+    {
+      "vehicleId": "vf8",
+      "vehicleName": "VF 8",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "payload",
+      "fieldLabel": "Tải trọng",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfasthcmc.vn/bai-viet/so-sanh-vinfast-vf-8-eco-va-vf-8-plus/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Chưa xác minh tải trọng cho cấu hình FWD 2.328 kg mới (mức 450 kg thuộc đời AWD 2.455 kg cũ).",
+        "Tài liệu công khai chỉ nêu tự trọng 2.328 kg và tải nóc 70 kg, chưa có tải trọng hành khách/hàng hóa cho bản FWD Eco."
+      ]
+    },
+    {
+      "vehicleId": "vf8",
+      "vehicleName": "VF 8",
+      "variantId": "plus",
+      "variantName": "Plus",
+      "fieldName": "payload",
+      "fieldLabel": "Tải trọng",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://giaxevinfast.vn/vinfast-vf-8/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Chưa có số liệu tải trọng từ brochure VF 8 11/2026.",
+        "Ghi nhận trên bảng thông số đại lý (Tự trọng / Tải trọng: 2.520 / 450 kg cho bản Plus); brochure không liệt kê mục tải trọng.",
+        "Candidate only — 450"
+      ]
+    },
+    {
+      "vehicleId": "vf9",
+      "vehicleName": "VF 9",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "charge_dc",
+      "fieldLabel": "Sạc DC tối đa",
+      "specificationGroup": "Sạc",
+      "currentValue": null,
+      "expectedUnit": "kW",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://storage.googleapis.com/vinfast-data-01/brochure/VF%209_%20Brochure.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Brochure VF 9 CATL chỉ công bố sạc nhanh 10–70% trong 35 phút, không công bố công suất DC tối đa (kW).",
+        "Brochure CATL VN chỉ ghi sạc 10–70% trong 35 phút, bỏ trống kW DC; các nguồn quốc tế dao động 150 kW (wattship), 160 kW (motorgpa), 200–250 kW (vinfastpark/licarco).",
+        "Candidate only — 150 kW vs 160 kW vs 200–250 kW (brochure VN không công bố)"
+      ]
+    },
+    {
+      "vehicleId": "vf9",
+      "vehicleName": "VF 9",
+      "variantId": "plus",
+      "variantName": "Plus",
+      "fieldName": "charge_dc",
+      "fieldLabel": "Sạc DC tối đa",
+      "specificationGroup": "Sạc",
+      "currentValue": null,
+      "expectedUnit": "kW",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://storage.googleapis.com/vinfast-data-01/brochure/VF%209_%20Brochure.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Brochure VF 9 CATL không công bố công suất sạc DC tối đa (kW).",
+        "Dùng chung cụm pin CATL 123 kWh và hệ thống sạc DC 400V với VF 9 Eco; chưa có mức kW chính thức trong brochure VN.",
+        "Candidate only — 150 kW vs 160 kW vs 200–250 kW (brochure VN không công bố)"
+      ]
+    },
+    {
+      "vehicleId": "minio-green",
+      "vehicleName": "Minio Green",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfastdaklak-auto.com/san-pham/minio-green/",
+        "https://vinfastauto.com/vn_vi/minio-green"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Bảng thông số trong PDF brochure Minio Green bị lỗi mã hóa ký tự và trang sản phẩm chưa công bố.",
+        "Lệch giữa 738 kg (cấu hình 2025 pin 14,7 kWh/20 kW và một số bảng đại lý), 820 kg (vinfastotosg.vn, khớp VF 2 18,3 kWh) và 850 kg (showroomvinfast.vn).",
+        "Candidate only — 738 kg vs 820 kg vs 850 kg"
+      ]
+    },
+    {
+      "vehicleId": "nerio-green",
+      "vehicleName": "Nerio Green",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "top_speed",
+      "fieldLabel": "Tốc độ tối đa",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "km/h",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastotoninhbinh.vn/nerio-green/",
+        "https://shop.vinfastauto.com/vn_vi/nerio-green.html"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Chưa tìm thấy thông số tốc độ tối đa công khai riêng cho Nerio Green.",
+        "Ghi nhận từ bảng thông số đại lý cho động cơ 110 kW / 242 Nm.",
+        "Candidate only — 150"
+      ]
+    },
+    {
+      "vehicleId": "limo-green",
+      "vehicleName": "Limo Green",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "payload",
+      "fieldLabel": "Tải trọng",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://giaxevinfast.vn/limo-green/",
+        "https://vinfastauto.com/vn_vi/limo-green"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Chưa có số liệu tải trọng từ nguồn công khai đáng tin cậy.",
+        "Bảng thông số đại lý ghi Tự trọng/Tải trọng 1.875/550 kg (GCNCL N7TP02 để trống tải trọng hàng hóa vì là xe chở người 7 chỗ).",
+        "Candidate only — 550"
+      ]
+    },
+    {
+      "vehicleId": "ec-van",
+      "vehicleName": "EC Van",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfast-saigon.com.vn/bao-duong-thong-so-vinfast-ec-van/",
+        "https://vinfastauto.com/vn_vi/vinfast-ecvan"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Brochure EC Van 04/07/2026 chỉ ghi tải trọng 650 kg, không ghi khối lượng bản thân.",
+        "Trích từ bản tóm tắt HDSD EC Van trên hệ thống đại lý (738 kg BASE / 934 kg OPT); bác bỏ các con số sai 857 kg (nhầm VF 3) và 1.450 kg.",
+        "Candidate only — 738 kg (BASE) / 934 kg (OPT)"
+      ]
+    },
+    {
+      "vehicleId": "ec-van",
+      "vehicleName": "EC Van",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "tui_khi",
+      "fieldLabel": "Túi khí",
+      "specificationGroup": "An toàn",
+      "currentValue": null,
+      "expectedUnit": "túi khí",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/brochure-ec-van-040726-e.pdf",
+        "https://vinfastauto.com/vn_vi/vinfast-ecvan"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Brochure EC Van 04/07/2026 không đề cập số lượng túi khí.",
+        "Brochure 07/2026 và tóm tắt HDSD không nêu túi khí; các bài blog trôi nổi có thông số sai lệch nặng nên không đủ căn cứ xác minh."
+      ]
+    },
+    {
+      "vehicleId": "ebus",
+      "vehicleName": "EBus",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "wheelbase",
+      "fieldLabel": "Chiều dài cơ sở",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "mm",
+      "missingReason": "EB 6 configuration not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://whatcar.vn/posts/xe-buyt-dien-co-nho-vinfast-eb-6-lo-full-khong-che-tren-duong-pho-viet",
+        "https://shop.vinfastauto.com/vn_vi/ebus.html"
+      ],
+      "researchNotes": [
+        "EB 6 configuration not established",
+        "Trang shop.vinfastauto.com/vn_vi/ebus.html không công bố chiều dài cơ sở của EB 6.",
+        "Chiều dài cơ sở 4.450 mm của bản thương mại VinFast EB 6 theo Whatcar.vn và Wikipedia tiếng Việt (trang shop chưa liệt kê).",
+        "Candidate only — 4.450"
+      ]
+    },
+    {
+      "vehicleId": "ebus",
+      "vehicleName": "EBus",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "EB 6 configuration not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://vi.wikipedia.org/wiki/VinBus_EB_6",
+        "https://shop.vinfastauto.com/vn_vi/ebus.html"
+      ],
+      "researchNotes": [
+        "EB 6 configuration not established",
+        "Trang chính thức EBus chưa công bố khối lượng bản thân.",
+        "Số liệu tự trọng tổng hợp trên Wikipedia tiếng Việt cho hai cấu hình thương mại VinBus EB 6 (cần đối chiếu brochure kỹ thuật gốc khi công bố).",
+        "Candidate only — 6.110 kg (buýt) / 6.070 kg (xe khách)"
+      ]
+    },
+    {
+      "vehicleId": "ebus",
+      "vehicleName": "EBus",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "suspension",
+      "fieldLabel": "Hệ thống treo / giảm xóc",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/ebus.html"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Trang chính thức EBus chưa công bố chi tiết hệ thống treo.",
+        "Trang shop và Sổ bảo hành EB 6 bỏ trống hệ thống treo; lịch bảo dưỡng nhắc ốc quang chữ U còn báo chí nhắc treo khí nén cho xe buýt lớn EB 8/12."
+      ]
+    },
+    {
+      "vehicleId": "ebus",
+      "vehicleName": "EBus",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "tires",
+      "fieldLabel": "Lốp",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/250909_wb_ebus6m_vi_v1-svc43000000aa.pdf",
+        "https://shop.vinfastauto.com/vn_vi/ebus.html"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Trang chính thức EBus chưa công bố kích thước lốp/la-zăng.",
+        "Chưa tìm thấy nguồn công khai ghi kích thước lốp cụ thể của VinFast EB 6."
+      ]
+    },
+    {
+      "vehicleId": "fadil",
+      "vehicleName": "VinFast Fadil",
+      "variantId": "reference",
+      "variantName": "Hồ sơ lịch sử",
+      "fieldName": "top_speed",
+      "fieldLabel": "Tốc độ tối đa",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "km/h",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastotominhdao.vn/vinfast/fadil/",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-fadil.html"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Tài liệu lưu trữ chính hãng của VinFast Fadil không công bố tốc độ tối đa.",
+        "Số liệu lịch sử trên bảng thông số đại lý cho động cơ xăng 1.4L 98 HP CVT.",
+        "Candidate only — 179"
+      ]
+    },
+    {
+      "vehicleId": "fadil",
+      "vehicleName": "VinFast Fadil",
+      "variantId": "reference",
+      "variantName": "Hồ sơ lịch sử",
+      "fieldName": "acceleration_100",
+      "fieldLabel": "Tăng tốc 0–100 km/h",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "giây",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://carpla.vn/blog/so-sanh-vinfast-fadil-va-i10",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-fadil.html"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Tài liệu lưu trữ chính hãng không công bố thời gian tăng tốc 0–100 km/h.",
+        "Khớp giữa carpla.vn, gotech.vn và otodaibang.com (~12 giây).",
+        "Candidate only — Khoảng 12 giây"
+      ]
+    },
+    {
+      "vehicleId": "fadil",
+      "vehicleName": "VinFast Fadil",
+      "variantId": "reference",
+      "variantName": "Hồ sơ lịch sử",
+      "fieldName": "phat_thai_co2",
+      "fieldLabel": "Phát thải CO2",
+      "specificationGroup": "Nhiên liệu và khí thải",
+      "currentValue": null,
+      "expectedUnit": "g/km",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://www.scribd.com/document/699564663/Tai-Lieu-Ky-Thuat-Vinfast-Fadil",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-fadil.html"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Chưa có số liệu phát thải CO₂ (g/km) chính thức từ Cục Đăng kiểm Việt Nam cho hồ sơ lưu trữ.",
+        "Không có chứng nhận CO2 g/km chính thức của Fadil 1.4L VN; mốc 99–104 g/km trong file Scribd là của Opel Karl 1.0L châu Âu nên bị loại bỏ."
+      ]
+    },
+    {
+      "vehicleId": "lux-a",
+      "vehicleName": "VinFast Lux A2.0",
+      "variantId": "228-rwd",
+      "variantName": "228 HP · RWD",
+      "fieldName": "top_speed",
+      "fieldLabel": "Tốc độ tối đa",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "km/h",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-a.html"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Hồ sơ chính hãng node/1090 chỉ ghi 227 km/h cho bản 130 kW (174 HP), chưa có tốc độ tối đa xác minh riêng cho bản 228 HP.",
+        "VinFast không công bố tốc độ tối đa chính thức trong hồ sơ lịch sử Lux A2.0; nguồn mạng trích nhầm xe khác."
+      ]
+    },
+    {
+      "vehicleId": "lux-a",
+      "vehicleName": "VinFast Lux A2.0",
+      "variantId": "174-rwd",
+      "variantName": "174 HP · RWD",
+      "fieldName": "phat_thai_co2",
+      "fieldLabel": "Phát thải CO2",
+      "specificationGroup": "Nhiên liệu và khí thải",
+      "currentValue": null,
+      "expectedUnit": "g/km",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-a.html"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Chưa tìm thấy thông số CO₂ (g/km) chính thức theo hồ sơ đăng kiểm.",
+        "Thiếu hồ sơ phát thải CO2 g/km công khai từ Cục Đăng kiểm cho mẫu xe đã ngừng sản xuất."
+      ]
+    },
+    {
+      "vehicleId": "lux-a",
+      "vehicleName": "VinFast Lux A2.0",
+      "variantId": "228-rwd",
+      "variantName": "228 HP · RWD",
+      "fieldName": "phat_thai_co2",
+      "fieldLabel": "Phát thải CO2",
+      "specificationGroup": "Nhiên liệu và khí thải",
+      "currentValue": null,
+      "expectedUnit": "g/km",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-a.html"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Chưa tìm thấy thông số CO₂ (g/km) chính thức theo hồ sơ đăng kiểm.",
+        "Thiếu hồ sơ phát thải CO2 g/km công khai từ Cục Đăng kiểm cho bản 228 HP."
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-rwd",
+      "variantName": "228 HP · RWD",
+      "fieldName": "top_speed",
+      "fieldLabel": "Tốc độ tối đa",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "km/h",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Không có số liệu chính hãng (số 330 km/h trên một trang thứ cấp là lỗi nhập liệu rõ ràng).",
+        "Không có tốc độ tối đa công bố chính thức; con số 330 km/h trên báo mạng là lỗi gõ và 200 km/h bị trộn từ bảng xe điện."
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-awd",
+      "variantName": "228 HP · AWD",
+      "fieldName": "top_speed",
+      "fieldLabel": "Tốc độ tối đa",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "km/h",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Không có số liệu tốc độ tối đa chính thức từ VinFast.",
+        "Không có tốc độ tối đa công bố chính thức cho bản AWD."
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-rwd",
+      "variantName": "228 HP · RWD",
+      "fieldName": "phat_thai_co2",
+      "fieldLabel": "Phát thải CO2",
+      "specificationGroup": "Nhiên liệu và khí thải",
+      "currentValue": null,
+      "expectedUnit": "g/km",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Chưa tìm thấy thông số CO₂ (g/km) theo hồ sơ đăng kiểm.",
+        "Thiếu hồ sơ phát thải CO2 g/km công khai từ Cục Đăng kiểm."
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-awd",
+      "variantName": "228 HP · AWD",
+      "fieldName": "phat_thai_co2",
+      "fieldLabel": "Phát thải CO2",
+      "specificationGroup": "Nhiên liệu và khí thải",
+      "currentValue": null,
+      "expectedUnit": "g/km",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Chưa tìm thấy thông số CO₂ (g/km) theo hồ sơ đăng kiểm.",
+        "Thiếu hồ sơ phát thải CO2 g/km công khai từ Cục Đăng kiểm."
+      ]
+    },
+    {
+      "vehicleId": "president",
+      "vehicleName": "VinFast President",
+      "variantId": "reference",
+      "variantName": "Hồ sơ lịch sử",
+      "fieldName": "turning_radius",
+      "fieldLabel": "Bán kính quay vòng",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": "m",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://ai-hay.vn/vong-cung-toi-thieu-xe-o-to-quay-dau-pN1UmIypObK",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Tài liệu lưu trữ chính thức VinFast President không công bố bán kính quay vòng.",
+        "Chỉ ghi nhận từ nguồn tổng hợp hỏi đáp (ai-hay.vn) liệt kê bán kính quay vòng lịch sử xe xăng VinFast; bài viết gốc 2021 trên vinfastauto.com không truy cập được nên gắn độ tin cậy thấp và khuyến nghị kiểm chứng lại khi có brochure gốc.",
+        "Candidate only — 6,56"
+      ]
+    },
+    {
+      "vehicleId": "president",
+      "vehicleName": "VinFast President",
+      "variantId": "reference",
+      "variantName": "Hồ sơ lịch sử",
+      "fieldName": "phat_thai_co2",
+      "fieldLabel": "Phát thải CO2",
+      "specificationGroup": "Nhiên liệu và khí thải",
+      "currentValue": null,
+      "expectedUnit": "g/km",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://dantri.com.vn/o-to-xe-may/vinfast-gioi-thieu-xe-phien-ban-gioi-han-president-20200907141513506.htm",
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Trang lưu trữ chỉ công bố chuẩn khí thải EU 4 N1C3, không công bố mức CO₂ (g/km).",
+        "Mẫu giới hạn 500 chiếc động cơ V8 6.2L không có hồ sơ CO2 g/km công khai."
+      ]
+    },
+    {
+      "vehicleId": "feliz-2027",
+      "vehicleName": "Feliz 2027",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "wheelbase",
+      "fieldLabel": "Chiều dài cơ sở",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "mm",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://minhlongmoto.com/vinfast-feliz-2-pin/",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-feliz-the-he-moi"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Trang sản phẩm chính thức Feliz 2027 chưa công bố chiều dài cơ sở.",
+        "Dùng chung khung gầm 1.920 × 694 × 1.140 mm với Feliz 2025.",
+        "Candidate only — 1.320"
+      ]
+    },
+    {
+      "vehicleId": "feliz-2027",
+      "vehicleName": "Feliz 2027",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://minhlongmoto.com/vinfast-feliz-2-pin/",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-feliz-the-he-moi"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Trang sản phẩm chính thức Feliz 2027 chưa công bố khối lượng không tải.",
+        "Khớp kết cấu 1/2 pin 2,4 kWh của dòng Feliz 2 pin (bác bỏ lỗi copy 136 kg trên một trang đại lý).",
+        "Candidate only — 102 kg (1 pin); 120 kg (2 pin)"
+      ]
+    },
+    {
+      "vehicleId": "amio",
+      "vehicleName": "Amio",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://giaxe.2banh.vn/thi-truong/thong-so-xe-dien-amio-690.html",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Chưa có công bố khối lượng bản thân cho VinFast Amio.",
+        "Xung đột giữa 70 kg (humipro.vn, giadinh.suckhoedoisong.vn), 74 kg (xemaynamtien.net) và 75 kg (giaxe.2banh.vn); bảng mục 9.2 HDSD Amio chưa truy xuất được văn bản.",
+        "Candidate only — 70 kg vs 74 kg vs 75 kg (gồm pin)"
+      ]
+    },
+    {
+      "vehicleId": "amio-s",
+      "vehicleName": "Amio S",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "charger_power",
+      "fieldLabel": "Công suất bộ sạc",
+      "specificationGroup": "Sạc",
+      "currentValue": null,
+      "expectedUnit": "W",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/espcnf1bol003-01-hs_bol_owner_manual_amio_s_ver01.pdf",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio-s"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Trang chính thức Amio S không công bố công suất bộ sạc (W).",
+        "Xác nhận trực tiếp từ HDSD chính thức Amio S (Bộ sạc 35–73,5 V/4 A tiêu thụ tối đa ~210 W).",
+        "Candidate only — 210"
+      ]
+    },
+    {
+      "vehicleId": "ebus",
+      "vehicleName": "EBus",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "seats",
+      "fieldLabel": "Số chỗ",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "chỗ",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/ebus.html"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Không trộn sức chứa 45 chỗ của dòng bus cỡ lớn với cấu hình EB 6 6,2–6,35 m.",
+        "Candidate only — 45 chỗ (menu) / tới 30 người (shop) vs 30 người minibus / 20 người học sinh (EB 6 thương mại)"
+      ]
+    },
+    {
+      "vehicleId": "ebus",
+      "vehicleName": "EBus",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "vehicle_warranty",
+      "fieldLabel": "Bảo hành xe",
+      "specificationGroup": "Tiện nghi",
+      "currentValue": null,
+      "expectedUnit": "năm / km",
+      "missingReason": "EB 6 configuration not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/250909_wb_ebus6m_vi_v1-svc43000000aa.pdf",
+        "https://shop.vinfastauto.com/vn_vi/ebus.html"
+      ],
+      "researchNotes": [
+        "EB 6 configuration not established",
+        "Xác nhận trực tiếp từ Sổ bảo hành xe buýt điện VinFast EB 6 chính thức.",
+        "Candidate only — 5 năm, không giới hạn km"
+      ]
+    },
+    {
+      "vehicleId": "ebus",
+      "vehicleName": "EBus",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "battery_warranty",
+      "fieldLabel": "Bảo hành pin",
+      "specificationGroup": "Pin",
+      "currentValue": null,
+      "expectedUnit": "năm / km",
+      "missingReason": "EB 6 configuration not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/250909_wb_ebus6m_vi_v1-svc43000000aa.pdf",
+        "https://shop.vinfastauto.com/vn_vi/ebus.html"
+      ],
+      "researchNotes": [
+        "EB 6 configuration not established",
+        "Xác nhận trực tiếp từ Sổ bảo hành xe buýt điện VinFast EB 6 chính thức (động cơ 5 năm, chống gỉ 8 năm, ắc quy 12V 1 năm).",
+        "Candidate only — 8 năm, không giới hạn km"
+      ]
+    },
+    {
+      "vehicleId": "vf-wild",
+      "vehicleName": "VF Wild",
+      "variantId": "reference",
+      "variantName": "Cấu hình tham chiếu",
+      "fieldName": "payload",
+      "fieldLabel": "Tải trọng",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Conflicting source, model year or equipment package",
+      "status": "conflicted",
+      "previousSources": [
+        "https://vinfast-saigon.com.vn/huong-dan-su-dung-vinfast-vf-wild/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild"
+      ],
+      "researchNotes": [
+        "Conflicting source, model year or equipment package",
+        "Trang chính thức chưa công bố tải trọng; tóm tắt HDSD trên đại lý ghi 730 kg còn Oto.com.vn và nhiều đại lý ghi 750 kg.",
+        "Candidate only — 730 kg (tóm tắt HDSD / Minh Đạo) vs 750 kg (factsheet / Oto.com.vn / đại lý)"
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "curb_weight",
+      "fieldLabel": "Khối lượng không tải",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/brochure/18112026/18112026-Brochure-VF-5-Moi.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Brochure 18/11/2026 chưa công bố tự trọng; không lấy 1.360 kg của VF 5 Plus đời cũ."
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "payload",
+      "fieldLabel": "Tải trọng",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfast-saigon.com.vn/xe/vinfast-vf5-all-new/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Số liệu đại lý (400 kg); brochure 18/11/2026 chưa liệt kê.",
+        "Candidate only — 400"
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "tai_trong_hanh_ly_noc",
+      "fieldLabel": "Tải trọng hành lý nóc",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfast-saigon.com.vn/xe/vinfast-vf5-all-new/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Số liệu đại lý (tải trọng giá nóc 70 kg).",
+        "Candidate only — 70"
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "cargo_front",
+      "fieldLabel": "Khoang hành lý trước",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "L",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Xe dẫn động cầu trước bố trí cụm mô-tơ ở khoang trước, không thiết kế cốp trước (frunk).",
+        "Candidate only — Không áp dụng"
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "turning_radius",
+      "fieldLabel": "Bán kính quay vòng",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": "m",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/brochure/18112026/18112026-Brochure-VF-5-Moi.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Chưa công bố trong brochure 18/11/2026 và trang đặt cọc."
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "top_speed",
+      "fieldLabel": "Tốc độ tối đa",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "km/h",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/brochure/18112026/18112026-Brochure-VF-5-Moi.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Chưa công bố cho động cơ 72 kW mới (xác nhận chưa công bố trên vinfast-saigon.com.vn)."
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "acceleration_100",
+      "fieldLabel": "Tăng tốc 0–100 km/h",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "giây",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/brochure/18112026/18112026-Brochure-VF-5-Moi.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Chưa công bố cho động cơ 72 kW / 180 Nm mới."
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "range_wltp",
+      "fieldLabel": "Quãng đường WLTP",
+      "specificationGroup": "Quãng đường",
+      "currentValue": null,
+      "expectedUnit": "km",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Hãng chưa công bố quãng đường chuẩn WLTP."
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "battery_chemistry",
+      "fieldLabel": "Loại pin",
+      "specificationGroup": "Pin",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfast-saigon.com.vn/xe/vinfast-vf5-all-new/",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Xác nhận pin LFP trên các bảng đại lý (vinfast-saigon.com.vn, vinfast.win); brochure PDF không ghi dòng hóa học pin.",
+        "Candidate only — LFP"
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "charge_connector",
+      "fieldLabel": "Cổng sạc",
+      "specificationGroup": "Sạc",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/brochure/18112026/18112026-Brochure-VF-5-Moi.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Brochure và trang sản phẩm chưa ghi tường minh tên chuẩn đầu nối sạc."
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "steering_assist",
+      "fieldLabel": "Trợ lực lái",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/brochure/18112026/18112026-Brochure-VF-5-Moi.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Brochure 18/11/2026 không liệt kê dòng trợ lực lái."
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "rom",
+      "fieldLabel": "ROM",
+      "specificationGroup": "An toàn",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/brochure/18112026/18112026-Brochure-VF-5-Moi.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Brochure 18/11/2026 không đề cập tính năng chống lật ROM."
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "ho_tro_lai_xe_nang_cao_adas_",
+      "fieldLabel": "Hỗ trợ lái xe nâng cao (ADAS)",
+      "specificationGroup": "An toàn",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/brochure/18112026/18112026-Brochure-VF-5-Moi.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Không trang bị gói ADAS nâng cao, không có ga tự động, camera 360 hay cảm biến đỗ xe.",
+        "Candidate only — Không"
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "cabin_filter",
+      "fieldLabel": "Lọc không khí cabin",
+      "specificationGroup": "Tiện nghi",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://static-cms-prod.vinfastauto.com/brochure/18112026/18112026-Brochure-VF-5-Moi.pdf",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Brochure 18/11/2026 không nêu chuẩn lọc bụi cabin."
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "cop_sau_dong_mo",
+      "fieldLabel": "Cốp sau đóng/mở",
+      "specificationGroup": "Tiện nghi",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://www.vinfasthungson.com/blogs/news/vinfast-vf-5-moi-va-vf-6-moi-gia-thong-so-diem-khac-biet",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Cốp sau chỉnh cơ theo bảng đại lý (bản Premium chỉnh điện).",
+        "Candidate only — Chỉnh cơ"
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "cua_so_troi",
+      "fieldLabel": "Cửa sổ trời",
+      "specificationGroup": "Tiện nghi",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Trang chính thức nêu xe sơn 1 màu không phối màu nóc và brochure 18/11/2026 không có tùy chọn cửa sổ trời (cần đối chiếu xác nhận bổ sung trên HDSD khi phát hành).",
+        "Candidate only — Không"
+      ]
+    },
+    {
+      "vehicleId": "vf5-green",
+      "vehicleName": "VF 5 Green",
+      "variantId": "green",
+      "variantName": "Green",
+      "fieldName": "vehicle_warranty",
+      "fieldLabel": "Bảo hành xe",
+      "specificationGroup": "Tiện nghi",
+      "currentValue": null,
+      "expectedUnit": "năm / km",
+      "missingReason": "Year, trim, equipment or test condition not established",
+      "status": "unverified",
+      "previousSources": [
+        "https://tapchikinhtetaichinh.vn/vinfast-vf-5-premium-co-gia-530-trieu-dong-khi-dat-coc-som-172917.html",
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green"
+      ],
+      "researchNotes": [
+        "Year, trim, equipment or test condition not established",
+        "Áp dụng theo chính sách bảo hành dòng VF 5 (chinh-sach-bao-hanh-oto); cần đối chiếu điều khoản kinh doanh dịch vụ khi phát hành sổ bảo hành riêng.",
+        "Candidate only — 7 năm hoặc 160.000 km (sử dụng tiêu chuẩn)"
+      ]
+    },
+    {
+      "vehicleId": "rasad",
+      "vehicleName": "Rasad",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "wheelbase",
+      "fieldLabel": "Chiều dài cơ sở",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "mm",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Trang chính thức và đại lý xác nhận hãng chưa công bố chiều dài cơ sở (1.430 mm là của Sadie)."
+      ]
+    },
+    {
+      "vehicleId": "rasad",
+      "vehicleName": "Rasad",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "seats",
+      "fieldLabel": "Số chỗ",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "chỗ",
+      "missingReason": "Hill test load is not certified seating capacity",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad"
+      ],
+      "researchNotes": [
+        "Hill test load is not certified seating capacity",
+        "Chở 2 người (tiêu chuẩn leo dốc thử với 2 người 65 kg).",
+        "Candidate only — 2"
+      ]
+    },
+    {
+      "vehicleId": "rasad",
+      "vehicleName": "Rasad",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "torque",
+      "fieldLabel": "Mô-men xoắn cực đại",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "Nm",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Hãng chưa công bố mô-men xoắn cực đại."
+      ]
+    },
+    {
+      "vehicleId": "rasad",
+      "vehicleName": "Rasad",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "battery_weight",
+      "fieldLabel": "Khối lượng pin",
+      "specificationGroup": "Pin",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Hãng chỉ công bố tổng trọng lượng xe và pin 155 kg, chưa tách riêng khối lượng pin."
+      ]
+    },
+    {
+      "vehicleId": "rasad",
+      "vehicleName": "Rasad",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "battery_swap",
+      "fieldLabel": "Đổi pin",
+      "specificationGroup": "Pin",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastecoxe.vn/so-sanh-vinfast-sadie-va-rasad-nen-chon-xe-nao/",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Pin lắp cố định đảm bảo IP68 và cốp 45 L, cắm sạc qua cổng sạc ngoài thân xe theo thông tin đại lý tháng 12/2026 (chưa có văn bản riêng trên trang chính thức).",
+        "Candidate only — Không (pin cố định trong thân xe, sạc trực tiếp qua cổng sạc ngoài)"
+      ]
+    },
+    {
+      "vehicleId": "rasad",
+      "vehicleName": "Rasad",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "charger_power",
+      "fieldLabel": "Công suất bộ sạc",
+      "specificationGroup": "Sạc",
+      "currentValue": null,
+      "expectedUnit": "W",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://banggiavinfast.vn/san-pham/vinfast-rasad/",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Công suất sạc tiêu chuẩn 1.000 W và tùy chọn sạc nhanh 3.500 W theo đại lý; trang chính thức chưa liệt kê.",
+        "Candidate only — 1.000 W (tiêu chuẩn); tùy chọn sạc nhanh 3.500 W"
+      ]
+    },
+    {
+      "vehicleId": "rasad",
+      "vehicleName": "Rasad",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "charge_time_0_100",
+      "fieldLabel": "Sạc 0–100%",
+      "specificationGroup": "Sạc",
+      "currentValue": null,
+      "expectedUnit": "giờ",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://banggiavinfast.vn/san-pham/vinfast-rasad/",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Thời gian sạc 0–100% theo tài liệu đại lý; trang chính thức chưa liệt kê.",
+        "Candidate only — Khoảng 5 giờ 30 phút (sạc 1.000 W); 130 phút (sạc nhanh 3.500 W)"
+      ]
+    },
+    {
+      "vehicleId": "rasad",
+      "vehicleName": "Rasad",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "tcs",
+      "fieldLabel": "TCS",
+      "specificationGroup": "An toàn",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Trang chính thức và báo chí ra mắt không đề cập TCS."
+      ]
+    },
+    {
+      "vehicleId": "sadie",
+      "vehicleName": "Sadie",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "seats",
+      "fieldLabel": "Số chỗ",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "chỗ",
+      "missingReason": "Hill test load is not certified seating capacity",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie"
+      ],
+      "researchNotes": [
+        "Hill test load is not certified seating capacity",
+        "Chở 2 người (tiêu chuẩn leo dốc thử với 2 người 65 kg).",
+        "Candidate only — 2"
+      ]
+    },
+    {
+      "vehicleId": "sadie",
+      "vehicleName": "Sadie",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "torque",
+      "fieldLabel": "Mô-men xoắn cực đại",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "Nm",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Hãng chưa công bố mô-men xoắn cực đại."
+      ]
+    },
+    {
+      "vehicleId": "sadie",
+      "vehicleName": "Sadie",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "battery_weight",
+      "fieldLabel": "Khối lượng pin",
+      "specificationGroup": "Pin",
+      "currentValue": null,
+      "expectedUnit": "kg",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Hãng chỉ công bố khối lượng tổng xe và pin 140 kg."
+      ]
+    },
+    {
+      "vehicleId": "sadie",
+      "vehicleName": "Sadie",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "battery_swap",
+      "fieldLabel": "Đổi pin",
+      "specificationGroup": "Pin",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://giaxe.2banh.vn/thi-truong/thong-so-xe-may-dien-vinfast-sadie-752.html",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Xác nhận trên giaxe.2banh.vn và vinfastecoxe.vn tháng 12/2026 (trang chính thức chưa có mục thông số riêng).",
+        "Candidate only — Không (bán kèm sẵn 2 pin, không áp dụng thuê/đổi pin; cổng sạc ngoài thân xe)"
+      ]
+    },
+    {
+      "vehicleId": "sadie",
+      "vehicleName": "Sadie",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "charger_power",
+      "fieldLabel": "Công suất bộ sạc",
+      "specificationGroup": "Sạc",
+      "currentValue": null,
+      "expectedUnit": "W",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://giaxe.2banh.vn/thi-truong/thong-so-xe-may-dien-vinfast-sadie-752.html",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Khớp banggiavinfast.vn và vinfasttrangan.vn; trang chính thức chưa liệt kê.",
+        "Candidate only — 1.000 W (tiêu chuẩn); tùy chọn sạc nhanh 3.500 W"
+      ]
+    },
+    {
+      "vehicleId": "sadie",
+      "vehicleName": "Sadie",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "charge_time_0_100",
+      "fieldLabel": "Sạc 0–100%",
+      "specificationGroup": "Sạc",
+      "currentValue": null,
+      "expectedUnit": "giờ",
+      "missingReason": "Requires independent confirmation of configuration or measurement",
+      "status": "unverified",
+      "previousSources": [
+        "https://giaxe.2banh.vn/thi-truong/thong-so-xe-may-dien-vinfast-sadie-752.html",
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie"
+      ],
+      "researchNotes": [
+        "Requires independent confirmation of configuration or measurement",
+        "Khớp banggiavinfast.vn và xemayvietthanh.com; trang chính thức chưa liệt kê.",
+        "Candidate only — Khoảng 5 giờ 30 phút (4,5–6 giờ với sạc 1.000 W); ~130 phút (sạc nhanh 3.500 W)"
+      ]
+    },
+    {
+      "vehicleId": "sadie",
+      "vehicleName": "Sadie",
+      "variantId": "dual-battery",
+      "variantName": "Kèm 2 pin",
+      "fieldName": "tcs",
+      "fieldLabel": "TCS",
+      "specificationGroup": "An toàn",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration",
+        "Trang chính thức và tài liệu ra mắt không đề cập TCS."
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "cargo_folded",
+      "fieldLabel": "Khoang hành lý khi gập ghế sau",
+      "specificationGroup": "Kích thước",
+      "currentValue": null,
+      "expectedUnit": "L",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "ho_tro_lai_xe_nang_cao_adas_",
+      "fieldLabel": "Hỗ trợ lái xe nâng cao (ADAS)",
+      "specificationGroup": "An toàn",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "tires",
+      "fieldLabel": "Lốp",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "eco",
+      "variantName": "Eco",
+      "fieldName": "charge_connector",
+      "fieldLabel": "Cổng sạc",
+      "specificationGroup": "Sạc",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "plus",
+      "variantName": "Plus FWD",
+      "fieldName": "acceleration_100",
+      "fieldLabel": "Tăng tốc 0–100 km/h",
+      "specificationGroup": "Động cơ và vận hành",
+      "currentValue": null,
+      "expectedUnit": "giây",
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "plus",
+      "variantName": "Plus FWD",
+      "fieldName": "tires",
+      "fieldLabel": "Lốp",
+      "specificationGroup": "Khung gầm",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration"
+      ]
+    },
+    {
+      "vehicleId": "vf7",
+      "vehicleName": "VF 7",
+      "variantId": "plus",
+      "variantName": "Plus FWD",
+      "fieldName": "charge_connector",
+      "fieldLabel": "Cổng sạc",
+      "specificationGroup": "Sạc",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration"
+      ]
+    },
+    {
+      "vehicleId": "lux-a",
+      "vehicleName": "VinFast Lux A2.0",
+      "variantId": "174-rwd",
+      "variantName": "174 HP · RWD",
+      "fieldName": "surround_camera",
+      "fieldLabel": "Camera 360°",
+      "specificationGroup": "An toàn",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-a.html"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration"
+      ]
+    },
+    {
+      "vehicleId": "lux-sa",
+      "vehicleName": "VinFast Lux SA2.0",
+      "variantId": "228-rwd",
+      "variantName": "228 HP · RWD",
+      "fieldName": "surround_camera",
+      "fieldLabel": "Camera 360°",
+      "specificationGroup": "An toàn",
+      "currentValue": null,
+      "expectedUnit": null,
+      "missingReason": "No matching source for this configuration",
+      "status": "unverified",
+      "previousSources": [
+        "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html"
+      ],
+      "researchNotes": [
+        "No matching source for this configuration"
+      ]
+    }
+  ]
+}

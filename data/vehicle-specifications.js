@@ -5,6 +5,7 @@ import { newCars } from './new-cars.js';
 import { specificationBaseline } from './vehicle-spec-baseline.js';
 import { vehicleFeatureResearch } from './vehicle-feature-research.js';
 import { specAdditions } from './spec-additions.js';
+import { research } from './spec-research.js';
 
 // Nguồn cũ giữ ngày khảo sát cũ; chỉ đánh dấu đối chiếu mới cho dữ liệu đã đọc lại.
 export const vehicleSpecifications = vehicleViewers.map((viewer) => {
@@ -872,7 +873,7 @@ function splitSpecification(label, value) {
   }
   return [[label, value]];
 }
-export function getSpecificationFields(model, variantIndex = 0) {
+export function getBaseSpecificationFields(model, variantIndex = 0) {
   const selected = model.variants[variantIndex];
   const fields = new Map();
   const insert = (
@@ -893,9 +894,7 @@ export function getSpecificationFields(model, variantIndex = 0) {
           (existing && !isMissingSpecification(existing.value)))
       )
         continue;
-      const alternatives = existing
-        ? [...(existing.alternatives || []), { label, value, source }]
-        : [];
+      const alternatives = existing ? [...existing.alternatives] : [];
       // Phiên bản là thẩm quyền cao nhất; bản tóm tắt không sinh thêm dòng trùng.
       if (
         !existing ||
@@ -903,7 +902,9 @@ export function getSpecificationFields(model, variantIndex = 0) {
         priority > existing.priority ||
         (priority === existing.priority &&
           String(value).length > String(existing.value).length)
-      )
+      ) {
+        if (existing)
+          alternatives.push({ label: existing.label, value: existing.value, source: existing.source });
         fields.set(meta.id, {
           ...meta,
           value,
@@ -913,7 +914,7 @@ export function getSpecificationFields(model, variantIndex = 0) {
           alternatives,
           priority,
         });
-      else existing.alternatives = alternatives;
+      } else existing.alternatives.push({ label, value, source });
     }
   };
   model.groups.forEach(
@@ -941,6 +942,85 @@ export function getSpecificationFields(model, variantIndex = 0) {
         insert(row, 0, group.source, group.date, true),
       );
   return [...fields.values()].map(({ priority, ...field }) => field);
+}
+
+export function specificationStatus(value) {
+  if (isMissingSpecification(value)) return 'unverified';
+  if (/^không áp dụng\.?$/iu.test(String(value).trim())) return 'not_applicable';
+  if (value === false || /^không(?: có| (?:được )?trang bị| hỗ trợ)?\.?$/iu.test(String(value).trim()))
+    return 'not_equipped';
+  return 'verified';
+}
+
+// Normalize the original rows before filling gaps. Keep source-specific conditions.
+export function canonicalFields(model, index) {
+  const fields = getBaseSpecificationFields(model, index);
+  const byId = new Map(fields.map((field) => [field.id, field]));
+  function move(id, target, label, value) {
+    const field = byId.get(id);
+    if (!field) return;
+    byId.delete(id);
+    if (byId.has(target)) {
+      byId.get(target).alternatives.push(field);
+      return;
+    }
+    byId.set(target, { ...field, id: target, label, value: value ?? field.value });
+  }
+  move('cop_dien', 'cop_sau_dong_mo', 'Cốp sau đóng mở', 'Chỉnh điện');
+  move('guong_chinh_dien', 'guong_chieu_hau', 'Gương chiếu hậu', 'Chỉnh điện');
+  move('am_thanh', 'he_thong_loa', 'Hệ thống loa');
+  move('cap_nhat_phan_mem_fota_', 'cap_nhat_phan_mem_tu_xa', 'Cập nhật phần mềm từ xa');
+  move('ga_tu_dong', 'ga_tu_dong_co_ban', 'Ga tự động cơ bản');
+  for (const field of byId.values()) {
+    const interval = /^acceleration_(\d+)$/.exec(field.id);
+    if (interval) field.label = 'Tăng tốc 0–' + interval[1] + ' km/h';
+  }
+  move('khoi_luong_gom_ac_quy', 'curb_weight', 'Khối lượng không tải');
+  move('khoi_luong_gom_pin', 'curb_weight', 'Khối lượng không tải');
+  move('ho_tro_do_ngang_doc', 'do_xe_ngang_doc', 'Đỗ xe ngang dốc');
+  if (model.id === 'president' && byId.has('camera')) {
+    move('camera', 'surround_camera', 'Camera 360°', 'Có');
+    byId.get('surround_camera').group = 'An toàn';
+  }
+  // Keep the existing two-pack lookup shared with EV Advisor.
+  if (model.variants[index].id === 'dual-battery' && byId.has('range_manufacturer_with_optional_battery'))
+    byId.get('range_manufacturer_with_optional_battery').label = 'Quãng đường thử nghiệm (2 pin)';
+  if (model.id === 'drgnfly') {
+    move('charger', 'charge_time_0_100', 'Sạc 0–100%');
+    const wheelbase = byId.get('wheelbase');
+    if (wheelbase?.value === '114,3 cm') wheelbase.value = '1.143 mm';
+  }
+  return byId;
+}
+
+export function getSpecificationFields(model, index = 0) {
+  const fields = canonicalFields(model, index);
+  const variant = model.variants[index].id;
+  const data = research[model.id]?.[variant];
+  for (const [id, label, group, value, source, original] of data?.rows || []) {
+    const previous = fields.get(id);
+    if (previous && !isMissingSpecification(previous.value) && previous.value !== original) continue;
+    fields.set(id, {
+      id, label, group, value, source, variant, verifiedDate: '2026-12-12',
+      alternatives: previous ? [previous] : [],
+    });
+  }
+  return [...fields.values()].map((field) => ({
+    ...field,
+    status: data?.statuses[field.id] || specificationStatus(field.value),
+  }));
+}
+
+export function comparisonStatus(model, variant, id, group, value) {
+  const status = research[model.id]?.[variant.id]?.statuses[id];
+  if (status) return status;
+  if (isMissingSpecification(value)) {
+    if (model.historical && ['Pin', 'Sạc', 'Quãng đường'].includes(group))
+      return 'not_applicable';
+    if (!model.historical && model.id !== 'vf-wild' && group === 'Nhiên liệu và khí thải')
+      return 'not_applicable';
+  }
+  return specificationStatus(value);
 }
 export const specificationGroupOrder = [
   'Kích thước',
@@ -1193,9 +1273,6 @@ for (const { id, rows, source, date, variant, fillOnly } of specAdditions) {
 get('vf8').conflicts.push(
   'Brochure VF 8 tháng 11/2026 ghi 562 km NEDC (Eco) và 457 km WLTP (Plus). Bảng giữ quãng đường NEDC theo trang sản phẩm.',
 );
-get('vf2').conflicts.push(
-  'Trang sản phẩm VF 2 ghi thời hạn bảo hành khác nhau giữa phần đầu trang và FAQ; cần đối chiếu sổ bảo hành.',
-);
 // Dữ liệu giữ nguyên chưa đồng nghĩa hồ sơ kỹ thuật toàn diện đã hoàn tất.
 for (const model of vehicleSpecifications) {
   const fieldSets = model.variants.map((_, index) =>
@@ -1228,7 +1305,10 @@ for (const model of vehicleSpecifications) {
     missing.push('Khối lượng, CO₂ và năm áp dụng theo hồ sơ lịch sử');
   else if (!hasChargingWindow)
     missing.push('Thời gian sạc và phần trăm pin đầu/cuối');
-  model.missing = [...new Set(missing)];
+  model.missing = [...new Set(missing)].filter(note =>
+    note !== 'Kích thước lốp và cấu hình giảm xóc chi tiết' ||
+    !['tires', 'suspension'].every(id => allVariantsHave(field => field.id === id)),
+  );
   model.status =
     model.missing.length || model.conflicts.length ? 'PARTIAL' : 'COMPLETE';
 }

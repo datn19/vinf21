@@ -8,6 +8,8 @@ const {
 const { start } = require('./static-server.cjs');
 
 (async () => {
+  globalThis.location = { hostname: '127.0.0.1' };
+  const { vehicleFeatures } = await import('../data/vehicle-features.js');
   const { vehicleViewers } = await import('../data/vehicle-viewers.js');
   const { vehicleSpecifications, getSpecificationFields } =
     await import('../data/vehicle-specifications.js');
@@ -102,7 +104,11 @@ const { start } = require('./static-server.cjs');
         await checkFields(0);
         assert.equal(await technical.locator('details').count(), 0);
         const rows = technical.locator('tr');
-        for (const row of await rows.all()) assert.ok(await row.isVisible());
+        assert.ok(
+          await rows.evaluateAll((rows) =>
+            rows.every((row) => row.getClientRects().length),
+          ),
+        );
         assert.ok(
           await technical.evaluate((node) =>
             node.previousElementSibling.matches(
@@ -130,16 +136,19 @@ const { start } = require('./static-server.cjs');
             '[role=tabpanel][aria-hidden=false]',
           );
           assert.equal(await activePanel.count(), 1);
-          assert.ok(
-            await activePanel
-              .locator('img')
-              .evaluateAll(
-                (images) =>
-                  images.length > 0 &&
-                  images.every(
-                    (image) => image.complete && image.naturalWidth > 0,
-                  ),
-              ),
+          const cards = vehicleFeatures.find((item) => item.id === vehicle.id)
+            .variants[0][i].cards;
+          assert.equal(
+            await activePanel.locator('article').count(),
+            cards.length,
+          );
+          const photos = activePanel.locator('img');
+          assert.equal(
+            await photos.count(),
+            cards.filter((card) => card.image).length,
+          );
+          await photos.evaluateAll((images) =>
+            Promise.all(images.map((image) => image.decode())),
           );
         }
         await tabs.last().focus();
@@ -166,8 +175,10 @@ const { start } = require('./static-server.cjs');
           false,
         );
         assert.deepEqual(errors, []);
-        const image = summary.locator('img');
-        assert.ok(await image.evaluate((image) => image.naturalWidth > 0));
+        const image = (await page.locator('[data-showroom-viewer]').count())
+          ? page.locator('[data-showroom-viewer] .exterior-stage img').first()
+          : summary.locator('img');
+        await image.evaluate((image) => image.decode());
         results.push({ id: vehicle.id, width, status: 'PASS' });
         if (['vf6', 'kinet', 'vf8', 'fadil'].includes(vehicle.id)) {
           await features.scrollIntoViewIfNeeded();

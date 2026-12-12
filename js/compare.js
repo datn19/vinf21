@@ -8,6 +8,8 @@ import { products, money } from '../data/products.js';
 import {
   vehicleSpecifications,
   getSpecificationFields,
+  comparisonStatus,
+  specificationStatus,
   isMissingSpecification,
   specificationGroupOrder,
 } from '../data/vehicle-specifications.js';
@@ -132,14 +134,10 @@ function bestIndexes(id, values, measured) {
 }
 
 function absence(value) {
-  if (isMissingSpecification(value)) return missing;
-  const text = String(value).trim();
-  if (/^không áp dụng\.?$/iu.test(text)) return 'Không áp dụng';
-  if (
-    value === false ||
-    /^không(?: có| (?:được )?trang bị| hỗ trợ)?\.?$/iu.test(text)
-  )
-    return 'Không được trang bị';
+  const status = specificationStatus(value);
+  if (status === 'unverified') return missing;
+  if (status === 'not_applicable') return 'Không áp dụng';
+  if (status === 'not_equipped') return 'Không';
   return '';
 }
 
@@ -151,7 +149,7 @@ function missingMarkup(reason) {
 
 function rowsMarkup(rows) {
   return rows
-    .map(({ id, label, values }) => {
+    .map(({ id, label, values, statuses = [] }) => {
       const measured = values.map(measurementOf);
       const present = values.filter((value) => !absence(value));
       const scales = new Set(
@@ -163,8 +161,13 @@ function rowsMarkup(rows) {
         measured.find(Boolean)?.cycle === ''
           ? measured.find(Boolean).unit
           : '';
-      const winners = bestIndexes(id, values, measured);
+      const winners = statuses.includes('conflicted')
+        ? new Set()
+        : bestIndexes(id, values, measured);
       const cells = values.map((value, index) => {
+        const status = statuses[index];
+        if (status === 'conflicted' && isMissingSpecification(value))
+          return '<td data-status="conflicted"><span class="compare-missing">Cần xác nhận</span></td>';
         const reason = absence(value);
         const display = reason
           ? missingMarkup(reason)
@@ -175,7 +178,9 @@ function rowsMarkup(rows) {
                   ? measured[index].text
                   : value,
             );
-        return `<td class="${winners.has(index) ? 'is-best' : ''}">${display}${winners.has(index) ? '<span class="compare-best-mark" title="Chỉ số nổi bật"><span class="visually-hidden">Chỉ số nổi bật</span></span>' : ''}</td>`;
+        const attributes = status ? ` data-status="${status}"` : '';
+        const hint = status === 'conflicted' ? ' title="Cần xác nhận"' : '';
+        return `<td${attributes}${hint} class="${winners.has(index) ? 'is-best' : ''}">${display}${winners.has(index) ? '<span class="compare-best-mark" title="Chỉ số nổi bật"><span class="visually-hidden">Chỉ số nổi bật</span></span>' : ''}</td>`;
       });
       return `<tr data-field="${esc(id)}"><th scope="row"><span>${esc(label)}</span>${unit && !label.includes(`(${unit})`) ? ` <span class="compare-unit">(${esc(unit)})</span>` : ''}</th>${cells.join('')}</tr>`;
     })
@@ -205,24 +210,27 @@ function specificationRows(sides) {
           id: 'reference_price',
           label: 'Giá tham chiếu',
           values: sides.map(({ variant }) => variant.price),
+          statuses: sides.map(({ model, variant }) =>
+            comparisonStatus(model, variant, 'reference_price', general, variant.price),
+          ),
         },
       ],
     ],
   ]);
   for (const group of specificationGroupOrder) groups.set(group, []);
-  for (const { id, label, group } of fields.values())
+  for (const { id, label, group } of fields.values()) {
+    const statuses = sides.map(({ model, variant }, i) =>
+      comparisonStatus(model, variant, id, group, maps[i].get(id)?.value),
+    );
     groups.get(group)?.push({
       id,
       label,
-      values: maps.map(
-        (map, index) =>
-          map.get(id)?.value ??
-          (sides[index].model.historical &&
-          ['Pin', 'Sạc', 'Quãng đường'].includes(group)
-            ? 'Không áp dụng'
-            : undefined),
+      statuses,
+      values: maps.map((map, index) =>
+        statuses[index] === 'not_applicable' ? 'Không áp dụng' : map.get(id)?.value,
       ),
     });
+  }
   return groups;
 }
 
@@ -235,7 +243,7 @@ function footerMarkup(sides) {
     const urls = new Set(
       [model.source, ...fields.map((field) => field.source)].filter(Boolean),
     );
-    return `<td><time datetime="${esc(model.sourceDate)}">${esc(model.sourceDate)}</time><div class="compare-cell-links">${[...urls].map((url, index) => `<a data-official href="${esc(url)}" target="_blank" rel="noopener noreferrer">Nguồn ${index + 1}</a>`).join('')}</div></td>`;
+    return `<td><time datetime="${esc(model.sourceDate)}">${esc(model.sourceDate)}</time><div class="compare-cell-links">${[...urls].map((url, index) => `<a data-official href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>Nguồn</span> ${index + 1}</a>`).join('')}</div></td>`;
   });
   return `<tr><th scope="row">Dự toán chi phí</th>${actions.join('')}</tr><tr><th scope="row">Nguồn và ngày tham chiếu</th>${sources.join('')}</tr>`;
 }
