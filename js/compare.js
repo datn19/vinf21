@@ -10,6 +10,7 @@ import {
   vehicleSpecifications,
   getSpecificationFields,
   comparisonStatus,
+  referencePrice,
   specificationStatus,
   isMissingSpecification,
   specificationGroupOrder,
@@ -172,7 +173,7 @@ function rowsMarkup(rows) {
         const display = reason
           ? missingMarkup(reason)
           : esc(
-              id === 'reference_price'
+              id === 'reference_price' && typeof value==='number'
                 ? money(value)
                 : unit
                   ? measured[index].text
@@ -209,9 +210,9 @@ function specificationRows(sides) {
         {
           id: 'reference_price',
           label: 'Giá tham chiếu',
-          values: sides.map(({ variant }) => variant.price),
+          values: sides.map(({ model, variant }) => referencePrice(model,variant)),
           statuses: sides.map(({ model, variant }) =>
-            comparisonStatus(model, variant, 'reference_price', general, variant.price),
+            comparisonStatus(model, variant, 'reference_price', general, referencePrice(model,variant)),
           ),
         },
       ],

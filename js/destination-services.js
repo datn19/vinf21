@@ -1,3 +1,4 @@
+import { illustratedPanel } from './info-panels.js';
 import {
   serviceContent,
   documentCatalogs,
@@ -29,7 +30,7 @@ export function renderService(main, page) {
     `<div class="container support-layout"><nav aria-label="Mục lục">${content.sections.map(([title], index) => `<a href="#service-${index}">${title}</a>`).join('')}${link(content.docs, 'Tài liệu xe')}</nav><article>
     ${content.sections.map(([title, text], index) => `<section id="service-${index}"><h2>${title}</h2><p>${text}</p></section>`).join('')}
     ${content.milestones ? `<section><h2>Một số mốc trong lịch nguồn</h2>${specTableMarkup(content.milestones)}<p>Chọn mốc đến trước; mở lịch chính thức để xem đầy đủ hạng mục cho từng kỳ.</p></section>` : ''}
-    <section><h2>Chuẩn bị sử dụng dịch vụ</h2>${accordionMarkup(page.id + '-prepare', 'Tra cứu đúng hồ sơ', `<p>Chọn mẫu xe và loại tài liệu trước khi trao đổi với đơn vị dịch vụ.</p>${link(content.docs, 'Mở danh mục tài liệu')}`)}${accordionMarkup(page.id + '-simulation', 'Đặt lịch mô phỏng', `<p>Chức năng đặt lịch chỉ kiểm tra lựa chọn, không gửi yêu cầu tới VinFast.</p>${link('service-booking', 'Thử đặt lịch mô phỏng')}`)}<div class="detail-links">${link('locations', 'Tra cứu xưởng dịch vụ')}${link(content.docs, 'Tra cứu tài liệu')}</div></section></article></div>${sourceMarkup(page)}`;
+    <section><h2>Chuẩn bị sử dụng dịch vụ</h2>${accordionMarkup(page.id + '-prepare', 'Tra cứu đúng hồ sơ', `<p>Chọn mẫu xe và loại tài liệu trước khi trao đổi với đơn vị dịch vụ.</p>${link(content.docs, 'Mở danh mục tài liệu')}`)}${accordionMarkup(page.id + '-simulation', 'Đặt lịch mô phỏng', `<p>Chức năng đặt lịch chỉ kiểm tra lựa chọn, không gửi yêu cầu tới VinFast.</p>${link('service-booking', 'Thử đặt lịch mô phỏng')}`)}</section></article></div>${sourceMarkup(page)}`;
 }
 
 export function renderDocuments(main, page) {
@@ -61,7 +62,7 @@ export function renderPolicy(main, page) {
     <h2>Lưu ý khi sử dụng</h2><ul>${content.points.map((point) => `<li>${point}</li>`).join('')}</ul>
     <h2>Trong website mô phỏng này</h2><p>Công cụ tính toán và chọn xe chạy trong trình duyệt. Không tạo tài khoản, không gửi hồ sơ mua xe, không xử lý thanh toán. Tệp tải về do bạn chủ động lưu trên thiết bị.</p>
     ${accordionMarkup(page.id + '-original', 'Đọc văn bản đầy đủ', `<p>Bản gốc có điều kiện, phạm vi và ngoại lệ không được chép lại đầy đủ tại đây.</p>${officialLink(page.source, 'Đọc văn bản chính thức đúng mục')}`)}
-    <div class="detail-links">${link('contracts', 'Hợp đồng và chính sách')}${link('complaints', 'Hướng dẫn kênh phản ánh')}${link('privacy', 'Thông tin dữ liệu cá nhân')}</div>
+    <div class="detail-links">${link('contracts', 'Hợp đồng và chính sách')}${page.id === 'complaints' ? '' : link('complaints', 'Hướng dẫn kênh phản ánh')}${page.id === 'privacy' ? '' : link('privacy', 'Thông tin dữ liệu cá nhân')}</div>
     </section>${sourceMarkup(page)}`;
 }
 
@@ -110,25 +111,29 @@ export function renderNews(main, page) {
 }
 
 export function renderEnergy(main, page) {
+  const media = 'https://vinfastauto.com/themes/porto/img/v-energy/';
+  const product = (src, title, capacity, description) =>
+    illustratedPanel(src, title, `<h3>${title}</h3><strong class="energy-capacity" translate="no">${capacity}</strong><p>${description}</p>`);
   main.innerHTML =
     pageHeading(page, 'Giải pháp lưu trữ năng lượng bằng pin lithium-ion') +
-    `<section class="container"><h2>Vai trò của hệ thống BESS</h2><p>VF Energy giới thiệu lưu trữ điện phục vụ ổn định lưới, khai thác năng lượng tái tạo, tối ưu sử dụng điện và cấp điện dự phòng.</p>${tabsMarkup(
+    `<div class="container service-cover"><img src="${localURL('assets/support/factory.jpg')}" alt="Nhà máy VinFast"></div>
+    <section class="container"><h2>Vai trò của hệ thống BESS</h2><p>VF Energy giới thiệu lưu trữ điện phục vụ ổn định lưới, khai thác năng lượng tái tạo, tối ưu sử dụng điện và cấp điện dự phòng.</p>${tabsMarkup(
       'energy-types',
       [
         {
           title: 'Dân dụng',
-          content:
-            '<h3>Lưu trữ cho nhu cầu dân dụng</h3><p>Nhóm giải pháp phục vụ nhu cầu lưu trữ tại điểm sử dụng. Cấu hình cần được đánh giá theo tải và hệ thống điện thực tế.</p>',
+          content: product(media+'product-civil.png','Lưu trữ cho nhu cầu dân dụng','5.3 / 10.6 / 15.9 / 21.2 / 26.5 kWh',
+            'Năm mức dung lượng danh định cho gia đình. Khi so sánh, cần phân biệt năng lượng có thể lưu trữ với công suất của thiết bị sử dụng điện.'),
         },
         {
           title: 'Dạng tủ',
-          content:
-            '<h3>Hệ thống dạng tủ</h3><p>Nguồn giới thiệu nhóm sản phẩm dạng tủ. Không dùng thông số pin ô tô để suy ra dung lượng hoặc công suất hệ thống.</p>',
+          content: product('https://static-cms-prod.vinfastauto.com/Outdoor_render%20240510.png','Hệ thống dạng tủ','138.3 kWh',
+            'Có phiên bản trong nhà và ngoài trời. Với độ sâu xả 90%, năng lượng DC khả dụng đầu vòng đời là 124,4 kWh.'),
         },
         {
           title: 'Container 20FT',
-          content:
-            '<h3>Lưu trữ dạng container</h3><p>Nhóm hệ thống container 20FT trong danh mục nguồn; thông số dự án, vị trí và điều kiện vận hành cần được nhà cung cấp xác nhận.</p>',
+          content: product(media+'product-20ft-container.png','Lưu trữ dạng container','3 686 kWh',
+            'Hệ thống 20 ft có dung lượng danh định 3 686 kWh. Năng lượng DC khả dụng đầu vòng đời là 3 318 kWh ở độ sâu xả 90%.'),
         },
       ],
     )}</section><section class="container"><h2>Chuẩn bị trao đổi cấu hình</h2><p>Gợi ý: xác định phụ tải, thời gian cần dự phòng, nguồn năng lượng kết nối và điều kiện lắp đặt. Đây không phải hướng dẫn thi công hoặc thiết kế điện.</p>${accordionMarkup('energy-details', 'Thông số và tư vấn', `<p>Không có bảng giá hay cấu hình được đặt mua trong bản mô phỏng.</p>${officialLink(page.source, 'Mở VF Energy')}`)}</section>${sourceMarkup(page)}`;

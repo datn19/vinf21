@@ -199,10 +199,6 @@ export function mountExteriorColors(root, config, palette, elements) {
       notice.textContent = 'Chọn liên kết để xem ảnh chính thức của màu này.';
       return;
     }
-    if (config.id === 'kinet') {
-      const caption = document.querySelector('#spec-table caption');
-      if (caption) caption.textContent = `${config.name} ${color.name}`;
-    }
     if (config.model?.paintFromSwatch && root.dataset.viewerMode === '3d') {
       deferredColor = index;
       stage.setAttribute('aria-busy', 'false');

@@ -13,6 +13,8 @@ const { start } = require('./static-server.cjs');
   const { vehicleViewers } = await import('../data/vehicle-viewers.js');
   const { vehicleSpecifications, getSpecificationFields } =
     await import('../data/vehicle-specifications.js');
+  const { detailSpecifications } =
+    await import('../data/detail-specifications.js');
   const server = await start('/vinf21');
   const browser = await chromium.launch();
   const results = [];
@@ -38,7 +40,8 @@ const { start } = require('./static-server.cjs');
         const summary = page.locator('[data-vehicle-summary]');
         const technical = page.locator('[data-vehicle-technical]');
         const checkFields = async (index) => {
-          const expected = getSpecificationFields(model, index)
+          const { dimensions, panels } = detailSpecifications(model, index);
+          const expected = [...dimensions, ...panels.flatMap((p) => p.items)]
             .map((field) => field.id)
             .sort();
           const rendered = await technical
@@ -102,13 +105,20 @@ const { start } = require('./static-server.cjs');
           );
         }
         await checkFields(0);
-        assert.equal(await technical.locator('details').count(), 0);
-        const rows = technical.locator('tr');
-        assert.ok(
-          await rows.evaluateAll((rows) =>
-            rows.every((row) => row.getClientRects().length),
-          ),
-        );
+        const tabsInSpec = technical.locator('[data-spec-tab]');
+        const seen = new Set();
+        for (const tab of await tabsInSpec.all()) {
+          await tab.click();
+          assert.equal(
+            await technical.locator('[role=tabpanel]:visible').count(),
+            1,
+          );
+          for (const id of await technical
+            .locator('tr:visible')
+            .evaluateAll((rows) => rows.map((row) => row.dataset.specField)))
+            seen.add(id);
+        }
+        assert.equal(seen.size, await technical.locator('tr').count());
         assert.ok(
           await technical.evaluate((node) =>
             node.previousElementSibling.matches(

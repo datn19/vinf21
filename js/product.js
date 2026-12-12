@@ -103,11 +103,6 @@ export function renderProduct(main) {
             </p>`,
         },
         {
-          title: 'Thông số',
-          content: /* HTML */ `<h2>Thông số đang chọn</h2>
-            <div id="spec-table"></div>`,
-        },
-        {
           title: 'Bảo hành',
           content: car
             ? '<p>7 năm hoặc 160.000 km, tùy điều kiện nào đến trước; cần đối chiếu điều kiện áp dụng tại trang chính thức.</p>'
@@ -127,25 +122,6 @@ export function renderProduct(main) {
     </section>`;
   if (car) extendVF6(main);
   else extendKinet(main);
-  const table = main.querySelector('#spec-table');
-  function updateTable(name, price, range) {
-    table.innerHTML = /* HTML */ `<table>
-      <caption>
-        ${p.name} ${name}
-      </caption>
-      <tbody>
-        <tr>
-          <th scope="row">Giá tham chiếu</th>
-          <td>${money(price)}</td>
-        </tr>
-        <tr>
-          <th scope="row">Quãng đường</th>
-          <td>${range}</td>
-        </tr>
-      </tbody>
-    </table>`;
-  }
-  updateTable(car ? 'Eco' : 'Đỏ Đen', p.price, p.range);
   if (car) {
     const original = main.querySelector('#vehicle-image');
     const viewport = document.createElement('div');
@@ -175,7 +151,6 @@ export function renderProduct(main) {
       main.querySelector('#selection').textContent = p.name + ' ' + v.name;
       main.querySelector('#price').textContent = money(v.price);
       main.querySelector('#range').textContent = v.range;
-      updateTable(v.name, v.price, v.range);
     });
     buttons.forEach((button, index) =>
       button.addEventListener('click', () => carousel.go(index)),
@@ -207,7 +182,6 @@ export function renderProduct(main) {
         else image.removeAttribute('id');
       });
       main.querySelector('#selection').textContent = p.colors[index][0];
-      updateTable(p.colors[index][0], p.price, p.range);
     });
     buttons.forEach((button, i) =>
       button.addEventListener('click', () => carousel.go(i)),

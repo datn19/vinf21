@@ -214,3 +214,42 @@ html[data-theme='dark'] .budget-co2-pill {
   min-width: 0;
   text-align: start;
 }
+.money-field {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+  padding: 12px;
+  border: 1px solid var(--field-line, #aeb5bf);
+  border-radius: 2px;
+  background: var(--surface);
+  cursor: text;
+}
+.money-field:focus-within { outline: 2px solid var(--blue); }
+html .destination-tools .money-field input[type] {
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+.money-field input[type=number] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.money-field span {
+  flex: 1 1 9em;
+  text-align: right;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}

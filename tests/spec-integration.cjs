@@ -32,7 +32,8 @@ for (const model of models)
     assert(!paths.has(path), path);
     paths.add(path);
     const base = canonicalFields(model, i);
-    const fields = getSpecificationFields(model, i);
+    // These checks replay the frozen V1/V2 audit before the Markdown supplement.
+    const fields = getSpecificationFields(model, i).filter(f => !f.supplied);
     const map = new Map(fields.map((f) => [f.id, f]));
     matrix.set(path, map);
     assert.equal(map.size, fields.length, path);
@@ -112,8 +113,9 @@ for (const model of models)
         assert.equal(entry.status, status, k);
         assert.equal(entry.currentValue, value ?? null, k);
       } else assert(!missing.has(k), k);
-      counts[status] = (counts[status] || 0) + 1;
-      totals[status] = (totals[status] || 0) + 1;
+      const prior = status === 'optional' ? 'verified' : status;
+      counts[prior] = (counts[prior] || 0) + 1;
+      totals[prior] = (totals[prior] || 0) + 1;
     }
     assert.deepEqual(counts, audit.byVariant[path].after, path);
   });

@@ -36,7 +36,7 @@ function palette(id, definitions, variantId) {
     variantIds: [variantId],
     imageSource,
     surcharge,
-    image: photo(id, file, imageSource),
+    image: photo(id, id === 'sadie' && file === 'nau-titanium' ? 'nau-titanium-hq' : file, imageSource),
   }));
 }
 function vehicle(id, data) {
@@ -79,7 +79,9 @@ const scooterPaint = (id, colors) =>
     ...color,
     id === 'rasad'
       ? rasadMedia + `color-${color[2]}-hq-20261118.webp`
-      : cdn + `vinfast-sadie-color-${color[2]}-v3.webp`,
+      : color[2] === 'nau-titanium'
+        ? cdn + 'hinh-anh-vinfast-sadie-mau-nau-tia-home.webp'
+        : cdn + `vinfast-sadie-color-${color[2]}-v3.webp`,
     null,
   ]);
 const testRange = '160 km (2 pin, thử ở 30 km/h)';

@@ -945,6 +945,9 @@ export function getBaseSpecificationFields(model, variantIndex = 0) {
 }
 
 export function specificationStatus(value) {
+  if (value === 'Chưa công bố') return 'not_announced';
+  if (value === 'Không kèm theo') return 'not_included';
+  if (/^Tùy chọn(?: |$)/u.test(value)) return 'optional';
   if (isMissingSpecification(value)) return 'unverified';
   if (/^không áp dụng\.?$/iu.test(String(value).trim())) return 'not_applicable';
   if (value === false || /^không(?: có| (?:được )?trang bị| hỗ trợ)?\.?$/iu.test(String(value).trim()))
@@ -1005,10 +1008,19 @@ export function getSpecificationFields(model, index = 0) {
       alternatives: previous ? [previous] : [],
     });
   }
+  for (const [id,label,group,value] of data?.v3 || []) {
+    const previous = fields.get(id);
+    if (previous && !isMissingSpecification(previous.value)) continue;
+    fields.set(id,{id,label,group,value,variant,supplied:true,alternatives:previous?[previous]:[]});
+  }
   return [...fields.values()].map((field) => ({
     ...field,
     status: data?.statuses[field.id] || specificationStatus(field.value),
   }));
+}
+
+export function referencePrice(model,variant) {
+  return variant.price ?? research[model.id]?.[variant.id]?.priceLabel;
 }
 
 export function comparisonStatus(model, variant, id, group, value) {

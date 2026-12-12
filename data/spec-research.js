@@ -98,7 +98,87 @@ export const research = {
       ],
       "statuses": {
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "cargo_rear",
+          "Khoang hành lý sau",
+          "Kích thước",
+          "~600 L"
+        ],
+        [
+          "cargo_folded",
+          "Khoang hành lý khi gập ghế sau",
+          "Kích thước",
+          "~1.600 L"
+        ],
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "~475 – 500 kg"
+        ],
+        [
+          "tai_trong_hanh_ly_noc",
+          "Tải trọng hành lý nóc",
+          "Kích thước",
+          "75 kg"
+        ],
+        [
+          "top_speed",
+          "Tốc độ tối đa",
+          "Động cơ và vận hành",
+          "175 – 180 km/h"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "~3,8 giây"
+        ],
+        [
+          "acceleration_100",
+          "Tăng tốc 0–100 km/h",
+          "Động cơ và vận hành",
+          "~8,5 – 9,0 giây"
+        ],
+        [
+          "turning_diameter",
+          "Đường kính quay đầu tối thiểu",
+          "Khung gầm",
+          "11,8 m"
+        ],
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "5,9 m"
+        ],
+        [
+          "cua_gio_hang_ghe_sau",
+          "Cửa gió hàng ghế sau",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "cap_nhat_phan_mem_tu_xa",
+          "Cập nhật phần mềm từ xa",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "den_suong_mu_truoc",
+          "Đèn sương mù trước",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "battery_chemistry",
+          "Loại pin",
+          "Pin",
+          "LFP"
+        ]
+      ]
     }
   },
   "vf-mpv7": {
@@ -156,7 +236,129 @@ export const research = {
       ],
       "statuses": {
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "cargo_rear",
+          "Khoang hành lý sau",
+          "Kích thước",
+          "~260 L"
+        ],
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "~525 kg"
+        ],
+        [
+          "tai_trong_hanh_ly_noc",
+          "Tải trọng hành lý nóc",
+          "Kích thước",
+          "50 kg"
+        ],
+        [
+          "top_speed",
+          "Tốc độ tối đa",
+          "Động cơ và vận hành",
+          "160 km/h"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "~4,2 giây"
+        ],
+        [
+          "acceleration_100",
+          "Tăng tốc 0–100 km/h",
+          "Động cơ và vận hành",
+          "~9,8 giây"
+        ],
+        [
+          "charge_time_0_100",
+          "Sạc 0–100%",
+          "Sạc",
+          "~8,7 giờ"
+        ],
+        [
+          "cap_dien_ra_ngoai_v2l",
+          "Cấp điện ra ngoài (V2L)",
+          "Sạc",
+          "Có"
+        ],
+        [
+          "turning_diameter",
+          "Đường kính quay đầu tối thiểu",
+          "Khung gầm",
+          "11,4 m"
+        ],
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "5,7 m"
+        ],
+        [
+          "giam_sat_ap_suat_lop",
+          "Giám sát áp suất lốp",
+          "Khung gầm",
+          "dTPMS"
+        ],
+        [
+          "canh_bao_diem_mu",
+          "Cảnh báo điểm mù",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "hdc",
+          "HDC",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "driver_display",
+          "Màn hình sau vô lăng",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "tro_ly_ao",
+          "Trợ lý ảo",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "ho_tro_lai_tren_cao_toc",
+          "Hỗ trợ lái trên cao tốc",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "kiem_soat_hanh_trinh_thich_ung",
+          "Kiểm soát hành trình thích ứng",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ho_tro_giu_lan_duong",
+          "Hỗ trợ giữ làn đường",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "wireless_phone_charging",
+          "Sạc không dây cho điện thoại",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "man_hinh_hien_thi_hud",
+          "Màn hình hiển thị HUD",
+          "Công nghệ",
+          "Không"
+        ]
+      ]
     }
   },
   "vf2": {
@@ -204,7 +406,159 @@ export const research = {
         "curb_weight": "conflicted",
         "tires": "conflicted",
         "turning_radius": "conflicted"
-      }
+      },
+      "v3": [
+        [
+          "cargo_front",
+          "Khoang hành lý trước",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_hanh_ly_noc",
+          "Tải trọng hành lý nóc",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "thung_xe",
+          "Thùng xe",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_thung",
+          "Tải trọng thùng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "curb_weight",
+          "Khối lượng không tải",
+          "Kích thước",
+          "~800 kg"
+        ],
+        [
+          "range_electric_nedc",
+          "Quãng đường thuần điện NEDC",
+          "Quãng đường",
+          "210 km"
+        ],
+        [
+          "home_charger",
+          "Bộ sạc tại nhà",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "steering_assist",
+          "Trợ lực lái",
+          "Khung gầm",
+          "Có"
+        ],
+        [
+          "parking_brake",
+          "Phanh tay điện tử và giữ phanh tự động",
+          "Khung gầm",
+          "Không"
+        ],
+        [
+          "giam_sat_ap_suat_lop",
+          "Giám sát áp suất lốp",
+          "Khung gầm",
+          "Không"
+        ],
+        [
+          "tires",
+          "Lốp",
+          "Khung gầm",
+          "155/65 R13"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "parking_sensors",
+          "Cảm biến đỗ xe",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "rear_camera",
+          "Camera lùi",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ba",
+          "BA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "esc",
+          "ESC",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "rom",
+          "ROM",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ess",
+          "ESS",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "surround_camera",
+          "Camera 360°",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ho_tro_lai_tren_cao_toc",
+          "Hỗ trợ lái trên cao tốc",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "display",
+          "Màn hình cảm ứng",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "phone_projection",
+          "Apple CarPlay / Android Auto",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "man_hinh_hien_thi_hud",
+          "Màn hình hiển thị HUD",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "wireless_phone_charging",
+          "Sạc không dây cho điện thoại",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "battery_chemistry",
+          "Loại pin",
+          "Pin",
+          "LFP"
+        ]
+      ]
     }
   },
   "vf-wild": {
@@ -314,7 +668,171 @@ export const research = {
         "cargo_folded": "not_applicable",
         "curb_weight": "conflicted",
         "payload": "conflicted"
-      }
+      },
+      "v3": [
+        [
+          "ground_clearance",
+          "Khoảng sáng gầm",
+          "Kích thước",
+          "~220 mm"
+        ],
+        [
+          "cargo_front",
+          "Khoang hành lý trước",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_hanh_ly_noc",
+          "Tải trọng hành lý nóc",
+          "Kích thước",
+          "75 kg"
+        ],
+        [
+          "curb_weight",
+          "Khối lượng không tải",
+          "Kích thước",
+          "~2.450 kg"
+        ],
+        [
+          "che_do_lai",
+          "Chế độ lái",
+          "Động cơ và vận hành",
+          "Eco / Normal / Sport"
+        ],
+        [
+          "acceleration_100",
+          "Tăng tốc 0–100 km/h",
+          "Động cơ và vận hành",
+          "Chưa công bố"
+        ],
+        [
+          "mobile_charger",
+          "Dây sạc di động",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "home_charger",
+          "Bộ sạc tại nhà",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "suspension",
+          "Hệ thống treo / giảm xóc",
+          "Khung gầm",
+          "Tay đòn kép độc lập / Nhíp lá"
+        ],
+        [
+          "brakes",
+          "Phanh trước / sau",
+          "Khung gầm",
+          "Đĩa thông gió / Đĩa"
+        ],
+        [
+          "steering_assist",
+          "Trợ lực lái",
+          "Khung gầm",
+          "Điện"
+        ],
+        [
+          "parking_brake",
+          "Phanh tay điện tử và giữ phanh tự động",
+          "Khung gầm",
+          "Có"
+        ],
+        [
+          "giam_sat_ap_suat_lop",
+          "Giám sát áp suất lốp",
+          "Khung gầm",
+          "Có"
+        ],
+        [
+          "isofix",
+          "ISOFIX",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "parking_sensors",
+          "Cảm biến đỗ xe",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "rear_camera",
+          "Camera lùi",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "ba",
+          "BA",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "esc",
+          "ESC",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "surround_camera",
+          "Camera 360°",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "ho_tro_lai_tren_cao_toc",
+          "Hỗ trợ lái trên cao tốc",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "driver_display",
+          "Màn hình sau vô lăng",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "phone_projection",
+          "Apple CarPlay / Android Auto",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "wireless_phone_charging",
+          "Sạc không dây cho điện thoại",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "man_hinh_hien_thi_hud",
+          "Màn hình hiển thị HUD",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "battery_usable",
+          "Dung lượng pin khả dụng",
+          "Pin",
+          "Chưa công bố"
+        ],
+        [
+          "battery_warranty",
+          "Bảo hành pin",
+          "Pin",
+          "Chưa công bố"
+        ]
+      ]
     }
   },
   "evo-grand-premia": {
@@ -381,7 +899,87 @@ export const research = {
         "reference_price": "conflicted",
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_weight",
+          "Khối lượng pin",
+          "Pin",
+          "18 kg"
+        ],
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Tùy chọn 2,4 kWh"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "76,8 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "31,25 Ah"
+        ],
+        [
+          "gross_weight",
+          "Khối lượng toàn bộ",
+          "Kích thước",
+          "~222 kg"
+        ],
+        [
+          "drivetrain",
+          "Dẫn động",
+          "Động cơ và vận hành",
+          "Truyền động trực tiếp"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "~16 giây"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "find_vehicle",
+          "Tìm xe",
+          "Công nghệ",
+          "Tùy chọn"
+        ],
+        [
+          "location",
+          "Định vị",
+          "Công nghệ",
+          "Tùy chọn"
+        ],
+        [
+          "display",
+          "Màn hình cảm ứng",
+          "Công nghệ",
+          "LED màu"
+        ],
+        [
+          "usb",
+          "Cổng USB",
+          "Công nghệ",
+          "Chưa công bố"
+        ],
+        [
+          "xac_thuc_pin",
+          "Xác thực pin",
+          "Công nghệ",
+          "Có"
+        ]
+      ]
     }
   },
   "vf3": {
@@ -439,7 +1037,165 @@ export const research = {
       ],
       "statuses": {
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "acceleration_100",
+          "Tăng tốc 0–100 km/h",
+          "Động cơ và vận hành",
+          "19,3 giây"
+        ],
+        [
+          "ga_tu_dong_co_ban",
+          "Ga tự động cơ bản",
+          "Động cơ và vận hành",
+          "Không"
+        ],
+        [
+          "charge_time_0_100",
+          "Sạc 0–100%",
+          "Sạc",
+          "~7,5 giờ"
+        ],
+        [
+          "mobile_charger",
+          "Dây sạc di động",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "cap_dien_ra_ngoai_v2l",
+          "Cấp điện ra ngoài (V2L)",
+          "Sạc",
+          "Không"
+        ],
+        [
+          "home_charger",
+          "Bộ sạc tại nhà",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "giam_sat_ap_suat_lop",
+          "Giám sát áp suất lốp",
+          "Khung gầm",
+          "Không"
+        ],
+        [
+          "ess",
+          "ESS",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "canh_bao_diem_mu",
+          "Cảnh báo điểm mù",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ho_tro_lai_xe_nang_cao_adas_",
+          "Hỗ trợ lái xe nâng cao (ADAS)",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ho_tro_lai_tren_cao_toc",
+          "Hỗ trợ lái trên cao tốc",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "kiem_soat_hanh_trinh_thich_ung",
+          "Kiểm soát hành trình thích ứng",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ho_tro_giu_lan_duong",
+          "Hỗ trợ giữ làn đường",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "surround_camera",
+          "Camera 360°",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "rom",
+          "ROM",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "hdc",
+          "HDC",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "driver_display",
+          "Màn hình sau vô lăng",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "wireless_phone_charging",
+          "Sạc không dây cho điện thoại",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "man_hinh_hien_thi_hud",
+          "Màn hình hiển thị HUD",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "hang_ghe_thu_hai",
+          "Hàng ghế thứ hai",
+          "Tiện nghi",
+          "Gập hoàn toàn"
+        ],
+        [
+          "tro_ly_ao",
+          "Trợ lý ảo",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cop_sau_dong_mo",
+          "Cốp sau đóng/mở",
+          "Tiện nghi",
+          "Chỉnh cơ"
+        ],
+        [
+          "cua_so_troi",
+          "Cửa sổ trời",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cua_gio_hang_ghe_sau",
+          "Cửa gió hàng ghế sau",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "den_suong_mu_truoc",
+          "Đèn sương mù trước",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cap_nhat_phan_mem_tu_xa",
+          "Cập nhật phần mềm từ xa",
+          "Tiện nghi",
+          "Có"
+        ]
+      ]
     },
     "plus": {
       "rows": [
@@ -488,7 +1244,15 @@ export const research = {
       ],
       "statuses": {
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "steering_wheel",
+          "Vô-lăng",
+          "Tiện nghi",
+          "Tích hợp nút bấm rảnh tay"
+        ]
+      ]
     }
   },
   "vf5": {
@@ -532,7 +1296,159 @@ export const research = {
       ],
       "statuses": {
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "tai_trong_hanh_ly_noc",
+          "Tải trọng hành lý nóc",
+          "Kích thước",
+          "50 kg"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "~4,5 giây"
+        ],
+        [
+          "charge_time_0_100",
+          "Sạc 0–100%",
+          "Sạc",
+          "~6 giờ"
+        ],
+        [
+          "mobile_charger",
+          "Dây sạc di động",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "home_charger",
+          "Bộ sạc tại nhà",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "cap_dien_ra_ngoai_v2l",
+          "Cấp điện ra ngoài (V2L)",
+          "Sạc",
+          "Không"
+        ],
+        [
+          "turning_diameter",
+          "Đường kính quay đầu tối thiểu",
+          "Khung gầm",
+          "10,5 m"
+        ],
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "5,25 m"
+        ],
+        [
+          "giam_sat_ap_suat_lop",
+          "Giám sát áp suất lốp",
+          "Khung gầm",
+          "iTPMS"
+        ],
+        [
+          "ho_tro_lai_xe_nang_cao_adas_",
+          "Hỗ trợ lái xe nâng cao (ADAS)",
+          "An toàn",
+          "Cơ bản"
+        ],
+        [
+          "ho_tro_lai_tren_cao_toc",
+          "Hỗ trợ lái trên cao tốc",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "kiem_soat_hanh_trinh_thich_ung",
+          "Kiểm soát hành trình thích ứng",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ho_tro_giu_lan_duong",
+          "Hỗ trợ giữ làn đường",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "surround_camera",
+          "Camera 360°",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "rom",
+          "ROM",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "hdc",
+          "HDC",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "wireless_phone_charging",
+          "Sạc không dây cho điện thoại",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "man_hinh_hien_thi_hud",
+          "Màn hình hiển thị HUD",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "hang_ghe_thu_hai",
+          "Hàng ghế thứ hai",
+          "Tiện nghi",
+          "Gập 60:40"
+        ],
+        [
+          "tro_ly_ao",
+          "Trợ lý ảo",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "cop_sau_dong_mo",
+          "Cốp sau đóng/mở",
+          "Tiện nghi",
+          "Chỉnh cơ"
+        ],
+        [
+          "cua_so_troi",
+          "Cửa sổ trời",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cua_gio_hang_ghe_sau",
+          "Cửa gió hàng ghế sau",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "den_suong_mu_truoc",
+          "Đèn sương mù trước",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cap_nhat_phan_mem_tu_xa",
+          "Cập nhật phần mềm từ xa",
+          "Tiện nghi",
+          "Có"
+        ]
+      ]
     }
   },
   "vf6": {
@@ -599,7 +1515,69 @@ export const research = {
         "cargo_folded": "conflicted",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable",
         "tires": "conflicted"
-      }
+      },
+      "v3": [
+        [
+          "cargo_front",
+          "Khoang hành lý trước",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "thung_xe",
+          "Thùng xe",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_thung",
+          "Tải trọng thùng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_hanh_ly_noc",
+          "Tải trọng hành lý nóc",
+          "Kích thước",
+          "70 kg"
+        ],
+        [
+          "curb_weight",
+          "Khối lượng không tải",
+          "Kích thước",
+          "1.550 kg"
+        ],
+        [
+          "range_electric_nedc",
+          "Quãng đường thuần điện NEDC",
+          "Quãng đường",
+          "485 km"
+        ],
+        [
+          "tires",
+          "Lốp",
+          "Khung gầm",
+          "215/55 R17"
+        ],
+        [
+          "driver_display",
+          "Màn hình sau vô lăng",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "wireless_phone_charging",
+          "Sạc không dây cho điện thoại",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "battery_chemistry",
+          "Loại pin",
+          "Pin",
+          "LFP"
+        ]
+      ]
     },
     "plus": {
       "rows": [
@@ -873,7 +1851,63 @@ export const research = {
         "tui_khi": "conflicted",
         "range_nedc": "conflicted",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "thung_xe",
+          "Thùng xe",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_thung",
+          "Tải trọng thùng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "range_electric_nedc",
+          "Quãng đường thuần điện NEDC",
+          "Quãng đường",
+          "635 km"
+        ],
+        [
+          "mobile_charger",
+          "Dây sạc di động",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "home_charger",
+          "Bộ sạc tại nhà",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "giam_sat_ap_suat_lop",
+          "Giám sát áp suất lốp",
+          "Khung gầm",
+          "Có"
+        ],
+        [
+          "ho_tro_lai_tren_cao_toc",
+          "Hỗ trợ lái trên cao tốc",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "driver_display",
+          "Màn hình sau vô lăng",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "battery_chemistry",
+          "Loại pin",
+          "Pin",
+          "Lithium-ion"
+        ]
+      ]
     },
     "plus": {
       "rows": [
@@ -996,7 +2030,69 @@ export const research = {
         "he_thong_loa": "conflicted",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable",
         "charge_dc": "conflicted"
-      }
+      },
+      "v3": [
+        [
+          "range_nedc",
+          "Quãng đường NEDC",
+          "Quãng đường",
+          "Không áp dụng"
+        ],
+        [
+          "charge_dc",
+          "Sạc DC tối đa",
+          "Sạc",
+          "~150 kW"
+        ],
+        [
+          "home_charger",
+          "Bộ sạc tại nhà",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "mobile_charger",
+          "Dây sạc di động",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "6,25 m"
+        ],
+        [
+          "giam_sat_ap_suat_lop",
+          "Giám sát áp suất lốp",
+          "Khung gầm",
+          "dTPMS"
+        ],
+        [
+          "ga_tu_dong_co_ban",
+          "Ga tự động cơ bản",
+          "Động cơ và vận hành",
+          "Có"
+        ],
+        [
+          "wireless_phone_charging",
+          "Sạc không dây cho điện thoại",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "usb",
+          "Cổng USB",
+          "Công nghệ",
+          "4 cổng USB-A / USB-C"
+        ],
+        [
+          "battery_chemistry",
+          "Loại pin",
+          "Pin",
+          "Lithium-ion"
+        ]
+      ]
     },
     "plus": {
       "rows": [
@@ -1085,7 +2181,183 @@ export const research = {
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable",
         "curb_weight": "conflicted"
-      }
+      },
+      "v3": [
+        [
+          "cargo_front",
+          "Khoang hành lý trước",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_hanh_ly_noc",
+          "Tải trọng hành lý nóc",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "curb_weight",
+          "Khối lượng không tải",
+          "Kích thước",
+          "~800 kg"
+        ],
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "300 kg"
+        ],
+        [
+          "cau_hinh_dong_co",
+          "Cấu hình động cơ",
+          "Động cơ và vận hành",
+          "1 motor điện đặt sau"
+        ],
+        [
+          "range_wltp",
+          "Quãng đường WLTP",
+          "Quãng đường",
+          "Không áp dụng"
+        ],
+        [
+          "home_charger",
+          "Bộ sạc tại nhà",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "mobile_charger",
+          "Dây sạc di động",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "steering_assist",
+          "Trợ lực lái",
+          "Khung gầm",
+          "Có"
+        ],
+        [
+          "parking_brake",
+          "Phanh tay điện tử và giữ phanh tự động",
+          "Khung gầm",
+          "Không"
+        ],
+        [
+          "giam_sat_ap_suat_lop",
+          "Giám sát áp suất lốp",
+          "Khung gầm",
+          "Không"
+        ],
+        [
+          "ba",
+          "BA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "esc",
+          "ESC",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "rom",
+          "ROM",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "isofix",
+          "ISOFIX",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "surround_camera",
+          "Camera 360°",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "rear_camera",
+          "Camera lùi",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "parking_sensors",
+          "Cảm biến đỗ xe",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ess",
+          "ESS",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ho_tro_lai_xe_nang_cao_adas_",
+          "Hỗ trợ lái xe nâng cao (ADAS)",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ga_tu_dong_co_ban",
+          "Ga tự động cơ bản",
+          "Động cơ và vận hành",
+          "Không"
+        ],
+        [
+          "display",
+          "Màn hình cảm ứng",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "phone_projection",
+          "Apple CarPlay / Android Auto",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "man_hinh_hien_thi_hud",
+          "Màn hình hiển thị HUD",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "passenger_display",
+          "Màn hình hàng ghế sau",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "wireless_phone_charging",
+          "Sạc không dây cho điện thoại",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "usb",
+          "Cổng USB",
+          "Công nghệ",
+          "1 cổng USB-A"
+        ],
+        [
+          "battery_chemistry",
+          "Loại pin",
+          "Pin",
+          "LFP"
+        ]
+      ]
     }
   },
   "herio-green": {
@@ -1122,7 +2394,153 @@ export const research = {
       ],
       "statuses": {
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "cargo_rear",
+          "Khoang hành lý sau",
+          "Kích thước",
+          "260 L"
+        ],
+        [
+          "cargo_folded",
+          "Khoang hành lý khi gập ghế sau",
+          "Kích thước",
+          "900 L"
+        ],
+        [
+          "cargo_front",
+          "Khoang hành lý trước",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_hanh_ly_noc",
+          "Tải trọng hành lý nóc",
+          "Kích thước",
+          "50 kg"
+        ],
+        [
+          "curb_weight",
+          "Khối lượng không tải",
+          "Kích thước",
+          "1.360 kg"
+        ],
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "325 kg"
+        ],
+        [
+          "cau_hinh_dong_co",
+          "Cấu hình động cơ",
+          "Động cơ và vận hành",
+          "1 motor điện đặt trước"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "~4,5 giây"
+        ],
+        [
+          "range_wltp",
+          "Quãng đường WLTP",
+          "Quãng đường",
+          "Không áp dụng"
+        ],
+        [
+          "home_charger",
+          "Bộ sạc tại nhà",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "mobile_charger",
+          "Dây sạc di động",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "5,25 m"
+        ],
+        [
+          "giam_sat_ap_suat_lop",
+          "Giám sát áp suất lốp",
+          "Khung gầm",
+          "iTPMS"
+        ],
+        [
+          "rom",
+          "ROM",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "surround_camera",
+          "Camera 360°",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "man_hinh_hien_thi_hud",
+          "Màn hình hiển thị HUD",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "passenger_display",
+          "Màn hình hàng ghế sau",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "wireless_phone_charging",
+          "Sạc không dây cho điện thoại",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "isofix",
+          "ISOFIX",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "ess",
+          "ESS",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "ga_tu_dong_co_ban",
+          "Ga tự động cơ bản",
+          "Động cơ và vận hành",
+          "Có"
+        ],
+        [
+          "ho_tro_lai_xe_nang_cao_adas_",
+          "Hỗ trợ lái xe nâng cao (ADAS)",
+          "An toàn",
+          "Cơ bản"
+        ],
+        [
+          "driver_display",
+          "Màn hình sau vô lăng",
+          "Công nghệ",
+          "7 inch"
+        ],
+        [
+          "battery_chemistry",
+          "Loại pin",
+          "Pin",
+          "LFP"
+        ]
+      ]
     }
   },
   "kinet": {
@@ -1154,7 +2572,87 @@ export const research = {
         "reference_price": "conflicted",
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Tùy chọn 2,4 kWh"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "76,8 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "31,25 Ah"
+        ],
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "130 kg"
+        ],
+        [
+          "curb_weight",
+          "Khối lượng không tải",
+          "Kích thước",
+          "~105 kg"
+        ],
+        [
+          "gross_weight",
+          "Khối lượng toàn bộ",
+          "Kích thước",
+          "~235 kg"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Chưa công bố"
+        ],
+        [
+          "drivetrain",
+          "Dẫn động",
+          "Động cơ và vận hành",
+          "Truyền động trực tiếp"
+        ],
+        [
+          "range_manufacturer_one_battery",
+          "Quãng đường với 1 pin",
+          "Quãng đường",
+          "Không áp dụng"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "find_vehicle",
+          "Tìm xe",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "usb",
+          "Cổng USB",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "xac_thuc_pin",
+          "Xác thực pin",
+          "Công nghệ",
+          "Có"
+        ]
+      ]
     }
   },
   "viper": {
@@ -1193,7 +2691,33 @@ export const research = {
         "reference_price": "conflicted",
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Chưa công bố"
+        ],
+        [
+          "do_xe_ngang_doc",
+          "Đỗ xe ngang dốc",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "display",
+          "Màn hình cảm ứng",
+          "Công nghệ",
+          "TFT"
+        ]
+      ]
     }
   },
   "vero-x": {
@@ -1238,7 +2762,81 @@ export const research = {
       "statuses": {
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Tùy chọn 2,4 kWh"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "76,8 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "31,25 Ah"
+        ],
+        [
+          "gross_weight",
+          "Khối lượng toàn bộ",
+          "Kích thước",
+          "~242 kg"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Chưa công bố"
+        ],
+        [
+          "drivetrain",
+          "Dẫn động",
+          "Động cơ và vận hành",
+          "Truyền động trực tiếp"
+        ],
+        [
+          "do_xe_ngang_doc",
+          "Đỗ xe ngang dốc",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "find_vehicle",
+          "Tìm xe",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "ung_dung",
+          "Ứng dụng",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "usb",
+          "Cổng USB",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "xac_thuc_pin",
+          "Xác thực pin",
+          "Công nghệ",
+          "Có"
+        ]
+      ]
     }
   },
   "feliz-ii": {
@@ -1263,7 +2861,63 @@ export const research = {
         "reference_price": "conflicted",
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Tùy chọn 1,5 kWh"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Chưa công bố"
+        ],
+        [
+          "che_do_lai",
+          "Chế độ lái",
+          "Động cơ và vận hành",
+          "Eco / Sport"
+        ],
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "~60 km"
+        ],
+        [
+          "range_mixed_with_optional_battery",
+          "Quãng đường hỗn hợp với 2 pin",
+          "Quãng đường",
+          "~120 km"
+        ],
+        [
+          "charge_connector",
+          "Cổng sạc",
+          "Sạc",
+          "Trên thân xe"
+        ],
+        [
+          "abs",
+          "ABS",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "phone_navigation",
+          "Dẫn đường từ điện thoại",
+          "Công nghệ",
+          "Không"
+        ]
+      ]
     }
   },
   "evo-grand": {
@@ -1273,7 +2927,81 @@ export const research = {
         "reference_price": "conflicted",
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Tùy chọn 2,4 kWh"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "76,8 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "31,25 Ah"
+        ],
+        [
+          "gross_weight",
+          "Khối lượng toàn bộ",
+          "Kích thước",
+          "~240 kg"
+        ],
+        [
+          "seats",
+          "Số chỗ",
+          "Kích thước",
+          "2"
+        ],
+        [
+          "drivetrain",
+          "Dẫn động",
+          "Động cơ và vận hành",
+          "Truyền động trực tiếp"
+        ],
+        [
+          "che_do_lai",
+          "Chế độ lái",
+          "Động cơ và vận hành",
+          "Eco / Sport"
+        ],
+        [
+          "charge_connector",
+          "Cổng sạc",
+          "Sạc",
+          "Trên thân xe"
+        ],
+        [
+          "abs",
+          "ABS",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "usb",
+          "Cổng USB",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "phone_navigation",
+          "Dẫn đường từ điện thoại",
+          "Công nghệ",
+          "Không"
+        ]
+      ]
     }
   },
   "vf5-green": {
@@ -1338,7 +3066,105 @@ export const research = {
       ],
       "statuses": {
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "cargo_front",
+          "Khoang hành lý trước",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_hanh_ly_noc",
+          "Tải trọng hành lý nóc",
+          "Kích thước",
+          "50 kg"
+        ],
+        [
+          "curb_weight",
+          "Khối lượng không tải",
+          "Kích thước",
+          "1.360 kg"
+        ],
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "325 kg"
+        ],
+        [
+          "cau_hinh_dong_co",
+          "Cấu hình động cơ",
+          "Động cơ và vận hành",
+          "1 motor điện đặt trước"
+        ],
+        [
+          "top_speed",
+          "Tốc độ tối đa",
+          "Động cơ và vận hành",
+          "130 km/h"
+        ],
+        [
+          "acceleration_100",
+          "Tăng tốc 0–100 km/h",
+          "Động cơ và vận hành",
+          "12 giây"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "~4,5 giây"
+        ],
+        [
+          "range_wltp",
+          "Quãng đường WLTP",
+          "Quãng đường",
+          "Không áp dụng"
+        ],
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "5,25 m"
+        ],
+        [
+          "rom",
+          "ROM",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ho_tro_lai_xe_nang_cao_adas_",
+          "Hỗ trợ lái xe nâng cao (ADAS)",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "man_hinh_hien_thi_hud",
+          "Màn hình hiển thị HUD",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "passenger_display",
+          "Màn hình hàng ghế sau",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "driver_display",
+          "Màn hình sau vô lăng",
+          "Công nghệ",
+          "7 inch"
+        ],
+        [
+          "battery_chemistry",
+          "Loại pin",
+          "Pin",
+          "LFP"
+        ]
+      ]
     }
   },
   "rasad": {
@@ -1354,7 +3180,105 @@ export const research = {
       ],
       "statuses": {
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_swap",
+          "Đổi pin",
+          "Pin",
+          "Không"
+        ],
+        [
+          "battery_weight",
+          "Khối lượng pin",
+          "Pin",
+          "~18 kg mỗi pin"
+        ],
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Kèm sẵn 2 pin"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "76,8 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "29,9 Ah mỗi pin"
+        ],
+        [
+          "wheelbase",
+          "Chiều dài cơ sở",
+          "Kích thước",
+          "~1.430 mm"
+        ],
+        [
+          "gross_weight",
+          "Khối lượng toàn bộ",
+          "Kích thước",
+          "285 kg"
+        ],
+        [
+          "seats",
+          "Số chỗ",
+          "Kích thước",
+          "2"
+        ],
+        [
+          "drivetrain",
+          "Dẫn động",
+          "Động cơ và vận hành",
+          "Truyền động xích / dây đai"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Chưa công bố"
+        ],
+        [
+          "range_manufacturer_one_battery",
+          "Quãng đường với 1 pin",
+          "Quãng đường",
+          "Không áp dụng"
+        ],
+        [
+          "range_mixed_with_optional_battery",
+          "Quãng đường hỗn hợp với 2 pin",
+          "Quãng đường",
+          "~110 km"
+        ],
+        [
+          "charge_time_0_100",
+          "Sạc 0–100%",
+          "Sạc",
+          "~4 giờ"
+        ],
+        [
+          "charger_power",
+          "Công suất bộ sạc",
+          "Sạc",
+          "1.000 W"
+        ],
+        [
+          "location",
+          "Định vị",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "battery_info",
+          "Thông tin pin",
+          "Công nghệ",
+          "Hiển thị trên màn hình và ứng dụng"
+        ]
+      ]
     }
   },
   "sadie": {
@@ -1384,7 +3308,99 @@ export const research = {
       ],
       "statuses": {
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_swap",
+          "Đổi pin",
+          "Pin",
+          "Không"
+        ],
+        [
+          "battery_weight",
+          "Khối lượng pin",
+          "Pin",
+          "~18 kg mỗi pin"
+        ],
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Kèm sẵn 2 pin"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "76,8 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "29,9 Ah mỗi pin"
+        ],
+        [
+          "gross_weight",
+          "Khối lượng toàn bộ",
+          "Kích thước",
+          "290 kg"
+        ],
+        [
+          "seats",
+          "Số chỗ",
+          "Kích thước",
+          "2"
+        ],
+        [
+          "drivetrain",
+          "Dẫn động",
+          "Động cơ và vận hành",
+          "Truyền động xích / dây đai"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Chưa công bố"
+        ],
+        [
+          "range_manufacturer_one_battery",
+          "Quãng đường với 1 pin",
+          "Quãng đường",
+          "Không áp dụng"
+        ],
+        [
+          "range_mixed_with_optional_battery",
+          "Quãng đường hỗn hợp với 2 pin",
+          "Quãng đường",
+          "~110 km"
+        ],
+        [
+          "charge_time_0_100",
+          "Sạc 0–100%",
+          "Sạc",
+          "~4 giờ"
+        ],
+        [
+          "charger_power",
+          "Công suất bộ sạc",
+          "Sạc",
+          "1.000 W"
+        ],
+        [
+          "location",
+          "Định vị",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "battery_info",
+          "Thông tin pin",
+          "Công nghệ",
+          "Hiển thị trên màn hình và ứng dụng"
+        ]
+      ]
     }
   },
   "nerio-green": {
@@ -1443,7 +3459,93 @@ export const research = {
       "statuses": {
         "reference_price": "conflicted",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "cargo_folded",
+          "Khoang hành lý khi gập ghế sau",
+          "Kích thước",
+          "~1.150 L"
+        ],
+        [
+          "khoang_hang",
+          "Khoang hàng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "cargo_dimensions",
+          "Kích thước khoang hàng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "rom",
+          "ROM",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "camera_giam_sat",
+          "Camera giám sát",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "passenger_display",
+          "Màn hình hàng ghế sau",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "~410 kg"
+        ],
+        [
+          "charge_connector",
+          "Cổng sạc",
+          "Sạc",
+          "CCS2"
+        ],
+        [
+          "charge_time_20_80",
+          "Sạc 20–80%",
+          "Sạc",
+          "~24 phút"
+        ],
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "5,3 m"
+        ],
+        [
+          "isofix",
+          "ISOFIX",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "ess",
+          "ESS",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "tich_hop_ung_dung",
+          "Tích hợp ứng dụng",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "battery_chemistry",
+          "Loại pin",
+          "Pin",
+          "LFP"
+        ]
+      ]
     }
   },
   "limo-green": {
@@ -1508,7 +3610,81 @@ export const research = {
       ],
       "statuses": {
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "khoang_hang",
+          "Khoang hàng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "cargo_dimensions",
+          "Kích thước khoang hàng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "camera_giam_sat",
+          "Camera giám sát",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "passenger_display",
+          "Màn hình hàng ghế sau",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "~525 kg"
+        ],
+        [
+          "mobile_charger",
+          "Dây sạc di động",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "home_charger",
+          "Bộ sạc tại nhà",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "charge_connector",
+          "Cổng sạc",
+          "Sạc",
+          "CCS2"
+        ],
+        [
+          "charge_time_20_80",
+          "Sạc 20–80%",
+          "Sạc",
+          "~27 phút"
+        ],
+        [
+          "ess",
+          "ESS",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "tich_hop_ung_dung",
+          "Tích hợp ứng dụng",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "5,7 m"
+        ]
+      ]
     }
   },
   "ec-van": {
@@ -1527,7 +3703,135 @@ export const research = {
         "dieu_hoa": "conflicted",
         "cargo_rear": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "curb_weight",
+          "Khối lượng không tải",
+          "Kích thước",
+          "~860 kg"
+        ],
+        [
+          "cargo_folded",
+          "Khoang hành lý khi gập ghế sau",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "che_do_lai",
+          "Chế độ lái",
+          "Động cơ và vận hành",
+          "Eco / Normal"
+        ],
+        [
+          "acceleration_100",
+          "Tăng tốc 0–100 km/h",
+          "Động cơ và vận hành",
+          "Không áp dụng"
+        ],
+        [
+          "charge_ac",
+          "Sạc AC tối đa",
+          "Sạc",
+          "3,3 kW"
+        ],
+        [
+          "mobile_charger",
+          "Dây sạc di động",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "home_charger",
+          "Bộ sạc tại nhà",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "charge_time_20_80",
+          "Sạc 20–80%",
+          "Sạc",
+          "~36 phút"
+        ],
+        [
+          "wheels",
+          "La-zăng",
+          "Khung gầm",
+          "14 inch"
+        ],
+        [
+          "parking_brake",
+          "Phanh tay điện tử và giữ phanh tự động",
+          "Khung gầm",
+          "Không"
+        ],
+        [
+          "esc",
+          "ESC",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "rear_camera",
+          "Camera lùi",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "rom",
+          "ROM",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "isofix",
+          "ISOFIX",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "camera_giam_sat",
+          "Camera giám sát",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "display",
+          "Màn hình cảm ứng",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "passenger_display",
+          "Màn hình hàng ghế sau",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "tich_hop_ung_dung",
+          "Tích hợp ứng dụng",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "tui_khi",
+          "Túi khí",
+          "An toàn",
+          "1"
+        ],
+        [
+          "battery_chemistry",
+          "Loại pin",
+          "Pin",
+          "LFP"
+        ]
+      ]
     }
   },
   "ebus": {
@@ -1539,7 +3843,184 @@ export const research = {
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable",
         "seats": "conflicted"
-      }
+      },
+      "v3": [
+        [
+          "wheelbase",
+          "Chiều dài cơ sở",
+          "Kích thước",
+          "~3.300 mm"
+        ],
+        [
+          "seats",
+          "Số chỗ",
+          "Kích thước",
+          "24 – 30 chỗ"
+        ],
+        [
+          "curb_weight",
+          "Khối lượng không tải",
+          "Kích thước",
+          "~5.800 kg"
+        ],
+        [
+          "cargo_folded",
+          "Khoang hành lý khi gập ghế sau",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "khoang_hang",
+          "Khoang hàng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "cargo_dimensions",
+          "Kích thước khoang hàng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "~2.200 kg"
+        ],
+        [
+          "drivetrain",
+          "Dẫn động",
+          "Động cơ và vận hành",
+          "RWD"
+        ],
+        [
+          "che_do_lai",
+          "Chế độ lái",
+          "Động cơ và vận hành",
+          "Eco / Normal"
+        ],
+        [
+          "charge_time_10_70",
+          "Sạc 10–70%",
+          "Sạc",
+          "~60 phút"
+        ],
+        [
+          "charge_ac",
+          "Sạc AC tối đa",
+          "Sạc",
+          "Không"
+        ],
+        [
+          "mobile_charger",
+          "Dây sạc di động",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "home_charger",
+          "Bộ sạc tại nhà",
+          "Sạc",
+          "Không kèm theo"
+        ],
+        [
+          "charge_connector",
+          "Cổng sạc",
+          "Sạc",
+          "CCS2"
+        ],
+        [
+          "wheels",
+          "La-zăng",
+          "Khung gầm",
+          "17,5 inch"
+        ],
+        [
+          "suspension",
+          "Hệ thống treo / giảm xóc",
+          "Khung gầm",
+          "Khí nén"
+        ],
+        [
+          "brakes",
+          "Phanh trước / sau",
+          "Khung gầm",
+          "Đĩa / đĩa"
+        ],
+        [
+          "steering_assist",
+          "Trợ lực lái",
+          "Khung gầm",
+          "Thủy lực trợ lực điện"
+        ],
+        [
+          "tires",
+          "Lốp",
+          "Khung gầm",
+          "215/75 R17.5"
+        ],
+        [
+          "parking_brake",
+          "Phanh tay điện tử và giữ phanh tự động",
+          "Khung gầm",
+          "Không"
+        ],
+        [
+          "tui_khi",
+          "Túi khí",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "rom",
+          "ROM",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "isofix",
+          "ISOFIX",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "7,5 m"
+        ],
+        [
+          "esc",
+          "ESC",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "rear_camera",
+          "Camera lùi",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "battery_usable",
+          "Dung lượng pin khả dụng",
+          "Pin",
+          "179,5 kWh"
+        ],
+        [
+          "battery_warranty",
+          "Bảo hành pin",
+          "Pin",
+          "8 năm, không giới hạn số km"
+        ]
+      ],
+      "priceLabel": "Liên hệ"
     }
   },
   "fadil": {
@@ -1598,7 +4079,40 @@ export const research = {
       "statuses": {
         "battery_warranty": "not_applicable",
         "phanh_tai_sinh": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "top_speed",
+          "Tốc độ tối đa",
+          "Động cơ và vận hành",
+          "175 km/h"
+        ],
+        [
+          "acceleration_100",
+          "Tăng tốc 0–100 km/h",
+          "Động cơ và vận hành",
+          "~12,5 giây"
+        ],
+        [
+          "canh_bao_lech_lan",
+          "Cảnh báo lệch làn",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "canh_bao_diem_mu",
+          "Cảnh báo điểm mù",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "surround_camera",
+          "Camera 360°",
+          "An toàn",
+          "Không"
+        ]
+      ],
+      "priceLabel": "Ngừng bán"
     }
   },
   "lux-a": {
@@ -1692,7 +4206,28 @@ export const research = {
       "statuses": {
         "battery_warranty": "not_applicable",
         "phanh_tai_sinh": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "535 kg"
+        ],
+        [
+          "cargo_rear",
+          "Khoang hành lý sau",
+          "Kích thước",
+          "500 L"
+        ],
+        [
+          "canh_bao_lech_lan",
+          "Cảnh báo lệch làn",
+          "An toàn",
+          "Không"
+        ]
+      ],
+      "priceLabel": "Ngừng bán"
     },
     "228-rwd": {
       "rows": [
@@ -1822,7 +4357,64 @@ export const research = {
       "statuses": {
         "battery_warranty": "not_applicable",
         "phanh_tai_sinh": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "curb_weight",
+          "Khối lượng không tải",
+          "Kích thước",
+          "2.140 kg"
+        ],
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "650 kg"
+        ],
+        [
+          "gross_weight",
+          "Khối lượng toàn bộ",
+          "Kích thước",
+          "2.790 kg"
+        ],
+        [
+          "cargo_rear",
+          "Khoang hành lý sau",
+          "Kích thước",
+          "440 L"
+        ],
+        [
+          "top_speed",
+          "Tốc độ tối đa",
+          "Động cơ và vận hành",
+          "210 km/h"
+        ],
+        [
+          "acceleration_100",
+          "Tăng tốc 0–100 km/h",
+          "Động cơ và vận hành",
+          "~8,9 giây"
+        ],
+        [
+          "wheels",
+          "La-zăng",
+          "Khung gầm",
+          "Hợp kim nhôm 19 inch"
+        ],
+        [
+          "tires",
+          "Lốp",
+          "Khung gầm",
+          "Trước: 255/50 R19; Sau: 285/45 R19"
+        ],
+        [
+          "canh_bao_lech_lan",
+          "Cảnh báo lệch làn",
+          "An toàn",
+          "Không"
+        ]
+      ],
+      "priceLabel": "Ngừng bán"
     },
     "228-awd": {
       "rows": [
@@ -1952,7 +4544,22 @@ export const research = {
       "statuses": {
         "battery_warranty": "not_applicable",
         "phanh_tai_sinh": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "650 kg"
+        ],
+        [
+          "cargo_rear",
+          "Khoang hành lý sau",
+          "Kích thước",
+          "440 L"
+        ]
+      ],
+      "priceLabel": "Ngừng bán"
     }
   },
   "kyo": {
@@ -2018,7 +4625,69 @@ export const research = {
       "statuses": {
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Tùy chọn 1,5 kWh"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "76,8 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "19,6 Ah"
+        ],
+        [
+          "che_do_lai",
+          "Chế độ lái",
+          "Động cơ và vận hành",
+          "Eco / Sport"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Chưa công bố"
+        ],
+        [
+          "range_manufacturer_one_battery",
+          "Quãng đường với 1 pin",
+          "Quãng đường",
+          "~85 km"
+        ],
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "~60 km"
+        ],
+        [
+          "range_mixed_with_optional_battery",
+          "Quãng đường hỗn hợp với 2 pin",
+          "Quãng đường",
+          "~120 km"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "do_xe_ngang_doc",
+          "Đỗ xe ngang dốc",
+          "An toàn",
+          "Không"
+        ]
+      ]
     }
   },
   "feliz-2025": {
@@ -2056,7 +4725,69 @@ export const research = {
       "statuses": {
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_weight",
+          "Khối lượng pin",
+          "Pin",
+          "18 kg"
+        ],
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Tùy chọn 2,4 kWh"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "76,8 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "31,25 Ah"
+        ],
+        [
+          "che_do_lai",
+          "Chế độ lái",
+          "Động cơ và vận hành",
+          "Eco / Sport"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Chưa công bố"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "do_xe_ngang_doc",
+          "Đỗ xe ngang dốc",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "display",
+          "Màn hình cảm ứng",
+          "Công nghệ",
+          "LED màu"
+        ],
+        [
+          "key",
+          "Khóa xe",
+          "Công nghệ",
+          "Khóa cơ"
+        ]
+      ]
     }
   },
   "feliz-2027": {
@@ -2080,7 +4811,129 @@ export const research = {
       "statuses": {
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_weight",
+          "Khối lượng pin",
+          "Pin",
+          "18 kg"
+        ],
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Tùy chọn 2,4 kWh"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "76,8 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "31,25 Ah"
+        ],
+        [
+          "seats",
+          "Số chỗ",
+          "Kích thước",
+          "2"
+        ],
+        [
+          "wheelbase",
+          "Chiều dài cơ sở",
+          "Kích thước",
+          "1.320 mm"
+        ],
+        [
+          "curb_weight",
+          "Khối lượng không tải",
+          "Kích thước",
+          "102 kg với 1 pin; 120 kg với 2 pin"
+        ],
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "130 kg"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Chưa công bố"
+        ],
+        [
+          "range_manufacturer_one_battery",
+          "Quãng đường với 1 pin",
+          "Quãng đường",
+          "Khoảng 134 km"
+        ],
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "Khoảng 89 km"
+        ],
+        [
+          "range_mixed_with_optional_battery",
+          "Quãng đường hỗn hợp với 2 pin",
+          "Quãng đường",
+          "Khoảng 173 km"
+        ],
+        [
+          "charge_time_0_100",
+          "Sạc 0–100%",
+          "Sạc",
+          "Khoảng 6 giờ 30 phút"
+        ],
+        [
+          "charger_power",
+          "Công suất bộ sạc",
+          "Sạc",
+          "400 W"
+        ],
+        [
+          "suspension",
+          "Hệ thống treo / giảm xóc",
+          "Khung gầm",
+          "Ống lồng / giảm xóc đôi thủy lực"
+        ],
+        [
+          "brakes",
+          "Phanh trước / sau",
+          "Khung gầm",
+          "Đĩa / cơ"
+        ],
+        [
+          "tires",
+          "Lốp",
+          "Khung gầm",
+          "90/90-14 / 120/70-14"
+        ],
+        [
+          "do_xe_ngang_doc",
+          "Đỗ xe ngang dốc",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "find_vehicle",
+          "Tìm xe",
+          "Công nghệ",
+          "Tùy chọn"
+        ],
+        [
+          "location",
+          "Định vị",
+          "Công nghệ",
+          "Tùy chọn"
+        ]
+      ]
     }
   },
   "evo-grand-limited": {
@@ -2118,7 +4971,117 @@ export const research = {
       "statuses": {
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_swap",
+          "Đổi pin",
+          "Pin",
+          "Không"
+        ],
+        [
+          "battery_weight",
+          "Khối lượng pin",
+          "Pin",
+          "18 kg"
+        ],
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Tùy chọn 2,4 kWh"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "76,8 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "31,25 Ah"
+        ],
+        [
+          "seats",
+          "Số chỗ",
+          "Kích thước",
+          "2"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "Dưới 16 giây"
+        ],
+        [
+          "power_rated",
+          "Công suất danh định",
+          "Động cơ và vận hành",
+          "1.500 W"
+        ],
+        [
+          "range_manufacturer_one_battery",
+          "Quãng đường với 1 pin",
+          "Quãng đường",
+          "Khoảng 134 km"
+        ],
+        [
+          "charge_time_0_100",
+          "Sạc 0–100%",
+          "Sạc",
+          "Khoảng 6 giờ 30 phút"
+        ],
+        [
+          "charger_power",
+          "Công suất bộ sạc",
+          "Sạc",
+          "400 W"
+        ],
+        [
+          "suspension",
+          "Hệ thống treo / giảm xóc",
+          "Khung gầm",
+          "Ống lồng / giảm xóc đôi thủy lực"
+        ],
+        [
+          "brakes",
+          "Phanh trước / sau",
+          "Khung gầm",
+          "Đĩa / cơ"
+        ],
+        [
+          "tires",
+          "Lốp",
+          "Khung gầm",
+          "90/90-12 / 90/90-12"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "display",
+          "Màn hình cảm ứng",
+          "Công nghệ",
+          "LED màu"
+        ],
+        [
+          "find_vehicle",
+          "Tìm xe",
+          "Công nghệ",
+          "Tùy chọn"
+        ],
+        [
+          "location",
+          "Định vị",
+          "Công nghệ",
+          "Tùy chọn"
+        ]
+      ]
     }
   },
   "evo-grand-ii": {
@@ -2198,7 +5161,69 @@ export const research = {
       "statuses": {
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_weight",
+          "Khối lượng pin",
+          "Pin",
+          "18 kg"
+        ],
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Tùy chọn 2,4 kWh"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "76,8 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "31,25 Ah"
+        ],
+        [
+          "seats",
+          "Số chỗ",
+          "Kích thước",
+          "2"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "Dưới 16 giây"
+        ],
+        [
+          "acceleration_25",
+          "Tăng tốc 0–25 km/h",
+          "Động cơ và vận hành",
+          "Không áp dụng"
+        ],
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "Khoảng 89 km"
+        ],
+        [
+          "range_mixed_with_optional_battery",
+          "Quãng đường hỗn hợp với 2 pin",
+          "Quãng đường",
+          "Khoảng 173 km"
+        ],
+        [
+          "tires",
+          "Lốp",
+          "Khung gầm",
+          "90/90-12 / 90/90-12"
+        ]
+      ]
     }
   },
   "evo": {
@@ -2278,7 +5303,87 @@ export const research = {
       "statuses": {
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_weight",
+          "Khối lượng pin",
+          "Pin",
+          "12,5 kg"
+        ],
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Tùy chọn 1,5 kWh"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "76,8 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "19,6 Ah"
+        ],
+        [
+          "seats",
+          "Số chỗ",
+          "Kích thước",
+          "2"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Chưa công bố"
+        ],
+        [
+          "acceleration_25",
+          "Tăng tốc 0–25 km/h",
+          "Động cơ và vận hành",
+          "Không áp dụng"
+        ],
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "~60 km"
+        ],
+        [
+          "range_mixed_with_optional_battery",
+          "Quãng đường hỗn hợp với 2 pin",
+          "Quãng đường",
+          "~120 km"
+        ],
+        [
+          "suspension",
+          "Hệ thống treo / giảm xóc",
+          "Khung gầm",
+          "Ống lồng / giảm xóc đôi thủy lực"
+        ],
+        [
+          "motor_water_resistance",
+          "Chống nước động cơ",
+          "An toàn",
+          "IP67"
+        ],
+        [
+          "key",
+          "Khóa xe",
+          "Công nghệ",
+          "Khóa cơ"
+        ],
+        [
+          "display",
+          "Màn hình cảm ứng",
+          "Công nghệ",
+          "LED màu"
+        ]
+      ]
     }
   },
   "amio": {
@@ -2320,7 +5425,51 @@ export const research = {
         "storage_two_batteries": "not_applicable",
         "curb_weight": "conflicted",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Không"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "51,2 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "23,4 Ah"
+        ],
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "130 kg"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Không áp dụng"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "Không áp dụng"
+        ],
+        [
+          "range_manufacturer_one_battery",
+          "Quãng đường với 1 pin",
+          "Quãng đường",
+          "Khoảng 65 km"
+        ]
+      ]
     }
   },
   "amio-s": {
@@ -2346,7 +5495,57 @@ export const research = {
         "acceleration_100": "not_applicable",
         "storage_two_batteries": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Không"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "51,2 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "23,4 Ah"
+        ],
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "130 kg"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Không áp dụng"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "Không áp dụng"
+        ],
+        [
+          "range_manufacturer_one_battery",
+          "Quãng đường với 1 pin",
+          "Quãng đường",
+          "Khoảng 65 km"
+        ],
+        [
+          "ung_dung",
+          "Ứng dụng",
+          "Công nghệ",
+          "E-Scooter tùy chọn"
+        ]
+      ]
     }
   },
   "amio-s2": {
@@ -2399,7 +5598,39 @@ export const research = {
         "acceleration_100": "not_applicable",
         "storage_two_batteries": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_weight",
+          "Khối lượng pin",
+          "Pin",
+          "10,5 kg"
+        ],
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Tùy chọn 1,2 kWh"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "51,2 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "23,4 Ah"
+        ],
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "Khoảng 50 km"
+        ]
+      ]
     }
   },
   "flazz": {
@@ -2452,7 +5683,45 @@ export const research = {
         "acceleration_100": "not_applicable",
         "acceleration_40": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_swap",
+          "Đổi pin",
+          "Pin",
+          "Không"
+        ],
+        [
+          "battery_weight",
+          "Khối lượng pin",
+          "Pin",
+          "10,5 kg"
+        ],
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Không"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "51,2 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "23,4 Ah"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Không áp dụng"
+        ]
+      ]
     }
   },
   "flazz-max": {
@@ -2534,7 +5803,51 @@ export const research = {
         "acceleration_100": "not_applicable",
         "storage_two_batteries": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_weight",
+          "Khối lượng pin",
+          "Pin",
+          "10,5 kg"
+        ],
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Không"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "51,2 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "23,4 Ah"
+        ],
+        [
+          "range_manufacturer_one_battery",
+          "Quãng đường với 1 pin",
+          "Quãng đường",
+          "87 km"
+        ],
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "~60 km"
+        ],
+        [
+          "range_mixed_with_optional_battery",
+          "Quãng đường hỗn hợp với 2 pin",
+          "Quãng đường",
+          "Không"
+        ]
+      ]
     }
   },
   "zgoo": {
@@ -2588,7 +5901,63 @@ export const research = {
         "acceleration_100": "not_applicable",
         "storage_two_batteries": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_swap",
+          "Đổi pin",
+          "Pin",
+          "Không"
+        ],
+        [
+          "battery_weight",
+          "Khối lượng pin",
+          "Pin",
+          "10,5 kg"
+        ],
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Không"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "51,2 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "23,4 Ah"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Không áp dụng"
+        ],
+        [
+          "range_manufacturer_one_battery",
+          "Quãng đường với 1 pin",
+          "Quãng đường",
+          "Khoảng 70 km"
+        ],
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "Khoảng 50 km"
+        ],
+        [
+          "range_mixed_with_optional_battery",
+          "Quãng đường hỗn hợp với 2 pin",
+          "Quãng đường",
+          "Không"
+        ]
+      ]
     }
   },
   "evo-lite": {
@@ -2641,7 +6010,51 @@ export const research = {
         "acceleration_50": "not_applicable",
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Tùy chọn 1,5 kWh"
+        ],
+        [
+          "che_do_lai",
+          "Chế độ lái",
+          "Động cơ và vận hành",
+          "Eco / Sport"
+        ],
+        [
+          "acceleration_49",
+          "Tăng tốc 0–49 km/h",
+          "Động cơ và vận hành",
+          "~18 giây"
+        ],
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "~60 km"
+        ],
+        [
+          "range_mixed_with_optional_battery",
+          "Quãng đường hỗn hợp với 2 pin",
+          "Quãng đường",
+          "~120 km"
+        ],
+        [
+          "key",
+          "Khóa xe",
+          "Công nghệ",
+          "Khóa cơ"
+        ],
+        [
+          "display",
+          "Màn hình cảm ứng",
+          "Công nghệ",
+          "LED màu"
+        ]
+      ]
     }
   },
   "drgnfly": {
@@ -2691,7 +6104,81 @@ export const research = {
         "storage": "not_applicable",
         "storage_two_batteries": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_weight",
+          "Khối lượng pin",
+          "Pin",
+          "~4,5 kg"
+        ],
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Không"
+        ],
+        [
+          "gross_weight",
+          "Khối lượng toàn bộ",
+          "Kích thước",
+          "162 kg"
+        ],
+        [
+          "power_peak",
+          "Công suất tối đa",
+          "Động cơ và vận hành",
+          "250 W"
+        ],
+        [
+          "motor_type",
+          "Loại động cơ",
+          "Động cơ và vận hành",
+          "Inhub, truyền động trực tiếp"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "Không áp dụng"
+        ],
+        [
+          "acceleration_49",
+          "Tăng tốc 0–49 km/h",
+          "Động cơ và vận hành",
+          "Không áp dụng"
+        ],
+        [
+          "range_mixed_with_optional_battery",
+          "Quãng đường hỗn hợp với 2 pin",
+          "Quãng đường",
+          "Không"
+        ],
+        [
+          "motor_water_resistance",
+          "Chống nước động cơ",
+          "An toàn",
+          "IP67"
+        ],
+        [
+          "ung_dung",
+          "Ứng dụng",
+          "Công nghệ",
+          "E-Scooter"
+        ],
+        [
+          "key",
+          "Khóa xe",
+          "Công nghệ",
+          "Smart Key"
+        ],
+        [
+          "display",
+          "Màn hình cảm ứng",
+          "Công nghệ",
+          "Tích hợp trên ghi-đông"
+        ]
+      ]
     }
   },
   "evo-grand-lite": {
@@ -2700,7 +6187,57 @@ export const research = {
       "statuses": {
         "acceleration_100": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Tùy chọn 2,4 kWh"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "51,2 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "23,4 Ah"
+        ],
+        [
+          "gross_weight",
+          "Khối lượng toàn bộ",
+          "Kích thước",
+          "212 kg"
+        ],
+        [
+          "drivetrain",
+          "Dẫn động",
+          "Động cơ và vận hành",
+          "Truyền động trực tiếp"
+        ],
+        [
+          "che_do_lai",
+          "Chế độ lái",
+          "Động cơ và vận hành",
+          "Eco / Sport"
+        ],
+        [
+          "acceleration_49",
+          "Tăng tốc 0–49 km/h",
+          "Động cơ và vận hành",
+          "~18 giây"
+        ],
+        [
+          "ung_dung",
+          "Ứng dụng",
+          "Công nghệ",
+          "E-Scooter tùy chọn"
+        ]
+      ]
     }
   },
   "evo-lite-neo": {
@@ -2776,7 +6313,87 @@ export const research = {
         "acceleration_100": "not_applicable",
         "storage_two_batteries": "not_applicable",
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v3": [
+        [
+          "battery_weight",
+          "Khối lượng pin",
+          "Pin",
+          "~35 kg"
+        ],
+        [
+          "battery_optional",
+          "Pin phụ",
+          "Pin",
+          "Không"
+        ],
+        [
+          "battery_voltage",
+          "Điện áp danh định của pin",
+          "Pin",
+          "60 V"
+        ],
+        [
+          "battery_rated_charge",
+          "Dung lượng danh định của pin",
+          "Pin",
+          "21 Ah"
+        ],
+        [
+          "gross_weight",
+          "Khối lượng toàn bộ",
+          "Kích thước",
+          "235 kg"
+        ],
+        [
+          "drivetrain",
+          "Dẫn động",
+          "Động cơ và vận hành",
+          "Truyền động trực tiếp"
+        ],
+        [
+          "che_do_lai",
+          "Chế độ lái",
+          "Động cơ và vận hành",
+          "Eco / Sport"
+        ],
+        [
+          "range_manufacturer_one_battery",
+          "Quãng đường với 1 pin",
+          "Quãng đường",
+          "Khoảng 78 km"
+        ],
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "~55 km"
+        ],
+        [
+          "range_mixed_with_optional_battery",
+          "Quãng đường hỗn hợp với 2 pin",
+          "Quãng đường",
+          "Không"
+        ],
+        [
+          "motor_water_resistance",
+          "Chống nước động cơ",
+          "An toàn",
+          "IP67"
+        ],
+        [
+          "ung_dung",
+          "Ứng dụng",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "key",
+          "Khóa xe",
+          "Công nghệ",
+          "Khóa cơ"
+        ]
+      ]
     }
   }
 };

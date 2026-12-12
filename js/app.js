@@ -1,3 +1,4 @@
+import { illustratedPanel, initInfoMedia, serviceLinks } from './info-panels.js';
 import { initHorizontalScroll } from './swipe.js';
 import { localizeLinks, siteRoot } from './routes.js';
 import { mountNavigation, prefix, pageURL } from './navigation.js';
@@ -40,6 +41,7 @@ function warranty() {
         </p>
       </div>
     </section>
+    <div class="container service-cover"><img src="${prefix}assets/home/showcase-bh-1.webp" alt="Chính sách bảo hành ô tô"></div>
     <div class="container article-layout">
       <nav aria-label="Mục lục">
         <a href="#scope">Phạm vi</a><a href="#period">Thời hạn</a
@@ -65,10 +67,7 @@ function warranty() {
         </section>
         <section id="questions">
           <h2>Câu hỏi thường gặp</h2>
-          <p class="muted">
-            Nội dung dưới đây được diễn giải cho đồ án; chưa xác minh hành vi
-            accordion của trang gốc.
-          </p>
+          <a href="${pageURL('car-documents')}">Tra cứu sổ bảo hành ô tô</a>
           ${accordionMarkup('warranty-book', 'Tra cứu sổ bảo hành', '<p>Trang tham chiếu cho biết VinFast sử dụng sổ bảo hành điện tử. Khách hàng được đại lý hướng dẫn khi bàn giao xe.</p>')}${accordionMarkup('warranty-conditions', 'Thời hạn theo mẫu xe', '<p>Không. Mẫu xe và mục đích sử dụng có thể có điều kiện khác nhau. Hãy xem toàn bộ chính sách tại nguồn chính thức.</p>')}
         </section>
         ${sourceLink('https://vinfastauto.com/vn_vi/chinh-sach-bao-hanh-oto')}
@@ -81,7 +80,7 @@ function battery() {
       <div class="container">
         <p class="eyebrow">Pin và trạm sạc</p>
         <h1>Pin ô tô điện</h1>
-        <p>Tóm tắt nội dung tham chiếu cho đồ án.</p>
+        <p>Tra cứu hợp đồng pin, thiết bị sạc và địa điểm sạc.</p>
       </div>
     </section>
     <section class="container narrow">
@@ -94,9 +93,12 @@ function battery() {
           kiện riêng.
         </p>
       </aside>
-      <p class="muted">
-        Cách trình bày bằng tabs dưới đây là bổ sung cho đồ án.
-      </p>
+      ${illustratedPanel('https://static-cms-prod.vinfastauto.com/oto-tram-sac-dc-250kw_0.webp', 'Trụ sạc DC 250 kW',
+        `<h2>Trạm sạc công cộng</h2><p>VinFast giới thiệu trụ AC 11 kW và trụ DC 20, 30, 60, 80, 120, 150 và 250 kW. Công suất thực tế còn phụ thuộc vào xe và trạng thái pin.</p>
+        <p>Kiểm tra loại cổng, biểu phí và phí sau khi kết thúc phiên sạc trước khi sử dụng.</p>
+        <div class="inline-links"><a class="button" href="${pageURL('locations')}">Tìm trạm sạc</a>
+        ${sourceLink('https://vinfastauto.com/vn_vi/tram-sac-oto-dien')}</div>`)}
+
       ${tabsMarkup('battery', [
         {
           title: 'Pin ô tô',
@@ -188,6 +190,10 @@ async function renderPage() {
     }
   }
 
+  if (/^(?:(?:scooter|ebus)-)?(?:warranty|maintenance|repair|rescue|battery)$|^(?:car|scooter|ebus)-documents$/.test(id)) {
+    main.insertAdjacentHTML('beforeend', serviceLinks(id));
+  }
+  initInfoMedia(main);
   initTabs(main);
   initAccordions(main);
   initSlider(main);

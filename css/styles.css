@@ -76,8 +76,8 @@ button {
 ) {
   white-space: nowrap;
 }
-button:hover,
-.button:hover {
+button:where(:hover):not(:where(.secondary)),
+.button:where(:hover):not(:where(.secondary)) {
   filter: brightness(0.94);
 }
 button:focus-visible,
@@ -148,8 +148,13 @@ p {
   border: 1px solid var(--blue);
   min-height: 46px;
 }
-.button:hover {
+.button:where(:not(.secondary)):hover {
   color: white;
+}
+.button.secondary:is(:hover, :active, :focus-visible) {
+  background: var(--action);
+  color: white;
+  filter: none;
 }
 .secondary {
   background: white;
@@ -3748,4 +3753,34 @@ html:has(body[data-page='catalog']) {
     #site-header .theme-toggle {
         margin-left: -3px;
     }
+}
+.info-panel, .info-film {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 56px);
+  padding-block: 32px;
+}
+.info-panel figure { margin: 0; border-radius: 6px; background: white; color: var(--action); }
+.info-panel img, .info-panel svg {
+  width: 100%;
+  height: clamp(200px, 28vw, 360px);
+  object-fit: contain;
+}
+.info-film video, .info-film img, .service-cover img { width: 100%; border-radius: 4px; }
+.service-cover.container { padding-block: 0; }
+.service-cover img { max-height: 380px; object-fit: cover; }
+.energy-capacity { display: block; color: var(--blue); font-size: clamp(18px, 2vw, 26px); margin-bottom: 12px; }
+.service-paths.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+  padding-block: 24px 48px;
+}
+.service-paths a { background: var(--surface-2); padding: 16px; border-radius: 4px; overflow-wrap: anywhere; }
+.service-paths a:hover { color: var(--blue); }
+.info-panel .inline-links, .info-film .inline-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.info-panel .inline-links a, .info-film .inline-links a { white-space: normal; }
+@media (max-width: 720px) {
+  .info-panel, .info-film { grid-template-columns: minmax(0,1fr); }
 }

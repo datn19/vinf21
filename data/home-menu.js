@@ -135,6 +135,8 @@ export const homeMenus = [
         items: [
           { name: 'Pin và trạm sạc Ô tô điện', url: './pages/battery.html' },
           entry('Pin và trạm sạc Xe máy điện', 'dich-vu-pin-xe-may-dien'),
+          { name: 'Tủ đổi pin V-Green', url: './pages/scooter-battery.html#battery-swap' },
+          entry('Tìm trạm sạc', 'tim-kiem-showroom-tram-sac'),
         ],
       },
     ],

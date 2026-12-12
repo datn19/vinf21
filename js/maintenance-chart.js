@@ -11,7 +11,6 @@ const models = [
 
 export function addMaintenanceChart(main) {
   const section = main.querySelector('#maintenance-schedule');
-  section.querySelector('.muted').remove();
   section.insertAdjacentHTML(
     'beforeend',
     /* HTML */ `<div class="maintenance-chart">

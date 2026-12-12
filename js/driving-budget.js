@@ -1,3 +1,4 @@
+import { moneyInputs, amountWords } from './money-input.js';
 import { vehicleAsset } from '../data/vehicle-media.js';
 import { localizeText } from './language.js';
 import { products, money } from '../data/products.js';
@@ -200,11 +201,12 @@ export function renderDrivingBudget(main, page) {
     ${road ? ` · <a data-official href="${feesURL}">Căn cứ dự toán biển số năm 2026</a>` : ''}</section>` +
     sourceMarkup(page, [], '07/12/2026');
   const form = main.querySelector('form');
+  moneyInputs(form, ['price','paint',...Object.keys(feeLabels),'rentPerMonth','swapPerKm','electricityPrice','petrolPrice','electricMaintenance','petrolMaintenance']);
   const f = form.elements;
   const result = main.querySelector('[data-cost-result]');
   const nextActions = main.querySelector('[data-next-actions]');
   const canvas = main.querySelector('canvas');
-  let product, versions, colors;
+  let product, versions, colors, estimateTotal;
   let lastChartState = null;
 
   function populatePetrolPresets(kind) {
@@ -335,6 +337,7 @@ export function renderDrivingBudget(main, page) {
       form.querySelector('[data-share]').value =
         f.homeShare.value + '% / ' + (100 - f.homeShare.value) + '%';
     }
+    if (road) f.paint.max = Math.min(999999999999, 1e12 - Number(f.price.value));
     if (!form.checkValidity()) {
       result.textContent =
         road && !f.price.value
@@ -357,6 +360,7 @@ export function renderDrivingBudget(main, page) {
         inspection: values.inspection || 0,
       };
       const { registration, total } = onRoadCost(fees);
+      estimateTotal = total;
       const expanded = result.querySelector('details')?.open;
       result.innerHTML =
         row('Giá phiên bản', money(values.price)) +
@@ -384,7 +388,7 @@ export function renderDrivingBudget(main, page) {
       nextActions.innerHTML = `
         <a class="button" href="${localURL('pages/installment.html?' + installmentParams)}">Tính trả góp từ tổng lăn bánh →</a>
         <a class="button secondary" href="${localURL('pages/operating-cost.html?model=' + encodeURIComponent(product.id))}">Tính chi phí sử dụng</a>
-        <button type="button" class="button secondary" data-print-budget>In / Lưu PDF</button>
+        <button type="button" class="button secondary" data-print-budget>Tải dự toán PDF</button>
       `;
     } else {
       const { distance, electricTotal, petrolTotal, difference } =
@@ -431,8 +435,38 @@ export function renderDrivingBudget(main, page) {
     }
   }
 
-  nextActions.addEventListener('click', (event) => {
-    if (event.target.closest('[data-print-budget]')) window.print();
+  nextActions.addEventListener('click', async (event) => {
+    const button = event.target.closest('[data-print-budget]');
+    if (!button) return;
+    if (!road) return window.print();
+    const lang = document.documentElement.lang || 'vi';
+    const selected = field => field.selectedOptions[0]?.textContent || '—';
+    const preview = main.querySelector('[data-preview]');
+    const fallback = vehicleAsset(product.image);
+    const data = {
+      title: localizeText('Dự toán lăn bánh'),
+      date: new Date().toLocaleDateString(lang),
+      model: product.name,
+      images: [preview.getAttribute('src'), fallback && localURL(fallback)],
+      configuration: [selected(f.variant), selected(f.color), selected(f.battery)],
+      place: localizeText('Tỉnh/thành đăng ký') + ' · ' + selected(f.province) +
+        (f.special.checked ? ' · ' + localizeText('Đăng ký tại đặc khu thuộc tỉnh/thành') : ''),
+      rows: [...result.querySelectorAll('.budget-row, .budget-fee-heading')].map(el => [
+        el.querySelector('span').textContent, el.querySelector('strong').textContent,
+        el.parentElement.tagName === 'DETAILS' && el.tagName !== 'SUMMARY',
+      ]),
+      words: amountWords(Math.round(estimateTotal), lang),
+      note: localizeText('Mô phỏng học tập. Đây không phải báo giá chính thức của VinFast.'),
+    };
+    button.disabled = true;
+    try {
+      const { downloadEstimate } = await import('./estimate-pdf.js');
+      await downloadEstimate(data, localURL('assets/fonts/Mulish.ttf'));
+    } catch {
+      button.textContent = localizeText('Không thể tạo PDF. Thử lại');
+    } finally {
+      button.disabled = false;
+    }
   });
 
   if (canvas) {

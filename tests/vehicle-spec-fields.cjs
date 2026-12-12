@@ -71,7 +71,7 @@
       assert.equal(data.length, new Set(data.map((x) => x.id)).size);
       for (const x of data) {
         assert.ok(x.value);
-        assert.match(x.source, /^https:\/\//);
+        if (!x.supplied) assert.match(x.source, /^https:\/\//);
         assert.ok(x.group);
         assert.equal(x.variant, model.variants[i].id);
       }

@@ -1,7 +1,7 @@
 import { createSwipe } from './swipe.js';
 import { enter } from './motion.js';
 
-export function initTabs(root = document) {
+export function initTabs(root = document, onActivate = (panel) => enter(panel)) {
   root.querySelectorAll('[data-tabs]').forEach((group) => {
     const tabs = [...group.querySelectorAll('[role="tab"]')];
     const activate = (tab) => {
@@ -13,7 +13,7 @@ export function initTabs(root = document) {
         document.getElementById(item.getAttribute('aria-controls')).hidden =
           !active;
       });
-      enter(document.getElementById(tab.getAttribute('aria-controls')));
+      onActivate(document.getElementById(tab.getAttribute('aria-controls')), tab);
     };
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => activate(tab));

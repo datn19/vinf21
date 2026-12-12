@@ -1,3 +1,4 @@
+import { moneyInputs } from './money-input.js';
 import { vehicleAsset } from '../data/vehicle-media.js';
 import { mountLoanChart } from './loan-chart.js';
 import { products, money } from '../data/products.js';
@@ -69,6 +70,7 @@ export async function renderCostTool(main, page) {
       </div></aside></section>
     <section class="container"><h2>Cách tính và phạm vi</h2><p>${explanation}</p><div data-loan-chart></div><div class="destination-table" data-schedule></div></section>${sourceMarkup(page)}`;
   const form = main.querySelector('[data-cost-form]');
+  moneyInputs(form, ['price','downPayment']);
   const result = main.querySelector('[data-cost-result]');
   const scheduleHost = main.querySelector('[data-schedule]');
   const exportButton = main.querySelector('[data-download-schedule]');

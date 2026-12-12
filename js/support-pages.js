@@ -1,3 +1,4 @@
+import { illustratedPanel } from './info-panels.js';
 import { addMaintenanceChart } from './maintenance-chart.js';
 import { localURL } from './routes.js';
 import { tabsMarkup, accordionMarkup } from './components.js';
@@ -78,7 +79,13 @@ export function renderAbout(main) {
     )
     .join(
       '',
-    )}</section><section class="container"><h2>Dấu chân toàn cầu</h2><p>Phát triển thị trường và hợp tác với các đối tác trong ngành ô tô.</p>${photo('factory.jpg', 'Nhà máy VinFast')}</section><section class="container"><h2>Lịch sử thương hiệu</h2>${tabsMarkup(
+    )}</section><section class="container"><h2>Dấu chân toàn cầu</h2><p>Phát triển thị trường và hợp tác với các đối tác trong ngành ô tô.</p>${photo('factory.jpg', 'Nhà máy VinFast')}</section><section class="container info-film">
+    <video controls playsinline preload="none" data-info-video aria-label="Video giới thiệu VinFast" poster="${localURL('assets/support/about.png')}" src="${localURL('assets/videos/vinfast-intro2.mp4')}"></video>
+    <div><h2>Hệ sinh thái VinFast</h2><p>Từ nhà máy tại Hải Phòng, VinFast phát triển ô tô điện, xe máy điện và xe buýt điện.</p>
+    <div class="inline-links"><a href="${localURL('pages/vingroup.html')}">Về Vingroup</a>
+    <a href="${localURL('pages/battery.html')}">Pin và trạm sạc</a>
+    <a href="${localURL('pages/vf-energy.html')}">Lưu trữ năng lượng</a></div></div>
+    </section><section class="container"><h2>Lịch sử thương hiệu</h2>${tabsMarkup(
     'history',
     [
       {
@@ -86,6 +93,10 @@ export function renderAbout(main) {
         content:
           photo('nasdaq.png', 'VinFast tại Nasdaq') +
           '<h3>15.08.2023</h3><p>Niêm yết trên Nasdaq Global Select Market.</p>',
+      },
+      {
+        title: '2021',
+        content: '<h3>22.01.2021</h3><p>VinFast giới thiệu ba mẫu ô tô điện VF e34, VF e35 và VF e36.</p>',
       },
       {
         title: '2019',
@@ -134,10 +145,8 @@ export function renderMaintenanceContent(main) {
               '<h3>Lịch trình theo mẫu xe</h3><p>Minio Green, Herio Green, Nerio Green, EC Van và Limo Green có lịch trình riêng.</p>',
           },
         ])}
-        <p class="muted">
-          Bảng kỳ hạn từng mẫu chưa được ánh xạ chắc chắn từ nguồn; không áp
-          dụng một lịch chung cho mọi xe.
-        </p>
+        <p>Xe thường chạy quãng ngắn, chạy không tải lâu hoặc vận hành trong điều kiện khắc nghiệt có thể cần bảo dưỡng thường xuyên hơn. Đối chiếu lịch theo mẫu xe và điều kiện sử dụng.</p>
+        ${officialLink('https://vinfastauto.com/vn_vi/dich-vu-bao-duong-oto','Lịch trình & hạng mục bảo dưỡng')}
       </section>
       <section id="maintenance-benefits">
         <h2>Ưu điểm bảo dưỡng chính hãng</h2>
@@ -230,6 +239,11 @@ export function renderScooterBattery(main) {
           >
         </div>
         ${photo('battery-rental.png', 'Lợi ích của thuê pin xe máy điện')}
+      </section>
+      <section class="container" id="battery-swap">
+        ${illustratedPanel('https://static-cms-prod.vinfastauto.com/2-tu-doi-pin-huong-dan-doi-pin-anh-doc.webp', 'Tủ đổi pin V-Green',
+          `<h2>Tủ đổi pin V-Green</h2><p>Với xe hỗ trợ đổi pin, hãy kiểm tra loại pin và điểm đổi phù hợp. Đổi pin tại tủ và thuê pin là hai dịch vụ khác nhau.</p>
+          ${officialLink('https://vinfastauto.com/vn_vi/tu-doi-pin-xe-may-dien','Hướng dẫn đổi pin')}`, 'assets/support/battery-rental.png')}
       </section>
       <section class="container" id="battery-policies">
         <h2>Chính sách thuê pin</h2>

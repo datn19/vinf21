@@ -27,7 +27,7 @@ const expected = {
     count: 6,
     variant: 'dual-battery',
     type: 'scooter',
-    colors: ['nau-titanium', 'den-bong', 'do-tuoi', 'trang-sua', 'xanh-cam-thach', 'xam-xi-mang'],
+    colors: ['nau-titanium-hq', 'den-bong', 'do-tuoi', 'trang-sua', 'xanh-cam-thach', 'xam-xi-mang'],
     compare: ['rasad', 'kyo', 'viper'],
   },
 };
