@@ -1,9 +1,16 @@
 import { createSwipe } from './swipe.js';
 import { enter } from './motion.js';
 
+// A variant replaces the buttons inside the same group. Bind the new nodes
+// once, even when the page initializer subsequently scans their ancestor.
+const boundTabs = new WeakSet();
 export function initTabs(root = document, onActivate = (panel) => enter(panel)) {
-  root.querySelectorAll('[data-tabs]').forEach((group) => {
-    const tabs = [...group.querySelectorAll('[role="tab"]')];
+  const groups = [...root.querySelectorAll('[data-tabs]')];
+  if (root.matches?.('[data-tabs]')) groups.unshift(root);
+  groups.forEach((group) => {
+    const tabs = [...group.querySelectorAll('[role="tab"]')].filter(
+      (tab) => tab.closest('[data-tabs]') === group,
+    );
     const activate = (tab) => {
       if (tab.getAttribute('aria-selected') === 'true') return;
       tabs.forEach((item) => {
@@ -16,6 +23,8 @@ export function initTabs(root = document, onActivate = (panel) => enter(panel)) 
       onActivate(document.getElementById(tab.getAttribute('aria-controls')), tab);
     };
     tabs.forEach((tab, i) => {
+      if (boundTabs.has(tab)) return;
+      boundTabs.add(tab);
       tab.addEventListener('click', () => activate(tab));
       tab.addEventListener('keydown', (e) => {
         let next;
@@ -28,7 +37,7 @@ export function initTabs(root = document, onActivate = (panel) => enter(panel)) 
         if (next !== undefined) {
           e.preventDefault();
           activate(tabs[next]);
-          tabs[next].focus();
+          tabs[next].focus({ preventScroll: Boolean(tab.dataset.specTab) });
         }
       });
     });

@@ -76,7 +76,14 @@ export function mountExteriorColors(root, config, palette, elements) {
   let picture = oldStage.querySelector('img') || document.createElement('img');
   picture.draggable = false;
   stage.hidden = !config.image;
-  if (config.image) stage.append(picture);
+  const sadie = config.id === 'sadie';
+  const frame = sadie ? document.createElement('div') : stage;
+  if (sadie) {
+    frame.className = 'sadie-frame';
+    stage.append(frame);
+    picture.classList.toggle('sadie-compact', picture.naturalWidth === 587);
+  }
+  if (config.image) frame.append(picture);
   const swatches = document.createElement('div');
   swatches.className = 'swatches exterior-swatches';
   swatches.hidden = palette.colors.length === 0;
@@ -125,11 +132,17 @@ export function mountExteriorColors(root, config, palette, elements) {
   root.dataset.paletteStatus = palette.status;
   let ticket = 0;
   let fade = null;
+  let outgoing = null;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   motion.addEventListener('change', () => {
-    if (motion.matches) fade?.finish();
+    if (motion.matches) {
+      fade?.finish();
+      outgoing?.finish();
+    }
   });
   async function present(src, alt, current) {
+    if (sadie && fade) await fade.finished.catch(() => {});
+    if (current !== ticket) return false;
     if (picture.src === src && picture.naturalWidth) {
       picture.alt = alt;
       return current === ticket;
@@ -143,13 +156,23 @@ export function mountExteriorColors(root, config, palette, elements) {
     if (fade) await fade.finished.catch(() => {});
     if (current !== ticket) return false;
     const previous = picture;
-    stage.append(next);
+    if (sadie) next.classList.toggle('sadie-compact', next.naturalWidth === 587);
+    frame.append(next);
     if (previous.naturalWidth && previous.src !== src && !motion.matches) {
-      fade = next.animate([{ opacity: 0 }, { opacity: 1 }], {
-        duration: 300,
+      const timing = {
+        duration: sadie ? 275 : 300,
         easing: 'cubic-bezier(.22,.61,.36,1)',
-      });
+      };
+      if (sadie) {
+        frame.classList.add('is-blending');
+        outgoing = previous.animate([{ opacity: 1 }, { opacity: 0 }], timing);
+      }
+      fade = next.animate([{ opacity: 0 }, { opacity: 1 }], timing);
       await fade.finished.catch(() => {});
+      if (sadie) {
+        frame.classList.remove('is-blending');
+        outgoing = null;
+      }
       fade = null;
     }
     previous.remove();

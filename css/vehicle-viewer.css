@@ -292,6 +292,34 @@ html[data-theme='dark'] [data-vehicle-viewer] {
 .vehicle-showroom-viewer [data-color-name] {
   margin-block: 10px 6px;
 }
+/* Shared 1920 × 1019 coordinates for the six side views. Scale the frame
+   as a unit so even manual zoom uses the same origin for each paint. */
+[data-vehicle-viewer='sadie'] .exterior-stage {
+  container-type: size;
+  place-items: center;
+}
+.sadie-frame {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, calc(100cqh * 1920 / 1019));
+  aspect-ratio: 1920 / 1019;
+  scale: var(--viewer-zoom, 1);
+}
+[data-vehicle-viewer='sadie'] .sadie-frame img {
+  position: absolute;
+  inset: 0;
+  scale: none;
+  object-position: center;
+}
+/* The compact renders share wheel edges x=79..525 and baseline y=311.
+   Register them to x=440..1521 and y=815 without resampling the files. */
+[data-vehicle-viewer='sadie'] .sadie-frame img.sadie-compact {
+  inset: 6.08% auto auto 12.94%;
+  width: 74.10%;
+  height: auto;
+}
+.sadie-frame.is-blending img { mix-blend-mode: plus-lighter; }
+.vehicle-showroom-viewer[data-vehicle-viewer='sadie'][data-preview-state='loading'] .exterior-status,
 .vehicle-showroom-viewer[data-preview-state='original'] .exterior-status {
   position: absolute;
   width: 1px;

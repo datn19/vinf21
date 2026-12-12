@@ -5,6 +5,7 @@ import {
 import { detailSpecifications } from '../data/detail-specifications.js';
 import { studioImages } from '../data/vehicle-studio-images.js';
 import { initTabs } from './components.js';
+import { initHorizontalScroll } from './swipe.js';
 import { localURL } from './routes.js';
 import { money } from '../data/products.js';
 import { favoriteIds } from './favorite-store.js';
@@ -97,11 +98,11 @@ function renderSpecificationTabs(section, visual, data, state) {
       tabs.scrollLeft += offset + (button.offsetWidth - tabs.clientWidth) / 2;
   }
   if (groups.length) reveal(tabs.querySelector('[aria-selected=true]'));
-  initTabs(section, (panel, button) => {
+  initTabs(section, (_panel, button) => {
     state.active = button.dataset.specTab;
-    panel.querySelector('.vehicle-spec-content').scrollTop = 0;
     reveal(button);
   });
+  initHorizontalScroll(section);
   return groups;
 }
 export function mountVehicleSpecifications(main, viewer) {
