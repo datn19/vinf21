@@ -61,6 +61,7 @@ export function mountVehicleSpecifications(main, viewer) {
   const model = vehicleSpecifications.find((item) => item.id === viewer.id);
   if (!model) return;
   main.classList.add('vehicle-detail-layout');
+  const showroom = main.querySelector('[data-showroom]');
   // Giữ các gallery/màu xe; chỉ thay khối phiên bản và bảng thông số.
   const oldSpecs = [...main.querySelectorAll('section')].find(
     (section) =>
@@ -84,7 +85,7 @@ export function mountVehicleSpecifications(main, viewer) {
   const summary = element('section', null, 'container vehicle-summary');
   summary.id = oldVersions?.id || 'vehicle-summary';
   summary.dataset.vehicleSummary = model.id;
-  summary.append(
+  if (!showroom) summary.append(
     element(
       'p',
       model.historical ? 'HỒ SƠ XE LỊCH SỬ' : 'KHÁM PHÁ PHIÊN BẢN',
@@ -100,9 +101,11 @@ export function mountVehicleSpecifications(main, viewer) {
   const loading = element('p', '', 'vehicle-source-note');
   loading.setAttribute('role', 'status');
   summary.append(choices, content, loading);
-  if (oldVersions) oldVersions.replaceWith(summary);
-  else main.querySelector('section')?.after(summary);
-  main.querySelector('section')?.after(summary);
+  if (showroom) showroom.querySelector('[data-showroom-summary]').append(summary);
+  else {
+    if (oldVersions) oldVersions.replaceWith(summary);
+    main.querySelector('section')?.after(summary);
+  }
   if (oldSpecs && oldSpecs !== oldVersions && oldSpecs.isConnected)
     oldSpecs.replaceWith(specifications);
   else summary.after(specifications);
@@ -111,16 +114,21 @@ export function mountVehicleSpecifications(main, viewer) {
   let configurator = viewerRoot;
   while (configurator?.parentElement && configurator.parentElement !== main)
     configurator = configurator.parentElement;
-  if (configurator && configurator !== summary) summary.after(configurator);
-  (configurator || summary).after(specifications);
+  if (showroom) showroom.after(specifications);
+  else {
+    if (configurator && configurator !== summary) summary.after(configurator);
+    (configurator || summary).after(specifications);
+  }
   const visual = element('figure');
   const illustration = new Image();
-  illustration.src = localURL(viewer.image);
-  illustration.alt = model.name + ' — hình tham chiếu kích thước';
-  visual.append(
-    illustration,
-    element('figcaption', 'Ảnh tham chiếu, không phải bản vẽ theo tỉ lệ'),
-  );
+  if (viewer.image) {
+    illustration.src = localURL(viewer.image);
+    illustration.alt = model.name + ' — hình tham chiếu kích thước';
+    visual.append(
+      illustration,
+      element('figcaption', 'Ảnh tham chiếu, không phải bản vẽ theo tỉ lệ'),
+    );
+  }
   const visualData = element('div');
   visual.append(visualData);
   const buttons = model.variants.map((variant, index) => {
@@ -138,21 +146,23 @@ export function mountVehicleSpecifications(main, viewer) {
     const pending = ++request;
     const variant = model.variants[index];
     loading.textContent = 'Đang chuẩn bị phiên bản…';
-    const image = new Image();
-    image.src = localURL(variant.image || viewer.image);
-    image.alt = `${model.name} — ${variant.image ? variant.name : 'ảnh tham chiếu chung, chưa có ảnh riêng phiên bản'}`;
-    try {
-      await image.decode();
-    } catch {
-      if (pending === request)
-        loading.textContent =
-          'Không tải được ảnh phiên bản; giữ thông tin đang xem.';
-      return;
+    const image = !showroom && (variant.image || viewer.image) ? new Image() : null;
+    if (image) {
+      image.src = localURL(variant.image || viewer.image);
+      image.alt = `${model.name} — ${variant.image ? variant.name : 'ảnh tham chiếu chung, chưa có ảnh riêng phiên bản'}`;
+      try {
+        await image.decode();
+      } catch {
+        if (pending === request)
+          loading.textContent =
+            'Không tải được ảnh phiên bản; giữ thông tin đang xem.';
+        return;
+      }
     }
     if (pending !== request) return;
-    const next = element('div', null, 'vehicle-summary-scene');
+    const next = element('div', null, showroom ? '' : 'vehicle-summary-scene');
     const description = element('div');
-    description.append(
+    if (!showroom) description.append(
       element(
         'h3',
         model.variants.length > 1
@@ -181,8 +191,11 @@ export function mountVehicleSpecifications(main, viewer) {
     }
 syncFavoriteButton();
     const priceRow = element('div', null, 'vehicle-summary-price-row');
-    priceRow.append(price, favoriteButton);
-    description.append(priceRow);
+    if (showroom) showroom.querySelector('[data-showroom-price]').append(favoriteButton);
+    else {
+      priceRow.append(price, favoriteButton);
+      description.append(priceRow);
+    }
     const quick = element('dl', null, 'vehicle-quick-stats');
     for (const [label, value] of [
       ...variant.quick,
@@ -193,7 +206,8 @@ syncFavoriteButton();
       quick.append(item);
     }
     description.append(quick);
-    next.append(image, description);
+    if (image) next.append(image);
+    next.append(description);
     // Ảnh đã decode mới cập nhật cùng tên, giá và bảng; không xóa khung lúc chờ tải.
     content.replaceChildren(next);
     if (!motion.matches)
@@ -244,15 +258,30 @@ syncFavoriteButton();
       'vehicle-source-note',
     );
     missing.hidden = model.missing.length === 0;
+    if (model.sourceDocuments) {
+      note.replaceChildren(
+        element('span', 'Dữ liệu tham chiếu ngày'),
+        ' ' + model.sourceDate + '. ',
+        element('span', 'Giá không phải báo giá.'),
+      );
+      missing.replaceChildren(element('span', 'Chưa đủ dữ liệu'), ': ');
+      model.missing.forEach((item, index) => {
+        if (index) missing.append(' · ');
+        missing.append(element('span', item));
+      });
+    }
     specifications.append(note, missing, source);
-    for (const url of model.additionalSources || []) {
-      const brochure = element('a', ' · Brochure đối chiếu');
+    const documents = model.sourceDocuments ||
+      (model.additionalSources || []).map((url) => ({ title: 'Brochure đối chiếu', url }));
+    for (const {title, url} of documents) {
+      specifications.append(' · ');
+      const brochure = element('a', title);
       brochure.href = url;
       brochure.target = '_blank';
       brochure.rel = 'noopener noreferrer';
       specifications.append(brochure);
     }
-    loading.textContent = variant.image
+    loading.textContent = variant.image || showroom
       ? ''
       : 'Ảnh tham chiếu chung; chưa có ảnh riêng cho cấu hình này.';
     main.dispatchEvent(

@@ -311,10 +311,10 @@ export function renderDrivingBudget(main, page) {
     const variant = road && versions[f.variant.value];
     const color = road && colors[f.color.value];
     const image = main.querySelector('[data-preview]');
-    const previewURL = localURL(
-      color?.image || variant?.image || 'assets/' + product.image,
-    );
-    if (image.src !== previewURL) image.src = previewURL;
+    const path = color?.image || variant?.image || (product.image ? 'assets/' + product.image : '');
+    image.hidden = !path;
+    if (!path) image.removeAttribute('src');
+    else if (image.src !== localURL(path)) image.src = localURL(path);
     image.alt = product.name;
     main.querySelector('figcaption').textContent = [
       product.name,

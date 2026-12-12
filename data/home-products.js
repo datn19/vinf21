@@ -1,12 +1,27 @@
+import { lineupAdditions } from './lineup-additions.js';
+import { studioCards } from './vehicle-media.js';
+
 // Snapshot từ nội dung trang chủ công khai. Không lấy giá từ nguồn khác để trộn phiên bản.
 const asset = (name) => 'assets/home/' + name;
 const item = (id, name, image, stats, price) => ({
   id,
   name,
-  image: asset(image),
+  image: studioCards[id] || asset(image),
   stats,
   price,
 });
+const homeAddition = (id, stats) => {
+  const model = lineupAdditions[id];
+  return {
+    id,
+    name: model.title,
+    image: model.cardImage,
+    stats: stats.map(([section, label]) => [
+      label, model[section].find(([name]) => name === label)[1],
+    ]).map(([label, value]) => [label, String(value)]),
+    price: model.price / 1e6,
+  };
+};
 export const carGroups = [
   {
     title: 'Xe cá nhân',
@@ -144,6 +159,11 @@ export const carGroups = [
   {
     title: 'Xe dịch vụ',
     items: [
+      ...(lineupAdditions['vf5-green'].image ? [homeAddition('vf5-green', [
+        ['dimensions', 'Số chỗ'],
+        ['battery', 'Quãng đường NEDC'],
+        ['performance', 'Công suất tối đa'],
+      ])] : []),
       item(
         'minio',
         'Minio Green',
@@ -221,6 +241,13 @@ export const scooterGroups = [
   {
     title: 'Cao cấp',
     items: [
+      ...['rasad', 'sadie'].filter((id) => lineupAdditions[id].image).map((id) =>
+        homeAddition(id, [
+          ['performance', 'Tốc độ tối đa'],
+          ['battery', 'Quãng đường thử nghiệm'],
+          ['equipment', 'Dung tích cốp'],
+        ]),
+      ),
       scooter(
         'viper',
         'Viper',

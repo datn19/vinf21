@@ -140,7 +140,9 @@ export const vehicleViewers = products.map((product) => {
     route: product.detailPath
       ? `pages/${id}.html`
       : `pages/product.html?id=${id}`,
-    image: `assets/${product.image}`,
+    image: extended?.variantId || id === 'ebus'
+      ? extended.image
+      : product.image ? `assets/${product.image}` : null,
     source:
       product.source ||
       extended?.source ||

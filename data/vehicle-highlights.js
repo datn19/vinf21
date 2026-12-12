@@ -181,6 +181,21 @@ const VEHICLE_OVERRIDES = {
     rank: 26,
     needs: ['city', 'longrange'],
   },
+  'vf5-green': {
+    badge: 'fleet',
+    rank: 27,
+    needs: ['business', 'city'],
+  },
+  rasad: {
+    badge: 'new',
+    rank: 28,
+    needs: ['city', 'longrange'],
+  },
+  sadie: {
+    badge: 'new',
+    rank: 29,
+    needs: ['city', 'longrange'],
+  },
   president: {
     badge: 'flagship',
     bestseller: false,

@@ -207,3 +207,10 @@ html[data-theme='dark'] .budget-co2-pill {
     max-width: none !important;
   }
 }
+.vehicle-faq [data-accordion] {
+  white-space: normal;
+}
+.vehicle-faq [data-accordion] > span:first-child {
+  min-width: 0;
+  text-align: start;
+}

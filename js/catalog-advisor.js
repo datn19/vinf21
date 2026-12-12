@@ -125,13 +125,14 @@ function resultCard(
   const cost =
     kind === 'scooter'
       ? 'operating-cost'
-      : kind === 'car'
+      : kind === 'car' || product.recommendationUse === 'passenger-fleet'
         ? 'on-road-cost'
         : null;
   return `<article class="ev-advisor-card">
     <div class="ev-advisor-card-top"><strong>#${index + 1}</strong><span class="ev-match-badge"><span>Điểm phù hợp</span> ${Math.round(score)}/100</span></div>
     ${thumb ? `<img src="${prefix}assets/${escape(thumb)}" alt="${escape(product.name)}" loading="lazy">` : ''}
     <h3>${escape(product.name)}</h3>
+    ${product.preorder ? `<p class="muted">${escape(product.availability)}</p>` : ''}
     ${variant.id === 'reference' ? '' : `<p>${escape(variant.name)}</p>`}
     <p class="ev-advisor-price">${price == null ? (product.id === 'ebus' ? 'Liên hệ để biết giá' : 'Chưa có giá tham chiếu') : money(price)}</p>
     ${rangeLabel ? `<p><span>Quãng đường công bố</span> · <span>${escape(rangeLabel)}</span> ${rangeQualifier ? `· <span>${escape(rangeQualifier)}</span>` : ''}</p>` : ''}

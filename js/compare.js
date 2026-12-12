@@ -407,7 +407,7 @@ export function renderCompare(main) {
     heading.innerHTML = `<span>${esc(product.name)}</span><small>${esc(variant.name)}</small>`;
     const image = cell.querySelector('img');
     const thumbnail = catalogThumbnails[product.image]?.[0];
-    const productImage = `assets/${product.image}`;
+    const productImage = product.image ? `assets/${product.image}` : '';
     const referenceImage =
       studioImages[productImage] ||
       (thumbnail ? `assets/${thumbnail}` : productImage);
@@ -415,12 +415,12 @@ export function renderCompare(main) {
       model.id === 'ebus' ? referenceImage : comparisonImages[model.id];
     const reference =
       typeof studio === 'string' ? studio : studio?.[variant.id];
-    const src = localURL(
+    const path =
       reference ||
         studioImages[variant.image] ||
         variant.image ||
-        referenceImage,
-    );
+        referenceImage;
+    const src = path ? localURL(path) : '';
     const fallback = localURL(referenceImage);
     image.alt = product.name;
     const referenceLabel = cell.querySelector('.compare-reference');
@@ -428,7 +428,11 @@ export function renderCompare(main) {
       model.variants.length > 1 &&
       (reference || !variant.image)
     );
-    if (image.dataset.src !== src) {
+    image.hidden = !src;
+    if (!src) {
+      image.removeAttribute('src');
+      delete image.dataset.src;
+    } else if (image.dataset.src !== src) {
       image.onerror = () => {
         image.onerror = null;
         if (image.src !== fallback) image.src = fallback;

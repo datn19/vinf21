@@ -140,7 +140,7 @@ async function checkConfiguration(browser, site, { width, language, theme }) {
       inventory.map((item) => item.tabId).filter(Boolean),
     ).size;
     assert.equal(categoryCount, 11);
-    assert.equal(inventory.length, 68);
+    assert.equal(inventory.length, 71);
     for (const [index, item] of inventory.entries()) {
       try {
         if (index) await loadEntry();

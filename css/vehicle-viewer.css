@@ -249,3 +249,49 @@ html[data-theme='dark'] [data-vehicle-viewer] {
     transform: none;
   }
 }
+.vehicle-showroom {
+  margin-block: clamp(16px, 2.5vw, 32px) 24px;
+  text-align: center;
+}
+.vehicle-showroom-heading h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+.vehicle-showroom-viewer .exterior-stage:not([hidden]) {
+  background: radial-gradient(ellipse at 50% 72%, var(--surface-2), transparent 73%);
+}
+.vehicle-showroom-viewer[data-vehicle-viewer] .exterior-status {
+  min-height: 0;
+}
+.vehicle-showroom-viewer[data-vehicle-viewer] .exterior-swatches {
+  justify-content: center;
+  gap: 8px;
+}
+.vehicle-showroom-viewer[data-vehicle-viewer] .exterior-swatches button {
+  width: 42px;
+  height: 42px;
+}
+.vehicle-showroom-viewer [data-color-name] {
+  margin-block: 10px 6px;
+}
+.vehicle-showroom-viewer[data-preview-state='original'] .exterior-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.vehicle-showroom-details {
+  padding-block: 12px 24px;
+}
+.vehicle-showroom-details > p {
+  max-width: 66ch;
+  margin: 0 auto;
+}
+.vehicle-showroom-details .vehicle-summary {
+  margin: 0;
+}
+.vehicle-showroom-details .detail-links {
+  justify-content: center;
+  flex-wrap: wrap;
+}

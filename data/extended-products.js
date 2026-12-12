@@ -1,5 +1,6 @@
 import { destinations } from './destinations.js';
 import { carGroups, scooterGroups } from './home-products.js';
+import { lineupAdditions } from './lineup-additions.js';
 
 // Product-specific facts checked against each destination's official source,
 // 2026-11-12. Do not replace these with generic menu specifications.
@@ -195,7 +196,7 @@ const facts = {
       ],
     ],
     {
-      image: 'assets/extended/ebus/hero.webp',
+      image: 'assets/studio/ebus/hero.webp',
       cardImage: 'assets/studio/ebus/card.webp',
       gallery: [
         {
@@ -679,8 +680,10 @@ const snapshot = [...carGroups, ...scooterGroups].flatMap(
   (group) => group.items,
 );
 export const extendedProducts = destinations
-  .filter((page) => facts[page.id])
+  .filter((page) => facts[page.id] || lineupAdditions[page.id])
   .map((page) => {
+    const addition = lineupAdditions[page.id];
+    if (addition) return { ...page, ...addition, snapshotPrice: addition.price };
     const home = snapshot.find((product) => product.id === page.productId);
     return {
       ...page,

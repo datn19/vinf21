@@ -28,30 +28,40 @@ export const vehicleSpecifications = vehicleViewers.map((viewer) => {
     name: viewer.name,
     historical: product.group === 'historical',
     source: viewer.source,
-    sourceDate: extended ? '2026-11-12' : '2026-11-10',
+    sourceDate: extended?.sourceDate || (extended ? '2026-11-12' : '2026-11-10'),
+    ...(extended?.variantId
+      ? {
+          additionalSources: extended.documents.map(({ url }) => url),
+          sourceDocuments: extended.documents,
+        }
+      : {}),
     groups,
     note: original?.note || '',
     missing:
-      product.group === 'historical'
+      extended?.missing || (product.group === 'historical'
         ? [
             'Bảng trang bị chi tiết theo năm sản xuất và từng phiên bản',
             'Giá lịch sử theo thời điểm',
           ]
         : [
             'Chưa đối chiếu toàn bộ danh mục trang bị trong brochure theo phiên bản',
-          ],
+          ]),
     variants: [
       {
-        id: 'reference',
+        id: extended?.variantId || 'reference',
         name:
           product.group === 'historical'
             ? 'Hồ sơ lịch sử'
-            : 'Cấu hình tham chiếu',
+            : extended?.variantName || 'Cấu hình tham chiếu',
         image: viewer.image,
         price: product.group === 'historical' ? null : product.price,
         quick: [
+          ...(extended?.variantId ? [['Dòng xe', extended.segment]] : []),
           ['Quãng đường', product.range],
           ['Số chỗ', product.seats],
+          ...(extended?.variantId && extended.kind === 'scooter'
+            ? [extended.battery.find(([label]) => label === 'Cấu hình pin')]
+            : []),
         ].filter(([, value]) => value != null),
         rows: [],
       },
@@ -529,6 +539,8 @@ export function specificationField(label, value) {
   if (/^doi pin$/.test(key)) return field('battery_swap', 'Pin');
   if (/^sac khong day cho dien thoai$/.test(key))
     return field('wireless_phone_charging', 'Công nghệ');
+  if (key === 'dan duong tu dien thoai')
+    return field('phone_navigation', 'Công nghệ');
   if (/^ket noi (apple carplay|dien thoai)|^apple carplay/.test(key))
     return field(
       'phone_projection',
@@ -546,6 +558,10 @@ export function specificationField(label, value) {
     return field('battery_voltage', 'Pin');
   if (/dung luong danh dinh.*pin/.test(key))
     return field('battery_rated_charge', 'Pin');
+  if (key === 'chong nuoc dong co')
+    return field('motor_water_resistance', 'An toàn');
+  if (key === 'chong nuoc pin')
+    return field('battery_water_resistance', 'Pin');
   if (/chong nuoc/.test(key)) return field('water_resistance', 'An toàn');
   if (/kich thuoc khoang/.test(key))
     return field('cargo_dimensions', 'Kích thước');

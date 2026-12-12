@@ -3468,6 +3468,9 @@ html:has(body[data-page='catalog']) {
   height: 100%;
   object-fit: contain;
 }
+.compare-image:has(img[hidden]) {
+  display: none;
+}
 .compare-reference {
   position: absolute;
   inset: auto 0 0;

@@ -244,7 +244,7 @@ export function renderShopSimulation(main, page) {
     const detail = product.detailPath
       ? product.detailPath + '.html'
       : 'product.html?id=' + product.id;
-    preview.innerHTML = `<img src="${localURL('assets/' + product.image)}" alt="${product.name}" /><h2>${product.name}${version ? ' — ' + version.name : ''}</h2><p>Giá snapshot danh mục: ${money(version?.price ?? product.price)}</p><p>${escapeHTML(version?.range || product.range || product.segment)}</p><a class="button secondary" href="${localURL('pages/' + detail)}">Xem chi tiết ${product.name}</a>`;
+    preview.innerHTML = `${product.image ? `<img src="${localURL('assets/' + product.image)}" alt="${product.name}" />` : ''}<h2>${product.name}${version ? ' — ' + version.name : ''}</h2><p>Giá snapshot danh mục: ${money(version?.price ?? product.price)}</p><p>${escapeHTML(version?.range || product.range || product.segment)}</p><a class="button secondary" href="${localURL('pages/' + detail)}">Xem chi tiết ${product.name}</a>`;
   }
   form.elements.model.addEventListener('change', configure);
   options.addEventListener('change', updatePreview);

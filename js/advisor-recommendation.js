@@ -97,6 +97,7 @@ const categories = (product) => {
   if (id === 'ec-van' || id === 'vf-wild') return ['commercial'];
   if (id === 'drgnfly') return ['bicycle'];
   if (product.group === 'scooter') return ['scooter'];
+  if (product.recommendationUse === 'passenger-fleet') return ['commercial'];
   return passengerFleet.has(id) ? ['car', 'commercial'] : ['car'];
 };
 const number = (value) =>
@@ -108,7 +109,7 @@ const number = (value) =>
 const positive = (value) =>
   typeof value === 'number' && Number.isFinite(value) && value > 0;
 const uncertainEquipment =
-  /tùy|tuỳ|chưa|không rõ|chỉ có|có trên|từ phiên bản|tùy chọn/iu;
+  /tùy|tuỳ|chưa|không rõ|chỉ có|có trên|từ phiên bản|phụ kiện/iu;
 const absentEquipment = /^(?:không(?: có| trang bị)?|n\/a|[-—])\s*$/iu;
 const available = (value) =>
   Boolean(
@@ -149,7 +150,9 @@ function profiles() {
         'range_wltp',
         'range_manufacturer_one_battery',
         'range_manufacturer',
-        ...(id === 'kinet' ? ['range_manufacturer_with_optional_battery'] : []),
+        ...(id === 'kinet' || product.standardBatteryCount === 2
+          ? ['range_manufacturer_with_optional_battery']
+          : []),
         ...(id === 'drgnfly' ? ['range_pedal'] : []),
       ].find((key) => fields.has(key));
       const rawRange = fields.get(rangeKey);
@@ -247,7 +250,7 @@ export function needsCommercialPurpose(kind, needs) {
 }
 
 function compatible(p, needs) {
-  const fleet = passengerFleet.has(p.id);
+  const fleet = passengerFleet.has(p.id) || p.product.recommendationUse === 'passenger-fleet';
   const cargo = p.id === 'ec-van' || p.id === 'vf-wild';
   return (
     (!needs.includes('cargo') || cargo) &&

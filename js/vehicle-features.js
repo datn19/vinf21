@@ -58,7 +58,7 @@ export function mountVehicleFeatures(main, viewer) {
     if (!initial) {
       status.textContent = 'Đang chuẩn bị hình ảnh…';
       try {
-        await Promise.all(group.cards.map((card) => preload(card.image)));
+        await Promise.all(group.cards.filter(({ image }) => image).map(({ image }) => preload(image)));
       } catch {
         if (current === ticket)
           status.textContent =
@@ -72,25 +72,28 @@ export function mountVehicleFeatures(main, viewer) {
     incoming.replaceChildren();
     for (const card of group.cards) {
       const article = node('article', null, 'vehicle-feature-card');
-      const image = new Image();
-      if (initial) image.loading = 'lazy';
-      image.decoding = 'async';
-      image.src = localURL(card.image);
-      image.alt = model.name + ' — ' + card.imageNote;
-      image.width = 600;
-      image.height = 400;
+      if (card.image) {
+        const image = new Image();
+        if (initial) image.loading = 'lazy';
+        image.decoding = 'async';
+        image.src = localURL(card.image);
+        image.alt = model.name + ' — ' + card.imageNote;
+        image.width = 600;
+        image.height = 400;
+        article.append(image);
+      }
       const body = node('div');
       body.append(
         node('h3', card.title),
         node('p', card.description),
-        node('small', card.imageNote),
       );
+      if (card.imageNote) body.append(node('small', card.imageNote));
       const source = node('a', 'Nguồn VinFast');
       source.href = card.sources[0];
       source.target = '_blank';
       source.rel = 'noopener noreferrer';
       body.append(source);
-      article.append(image, body);
+      article.append(body);
       incoming.append(article);
     }
     // Lớp cũ còn nguyên trong lúc tải; lớp mới phủ lên cùng một ô, không đổi bố cục ảnh.

@@ -1,8 +1,13 @@
+import { lineupAdditions } from './lineup-additions.js';
+
 // Local page inventory. Source pages checked 12 November 2026.
 // A route registration is not, by itself, evidence that its content is complete.
 const official = 'https://vinfastauto.com/vn_vi/';
 const shop = 'https://shop.vinfastauto.com/vn_vi/';
 const entries = [
+  ...Object.values(lineupAdditions).map(
+    ({ id, title, kind, slug }) => [id, title, kind, slug, id],
+  ),
   ['minio-green', 'Minio Green', 'car', 'minio-green', 'minio'],
   ['herio-green', 'Herio Green', 'car', 'herio-green', 'herio'],
   ['nerio-green', 'Nerio Green', 'car', 'nerio-green.html', 'nerio', shop],

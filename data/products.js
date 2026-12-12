@@ -1,5 +1,6 @@
 import { newCars } from './new-cars.js';
 import { extendedProducts } from './extended-products.js';
+import { studioCards } from './vehicle-media.js';
 import { carGroups, scooterGroups } from './home-products.js';
 
 // Chỉ dữ liệu tĩnh; không gọi API VinFast. Các số liệu là snapshot khảo sát.
@@ -202,15 +203,25 @@ for (const model of extendedProducts) {
           ? 'scooter'
           : 'service',
     segment:
-      model.kind === 'historical'
+      model.segment ?? (model.kind === 'historical'
         ? 'Xe xăng lịch sử'
         : model.kind === 'scooter'
           ? 'Xe hai bánh điện'
-          : 'Xe dịch vụ',
+          : 'Xe dịch vụ'),
     price: model.snapshotPrice,
-    image: (model.cardImage || model.image).replace(/^assets\//, ''),
+    image: (model.cardImage || model.image)?.replace(/^assets\//, '') || '',
     detailPath: model.id,
     source: model.source,
+    ...(model.variantId
+      ? {
+          seats: model.seats,
+          range: model.range,
+          availability: model.status,
+          recommendationUse: model.recommendationUse,
+          preorder: model.preorder,
+          standardBatteryCount: model.standardBatteryCount,
+        }
+      : {}),
   });
 }
 
@@ -239,6 +250,7 @@ const extendedStat = (id, label) =>
     .find((m) => m.productId === id)
     ?.battery?.find(([l]) => label.test(l))?.[1];
 for (const p of products) {
+  if (studioCards[p.id]) p.image = studioCards[p.id].replace(/^assets\//, '');
   if (p.seats == null) {
     const seats = parseInt(homeStat(p.id, /^số chỗ/i), 10);
     if (Number.isFinite(seats)) p.seats = seats;

@@ -18,3 +18,4 @@ node_modules/
 # Draft machine translations and local Python cache.
 /locales/drafts/
 /scripts/__pycache__/
+/assets/model-preview/

@@ -4,6 +4,7 @@ import {
 } from './vehicle-specifications.js';
 import { vehicleFeatureResearch } from './vehicle-feature-research.js';
 import { vehicleViewers } from './vehicle-viewers.js';
+import { lineupAdditions } from './lineup-additions.js';
 import { products } from './products.js';
 import { newCars } from './new-cars.js';
 
@@ -63,6 +64,13 @@ Object.assign(detailImages, {
 });
 detailImages.kinet['Dung tích cốp'] = detailImages.kinet.Cốp;
 function featureImage(id, title, category, fallback) {
+  const addition = lineupAdditions[id];
+  if (addition) {
+    const detail = addition.gallery.find((image) => image.title === title);
+    return detail
+      ? { image: detail.path, imageKind: 'detail', imageNote: 'Ảnh chi tiết tham khảo' }
+      : {};
+  }
   const detail = detailImages[id]?.[title];
   const gallery =
     modelImagery[id]?.[/Công nghệ|Tiện nghi/.test(category) ? 1 : 0];
@@ -204,6 +212,7 @@ export const vehicleFeatures = vehicleSpecifications.map((model) => {
     ]);
     for (const [label, value] of rows) {
       if (!value || /chưa|Theo cấu hình|Đang cập nhật/i.test(value)) continue;
+      if (lineupAdditions[model.id] && /^(?:Không trang bị|Phụ kiện chính hãng)$/i.test(value)) continue;
       const name = category(label, scooter);
       if (!name || seen.has(label)) continue;
       seen.add(label);

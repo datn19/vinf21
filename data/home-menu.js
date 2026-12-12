@@ -1,3 +1,5 @@
+import { lineupAdditions } from './lineup-additions.js';
+
 // Các nhóm và đường dẫn được đọc từ menu trang chủ ngày 07/11/2026.
 // Đây là dữ liệu điều hướng; không tạo trang con mới.
 const official = (path) => 'https://vinfastauto.com/vn_vi/' + path;
@@ -26,6 +28,7 @@ export const homeMenus = [
       {
         name: 'Xe dịch vụ',
         items: [
+          entry(lineupAdditions['vf5-green'].title, lineupAdditions['vf5-green'].slug),
           entry('Minio Green', 'minio-green'),
           entry('Herio Green', 'herio-green'),
           { name: 'Nerio Green', url: shop('nerio-green.html') },
@@ -54,6 +57,9 @@ export const homeMenus = [
       {
         name: 'Xe cao cấp',
         items: [
+          ...['rasad', 'sadie'].map((id) =>
+            entry(lineupAdditions[id].title, lineupAdditions[id].slug),
+          ),
           { name: 'Kinet', url: './pages/product.html?id=kinet' },
           entry('Viper', 'xe-may-dien-vinfast-viper'),
           entry('Vero X', 'xe-may-dien-verox'),

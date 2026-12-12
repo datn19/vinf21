@@ -1,6 +1,8 @@
 // Bảng màu chính thức độc lập với ảnh có sẵn; hex chỉ là mẫu màu trên màn hình.
 // Chỉ module trang chi tiết nạp dữ liệu này, không thay đổi dữ liệu sản phẩm.
 import { vehicleViewers } from './vehicle-viewers.js';
+import { lineupAdditions } from './lineup-additions.js';
+import { localVehicleMedia } from './vehicle-media.js';
 export const colorAuditDate = '2026-11-15';
 const official = 'https://vinfastauto.com/vn_vi/';
 export const exteriorColors = {
@@ -114,6 +116,17 @@ function addPalette(id, colors, extra = {}) {
     ...extra,
   };
 }
+for (const model of Object.values(lineupAdditions)) {
+  addPalette(model.id, model.colors, {
+    sources: [model.source, ...model.documents.map(({ url }) => url)],
+    date: model.sourceDate,
+    mediaReference: true,
+    scope: model.variantName,
+    limitation: model.colors[0].image
+      ? 'Ảnh tham chiếu của VinFast, xem cục bộ.'
+      : 'Ảnh màu có tại nguồn VinFast. Quyền phân phối lại chưa được xác minh.',
+  });
+}
 for (const [id, names] of Object.entries(scooterPalettes)) {
   addPalette(
     id,
@@ -214,19 +227,31 @@ const carPalettes = {
   'limo-green': ['CE18', 'CE17', 'CE11', 'CE2Q'],
   'ec-van': ['CE1W', 'CE18', 'CE1U', 'CE2Q'],
 };
+const localWhiteSources = {
+  'herio-green': 'dw69eb75e3/images/HerioGreen/GA1XV/CE18.webp',
+  'limo-green': 'dw673ca3fe/images/LimoGreen/SL1VV/CE18.webp',
+  'minio-green': 'dw0c6f2d5b/images/MinioGreen/TH12V/CE18.webp',
+};
+const minioRoseSilver =
+  'https://vinfastdongnaiauto.com/wp-content/uploads/2026/08/minio-gray-purple-car.webp';
+function whitePreview(id) {
+  return {
+    ...(localVehicleMedia ? { image: `assets/model-preview/${id}/CE18.webp` } : {}),
+    imageSource: `https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/${localWhiteSources[id]}`,
+  };
+}
 for (const [id, codes] of Object.entries(carPalettes)) {
   addPalette(
     id,
     codes.map((code) => {
       const [name, hex, roof] = paint[code];
-      // Hai ảnh trắng dịch vụ có góc chụp khác bộ còn lại: không dùng làm preview.
-      const inconsistent =
-        ['herio-green', 'limo-green'].includes(id) && code === 'CE18';
       return {
         name,
         hex,
         roof,
-        ...(inconsistent ? {} : { image: `assets/colors/${id}/${code}.webp` }),
+        ...(code === 'CE18' && localWhiteSources[id]
+          ? whitePreview(id)
+          : { image: `assets/colors/${id}/${code}.webp` }),
       };
     }),
   );
@@ -274,27 +299,49 @@ addPalette(
     name,
     hex,
     roof,
-    ...(file ? { image: `assets/colors/minio-green/${file}.webp` } : {}),
+    ...(file
+      ? { image: `assets/colors/minio-green/${file}.webp` }
+      : name === 'Infinity Blanc'
+        ? whitePreview('minio-green')
+        : {
+            image: localVehicleMedia ? 'assets/model-preview/minio-green/rose-silver.webp' : null,
+            imageSource: minioRoseSilver,
+          }),
   })),
   {
-    limitation:
-      'Phạm vi 12 màu trên trang sản phẩm. Trang đặt cọc có bảng khác (14 màu); chưa gộp khi chưa xác minh phạm vi áp dụng. Ảnh trắng khác góc và phối hồng/nóc bạc chưa phù hợp.',
+    sources: [
+      official + 'minio-green',
+      'https://vinfastdongnaiauto.com/minio-green/',
+    ],
+    limitation: localVehicleMedia
+      ? ''
+      : 'Ảnh màu có tại nguồn VinFast. Quyền phân phối lại chưa được xác minh.',
   },
 );
 addPalette(
   'nerio-green',
-  ['Bạc', 'Đen', 'Đỏ', 'Vàng'].map((name) => ({
+  [
+    ['Bạc', 'silver', '#bec1c2'],
+    ['Đen', 'black', '#282b2c'],
+    ['Đỏ', 'red', '#b72432'],
+    ['Vàng', 'yellow', '#e7c634'],
+  ].map(([name, slug, hex]) => ({
     name,
-    hex: { Bạc: '#bec1c2', Đen: '#282b2c', Đỏ: '#b72432', Vàng: '#e7c634' }[
-      name
-    ],
+    hex,
+    slug,
+    image: localVehicleMedia
+      ? `assets/model-preview/nerio-green/${slug}.webp`
+      : slug === 'silver' ? 'assets/home/vinfast-nerio-green-mau-xam-ngang-home.webp' : null,
   })),
   {
     scope: 'Nerio Green · brochure 16/04/2025.',
     sources: [
       'https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/dw9d854c87/Document/250416_Brochure_Nerio_Green_VN.pdf',
+      'https://vinfastxuyenmoc.com/wp-content/uploads/2025/05/250416_Brochure_Nerio_Green_VN.pdf#page=4',
     ],
-    limitation: 'Chưa có bộ ảnh màu cùng góc hoặc mặt nạ đáng tin cậy.',
+    limitation: localVehicleMedia
+      ? 'Ảnh tham chiếu của VinFast, xem cục bộ.'
+      : 'Ảnh màu có tại nguồn VinFast. Quyền phân phối lại chưa được xác minh.',
   },
 );
 addPalette('ebus', [], {

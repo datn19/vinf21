@@ -40,6 +40,7 @@ function publicFiles() {
   return [...new Set(paths.split('\0').filter(Boolean))].filter(
     (file) =>
       file !== 'assets/models/lux-a20.glb' &&
+      !file.startsWith('assets/model-preview/') &&
       !file.startsWith('locales/drafts/') &&
       file !== 'locales/coverage-provenance.json' &&
       !file.endsWith('.md'),

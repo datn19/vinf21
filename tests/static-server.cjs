@@ -10,6 +10,7 @@ exports.start = async (mount = '') => {
     '.css': 'text/css; charset=utf-8',
     '.jpg': 'image/jpeg',
     '.png': 'image/png',
+    '.svg': 'image/svg+xml',
     '.webp': 'image/webp',
     '.ttf': 'font/ttf',
     '.glb': 'model/gltf-binary',

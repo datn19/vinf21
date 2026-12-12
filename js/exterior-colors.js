@@ -68,15 +68,18 @@ export async function paintPreview(color) {
 }
 
 export function mountExteriorColors(root, config, palette, elements) {
+  const showroom = root.hasAttribute('data-showroom-viewer');
   const oldStage = elements.stage;
   const stage = document.createElement('div');
   stage.className = 'exterior-stage';
   oldStage.replaceWith(stage);
-  let picture = document.createElement('img');
+  let picture = oldStage.querySelector('img') || document.createElement('img');
   picture.draggable = false;
-  stage.append(picture);
+  stage.hidden = !config.image;
+  if (config.image) stage.append(picture);
   const swatches = document.createElement('div');
   swatches.className = 'swatches exterior-swatches';
+  swatches.hidden = palette.colors.length === 0;
   if (elements.swatches) elements.swatches.replaceWith(swatches);
   else stage.after(swatches);
   const name = elements.name || document.createElement('p');
@@ -87,10 +90,18 @@ export function mountExteriorColors(root, config, palette, elements) {
   notice.setAttribute('role', 'status');
   const scope = document.createElement('p');
   scope.className = 'viewer-note exterior-scope';
-  scope.textContent = palette.scope + ' ' + (palette.limitation || '');
+  if (palette.mediaReference) {
+    const trim = document.createElement('span');
+    trim.textContent = palette.scope;
+    const limitation = document.createElement('span');
+    limitation.textContent = palette.limitation;
+    scope.append(trim, ' · ', limitation);
+  } else {
+    scope.textContent = palette.scope + ' ' + (palette.limitation || '');
+  }
   const source = document.createElement('p');
   source.className = 'viewer-note exterior-source';
-  source.append(`Đối chiếu ${colorAuditDate}: `);
+  source.append(`Đối chiếu ${palette.date || colorAuditDate}: `);
   palette.sources.forEach((url, index) => {
     if (index) source.append(' · ');
     const link = document.createElement('a');
@@ -100,7 +111,17 @@ export function mountExteriorColors(root, config, palette, elements) {
     link.textContent = index ? `Nguồn VinFast ${index + 1}` : 'Nguồn VinFast';
     source.append(link);
   });
-  name.after(notice, scope, source);
+  if (showroom && config.image) name.after(notice);
+  else name.after(notice, scope, source);
+  const colorSource = document.createElement('a');
+  if (palette.mediaReference) {
+    colorSource.className = 'text-link';
+    colorSource.target = '_blank';
+    colorSource.rel = 'noopener noreferrer';
+    colorSource.textContent = 'Xem ảnh màu tại VinFast';
+    if (scope.isConnected) scope.after(colorSource);
+    else notice.after(colorSource);
+  }
   root.dataset.paletteStatus = palette.status;
   let ticket = 0;
   let fade = null;
@@ -109,6 +130,10 @@ export function mountExteriorColors(root, config, palette, elements) {
     if (motion.matches) fade?.finish();
   });
   async function present(src, alt, current) {
+    if (picture.src === src && picture.naturalWidth) {
+      picture.alt = alt;
+      return current === ticket;
+    }
     const next = new Image();
     next.draggable = false;
     next.src = src;
@@ -163,6 +188,17 @@ export function mountExteriorColors(root, config, palette, elements) {
       button.setAttribute('aria-pressed', String(i === index)),
     );
     name.textContent = color?.name || 'Ảnh xe tham chiếu';
+    if (palette.mediaReference) {
+      colorSource.href = color.imageSource;
+      colorSource.hidden = showroom && available;
+    }
+    if (!reference) {
+      root.dataset.selectedColor = String(index);
+      root.dataset.previewState = 'unavailable';
+      stage.setAttribute('aria-busy', 'false');
+      notice.textContent = 'Chọn liên kết để xem ảnh chính thức của màu này.';
+      return;
+    }
     if (config.id === 'kinet') {
       const caption = document.querySelector('#spec-table caption');
       if (caption) caption.textContent = `${config.name} ${color.name}`;
@@ -207,13 +243,16 @@ export function mountExteriorColors(root, config, palette, elements) {
         ? 'Mô phỏng màu sơn gần đúng trên ảnh tham chiếu; không phải màu sơn xuất xưởng chính xác.'
         : available
           ? 'Ảnh màu chính thức để tham khảo; màu hiển thị có thể khác thực tế.'
-          : 'Chưa có bản xem trước đáng tin cậy cho màu này. Đang giữ ảnh gốc tham chiếu, không phải màu vừa chọn.';
+          : palette.mediaReference
+            ? 'Chọn liên kết để xem ảnh chính thức của màu này.'
+            : 'Chưa có bản xem trước đáng tin cậy cho màu này. Đang giữ ảnh gốc tham chiếu, không phải màu vừa chọn.';
       if (!palette.colors.length)
         notice.textContent =
           'Chưa xác minh được bảng màu ngoại thất tiêu chuẩn. Hiển thị ảnh gốc, chưa hỗ trợ chọn màu.';
       root.dataset.selectedColor = String(index);
     } catch {
       if (current !== ticket) return;
+      if (palette.mediaReference) colorSource.hidden = false;
       root.dataset.previewState = 'unavailable';
       root.dataset.selectedColor = String(index);
       if (!picture.naturalWidth) {
@@ -241,6 +280,6 @@ export function mountExteriorColors(root, config, palette, elements) {
       }
     });
   }
-  select(0);
+  select(Math.max(0, palette.colors.findIndex((color) => color.image || color.mask)));
   return { stage, swatches, name };
 }

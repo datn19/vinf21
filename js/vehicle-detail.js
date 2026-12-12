@@ -25,7 +25,10 @@ if (config) {
   let stage = root?.querySelector('.color-gallery-stage');
   let swatches = root?.querySelector('.swatches');
   let name = root?.querySelector('[data-color-name]');
-  if (id === 'viper') {
+  if (main.querySelector('[data-showroom-viewer]')) {
+    root = main.querySelector('[data-showroom-viewer]');
+    stage = root.querySelector('.vehicle-still');
+  } else if (id === 'viper') {
     root = main.querySelector('.viper-colors');
     stage = root.querySelector('[data-viper-colors]');
     swatches = root.querySelector('.swatches');
@@ -60,7 +63,11 @@ if (config) {
   const palette = exteriorColors[id];
   let elements = { stage, swatches, name };
   if (palette) elements = mountExteriorColors(root, config, palette, elements);
-  mountVehicleViewer(
+  if (!config.image) {
+    root.dataset.vehicleViewer = config.id;
+    root.dataset.viewerMode = '2d';
+  }
+  else mountVehicleViewer(
     root,
     palette
       ? {
