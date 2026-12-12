@@ -94,7 +94,13 @@
     ).find(({ id }) => id === fieldId);
   assert.equal(spec('vf3', 'wheelbase').value, '2.075 mm');
   assert.match(spec('vf3', 'rear_camera', 1).source, /20261202/);
-  assert.equal(spec('vf3', 'rear_camera'), undefined);
+  assert.equal(spec('vf3', 'rear_camera').status, 'not_equipped');
+  assert.equal(spec('vf7', 'cargo_rear').value, '537 L');
+  assert.equal(spec('vf7', 'cargo_rear', 1), undefined);
+  assert.equal(spec('herio-green', 'tires').value, '195/60 R16');
+  assert.equal(spec('ec-van', 'tcs').value, 'Có');
+  assert.equal(spec('vf-wild', 'top_speed').status, 'not_announced');
+  assert.equal(spec('feliz-ii', 'ung_dung').status, 'optional');
   assert.equal(spec('vf8', 'den_suong_mu_truoc').value, 'Không');
   assert.equal(spec('vf8-new', 'charge_time_10_70').value, 'Dưới 30 phút');
   assert.equal(spec('vf-mpv7', 'curb_weight').value, '1.875 kg');

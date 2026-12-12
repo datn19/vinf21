@@ -947,7 +947,7 @@ export function getBaseSpecificationFields(model, variantIndex = 0) {
 export function specificationStatus(value) {
   if (value === 'Chưa công bố') return 'not_announced';
   if (value === 'Không kèm theo') return 'not_included';
-  if (/^Tùy chọn(?: |$)/u.test(value)) return 'optional';
+  if (/^(?:E-Scooter )?Tùy chọn(?: |$)/iu.test(value)) return 'optional';
   if (isMissingSpecification(value)) return 'unverified';
   if (/^không áp dụng\.?$/iu.test(String(value).trim())) return 'not_applicable';
   if (value === false || /^không(?: có| (?:được )?trang bị| hỗ trợ)?\.?$/iu.test(String(value).trim()))
@@ -996,10 +996,10 @@ export function canonicalFields(model, index) {
   return byId;
 }
 
-export function getSpecificationFields(model, index = 0) {
+export function getSpecificationFields(model, index = 0, dataset = research) {
   const fields = canonicalFields(model, index);
   const variant = model.variants[index].id;
-  const data = research[model.id]?.[variant];
+  const data = dataset[model.id]?.[variant];
   for (const [id, label, group, value, source, original] of data?.rows || []) {
     const previous = fields.get(id);
     if (previous && !isMissingSpecification(previous.value) && previous.value !== original) continue;
@@ -1008,9 +1008,9 @@ export function getSpecificationFields(model, index = 0) {
       alternatives: previous ? [previous] : [],
     });
   }
-  for (const [id,label,group,value] of data?.v3 || []) {
+  for (const [id,label,group,value] of [...(data?.v3 || []), ...(data?.v4 || [])]) {
     const previous = fields.get(id);
-    if (previous && !isMissingSpecification(previous.value)) continue;
+    if (previous && (!isMissingSpecification(previous.value) || previous.value === 'Chưa công bố')) continue;
     fields.set(id,{id,label,group,value,variant,supplied:true,alternatives:previous?[previous]:[]});
   }
   return [...fields.values()].map((field) => ({

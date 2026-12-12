@@ -178,6 +178,44 @@ export const research = {
           "Pin",
           "LFP"
         ]
+      ],
+      "v4": [
+        [
+          "cargo_front",
+          "Khoang hành lý trước",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "thung_xe",
+          "Thùng xe",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_thung",
+          "Tải trọng thùng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "ga_tu_dong_co_ban",
+          "Ga tự động cơ bản",
+          "Động cơ và vận hành",
+          "Có"
+        ],
+        [
+          "range_electric_nedc",
+          "Quãng đường thuần điện NEDC",
+          "Quãng đường",
+          "480 km"
+        ],
+        [
+          "tires",
+          "Lốp",
+          "Khung gầm",
+          "235/50 R19"
+        ]
       ]
     }
   },
@@ -357,6 +395,32 @@ export const research = {
           "Màn hình hiển thị HUD",
           "Công nghệ",
           "Không"
+        ]
+      ],
+      "v4": [
+        [
+          "cargo_front",
+          "Khoang hành lý trước",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "thung_xe",
+          "Thùng xe",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_thung",
+          "Tải trọng thùng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "range_electric_nedc",
+          "Quãng đường thuần điện NEDC",
+          "Quãng đường",
+          "450 km"
         ]
       ]
     }
@@ -557,6 +621,140 @@ export const research = {
           "Loại pin",
           "Pin",
           "LFP"
+        ]
+      ],
+      "v4": [
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "300 kg"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "~4,5 giây"
+        ],
+        [
+          "acceleration_100",
+          "Tăng tốc 0–100 km/h",
+          "Động cơ và vận hành",
+          "Không áp dụng"
+        ],
+        [
+          "ga_tu_dong_co_ban",
+          "Ga tự động cơ bản",
+          "Động cơ và vận hành",
+          "Không"
+        ],
+        [
+          "charge_time_0_100",
+          "Sạc 0–100%",
+          "Sạc",
+          "~7,5 giờ"
+        ],
+        [
+          "cap_dien_ra_ngoai_v2l",
+          "Cấp điện ra ngoài (V2L)",
+          "Sạc",
+          "Không"
+        ],
+        [
+          "turning_diameter",
+          "Đường kính quay đầu tối thiểu",
+          "Khung gầm",
+          "9 m"
+        ],
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "4,5 m"
+        ],
+        [
+          "ho_tro_lai_xe_nang_cao_adas_",
+          "Hỗ trợ lái xe nâng cao (ADAS)",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "kiem_soat_hanh_trinh_thich_ung",
+          "Kiểm soát hành trình thích ứng",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ho_tro_giu_lan_duong",
+          "Hỗ trợ giữ làn đường",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "canh_bao_diem_mu",
+          "Cảnh báo điểm mù",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "hdc",
+          "HDC",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "usb",
+          "Cổng USB",
+          "Công nghệ",
+          "1 cổng USB-A"
+        ],
+        [
+          "cabin_filter",
+          "Lọc không khí cabin",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "ghe_phu",
+          "Ghế phụ",
+          "Tiện nghi",
+          "Chỉnh cơ 4 hướng"
+        ],
+        [
+          "hang_ghe_thu_hai",
+          "Hàng ghế thứ hai",
+          "Tiện nghi",
+          "Gập hoàn toàn"
+        ],
+        [
+          "tro_ly_ao",
+          "Trợ lý ảo",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cua_so_troi",
+          "Cửa sổ trời",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cua_gio_hang_ghe_sau",
+          "Cửa gió hàng ghế sau",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cap_nhat_phan_mem_tu_xa",
+          "Cập nhật phần mềm từ xa",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "den_suong_mu_truoc",
+          "Đèn sương mù trước",
+          "Tiện nghi",
+          "Không"
         ]
       ]
     }
@@ -832,6 +1030,188 @@ export const research = {
           "Pin",
           "Chưa công bố"
         ]
+      ],
+      "v4": [
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "~800 kg"
+        ],
+        [
+          "cargo_rear",
+          "Khoang hành lý sau",
+          "Kích thước",
+          "Không áp dụng"
+        ],
+        [
+          "cargo_folded",
+          "Khoang hành lý khi gập ghế sau",
+          "Kích thước",
+          "Không áp dụng"
+        ],
+        [
+          "top_speed",
+          "Tốc độ tối đa",
+          "Động cơ và vận hành",
+          "Chưa công bố"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "Chưa công bố"
+        ],
+        [
+          "ga_tu_dong_co_ban",
+          "Ga tự động cơ bản",
+          "Động cơ và vận hành",
+          "Có"
+        ],
+        [
+          "charge_time_0_100",
+          "Sạc 0–100%",
+          "Sạc",
+          "~8 giờ"
+        ],
+        [
+          "cap_dien_ra_ngoai_v2l",
+          "Cấp điện ra ngoài (V2L)",
+          "Sạc",
+          "Có"
+        ],
+        [
+          "turning_diameter",
+          "Đường kính quay đầu tối thiểu",
+          "Khung gầm",
+          "~13,2 m"
+        ],
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "~6,6 m"
+        ],
+        [
+          "ho_tro_lai_xe_nang_cao_adas_",
+          "Hỗ trợ lái xe nâng cao (ADAS)",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "kiem_soat_hanh_trinh_thich_ung",
+          "Kiểm soát hành trình thích ứng",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "ho_tro_giu_lan_duong",
+          "Hỗ trợ giữ làn đường",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "canh_bao_diem_mu",
+          "Cảnh báo điểm mù",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "hdc",
+          "HDC",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "usb",
+          "Cổng USB",
+          "Công nghệ",
+          "Hàng trước và hàng sau"
+        ],
+        [
+          "dieu_hoa",
+          "Điều hòa",
+          "Tiện nghi",
+          "Tự động 2 vùng"
+        ],
+        [
+          "cabin_filter",
+          "Lọc không khí cabin",
+          "Tiện nghi",
+          "PM 2.5"
+        ],
+        [
+          "ghe_lai",
+          "Ghế lái",
+          "Tiện nghi",
+          "Chỉnh điện 8 hướng"
+        ],
+        [
+          "hang_ghe_thu_hai",
+          "Hàng ghế thứ hai",
+          "Tiện nghi",
+          "Gập 60:40"
+        ],
+        [
+          "he_thong_loa",
+          "Hệ thống loa",
+          "Tiện nghi",
+          "8"
+        ],
+        [
+          "tro_ly_ao",
+          "Trợ lý ảo",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "vehicle_warranty",
+          "Bảo hành xe",
+          "Tiện nghi",
+          "Chưa công bố"
+        ],
+        [
+          "guong_chieu_hau",
+          "Gương chiếu hậu",
+          "Tiện nghi",
+          "Chỉnh điện, gập điện, báo rẽ"
+        ],
+        [
+          "cop_sau_dong_mo",
+          "Cốp sau đóng/mở",
+          "Tiện nghi",
+          "Bửng thùng mở cơ"
+        ],
+        [
+          "ghe_phu",
+          "Ghế phụ",
+          "Tiện nghi",
+          "Chỉnh điện 6 hướng"
+        ],
+        [
+          "cua_so_troi",
+          "Cửa sổ trời",
+          "Tiện nghi",
+          "Toàn cảnh"
+        ],
+        [
+          "cua_gio_hang_ghe_sau",
+          "Cửa gió hàng ghế sau",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "cap_nhat_phan_mem_tu_xa",
+          "Cập nhật phần mềm từ xa",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "den_suong_mu_truoc",
+          "Đèn sương mù trước",
+          "Tiện nghi",
+          "LED"
+        ]
       ]
     }
   },
@@ -978,6 +1358,26 @@ export const research = {
           "Xác thực pin",
           "Công nghệ",
           "Có"
+        ]
+      ],
+      "v4": [
+        [
+          "trip_history",
+          "Lịch sử hành trình",
+          "Công nghệ",
+          "Tùy chọn"
+        ],
+        [
+          "safe_zone",
+          "Vùng an toàn",
+          "Công nghệ",
+          "Tùy chọn"
+        ],
+        [
+          "storage_two_batteries",
+          "Dung tích cốp khi lắp 2 pin",
+          "Tiện nghi",
+          "16 L"
         ]
       ]
     }
@@ -1194,6 +1594,62 @@ export const research = {
           "Cập nhật phần mềm từ xa",
           "Tiện nghi",
           "Có"
+        ]
+      ],
+      "v4": [
+        [
+          "cargo_front",
+          "Khoang hành lý trước",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "thung_xe",
+          "Thùng xe",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_thung",
+          "Tải trọng thùng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "range_electric_nedc",
+          "Quãng đường thuần điện NEDC",
+          "Quãng đường",
+          "215 km"
+        ],
+        [
+          "rear_camera",
+          "Camera lùi",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ba",
+          "BA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "esc",
+          "ESC",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "isofix",
+          "ISOFIX",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "cabin_filter",
+          "Lọc không khí cabin",
+          "Tiện nghi",
+          "Không"
         ]
       ]
     },
@@ -1448,6 +1904,44 @@ export const research = {
           "Tiện nghi",
           "Có"
         ]
+      ],
+      "v4": [
+        [
+          "cargo_front",
+          "Khoang hành lý trước",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "thung_xe",
+          "Thùng xe",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_thung",
+          "Tải trọng thùng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "range_electric_nedc",
+          "Quãng đường thuần điện NEDC",
+          "Quãng đường",
+          "326 km"
+        ],
+        [
+          "parking_brake",
+          "Phanh tay điện tử và giữ phanh tự động",
+          "Khung gầm",
+          "Không"
+        ],
+        [
+          "ket_noi_bluetooth",
+          "Kết nối Bluetooth",
+          "Công nghệ",
+          "Có"
+        ]
       ]
     }
   },
@@ -1577,6 +2071,140 @@ export const research = {
           "Pin",
           "LFP"
         ]
+      ],
+      "v4": [
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "375 kg"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "~4,2 giây"
+        ],
+        [
+          "ga_tu_dong_co_ban",
+          "Ga tự động cơ bản",
+          "Động cơ và vận hành",
+          "Có"
+        ],
+        [
+          "charge_time_0_100",
+          "Sạc 0–100%",
+          "Sạc",
+          "~9 giờ"
+        ],
+        [
+          "cap_dien_ra_ngoai_v2l",
+          "Cấp điện ra ngoài (V2L)",
+          "Sạc",
+          "Không"
+        ],
+        [
+          "turning_diameter",
+          "Đường kính quay đầu tối thiểu",
+          "Khung gầm",
+          "11,4 m"
+        ],
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "5,7 m"
+        ],
+        [
+          "canh_bao_diem_mu",
+          "Cảnh báo điểm mù",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ho_tro_lai_xe_nang_cao_adas_",
+          "Hỗ trợ lái xe nâng cao (ADAS)",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "kiem_soat_hanh_trinh_thich_ung",
+          "Kiểm soát hành trình thích ứng",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ho_tro_giu_lan_duong",
+          "Hỗ trợ giữ làn đường",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "hdc",
+          "HDC",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ket_noi_bluetooth",
+          "Kết nối Bluetooth",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "ghe_phu",
+          "Ghế phụ",
+          "Tiện nghi",
+          "Chỉnh cơ 4 hướng"
+        ],
+        [
+          "hang_ghe_thu_hai",
+          "Hàng ghế thứ hai",
+          "Tiện nghi",
+          "Gập 60:40"
+        ],
+        [
+          "tro_ly_ao",
+          "Trợ lý ảo",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "cop_sau_dong_mo",
+          "Cốp sau đóng/mở",
+          "Tiện nghi",
+          "Chỉnh cơ"
+        ],
+        [
+          "cua_so_troi",
+          "Cửa sổ trời",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cua_gio_hang_ghe_sau",
+          "Cửa gió hàng ghế sau",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "den_suong_mu_truoc",
+          "Đèn sương mù trước",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cap_nhat_phan_mem_tu_xa",
+          "Cập nhật phần mềm từ xa",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "cabin_filter",
+          "Lọc không khí cabin",
+          "Tiện nghi",
+          "PM 2.5"
+        ]
       ]
     },
     "plus": {
@@ -1687,7 +2315,225 @@ export const research = {
       ],
       "statuses": {
         "tieu_thu_nhien_lieu_ket_hop": "not_applicable"
-      }
+      },
+      "v4": [
+        [
+          "cargo_rear",
+          "Khoang hành lý sau",
+          "Kích thước",
+          "537 L"
+        ],
+        [
+          "cargo_folded",
+          "Khoang hành lý khi gập ghế sau",
+          "Kích thước",
+          "1.376 L"
+        ],
+        [
+          "curb_weight",
+          "Khối lượng không tải",
+          "Kích thước",
+          "1.805 kg"
+        ],
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "425 kg"
+        ],
+        [
+          "tai_trong_hanh_ly_noc",
+          "Tải trọng hành lý nóc",
+          "Kích thước",
+          "75 kg"
+        ],
+        [
+          "cargo_front",
+          "Khoang hành lý trước",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "thung_xe",
+          "Thùng xe",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_thung",
+          "Tải trọng thùng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "~3,9 giây"
+        ],
+        [
+          "acceleration_100",
+          "Tăng tốc 0–100 km/h",
+          "Động cơ và vận hành",
+          "9,5 giây"
+        ],
+        [
+          "ga_tu_dong_co_ban",
+          "Ga tự động cơ bản",
+          "Động cơ và vận hành",
+          "Có"
+        ],
+        [
+          "range_electric_nedc",
+          "Quãng đường thuần điện NEDC",
+          "Quãng đường",
+          "440 km"
+        ],
+        [
+          "battery_chemistry",
+          "Loại pin",
+          "Pin",
+          "LFP"
+        ],
+        [
+          "charge_time_0_100",
+          "Sạc 0–100%",
+          "Sạc",
+          "~9 giờ"
+        ],
+        [
+          "mobile_charger",
+          "Dây sạc di động",
+          "Sạc",
+          "3,5 kW"
+        ],
+        [
+          "cap_dien_ra_ngoai_v2l",
+          "Cấp điện ra ngoài (V2L)",
+          "Sạc",
+          "Không"
+        ],
+        [
+          "home_charger",
+          "Bộ sạc tại nhà",
+          "Sạc",
+          "7,4 kW"
+        ],
+        [
+          "turning_diameter",
+          "Đường kính quay đầu tối thiểu",
+          "Khung gầm",
+          "11,6 m"
+        ],
+        [
+          "tires",
+          "Lốp",
+          "Khung gầm",
+          "235/50 R19"
+        ],
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "5,8 m"
+        ],
+        [
+          "giam_sat_ap_suat_lop",
+          "Giám sát áp suất lốp",
+          "Khung gầm",
+          "dTPMS"
+        ],
+        [
+          "canh_bao_diem_mu",
+          "Cảnh báo điểm mù",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "ho_tro_lai_xe_nang_cao_adas_",
+          "Hỗ trợ lái xe nâng cao (ADAS)",
+          "An toàn",
+          "Cơ bản"
+        ],
+        [
+          "kiem_soat_hanh_trinh_thich_ung",
+          "Kiểm soát hành trình thích ứng",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ho_tro_giu_lan_duong",
+          "Hỗ trợ giữ làn đường",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "hdc",
+          "HDC",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "usb",
+          "Cổng USB",
+          "Công nghệ",
+          "Hàng trước: 1 USB-A, 1 USB-C; hàng sau: 2 USB-C"
+        ],
+        [
+          "ket_noi_bluetooth",
+          "Kết nối Bluetooth",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "driver_display",
+          "Màn hình sau vô lăng",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "ghe_phu",
+          "Ghế phụ",
+          "Tiện nghi",
+          "Chỉnh cơ 4 hướng"
+        ],
+        [
+          "hang_ghe_thu_hai",
+          "Hàng ghế thứ hai",
+          "Tiện nghi",
+          "Gập 60:40"
+        ],
+        [
+          "tro_ly_ao",
+          "Trợ lý ảo",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "cua_so_troi",
+          "Cửa sổ trời",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cua_gio_hang_ghe_sau",
+          "Cửa gió hàng ghế sau",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "den_suong_mu_truoc",
+          "Đèn sương mù trước",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cap_nhat_phan_mem_tu_xa",
+          "Cập nhật phần mềm từ xa",
+          "Tiện nghi",
+          "Có"
+        ]
+      ]
     },
     "plus": {
       "rows": [
@@ -1907,6 +2753,68 @@ export const research = {
           "Pin",
           "Lithium-ion"
         ]
+      ],
+      "v4": [
+        [
+          "payload",
+          "Tải trọng",
+          "Kích thước",
+          "475 kg"
+        ],
+        [
+          "top_speed",
+          "Tốc độ tối đa",
+          "Động cơ và vận hành",
+          "200 km/h"
+        ],
+        [
+          "ga_tu_dong_co_ban",
+          "Ga tự động cơ bản",
+          "Động cơ và vận hành",
+          "Có"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "~4,5 giây"
+        ],
+        [
+          "range_wltp",
+          "Quãng đường WLTP",
+          "Quãng đường",
+          "471 km"
+        ],
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "5,9 m"
+        ],
+        [
+          "ho_tro_lai_xe_nang_cao_adas_",
+          "Hỗ trợ lái xe nâng cao (ADAS)",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "usb",
+          "Cổng USB",
+          "Công nghệ",
+          "Hàng trước: 1 USB-A, 1 USB-C; hàng sau: 2 USB-C"
+        ],
+        [
+          "passenger_display",
+          "Màn hình hàng ghế sau",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "ghe_phu",
+          "Ghế phụ",
+          "Tiện nghi",
+          "Chỉnh điện 4 hướng"
+        ]
       ]
     },
     "plus": {
@@ -2091,6 +2999,56 @@ export const research = {
           "Loại pin",
           "Pin",
           "Lithium-ion"
+        ]
+      ],
+      "v4": [
+        [
+          "thung_xe",
+          "Thùng xe",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_thung",
+          "Tải trọng thùng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "~3,2 giây"
+        ],
+        [
+          "range_electric_nedc",
+          "Quãng đường thuần điện NEDC",
+          "Quãng đường",
+          "Không áp dụng"
+        ],
+        [
+          "ho_tro_lai_tren_cao_toc",
+          "Hỗ trợ lái trên cao tốc",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "driver_display",
+          "Màn hình sau vô lăng",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "den_suong_mu_truoc",
+          "Đèn sương mù trước",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cua_so_troi",
+          "Cửa sổ trời",
+          "Tiện nghi",
+          "Không"
         ]
       ]
     },
@@ -2357,6 +3315,80 @@ export const research = {
           "Pin",
           "LFP"
         ]
+      ],
+      "v4": [
+        [
+          "thung_xe",
+          "Thùng xe",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_thung",
+          "Tải trọng thùng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "acceleration_100",
+          "Tăng tốc 0–100 km/h",
+          "Động cơ và vận hành",
+          "Không áp dụng"
+        ],
+        [
+          "range_electric_nedc",
+          "Quãng đường thuần điện NEDC",
+          "Quãng đường",
+          "210 km"
+        ],
+        [
+          "ho_tro_lai_tren_cao_toc",
+          "Hỗ trợ lái trên cao tốc",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "cabin_filter",
+          "Lọc không khí cabin",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "den_suong_mu_truoc",
+          "Đèn sương mù trước",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "seat_material",
+          "Chất liệu bọc ghế",
+          "Tiện nghi",
+          "Nỉ"
+        ],
+        [
+          "guong_chieu_hau",
+          "Gương chiếu hậu",
+          "Tiện nghi",
+          "Chỉnh cơ"
+        ],
+        [
+          "cop_sau_dong_mo",
+          "Cốp sau đóng/mở",
+          "Tiện nghi",
+          "Chỉnh cơ"
+        ],
+        [
+          "cua_so_troi",
+          "Cửa sổ trời",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "ghe_phu",
+          "Ghế phụ",
+          "Tiện nghi",
+          "Chỉnh cơ 4 hướng"
+        ]
       ]
     }
   },
@@ -2540,6 +3572,92 @@ export const research = {
           "Pin",
           "LFP"
         ]
+      ],
+      "v4": [
+        [
+          "thung_xe",
+          "Thùng xe",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_thung",
+          "Tải trọng thùng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "range_electric_nedc",
+          "Quãng đường thuần điện NEDC",
+          "Quãng đường",
+          "326 km"
+        ],
+        [
+          "parking_brake",
+          "Phanh tay điện tử và giữ phanh tự động",
+          "Khung gầm",
+          "Không"
+        ],
+        [
+          "ho_tro_lai_tren_cao_toc",
+          "Hỗ trợ lái trên cao tốc",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "phone_projection",
+          "Apple CarPlay / Android Auto",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "usb",
+          "Cổng USB",
+          "Công nghệ",
+          "2 cổng USB-A"
+        ],
+        [
+          "den_hau",
+          "Đèn hậu",
+          "Tiện nghi",
+          "Halogen"
+        ],
+        [
+          "den_suong_mu_truoc",
+          "Đèn sương mù trước",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "he_thong_loa",
+          "Hệ thống loa",
+          "Tiện nghi",
+          "4"
+        ],
+        [
+          "guong_chieu_hau",
+          "Gương chiếu hậu",
+          "Tiện nghi",
+          "Chỉnh điện, có báo rẽ"
+        ],
+        [
+          "cop_sau_dong_mo",
+          "Cốp sau đóng/mở",
+          "Tiện nghi",
+          "Chỉnh cơ"
+        ],
+        [
+          "cua_so_troi",
+          "Cửa sổ trời",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "ghe_phu",
+          "Ghế phụ",
+          "Tiện nghi",
+          "Chỉnh cơ 4 hướng"
+        ]
       ]
     }
   },
@@ -2652,6 +3770,44 @@ export const research = {
           "Công nghệ",
           "Có"
         ]
+      ],
+      "v4": [
+        [
+          "trip_history",
+          "Lịch sử hành trình",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "safe_zone",
+          "Vùng an toàn",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "location",
+          "Định vị",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "so_lui",
+          "Số lùi",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "phanh_tai_sinh",
+          "Phanh tái sinh",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "storage_two_batteries",
+          "Dung tích cốp khi lắp 2 pin",
+          "Tiện nghi",
+          "Không áp dụng"
+        ]
       ]
     }
   },
@@ -2716,6 +3872,32 @@ export const research = {
           "Màn hình cảm ứng",
           "Công nghệ",
           "TFT"
+        ]
+      ],
+      "v4": [
+        [
+          "find_vehicle",
+          "Tìm xe",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "location",
+          "Định vị",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "storage",
+          "Dung tích cốp",
+          "Tiện nghi",
+          "22 L"
+        ],
+        [
+          "so_lui",
+          "Số lùi",
+          "Tiện nghi",
+          "Không"
         ]
       ]
     }
@@ -2836,6 +4018,38 @@ export const research = {
           "Công nghệ",
           "Có"
         ]
+      ],
+      "v4": [
+        [
+          "trip_history",
+          "Lịch sử hành trình",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "safe_zone",
+          "Vùng an toàn",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "location",
+          "Định vị",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "so_lui",
+          "Số lùi",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "storage_two_batteries",
+          "Dung tích cốp khi lắp 2 pin",
+          "Tiện nghi",
+          "16 L"
+        ]
       ]
     }
   },
@@ -2915,6 +4129,62 @@ export const research = {
           "phone_navigation",
           "Dẫn đường từ điện thoại",
           "Công nghệ",
+          "Không"
+        ]
+      ],
+      "v4": [
+        [
+          "battery_water_resistance",
+          "Chống nước pin",
+          "Pin",
+          "IP67"
+        ],
+        [
+          "ung_dung",
+          "Ứng dụng",
+          "Công nghệ",
+          "E-Scooter tùy chọn"
+        ],
+        [
+          "location",
+          "Định vị",
+          "Công nghệ",
+          "Tùy chọn"
+        ],
+        [
+          "battery_info",
+          "Thông tin pin",
+          "Công nghệ",
+          "Hiển thị trên màn hình và ứng dụng"
+        ],
+        [
+          "key",
+          "Khóa xe",
+          "Công nghệ",
+          "Khóa cơ"
+        ],
+        [
+          "display",
+          "Màn hình",
+          "Công nghệ",
+          "LED màu"
+        ],
+        [
+          "den_hau",
+          "Đèn hậu",
+          "Tiện nghi",
+          "LED"
+        ],
+        [
+          "kha_nang_leo_doc",
+          "Khả năng leo dốc",
+          "Tiện nghi",
+          "20 km/h trên dốc 10°"
+        ],
+        [
+          "so_lui",
+          "Số lùi",
+          "Tiện nghi",
           "Không"
         ]
       ]
@@ -2999,6 +4269,44 @@ export const research = {
           "phone_navigation",
           "Dẫn đường từ điện thoại",
           "Công nghệ",
+          "Không"
+        ]
+      ],
+      "v4": [
+        [
+          "battery_water_resistance",
+          "Chống nước pin",
+          "Pin",
+          "IP67"
+        ],
+        [
+          "xac_thuc_pin",
+          "Xác thực pin",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "find_vehicle",
+          "Tìm xe",
+          "Công nghệ",
+          "Tùy chọn"
+        ],
+        [
+          "phanh_tai_sinh",
+          "Phanh tái sinh",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "kha_nang_leo_doc",
+          "Khả năng leo dốc",
+          "Tiện nghi",
+          "20 km/h trên dốc 10°"
+        ],
+        [
+          "so_lui",
+          "Số lùi",
+          "Tiện nghi",
           "Không"
         ]
       ]
@@ -3164,6 +4472,56 @@ export const research = {
           "Pin",
           "LFP"
         ]
+      ],
+      "v4": [
+        [
+          "khoang_hang",
+          "Khoang hàng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "cargo_dimensions",
+          "Kích thước khoang hàng",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "charge_connector",
+          "Cổng sạc",
+          "Sạc",
+          "CCS2"
+        ],
+        [
+          "charge_time_20_80",
+          "Sạc 20–80%",
+          "Sạc",
+          "~25 phút"
+        ],
+        [
+          "steering_assist",
+          "Trợ lực lái",
+          "Khung gầm",
+          "Điện"
+        ],
+        [
+          "camera_giam_sat",
+          "Camera giám sát",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "tich_hop_ung_dung",
+          "Tích hợp ứng dụng",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "cop_sau_dong_mo",
+          "Cốp sau đóng mở",
+          "Tiện nghi",
+          "Chỉnh cơ"
+        ]
       ]
     }
   },
@@ -3277,6 +4635,26 @@ export const research = {
           "Thông tin pin",
           "Công nghệ",
           "Hiển thị trên màn hình và ứng dụng"
+        ]
+      ],
+      "v4": [
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "Không áp dụng"
+        ],
+        [
+          "xac_thuc_pin",
+          "Xác thực pin",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "find_vehicle",
+          "Tìm xe",
+          "Công nghệ",
+          "Có"
         ]
       ]
     }
@@ -3399,6 +4777,26 @@ export const research = {
           "Thông tin pin",
           "Công nghệ",
           "Hiển thị trên màn hình và ứng dụng"
+        ]
+      ],
+      "v4": [
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "Không áp dụng"
+        ],
+        [
+          "xac_thuc_pin",
+          "Xác thực pin",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "find_vehicle",
+          "Tìm xe",
+          "Công nghệ",
+          "Có"
         ]
       ]
     }
@@ -3545,6 +4943,146 @@ export const research = {
           "Pin",
           "LFP"
         ]
+      ],
+      "v4": [
+        [
+          "cargo_rear",
+          "Khoang hành lý sau",
+          "Kích thước",
+          "420 L"
+        ],
+        [
+          "cargo_front",
+          "Khoang hành lý trước",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_hanh_ly_noc",
+          "Tải trọng hành lý nóc",
+          "Kích thước",
+          "50 kg"
+        ],
+        [
+          "cau_hinh_dong_co",
+          "Cấu hình động cơ",
+          "Động cơ và vận hành",
+          "1 motor điện đặt trước"
+        ],
+        [
+          "top_speed",
+          "Tốc độ tối đa",
+          "Động cơ và vận hành",
+          "150 km/h"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "~3,9 giây"
+        ],
+        [
+          "range_wltp",
+          "Quãng đường WLTP",
+          "Quãng đường",
+          "Không áp dụng"
+        ],
+        [
+          "parking_brake",
+          "Phanh đỗ",
+          "Khung gầm",
+          "Điện tử, có giữ phanh tự động"
+        ],
+        [
+          "giam_sat_ap_suat_lop",
+          "Giám sát áp suất lốp",
+          "Khung gầm",
+          "Có"
+        ],
+        [
+          "surround_camera",
+          "Camera 360°",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "parking_sensors",
+          "Cảm biến đỗ sau",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "ga_tu_dong_co_ban",
+          "Ga tự động cơ bản",
+          "Động cơ và vận hành",
+          "Có"
+        ],
+        [
+          "ho_tro_lai_xe_nang_cao_adas_",
+          "Hỗ trợ lái xe nâng cao (ADAS)",
+          "An toàn",
+          "Cơ bản"
+        ],
+        [
+          "phone_projection",
+          "Apple CarPlay / Android Auto",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "wireless_phone_charging",
+          "Sạc không dây cho điện thoại",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "man_hinh_hien_thi_hud",
+          "Màn hình hiển thị HUD",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "driver_display",
+          "Màn hình sau vô lăng",
+          "Công nghệ",
+          "7 inch"
+        ],
+        [
+          "guong_chieu_hau",
+          "Gương chiếu hậu",
+          "Tiện nghi",
+          "Chỉnh điện, gập điện, báo rẽ"
+        ],
+        [
+          "cap_nhat_phan_mem_tu_xa",
+          "Cập nhật phần mềm từ xa",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "tro_ly_ao",
+          "Trợ lý ảo",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "ghe_phu",
+          "Ghế phụ",
+          "Tiện nghi",
+          "Chỉnh cơ 4 hướng"
+        ],
+        [
+          "hang_ghe_thu_hai",
+          "Hàng ghế thứ hai",
+          "Tiện nghi",
+          "Gập 60:40"
+        ],
+        [
+          "cua_gio_hang_ghe_sau",
+          "Cửa gió hàng ghế sau",
+          "Tiện nghi",
+          "Có"
+        ]
       ]
     }
   },
@@ -3683,6 +5221,140 @@ export const research = {
           "Bán kính quay vòng",
           "Khung gầm",
           "5,7 m"
+        ]
+      ],
+      "v4": [
+        [
+          "cargo_rear",
+          "Khoang hành lý sau",
+          "Kích thước",
+          "256 L"
+        ],
+        [
+          "cargo_front",
+          "Khoang hành lý trước",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "tai_trong_hanh_ly_noc",
+          "Tải trọng hành lý nóc",
+          "Kích thước",
+          "50 kg"
+        ],
+        [
+          "cau_hinh_dong_co",
+          "Cấu hình động cơ",
+          "Động cơ và vận hành",
+          "1 motor điện đặt trước"
+        ],
+        [
+          "top_speed",
+          "Tốc độ tối đa",
+          "Động cơ và vận hành",
+          "150 km/h"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "~4,2 giây"
+        ],
+        [
+          "range_wltp",
+          "Quãng đường WLTP",
+          "Quãng đường",
+          "Không áp dụng"
+        ],
+        [
+          "giam_sat_ap_suat_lop",
+          "Giám sát áp suất lốp",
+          "Khung gầm",
+          "dTPMS"
+        ],
+        [
+          "steering_assist",
+          "Trợ lực lái",
+          "Khung gầm",
+          "Điện"
+        ],
+        [
+          "surround_camera",
+          "Camera 360°",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "parking_sensors",
+          "Cảm biến đỗ sau",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "ga_tu_dong_co_ban",
+          "Ga tự động cơ bản",
+          "Động cơ và vận hành",
+          "Có"
+        ],
+        [
+          "ho_tro_lai_xe_nang_cao_adas_",
+          "Hỗ trợ lái xe nâng cao (ADAS)",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "phone_projection",
+          "Apple CarPlay / Android Auto",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "wireless_phone_charging",
+          "Sạc không dây cho điện thoại",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "man_hinh_hien_thi_hud",
+          "Màn hình hiển thị HUD",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "driver_display",
+          "Màn hình sau vô lăng",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "cap_nhat_phan_mem_tu_xa",
+          "Cập nhật phần mềm từ xa",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "tro_ly_ao",
+          "Trợ lý ảo",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "ghe_phu",
+          "Ghế phụ",
+          "Tiện nghi",
+          "Chỉnh cơ 4 hướng"
+        ],
+        [
+          "hang_ghe_thu_hai",
+          "Hàng ghế thứ hai",
+          "Tiện nghi",
+          "Trượt, chỉnh ngả và gập 60:40"
+        ],
+        [
+          "cua_gio_hang_ghe_sau",
+          "Cửa gió hàng ghế sau",
+          "Tiện nghi",
+          "Hàng 2 và 3"
         ]
       ]
     }
@@ -3830,6 +5502,146 @@ export const research = {
           "Loại pin",
           "Pin",
           "LFP"
+        ]
+      ],
+      "v4": [
+        [
+          "cargo_rear",
+          "Khoang hành lý sau",
+          "Kích thước",
+          "Không áp dụng"
+        ],
+        [
+          "tai_trong_hanh_ly_noc",
+          "Tải trọng hành lý nóc",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "acceleration_50",
+          "Tăng tốc 0–50 km/h",
+          "Động cơ và vận hành",
+          "~6,5 giây"
+        ],
+        [
+          "range_wltp",
+          "Quãng đường WLTP",
+          "Quãng đường",
+          "Không áp dụng"
+        ],
+        [
+          "giam_sat_ap_suat_lop",
+          "Giám sát áp suất lốp",
+          "Khung gầm",
+          "Không"
+        ],
+        [
+          "ba",
+          "BA",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "surround_camera",
+          "Camera 360°",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "parking_sensors",
+          "Cảm biến đỗ sau",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "ga_tu_dong_co_ban",
+          "Ga tự động cơ bản",
+          "Động cơ và vận hành",
+          "Không"
+        ],
+        [
+          "ho_tro_lai_xe_nang_cao_adas_",
+          "Hỗ trợ lái xe nâng cao (ADAS)",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "phone_projection",
+          "Apple CarPlay / Android Auto",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "wireless_phone_charging",
+          "Sạc không dây cho điện thoại",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "man_hinh_hien_thi_hud",
+          "Màn hình hiển thị HUD",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "driver_display",
+          "Màn hình sau vô lăng",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "guong_chieu_hau",
+          "Gương chiếu hậu",
+          "Tiện nghi",
+          "Chỉnh cơ"
+        ],
+        [
+          "dieu_hoa",
+          "Điều hòa",
+          "Tiện nghi",
+          "Chỉnh cơ 1 vùng"
+        ],
+        [
+          "cap_nhat_phan_mem_tu_xa",
+          "Cập nhật phần mềm từ xa",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "he_thong_loa",
+          "Hệ thống loa",
+          "Tiện nghi",
+          "2"
+        ],
+        [
+          "tro_ly_ao",
+          "Trợ lý ảo",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "ghe_phu",
+          "Ghế phụ",
+          "Tiện nghi",
+          "Chỉnh cơ 4 hướng"
+        ],
+        [
+          "hang_ghe_thu_hai",
+          "Hàng ghế thứ hai",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cua_gio_hang_ghe_sau",
+          "Cửa gió hàng ghế sau",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "cop_sau_dong_mo",
+          "Cốp sau đóng mở",
+          "Tiện nghi",
+          "Cửa hậu mở lên chỉnh cơ"
         ]
       ]
     }
@@ -4020,7 +5832,81 @@ export const research = {
           "8 năm, không giới hạn số km"
         ]
       ],
-      "priceLabel": "Liên hệ"
+      "priceLabel": "Liên hệ",
+      "v4": [
+        [
+          "cargo_rear",
+          "Khoang hành lý sau",
+          "Kích thước",
+          "Không"
+        ],
+        [
+          "acceleration_100",
+          "Tăng tốc 0–100 km/h",
+          "Động cơ và vận hành",
+          "Không áp dụng"
+        ],
+        [
+          "canh_bao_lech_lan",
+          "Cảnh báo lệch làn",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "canh_bao_diem_mu",
+          "Cảnh báo điểm mù",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "surround_camera",
+          "Camera 360°",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "he_thong_loa",
+          "Hệ thống loa",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "den_pha",
+          "Đèn pha",
+          "Tiện nghi",
+          "LED"
+        ],
+        [
+          "den_suong_mu_truoc",
+          "Đèn sương mù trước",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "seat_material",
+          "Chất liệu bọc ghế",
+          "Tiện nghi",
+          "Nhựa đúc / giả da công nghiệp"
+        ],
+        [
+          "vehicle_warranty",
+          "Bảo hành xe",
+          "Tiện nghi",
+          "5 năm hoặc 200.000 km"
+        ],
+        [
+          "dieu_hoa",
+          "Điều hòa",
+          "Tiện nghi",
+          "Tự động công suất lớn"
+        ],
+        [
+          "he_thong_am_thanh_cao_cap_13_loa",
+          "Hệ thống âm thanh cao cấp 13 loa",
+          "Tiện nghi",
+          "Không"
+        ]
+      ]
     }
   },
   "fadil": {
@@ -4112,7 +5998,99 @@ export const research = {
           "Không"
         ]
       ],
-      "priceLabel": "Ngừng bán"
+      "priceLabel": "Ngừng bán",
+      "v4": [
+        [
+          "che_do_lai",
+          "Chế độ lái",
+          "Động cơ và vận hành",
+          "Không"
+        ],
+        [
+          "parking_brake",
+          "Phanh tay điện tử và giữ phanh tự động",
+          "Khung gầm",
+          "Không"
+        ],
+        [
+          "camera_giam_sat",
+          "Camera giám sát",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "passenger_display",
+          "Màn hình LED",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "tich_hop_ung_dung",
+          "Tích hợp ứng dụng",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "cabin_filter",
+          "Lọc không khí cabin",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "he_thong_diem_danh",
+          "Hệ thống điểm danh",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "suc_chua_ban_hoc_sinh",
+          "Sức chứa bản học sinh",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "nut_bam_xuong_xe",
+          "Nút bấm xuống xe",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "tui_cuu_thuong",
+          "Túi cứu thương",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "da_nappa",
+          "Da Nappa",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "op_go",
+          "Ốp gỗ",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "massage_va_suoi_ghe_sau",
+          "Massage và sưởi ghế sau",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "dieu_hoa",
+          "Điều hòa",
+          "Tiện nghi",
+          "Chỉnh cơ 1 vùng hoặc tự động 1 vùng tùy phiên bản"
+        ],
+        [
+          "he_thong_am_thanh_cao_cap_13_loa",
+          "Hệ thống âm thanh cao cấp 13 loa",
+          "Tiện nghi",
+          "Không"
+        ]
+      ]
     }
   },
   "lux-a": {
@@ -4227,7 +6205,129 @@ export const research = {
           "Không"
         ]
       ],
-      "priceLabel": "Ngừng bán"
+      "priceLabel": "Ngừng bán",
+      "v4": [
+        [
+          "che_do_lai",
+          "Chế độ lái",
+          "Động cơ và vận hành",
+          "Không"
+        ],
+        [
+          "parking_brake",
+          "Phanh tay điện tử và giữ phanh tự động",
+          "Khung gầm",
+          "Có"
+        ],
+        [
+          "camera_giam_sat",
+          "Camera giám sát",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "canh_bao_diem_mu",
+          "Cảnh báo điểm mù",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "surround_camera",
+          "Camera 360°",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "isofix",
+          "ISOFIX",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "passenger_display",
+          "Màn hình LED",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "tich_hop_ung_dung",
+          "Tích hợp ứng dụng",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "cabin_filter",
+          "Lọc không khí cabin",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "he_thong_diem_danh",
+          "Hệ thống điểm danh",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "suc_chua_ban_hoc_sinh",
+          "Sức chứa bản học sinh",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "nut_bam_xuong_xe",
+          "Nút bấm xuống xe",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "tui_cuu_thuong",
+          "Túi cứu thương",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "da_nappa",
+          "Da Nappa",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "op_go",
+          "Ốp gỗ",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "massage_va_suoi_ghe_sau",
+          "Massage và sưởi ghế sau",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "he_thong_loa",
+          "Hệ thống loa",
+          "Tiện nghi",
+          "8 loa"
+        ],
+        [
+          "den_pha",
+          "Đèn pha",
+          "Tiện nghi",
+          "LED"
+        ],
+        [
+          "den_suong_mu_truoc",
+          "Đèn sương mù trước",
+          "Tiện nghi",
+          "LED"
+        ],
+        [
+          "seat_material",
+          "Chất liệu bọc ghế",
+          "Tiện nghi",
+          "Da tổng hợp"
+        ]
+      ]
     },
     "228-rwd": {
       "rows": [
@@ -4414,7 +6514,129 @@ export const research = {
           "Không"
         ]
       ],
-      "priceLabel": "Ngừng bán"
+      "priceLabel": "Ngừng bán",
+      "v4": [
+        [
+          "che_do_lai",
+          "Chế độ lái",
+          "Động cơ và vận hành",
+          "Không"
+        ],
+        [
+          "parking_brake",
+          "Phanh tay điện tử và giữ phanh tự động",
+          "Khung gầm",
+          "Có"
+        ],
+        [
+          "camera_giam_sat",
+          "Camera giám sát",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "canh_bao_diem_mu",
+          "Cảnh báo điểm mù",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "surround_camera",
+          "Camera 360°",
+          "An toàn",
+          "Không"
+        ],
+        [
+          "isofix",
+          "ISOFIX",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "passenger_display",
+          "Màn hình LED",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "tich_hop_ung_dung",
+          "Tích hợp ứng dụng",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "cabin_filter",
+          "Lọc không khí cabin",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "he_thong_diem_danh",
+          "Hệ thống điểm danh",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "suc_chua_ban_hoc_sinh",
+          "Sức chứa bản học sinh",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "nut_bam_xuong_xe",
+          "Nút bấm xuống xe",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "tui_cuu_thuong",
+          "Túi cứu thương",
+          "Tiện nghi",
+          "Không áp dụng"
+        ],
+        [
+          "da_nappa",
+          "Da Nappa",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "op_go",
+          "Ốp gỗ",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "massage_va_suoi_ghe_sau",
+          "Massage và sưởi ghế sau",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "he_thong_loa",
+          "Hệ thống loa",
+          "Tiện nghi",
+          "8 loa"
+        ],
+        [
+          "den_pha",
+          "Đèn pha",
+          "Tiện nghi",
+          "LED"
+        ],
+        [
+          "den_suong_mu_truoc",
+          "Đèn sương mù trước",
+          "Tiện nghi",
+          "LED"
+        ],
+        [
+          "seat_material",
+          "Chất liệu bọc ghế",
+          "Tiện nghi",
+          "Da tổng hợp"
+        ]
+      ]
     },
     "228-awd": {
       "rows": [
@@ -4559,7 +6781,45 @@ export const research = {
           "440 L"
         ]
       ],
-      "priceLabel": "Ngừng bán"
+      "priceLabel": "Ngừng bán",
+      "v4": [
+        [
+          "turning_radius",
+          "Bán kính quay vòng",
+          "Khung gầm",
+          "6,3 m"
+        ],
+        [
+          "isofix",
+          "ISOFIX",
+          "An toàn",
+          "Có"
+        ],
+        [
+          "den_pha",
+          "Đèn pha",
+          "Tiện nghi",
+          "LED"
+        ],
+        [
+          "seat_material",
+          "Chất liệu bọc ghế",
+          "Tiện nghi",
+          "Da Nappa"
+        ],
+        [
+          "dieu_hoa",
+          "Điều hòa",
+          "Tiện nghi",
+          "Tự động 2 vùng"
+        ],
+        [
+          "he_thong_am_thanh_cao_cap_13_loa",
+          "Hệ thống âm thanh cao cấp 13 loa",
+          "Tiện nghi",
+          "Có"
+        ]
+      ]
     }
   },
   "kyo": {
@@ -4687,6 +6947,62 @@ export const research = {
           "An toàn",
           "Không"
         ]
+      ],
+      "v4": [
+        [
+          "motor_water_resistance",
+          "Chống nước động cơ",
+          "An toàn",
+          "IP67"
+        ],
+        [
+          "tinh_nang_ung_dung_tim_xe_va_dinh_vi_la_tuy_chon",
+          "Tính năng ứng dụng tìm xe và định vị là tùy chọn",
+          "Công nghệ",
+          "Không"
+        ],
+        [
+          "ung_dung",
+          "Ứng dụng",
+          "Công nghệ",
+          "E-Scooter"
+        ],
+        [
+          "find_vehicle",
+          "Tìm xe",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "location",
+          "Định vị",
+          "Công nghệ",
+          "Có"
+        ],
+        [
+          "phanh_tai_sinh",
+          "Phanh tái sinh",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "storage_two_batteries",
+          "Dung tích cốp khi lắp 2 pin",
+          "Tiện nghi",
+          "10 L"
+        ],
+        [
+          "den",
+          "Đèn",
+          "Tiện nghi",
+          "LED"
+        ],
+        [
+          "so_lui",
+          "Số lùi",
+          "Tiện nghi",
+          "Có"
+        ]
       ]
     }
   },
@@ -4786,6 +7102,50 @@ export const research = {
           "Khóa xe",
           "Công nghệ",
           "Khóa cơ"
+        ]
+      ],
+      "v4": [
+        [
+          "find_vehicle",
+          "Tìm xe",
+          "Công nghệ",
+          "Tùy chọn"
+        ],
+        [
+          "location",
+          "Định vị",
+          "Công nghệ",
+          "Tùy chọn"
+        ],
+        [
+          "ung_dung",
+          "Ứng dụng",
+          "Công nghệ",
+          "E-Scooter tùy chọn"
+        ],
+        [
+          "smart_key",
+          "Smart Key",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "trip_history",
+          "Lịch sử hành trình",
+          "Công nghệ",
+          "Tùy chọn"
+        ],
+        [
+          "den",
+          "Đèn",
+          "Tiện nghi",
+          "LED Projector"
+        ],
+        [
+          "so_lui",
+          "Số lùi",
+          "Tiện nghi",
+          "Không"
         ]
       ]
     }
@@ -4932,6 +7292,26 @@ export const research = {
           "Định vị",
           "Công nghệ",
           "Tùy chọn"
+        ]
+      ],
+      "v4": [
+        [
+          "smart_key",
+          "Smart Key",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "trip_history",
+          "Lịch sử hành trình",
+          "Công nghệ",
+          "Tùy chọn"
+        ],
+        [
+          "phanh_tai_sinh",
+          "Phanh tái sinh",
+          "Tiện nghi",
+          "Có"
         ]
       ]
     }
@@ -5080,6 +7460,56 @@ export const research = {
           "Định vị",
           "Công nghệ",
           "Tùy chọn"
+        ]
+      ],
+      "v4": [
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "Khoảng 89 km"
+        ],
+        [
+          "ung_dung",
+          "Ứng dụng",
+          "Công nghệ",
+          "E-Scooter tùy chọn"
+        ],
+        [
+          "smart_key",
+          "Smart Key",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "trip_history",
+          "Lịch sử hành trình",
+          "Công nghệ",
+          "Tùy chọn"
+        ],
+        [
+          "den_pha",
+          "Đèn pha",
+          "Tiện nghi",
+          "LED Projector"
+        ],
+        [
+          "den_hau",
+          "Đèn hậu",
+          "Tiện nghi",
+          "LED"
+        ],
+        [
+          "phanh_tai_sinh",
+          "Phanh tái sinh",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "storage_two_batteries",
+          "Dung tích cốp khi lắp 2 pin",
+          "Tiện nghi",
+          "16 L"
         ]
       ]
     }
@@ -5383,6 +7813,14 @@ export const research = {
           "Công nghệ",
           "LED màu"
         ]
+      ],
+      "v4": [
+        [
+          "ung_dung",
+          "Ứng dụng",
+          "Công nghệ",
+          "E-Scooter tùy chọn"
+        ]
       ]
     }
   },
@@ -5469,6 +7907,56 @@ export const research = {
           "Quãng đường",
           "Khoảng 65 km"
         ]
+      ],
+      "v4": [
+        [
+          "curb_weight",
+          "Khối lượng không tải",
+          "Kích thước",
+          "~70 kg"
+        ],
+        [
+          "motor_type",
+          "Loại động cơ",
+          "Động cơ và vận hành",
+          "Inhub"
+        ],
+        [
+          "power_rated",
+          "Công suất danh định",
+          "Động cơ và vận hành",
+          "Khoảng 240 W"
+        ],
+        [
+          "acceleration_25",
+          "Tăng tốc 0–25 km/h",
+          "Động cơ và vận hành",
+          "~14 giây"
+        ],
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "Khoảng 50 km"
+        ],
+        [
+          "range_mixed_with_optional_battery",
+          "Quãng đường hỗn hợp với 2 pin",
+          "Quãng đường",
+          "Không"
+        ],
+        [
+          "key",
+          "Khóa xe",
+          "Công nghệ",
+          "Khóa cơ"
+        ],
+        [
+          "ung_dung",
+          "Ứng dụng",
+          "Công nghệ",
+          "E-Scooter tùy chọn"
+        ]
       ]
     }
   },
@@ -5544,6 +8032,26 @@ export const research = {
           "Ứng dụng",
           "Công nghệ",
           "E-Scooter tùy chọn"
+        ]
+      ],
+      "v4": [
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "Khoảng 50 km"
+        ],
+        [
+          "range_mixed_with_optional_battery",
+          "Quãng đường hỗn hợp với 2 pin",
+          "Quãng đường",
+          "Không"
+        ],
+        [
+          "charger_power",
+          "Công suất bộ sạc",
+          "Sạc",
+          "210 W"
         ]
       ]
     }
@@ -5629,6 +8137,20 @@ export const research = {
           "Quãng đường hỗn hợp với 1 pin",
           "Quãng đường",
           "Khoảng 50 km"
+        ]
+      ],
+      "v4": [
+        [
+          "ung_dung",
+          "Ứng dụng",
+          "Công nghệ",
+          "E-Scooter tùy chọn"
+        ],
+        [
+          "den",
+          "Đèn",
+          "Tiện nghi",
+          "LED Projector"
         ]
       ]
     }
@@ -5847,6 +8369,20 @@ export const research = {
           "Quãng đường",
           "Không"
         ]
+      ],
+      "v4": [
+        [
+          "motor_water_resistance",
+          "Chống nước động cơ",
+          "An toàn",
+          "IP67"
+        ],
+        [
+          "den",
+          "Đèn",
+          "Tiện nghi",
+          "LED Projector"
+        ]
       ]
     }
   },
@@ -6054,6 +8590,62 @@ export const research = {
           "Công nghệ",
           "LED màu"
         ]
+      ],
+      "v4": [
+        [
+          "chieu_dai",
+          "Chiều dài",
+          "Kích thước",
+          "Không áp dụng"
+        ],
+        [
+          "do_cao_tay_lai",
+          "Độ cao tay lái",
+          "Kích thước",
+          "Không áp dụng"
+        ],
+        [
+          "khoang_cach_yen_den_tay_lai",
+          "Khoảng cách yên đến tay lái",
+          "Kích thước",
+          "Không áp dụng"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "~12 giây"
+        ],
+        [
+          "range_pedal",
+          "Phạm vi hỗ trợ đạp",
+          "Quãng đường",
+          "Không"
+        ],
+        [
+          "range_throttle",
+          "Chạy hoàn toàn bằng ga",
+          "Quãng đường",
+          "Có"
+        ],
+        [
+          "vehicle_design",
+          "Thiết kế",
+          "Khung gầm",
+          "Xe máy điện phổ thông"
+        ],
+        [
+          "vat_lieu_khung",
+          "Vật liệu khung",
+          "Tiện nghi",
+          "Thép chịu lực"
+        ],
+        [
+          "den_hau",
+          "Đèn hậu",
+          "Tiện nghi",
+          "LED"
+        ]
       ]
     }
   },
@@ -6178,6 +8770,44 @@ export const research = {
           "Công nghệ",
           "Tích hợp trên ghi-đông"
         ]
+      ],
+      "v4": [
+        [
+          "range_manufacturer_one_battery",
+          "Quãng đường với 1 pin",
+          "Quãng đường",
+          "Tới 75 km"
+        ],
+        [
+          "range_mixed_one_battery",
+          "Quãng đường hỗn hợp với 1 pin",
+          "Quãng đường",
+          "Tới 75 km"
+        ],
+        [
+          "battery_pack",
+          "Cấu hình ắc quy",
+          "Pin",
+          "Không áp dụng"
+        ],
+        [
+          "den_pha",
+          "Đèn pha",
+          "Tiện nghi",
+          "LED"
+        ],
+        [
+          "phanh_tai_sinh",
+          "Phanh tái sinh",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "den_hau",
+          "Đèn hậu",
+          "Tiện nghi",
+          "LED"
+        ]
       ]
     }
   },
@@ -6236,6 +8866,68 @@ export const research = {
           "Ứng dụng",
           "Công nghệ",
           "E-Scooter tùy chọn"
+        ]
+      ],
+      "v4": [
+        [
+          "seats",
+          "Số chỗ",
+          "Kích thước",
+          "2"
+        ],
+        [
+          "chieu_dai",
+          "Chiều dài",
+          "Kích thước",
+          "Không áp dụng"
+        ],
+        [
+          "do_cao_tay_lai",
+          "Độ cao tay lái",
+          "Kích thước",
+          "Không áp dụng"
+        ],
+        [
+          "khoang_cach_yen_den_tay_lai",
+          "Khoảng cách yên đến tay lái",
+          "Kích thước",
+          "Không áp dụng"
+        ],
+        [
+          "range_pedal",
+          "Phạm vi hỗ trợ đạp",
+          "Quãng đường",
+          "Không"
+        ],
+        [
+          "range_throttle",
+          "Chạy hoàn toàn bằng ga",
+          "Quãng đường",
+          "Có"
+        ],
+        [
+          "battery_pack",
+          "Cấu hình ắc quy",
+          "Pin",
+          "Không áp dụng"
+        ],
+        [
+          "vehicle_design",
+          "Thiết kế",
+          "Khung gầm",
+          "Xe máy điện phổ thông"
+        ],
+        [
+          "phanh_tai_sinh",
+          "Phanh tái sinh",
+          "Tiện nghi",
+          "Có"
+        ],
+        [
+          "vat_lieu_khung",
+          "Vật liệu khung",
+          "Tiện nghi",
+          "Thép chịu lực"
         ]
       ]
     }
@@ -6392,6 +9084,68 @@ export const research = {
           "Khóa xe",
           "Công nghệ",
           "Khóa cơ"
+        ]
+      ],
+      "v4": [
+        [
+          "chieu_dai",
+          "Chiều dài",
+          "Kích thước",
+          "Không áp dụng"
+        ],
+        [
+          "do_cao_tay_lai",
+          "Độ cao tay lái",
+          "Kích thước",
+          "Không áp dụng"
+        ],
+        [
+          "khoang_cach_yen_den_tay_lai",
+          "Khoảng cách yên đến tay lái",
+          "Kích thước",
+          "Không áp dụng"
+        ],
+        [
+          "acceleration_40",
+          "Tăng tốc 0–40 km/h",
+          "Động cơ và vận hành",
+          "~12 giây"
+        ],
+        [
+          "range_pedal",
+          "Phạm vi hỗ trợ đạp",
+          "Quãng đường",
+          "Không"
+        ],
+        [
+          "range_throttle",
+          "Chạy hoàn toàn bằng ga",
+          "Quãng đường",
+          "Có"
+        ],
+        [
+          "vehicle_design",
+          "Thiết kế",
+          "Khung gầm",
+          "Xe máy điện phổ thông"
+        ],
+        [
+          "den",
+          "Đèn",
+          "Tiện nghi",
+          "LED Projector"
+        ],
+        [
+          "phanh_tai_sinh",
+          "Phanh tái sinh",
+          "Tiện nghi",
+          "Không"
+        ],
+        [
+          "vat_lieu_khung",
+          "Vật liệu khung",
+          "Tiện nghi",
+          "Thép chịu lực"
         ]
       ]
     }
