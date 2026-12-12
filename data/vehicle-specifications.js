@@ -1013,6 +1013,16 @@ export function getSpecificationFields(model, index = 0, dataset = research) {
     if (previous && (!isMissingSpecification(previous.value) || previous.value === 'Chưa công bố')) continue;
     fields.set(id,{id,label,group,value,variant,supplied:true,alternatives:previous?[previous]:[]});
   }
+  for (const [id, label, group, value, source, verifiedPrevious] of data?.workbook || []) {
+    const previous = fields.get(id);
+    if (previous && !isMissingSpecification(previous.value) &&
+        previous.value !== verifiedPrevious &&
+        !/^(?:Chưa cập nhật|Cần xác nhận)$/iu.test(String(previous.value).trim())) continue;
+    fields.set(id, {
+      id, label, group, value, source, variant, supplied: true,
+      alternatives: previous ? [previous] : [],
+    });
+  }
   return [...fields.values()].map((field) => ({
     ...field,
     status: data?.statuses[field.id] || specificationStatus(field.value),

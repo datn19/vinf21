@@ -1947,6 +1947,15 @@ export const research = {
   },
   "vf6": {
     "eco": {
+      "workbook": [
+        [
+          "usb",
+          "Cổng USB",
+          "Công nghệ",
+          "Type-A và Type-C",
+          "https://xelanbanh.vn/xe/vinfast-vf-6-eco/"
+        ]
+      ],
       "rows": [
         [
           "man_hinh_hien_thi_hud",
@@ -3394,6 +3403,15 @@ export const research = {
   },
   "herio-green": {
     "reference": {
+      "workbook": [
+        [
+          "den_pha",
+          "Đèn pha",
+          "Tiện nghi",
+          "Bi-Halogen Projector",
+          "https://vinfastautohp.com/xe-vinfast/herio-green"
+        ]
+      ],
       "rows": [
         [
           "wheels",
@@ -4314,6 +4332,15 @@ export const research = {
   },
   "vf5-green": {
     "green": {
+      "workbook": [
+        [
+          "vehicle_warranty",
+          "Bảo hành xe",
+          "Tiện nghi",
+          "7 năm hoặc 160.000 km (sử dụng tiêu chuẩn)",
+          "https://vinfast-vungtau.vn/vinfast-vf-5-green/"
+        ]
+      ],
       "rows": [
         [
           "mobile_charger",
@@ -5911,6 +5938,50 @@ export const research = {
   },
   "fadil": {
     "reference": {
+      "workbook": [
+        [
+          "abs",
+          "ABS",
+          "An toàn",
+          "Có",
+          "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf"
+        ],
+        [
+          "ebd",
+          "EBD",
+          "An toàn",
+          "Có",
+          "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf"
+        ],
+        [
+          "rom",
+          "ROM",
+          "An toàn",
+          "Có",
+          "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf"
+        ],
+        [
+          "esc",
+          "ESC",
+          "An toàn",
+          "Có",
+          "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Có",
+          "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf"
+        ],
+        [
+          "rear_camera",
+          "Camera lùi",
+          "An toàn",
+          "Tiêu chuẩn không có, Nâng cao và Cao cấp có",
+          "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf"
+        ]
+      ],
       "rows": [
         [
           "gross_weight",
@@ -6095,6 +6166,58 @@ export const research = {
   },
   "lux-a": {
     "174-rwd": {
+      "workbook": [
+        [
+          "cabin_filter",
+          "Lọc không khí cabin",
+          "Tiện nghi",
+          "Lọc ion",
+          "https://vinfastauto.com/vn_vi/huong-dan-su-dung-he-thong-dieu-hoa-o-to-vinfast-lux-va-vinfast-president",
+          "Không áp dụng"
+        ],
+        [
+          "abs",
+          "ABS",
+          "An toàn",
+          "Có",
+          "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/dwa2eb563c/Document/220323_Lux%20A%20Brochure.pdf"
+        ],
+        [
+          "ba",
+          "BA",
+          "An toàn",
+          "Có",
+          "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/dwa2eb563c/Document/220323_Lux%20A%20Brochure.pdf"
+        ],
+        [
+          "ebd",
+          "EBD",
+          "An toàn",
+          "Có",
+          "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/dwa2eb563c/Document/220323_Lux%20A%20Brochure.pdf"
+        ],
+        [
+          "esc",
+          "ESC",
+          "An toàn",
+          "Có",
+          "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/dwa2eb563c/Document/220323_Lux%20A%20Brochure.pdf"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Có",
+          "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/dwa2eb563c/Document/220323_Lux%20A%20Brochure.pdf"
+        ],
+        [
+          "rear_camera",
+          "Camera lùi",
+          "An toàn",
+          "Có",
+          "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/dwa2eb563c/Document/220323_Lux%20A%20Brochure.pdf"
+        ]
+      ],
       "rows": [
         [
           "seats",
@@ -6410,6 +6533,65 @@ export const research = {
   },
   "lux-sa": {
     "228-rwd": {
+      "workbook": [
+        [
+          "cabin_filter",
+          "Lọc không khí cabin",
+          "Tiện nghi",
+          "Lọc ion",
+          "https://vinfastauto.com/vn_vi/huong-dan-su-dung-he-thong-dieu-hoa-o-to-vinfast-lux-va-vinfast-president",
+          "Không áp dụng"
+        ],
+        [
+          "abs",
+          "ABS",
+          "An toàn",
+          "Có",
+          "https://irp.cdn-website.com/4a83c392/files/uploaded/Brochure%20LuX%20SA%202.0.pdf"
+        ],
+        [
+          "ba",
+          "BA",
+          "An toàn",
+          "Có",
+          "https://irp.cdn-website.com/4a83c392/files/uploaded/Brochure%20LuX%20SA%202.0.pdf"
+        ],
+        [
+          "ebd",
+          "EBD",
+          "An toàn",
+          "Có",
+          "https://irp.cdn-website.com/4a83c392/files/uploaded/Brochure%20LuX%20SA%202.0.pdf"
+        ],
+        [
+          "rom",
+          "ROM",
+          "An toàn",
+          "Có",
+          "https://irp.cdn-website.com/4a83c392/files/uploaded/Brochure%20LuX%20SA%202.0.pdf"
+        ],
+        [
+          "esc",
+          "ESC",
+          "An toàn",
+          "Có",
+          "https://irp.cdn-website.com/4a83c392/files/uploaded/Brochure%20LuX%20SA%202.0.pdf"
+        ],
+        [
+          "hsa",
+          "HSA",
+          "An toàn",
+          "Có",
+          "https://irp.cdn-website.com/4a83c392/files/uploaded/Brochure%20LuX%20SA%202.0.pdf"
+        ],
+        [
+          "rear_camera",
+          "Camera lùi",
+          "An toàn",
+          "Có",
+          "https://irp.cdn-website.com/4a83c392/files/uploaded/Brochure%20LuX%20SA%202.0.pdf"
+        ]
+      ],
       "rows": [
         [
           "seats",
@@ -7152,6 +7334,22 @@ export const research = {
   },
   "feliz-2027": {
     "reference": {
+      "workbook": [
+        [
+          "storage_two_batteries",
+          "Dung tích cốp khi lắp 2 pin",
+          "Tiện nghi",
+          "15 L",
+          "https://vinfastauto.com/vn_vi/xe-may-dien-feliz-the-he-moi"
+        ],
+        [
+          "den_hau",
+          "Đèn hậu",
+          "Tiện nghi",
+          "LED",
+          "https://vinfastauto.com/vn_vi/xe-may-dien-feliz-the-he-moi"
+        ]
+      ],
       "rows": [
         [
           "motor_type",
@@ -8813,6 +9011,29 @@ export const research = {
   },
   "evo-grand-lite": {
     "reference": {
+      "workbook": [
+        [
+          "find_vehicle",
+          "Tìm xe",
+          "Công nghệ",
+          "Tùy chọn qua E-Scooter",
+          "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-lite"
+        ],
+        [
+          "trip_history",
+          "Lịch sử hành trình",
+          "Công nghệ",
+          "Tùy chọn qua E-Scooter",
+          "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-lite"
+        ],
+        [
+          "storage_two_batteries",
+          "Dung tích cốp khi lắp 2 pin",
+          "Tiện nghi",
+          "16 L",
+          "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-lite"
+        ]
+      ],
       "rows": [],
       "statuses": {
         "acceleration_100": "not_applicable",
