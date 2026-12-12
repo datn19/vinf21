@@ -272,10 +272,15 @@ export function renderCompare(main) {
   );
   const byId = new Map(eligible.map((product) => [product.id, product]));
   const modelOf = (product) => models.get(product.detailPath || product.id);
-  const presets = (new URLSearchParams(location.search).get('models') || '')
-    .split(',')
-    .map((id) => byId.get(id.trim()))
-    .filter(Boolean)
+  const params = new URLSearchParams(location.search);
+  const requestedModels = (params.get('models') || '').split(',');
+  const requestedVariants = (params.get('variants') || '').split(',');
+  const presets = requestedModels
+    .map((id, index) => ({
+      product: byId.get(id.trim()),
+      variantId: requestedVariants[index],
+    }))
+    .filter(({ product }) => product)
     .slice(0, maxVehicles);
   const openGroups = new Set([general, 'Kích thước']);
   const groups = new Map();
@@ -358,13 +363,19 @@ export function renderCompare(main) {
     const defaults = ['vf3', 'vf5', 'vf7', 'vf8'].map((id) => byId.get(id));
     selections = [];
     for (let index = 0; index < count; index++) {
-      const desired = preset[index] || defaults[index];
+      const desired = preset[index]?.product || defaults[index];
       const next = matching.includes(desired)
         ? desired
         : matching.find(
             (product) => !selections.some((side) => side.product === product),
           );
-      selections.push(config(next));
+      const requested = preset[index]?.product === next
+        ? preset[index].variantId
+        : undefined;
+      const variantId = modelOf(next).variants.find(
+        (variant) => variant.id === requested,
+      )?.id;
+      selections.push(config(next, variantId));
     }
     update();
   }
@@ -400,7 +411,8 @@ export function renderCompare(main) {
     const referenceImage =
       studioImages[productImage] ||
       (thumbnail ? `assets/${thumbnail}` : productImage);
-    const studio = comparisonImages[model.id];
+    const studio =
+      model.id === 'ebus' ? referenceImage : comparisonImages[model.id];
     const reference =
       typeof studio === 'string' ? studio : studio?.[variant.id];
     const src = localURL(
@@ -579,6 +591,6 @@ export function renderCompare(main) {
     }
   });
 
-  if (presets.length) type.value = vehicleType(presets[0]);
+  if (presets.length) type.value = vehicleType(presets[0].product);
   reset(presets, Math.max(minVehicles, presets.length));
 }

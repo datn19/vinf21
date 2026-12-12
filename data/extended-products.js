@@ -196,7 +196,7 @@ const facts = {
     ],
     {
       image: 'assets/extended/ebus/hero.webp',
-      cardImage: 'assets/extended/ebus/hero.webp',
+      cardImage: 'assets/studio/ebus/card.webp',
       gallery: [
         {
           file: 'exterior.webp',

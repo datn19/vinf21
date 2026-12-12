@@ -11,6 +11,7 @@ import { recentVehicles } from './recent-vehicles.js';
 
 const HISTORY_KEY = 'vinfast-search-history';
 const HISTORY_LIMIT = 10;
+const vehicleVectors = new WeakMap();
 
 // Đọc lịch sử tìm kiếm
 export function readSearchHistory() {
@@ -63,7 +64,8 @@ export function clearSearchHistory() {
 }
 
 // Xây dựng vector đặc trưng của xe
-function vehicleVector(product) {
+export function vehicleVector(product) {
+  if (vehicleVectors.has(product)) return vehicleVectors.get(product);
   const features = new Map();
   const info = getVehicleHighlights(product);
 
@@ -93,22 +95,24 @@ function vehicleVector(product) {
     }
   }
 
+  vehicleVectors.set(product, features);
   return features;
 }
 
 // Độ tương đồng Cosine
-export function cosineSimilarity(a, b) {
+export function cosineSimilarity(a, b, weights) {
   let dot = 0;
   let normA = 0;
   let normB = 0;
 
   for (const [key, value] of a) {
-    dot += value * (b.get(key) || 0);
-    normA += value * value;
+    const weight = weights ? (weights.get(key) ?? 0) : 1;
+    dot += weight * value * (b.get(key) || 0);
+    normA += weight * value * value;
   }
 
-  for (const value of b.values()) {
-    normB += value * value;
+  for (const [key, value] of b) {
+    normB += (weights ? (weights.get(key) ?? 0) : 1) * value * value;
   }
 
   return normA && normB

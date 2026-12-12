@@ -184,7 +184,7 @@ async function check(page, site, width, theme, language) {
   );
   assert.deepEqual(await names(page), bestseller);
   if (width === 1440 && theme === 'light' && language === 'vi') {
-    await page.locator('#ev-advisor summary').click();
+    await page.locator('#ev-advisor > summary').click();
     await page.locator('[data-adv-run]').click();
     assert.ok((await page.locator('.ev-advisor-card').count()) >= 2);
     const favorites = page.locator('#results [data-favorite]');
