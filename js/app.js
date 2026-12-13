@@ -219,3 +219,24 @@ async function renderPage() {
 }
 
 export const pageReady = renderPage();
+
+// Tải trước (Prefetch) các trang nội bộ khi người dùng rê chuột vào link
+const prefetchedUrls = new Set();
+document.addEventListener('pointerenter', (e) => {
+  const link = e.target.closest('a[href]');
+  if (!link) return;
+  const url = link.href;
+  if (
+    !url.startsWith(location.origin) ||
+    url === location.href ||
+    link.hasAttribute('download') ||
+    prefetchedUrls.has(url)
+  ) return;
+
+  prefetchedUrls.add(url);
+  const hint = document.createElement('link');
+  hint.rel = 'prefetch';
+  hint.href = url;
+  document.head.appendChild(hint);
+}, true);
+
