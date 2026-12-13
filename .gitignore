@@ -11,6 +11,10 @@ node_modules/
 # Local configuration and provider credentials.
 .env
 .env.*
+/backend/.env
+/backend/.env.*
+!/backend/.env.example
+/backups/mongodb/
 
 # Chromium log from local viewer tests.
 /debug.log
@@ -19,3 +23,12 @@ node_modules/
 /locales/drafts/
 /scripts/__pycache__/
 /assets/model-preview/
+
+# Server credentials
+**/*service-account*.json
+**/*firebase-adminsdk*.json
+*.pem
+*.p12
+*.key
+
+.vercel/

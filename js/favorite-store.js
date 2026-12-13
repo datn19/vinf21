@@ -1,19 +1,15 @@
+import {ids,change} from './member.js';
 import { VehicleIdStore } from './vehicle-id-store.js';
 
 const STORAGE_KEY = 'vinfast-favorites';
 const favoriteStore = new VehicleIdStore(STORAGE_KEY);
 
 export function favoriteIds() {
-  return new Set(favoriteStore.read());
+  return new Set(ids('favorites',favoriteStore));
 }
 
 export function toggleFavorite(id) {
-  const favorites = favoriteIds();
-  if (favorites.has(id)) favorites.delete(id);
-  else favorites.add(id);
-  favoriteStore.write([...favorites]);
-  window.dispatchEvent(new CustomEvent('favoriteschange'));
-  return favorites.has(id);
+  change('favorites',favoriteStore,id);
 }
 
 export function initFavoriteButtons(root = document) {

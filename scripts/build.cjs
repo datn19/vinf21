@@ -19,7 +19,12 @@ function relative(file, target) {
 
 const lineupMedia = /^assets\/model-preview\/(?:vf5-green|rasad|sadie)\/[a-z0-9-]+\.webp$/;
 function publicFiles() {
-  const paths = execFileSync(
+  // Vercel can supply a source archive without Git metadata.
+  const paths = process.env.VERCEL === '1' ? [
+    'index.html','404.html',...['pages','assets','css','data','locales'].flatMap(dir =>
+      require('node:fs').readdirSync(path.join(root,dir), {recursive:true,withFileTypes:true})
+      .filter(entry => entry.isFile()).map(entry => path.relative(root,path.join(entry.parentPath,entry.name)).split(path.sep).join('/')))
+  ].join('\0') : execFileSync(
     'git',
     [
       'ls-files',
@@ -40,6 +45,7 @@ function publicFiles() {
   );
   return [...new Set(paths.split('\0').filter(Boolean))].filter(
     (file) =>
+      !/(?:^|\/)(?:\.env|[^/]*(?:firebase-adminsdk|service-account))|\.(?:pem|key|p12)$/i.test(file) &&
       file !== 'assets/models/lux-a20.glb' &&
       (!file.startsWith('assets/model-preview/') || lineupMedia.test(file)) &&
       !file.startsWith('locales/drafts/') &&

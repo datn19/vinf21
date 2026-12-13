@@ -1,172 +1,288 @@
-import { typePicker, fillModels, vehicleType } from './tool-vehicle-picker.js';
+import { renderBooking, unverified } from './booking-card.js';
+import { api, allPublic } from './api.js';
+import { privateApi } from './member.js';
+import { loadAuth } from './firebase-auth.js';
+import { typePicker } from './tool-vehicle-picker.js';
+import { localizeText as t } from './language.js';
 import { products } from '../data/products.js';
-
-export function renderTestDrive(main) {
-  main.innerHTML = /* HTML */ `<section class="container narrow">
-    <p class="eyebrow">Chức năng bổ sung cho đồ án</p>
-    <h1>Đăng ký lái thử mô phỏng</h1>
-    <p>
-      Không tạo lịch hẹn thật. Chỉ chọn mẫu xe, địa điểm và ngày giả lập; không
-      yêu cầu tên, số điện thoại, email hay thông tin định danh.
-    </p>
-    <form id="test-drive" novalidate>
-      ${typePicker}
-      <label
-        >Tìm theo tên xe<input
-          name="search"
-          type="search"
-          placeholder="Ví dụ: VF 6"
-      /></label>
-      <label
-        >Mẫu xe<select
-          id="model"
-          required
-          aria-describedby="model-error"
-        ></select
-        ><span class="error" id="model-error"></span></label
-      ><label
-        >Khu vực mô phỏng<select
-          id="city"
-          required
-          aria-describedby="city-error"
-        >
-          <option value="">Chọn khu vực</option>
-          <option translate="no">Hà Nội</option>
-          <option translate="no">Đà Nẵng</option>
-          <option>TP. Hồ Chí Minh</option></select
-        ><span class="error" id="city-error"></span></label
-      ><label
-        >Ngày dự kiến<input
-          id="date"
-          type="date"
-          required
-          aria-describedby="date-error" /><span
-          class="error"
-          id="date-error"
-        ></span></label
-      ><label class="checkbox"
-        ><input
-          id="consent"
-          type="checkbox"
-          required
-          aria-describedby="consent-error"
-        />Tôi hiểu đây là mô phỏng học tập, không phải lịch hẹn thật.</label
-      ><span class="error" id="consent-error"></span>
-      <p id="form-status" role="status"></p>
-      <div class="actions">
-        <button type="submit">Kiểm tra đăng ký</button
-        ><button type="reset" class="secondary">Nhập lại</button>
-      </div>
-    </form>
-    <dialog aria-labelledby="success-title">
-      <h2 id="success-title">Đã kiểm tra hợp lệ</h2>
-      <p id="summary"></p>
-      <p>Chỉ mô phỏng trên trình duyệt. Không gửi hoặc lưu đăng ký.</p>
-      <button type="button" id="close-dialog">Đóng</button>
-    </dialog>
-  </section>`;
+export const renderTestDrive = (main) => workflow(main);
+export async function workflow(main, shop) {
+  const order = Boolean(shop);
+  const service = order ? 'orders' : 'test-drives';
+  main.innerHTML =
+    '<section class="container narrow workflow"><p class="eyebrow">Mô phỏng đồ án · Không tạo giao dịch hoặc lịch hẹn thật.</p><h1>' +
+    (order ? 'Đặt xe mô phỏng' : 'Đăng ký lái thử mô phỏng') +
+    '</h1><form><fieldset>' +
+    typePicker +
+    '<label>Mẫu xe<select required name="vehicleId"></select></label><label>Phiên bản<select required name="variantId"></select></label>' +
+    (shop?.markup || '') +
+    '</fieldset><fieldset><label>Tỉnh/thành<select name="province" required></select></label><label>Showroom<select required name="showroomId"></select></label>' +
+    (order
+      ? shop.options
+      : '<label>Ngày dự kiến<input name="date" required type="date"></label><label>Số điện thoại<input type="tel" name="phone" required pattern="(0|[+]84)[35789][0-9]{8}"></label>') +
+    '</fieldset><output></output><p role="status">…</p><button type="button" class="button secondary" data-back hidden>Quay lại</button> <button class="button" disabled>Tiếp tục</button></form></section>';
+  const receipt = document.createElement('div');
+  const warning = document.createElement('p');
+  warning.className = 'booking-note';
+  warning.hidden = true;
   const form = main.querySelector('form'),
-    date = main.querySelector('#date'),
-    dialog = main.querySelector('dialog');
-  function dateText(d) {
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    f = form.elements,
+    [one, two] = form.querySelectorAll('fieldset'),
+    out = form.querySelector('output'),
+    status = form.querySelector('[role=status]'),
+    back = form.querySelector('[data-back]'),
+    go = form.querySelector('button:not([data-back])');
+  form.after(receipt);
+  f.showroomId.closest('label').after(warning);
+  let savedRow;
+  let stage = order ? 1 : 2,
+    rows,
+    places = [],
+    active,
+    ready = false,
+    serial = 0,
+    uid,
+    requestId,
+    busy = false;
+  function show() {
+    form.hidden = stage === 4;
+    main.querySelector('h1').hidden = form.hidden;
+    const place = places.find((p) => p.id === f.showroomId.value);
+    warning.textContent =
+      place && !order && place.serviceVerified !== true ? t(unverified) : '';
+    warning.hidden = !warning.textContent;
+    one.hidden = (stage > 1 && order) || stage > 2;
+    two.hidden = stage !== 2;
+    one.disabled = one.hidden;
+    two.disabled = two.hidden;
+    back.hidden = stage === (order ? 1 : 2) || stage === 4;
+    go.hidden = stage === 4;
+    go.textContent = t(stage === 3 ? 'Xác nhận' : 'Tiếp tục');
+    go.disabled = busy || !active || (!ready && stage === 2);
+    if (stage < 3) out.textContent = shop?.preview(f, active, stage) || '';
+    if (order)
+      main.querySelector('h1').textContent =
+        stage + '/4 · ' + t('Đặt xe mô phỏng');
   }
-  function bounds() {
-    const today = new Date(),
-      last = new Date(today);
-    last.setDate(today.getDate() + 30);
-    date.min = dateText(today);
-    date.max = dateText(last);
-  }
-  bounds();
-  const choices = products.filter((p) => p.group !== 'historical');
-  const params = new URLSearchParams(location.search);
-  let id = params.get('model');
-  if (!id && document.referrer) {
-    const previous = new URL(document.referrer);
-    if (previous.origin === location.origin) {
-      const page = previous.pathname
-        .split('/')
-        .pop()
-        .replace(/\.html$/, '');
-      id =
-        page === 'product'
-          ? previous.searchParams.get('id')
-          : choices.find((p) => (p.detailPath || p.id) === page)?.id;
-    }
-  }
-  const initial = id && choices.find((p) => p.id === id || p.detailPath === id);
-  const type = form.elements.vehicleType;
-  const search = form.elements.search;
-  const modelSelect = main.querySelector('#model');
-  function refresh(selected) {
-    fillModels(modelSelect, choices, type.value, {
-      placeholder: 'Chọn mẫu xe',
-      search: search.value,
-      selected,
-    });
-    modelSelect.removeAttribute('aria-invalid');
-    main.querySelector('#model-error').textContent = '';
-  }
-  function initialize() {
-    type.value = initial ? vehicleType(initial) : 'car';
-    search.value = '';
-    refresh(initial?.id);
-  }
-  initialize();
-  type.addEventListener('change', () => {
-    search.value = '';
-    refresh();
-  });
-  search.addEventListener('input', () => refresh(modelSelect.value));
-  form.addEventListener('reset', () => queueMicrotask(initialize));
-  const errors = {
-    model: 'Hãy chọn mẫu xe.',
-    city: 'Hãy chọn khu vực.',
-    date: 'Chọn ngày từ hôm nay đến 30 ngày tới.',
-    consent: 'Bạn cần xác nhận hiểu đây là mô phỏng.',
-  };
-  function validate(input) {
-    const valid = input.checkValidity();
-    input.setAttribute('aria-invalid', String(!valid));
-    main.querySelector('#' + input.id + '-error').textContent = valid
-      ? ''
-      : errors[input.id];
-    return valid;
-  }
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    bounds();
-    const invalid = [...form.querySelectorAll('[required]')].filter(
-      (input) => !validate(input),
+  const options = (select, items) =>
+    select.replaceChildren(...items.map((x) => new Option(x.name, x.id)));
+  function province() {
+    options(
+      f.showroomId,
+      places.filter((p) => p.province === f.province.value),
     );
-    if (invalid.length) {
-      main.querySelector('#form-status').textContent =
-        `Có ${invalid.length} mục cần kiểm tra.`;
-      invalid[0].focus();
+    ready = !!f.showroomId.value;
+  }
+  async function model() {
+    const n = ++serial;
+    active = rows.find((x) => x.id === f.vehicleId.value);
+    options(f.variantId, active?.variants || []);
+    shop?.colors(f, active);
+    places = [];
+    options(f.province, []);
+    province();
+    status.textContent = '…';
+    show();
+    if (!active) {
+      status.textContent = t('Chưa có dữ liệu.');
       return;
     }
-    main.querySelector('#form-status').textContent = 'Dữ liệu mô phỏng hợp lệ.';
-    const model = products.find(
-      (p) => p.id === main.querySelector('#model').value,
+    try {
+      const data = await api(
+        'locations/' + (order ? 'pickup' : 'test-drive') + '/' + active.id,
+      );
+      if (n !== serial) return;
+      places = data;
+      options(
+        f.province,
+        [...new Set(data.map((x) => x.province))]
+          .sort()
+          .map((id) => ({ id, name: id })),
+      );
+      province();
+      status.textContent = ready
+        ? ''
+        : t('Chưa có showroom được xác minh cho dịch vụ này.');
+    } catch {
+      if (n === serial)
+        status.textContent = t('Không thể tải dữ liệu. Vui lòng thử lại.');
+    }
+    show();
+  }
+  function types(initial) {
+    options(
+      f.vehicleId,
+      rows.filter((x) => x.type === f.vehicleType.value),
     );
-    main.querySelector('#summary').textContent =
-      `${model.name} · ${main.querySelector('#city').value} · ${date.value}`;
-    dialog.showModal();
+    if (initial) f.vehicleId.value = initial.id;
+    model();
+  }
+  try {
+    rows = (
+      await allPublic('vehicles', 45).catch(async () => {
+        const { vehicleSpecifications } =
+          await import('../data/vehicle-specifications.js');
+        return vehicleSpecifications.map((v) => {
+          const p = products.find((p) => (p.detailPath || p.id) === v.id);
+          return {
+            ...v,
+            productId: p?.id,
+            type:
+              v.id === 'drgnfly' || v.id === 'ebus'
+                ? 'other'
+                : p?.group === 'scooter'
+                  ? 'scooter'
+                  : 'car',
+          };
+        });
+      })
+    ).filter((x) =>
+      products.some((p) => p.id === x.productId && p.group !== 'historical'),
+    );
+    if (order) rows = shop.available(rows);
+    const param = new URLSearchParams(location.search).get('model');
+    const initial = rows.find(
+      (x) =>
+        ['car', 'scooter'].includes(x.type) &&
+        (x.productId === param || x.id === param),
+    );
+    f.vehicleType.value = initial?.type || shop?.type || 'car';
+    if (!order)
+      f.date.min = new Date(Date.now() + 7 * 3600000)
+        .toISOString()
+        .slice(0, 10);
+    types(initial);
+  } catch {
+    status.textContent = t('Không thể tải dữ liệu. Vui lòng thử lại.');
+    return;
+  }
+  form.onchange = (e) => {
+    requestId = null;
+    if (e.target === f.vehicleType) return types();
+    if (e.target === f.vehicleId) return model();
+    if (e.target === f.variantId) shop?.colors(f, active);
+    if (e.target === f.province) province();
+    show();
+  };
+  back.onclick = () => {
+    stage--;
+    status.textContent =
+      stage === 2 && !ready
+        ? t('Chưa có showroom được xác minh cho dịch vụ này.')
+        : '';
+    show();
+  };
+  window.addEventListener('memberchange', () => {
+    if (stage >= 3) {
+      receipt.replaceChildren();
+      savedRow = null;
+      uid = undefined;
+      requestId = null;
+      stage = 2;
+      status.textContent = '';
+      show();
+    }
   });
-  form.addEventListener('input', (e) => {
-    if (e.target.matches('[required]')) validate(e.target);
-    main.querySelector('#form-status').textContent = '';
+  window.addEventListener('site-language-change', () => {
+    if (stage === 4 && savedRow)
+      renderBooking(receipt, savedRow, service, true);
+    else if (stage < 3) show();
   });
-  form.addEventListener('reset', () => {
-    form
-      .querySelectorAll('[aria-invalid]')
-      .forEach((e) => e.removeAttribute('aria-invalid'));
-    main.querySelectorAll('.error').forEach((e) => (e.textContent = ''));
-    main.querySelector('#form-status').textContent = '';
-    dialog.close();
+  window.addEventListener('booking-cancelled', (event) => {
+    if (
+      savedRow &&
+      savedRow._id === event.detail &&
+      savedRow.status !== 'cancelled'
+    ) {
+      savedRow.status = 'cancelled';
+      renderBooking(receipt, savedRow, service, true);
+    }
   });
-  main
-    .querySelector('#close-dialog')
-    .addEventListener('click', () => dialog.close());
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    if (busy || stage === 4) return;
+    if (stage === 1) {
+      stage++;
+      show();
+      return;
+    }
+    if (!ready) return;
+    busy = true;
+    back.disabled = go.disabled = true;
+    status.textContent = '…';
+    try {
+      const { auth } = await loadAuth();
+      const u = auth.currentUser;
+      if (!u) {
+        document.querySelector('#account-notice').showModal();
+        status.textContent = t('Vui lòng đăng nhập.');
+        return;
+      }
+      if (!u.emailVerified) {
+        await u.reload();
+        await u.getIdToken(true);
+        if (!u.emailVerified) {
+          status.textContent = t('Vui lòng xác minh email.');
+          return;
+        }
+      }
+      const b = {
+        vehicleId: active.id,
+        variantId: f.variantId.value,
+        showroomId: f.showroomId.value,
+        ...(order
+          ? shop.fields(f)
+          : { date: f.date.value, phone: f.phone.value }),
+      };
+      if (stage === 2) {
+        uid = u.uid;
+        requestId ??= crypto.randomUUID();
+        const p = await privateApi('auth/sync', { method: 'POST' }, uid);
+        if (auth.currentUser !== u) return;
+        out.textContent = [
+          p.displayName,
+          p.email,
+          active.name,
+          f.variantId.selectedOptions[0].text !== active.name &&
+            f.variantId.selectedOptions[0].text,
+          f.province.value,
+          f.showroomId.selectedOptions[0].text,
+          order ? shop.preview(f, active, stage) : b.date,
+          b.phone,
+          warning.textContent,
+        ]
+          .filter(Boolean)
+          .join(' · ');
+        stage = 3;
+        status.textContent = '';
+        return;
+      }
+      if (uid !== u.uid) {
+        back.onclick();
+        return;
+      }
+      const saved = await privateApi(
+        service,
+        { method: 'POST', body: { ...b, requestId } },
+        uid,
+      );
+      savedRow = saved;
+      renderBooking(receipt, savedRow, service, true);
+      stage = 4;
+      out.textContent = status.textContent = '';
+      requestAnimationFrame(() =>
+        receipt.querySelector('.booking-result')?.focus(),
+      );
+    } catch (error) {
+      status.textContent = t(
+        error.status === 409
+          ? 'Yêu cầu đã tồn tại. Hãy kiểm tra hồ sơ.'
+          : 'Kiểm tra thông tin và thử lại.',
+      );
+    } finally {
+      busy = false;
+      back.disabled = false;
+      show();
+    }
+  };
 }

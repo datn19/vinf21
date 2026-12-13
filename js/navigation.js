@@ -1,15 +1,16 @@
+import {setMember} from './member.js';
 import { vehicleAsset } from '../data/vehicle-media.js';
 import { homeMenuMarkup, homeFooterMarkup } from './home-chrome.js';
 import { initTabs } from './components.js';
 import { products } from '../data/products.js';
 import {
-  observeAccount,
+  observeAccount,emailAuth,
   loadAuth,
   signInWithGoogle,
   signOutAccount,
   googleErrorMessage,
 } from './firebase-auth.js';
-import { checkDemoAccount } from './demo-account.js';
+
 import { favoriteIds } from './favorite-store.js';
 import { recentVehicles } from './recent-vehicles.js';
 import {
@@ -41,7 +42,7 @@ function removeLegacyAccount() {
 }
 
 function passwordStrength(value) {
-  if (!value) return { level: 0, label: 'Nhập tối thiểu 6 ký tự' };
+  if (!value) return { level: 0, label: 'Ít nhất 8 ký tự' };
   let score = 0;
   if (value.length >= 6) score++;
   if (value.length >= 10) score++;
@@ -60,7 +61,7 @@ function passwordField(name, label) {
     <label for="${id}">${label}</label>
     <div class="account-password-input">
       <input id="${id}" name="${name}" type="password" minlength="6" required
-        ${confirm ? 'disabled autocomplete="new-password" placeholder="Nhập lại mật khẩu"' : 'autocomplete="current-password" placeholder="Tối thiểu 6 ký tự"'}>
+        ${confirm ? 'disabled autocomplete="new-password" placeholder="Nhập lại mật khẩu"' : 'autocomplete="current-password" placeholder="Mật khẩu"'}>
       <button type="button" class="password-toggle" aria-controls="${id}" aria-pressed="false" aria-label="Hiện ${label.toLowerCase()}">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
@@ -169,6 +170,11 @@ export function mountNavigation() {
                 <small data-account-identity>Phiên trải nghiệm</small>
               </div>
             </div>
+            <button type="button" class="profile-entry" data-profile hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a7 6 0 0 1 14 0v1"/></svg>
+              <span>Hồ sơ của tôi</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
             <div class="account-stats" aria-label="Thống kê cá nhân">
               <a class="account-stat-card" href="${pageURL('catalog')}">
                 <strong data-favorite-count>0</strong>
@@ -278,10 +284,10 @@ export function mountNavigation() {
         </button>
       </div>
       <form class="account-form" method="dialog">
-        <small class="account-demo-warning">Email và mật khẩu chỉ dùng cho bản demo. Không nhập mật khẩu thật.</small>
+        <small class="account-demo-warning">Tài khoản đồ án độc lập với VinFast.</small>
         <label data-name-field hidden
           >Họ và tên<input
-            name="name"
+            name="name" maxlength="80"
             autocomplete="name"
             placeholder="Nguyễn Văn An"
         /></label>
@@ -328,17 +334,11 @@ export function mountNavigation() {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4Z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z" fill="#34A853"/><path d="M6.4 14a6 6 0 0 1 0-4V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14Z" fill="#FBBC05"/><path d="M12 5.9c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1Z" fill="#EA4335"/></svg>
             <span>Google</span>
           </button>
-          <button type="button" class="account-social-btn" data-social-provider="Apple">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.5-1.7-3.1-1.7-1.3-.1-2.6.8-3.2.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.9-3.5 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.4-.1 0-2.4-.9-2.4-3.5ZM14.2 6.2c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2Z"/></svg>
-            <span>Apple</span>
-          </button>
-          <button type="button" class="account-social-btn" data-social-provider="VinID">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 6l8 13L20 6"/></svg>
-            <span>VinID</span>
-          </button>
+
+
         </div>
       </div>
-      <div class="account-benefits" aria-label="Tiện ích tài khoản mô phỏng">
+      <div class="account-benefits" aria-label="Hồ sơ của tôi">
         <p class="account-benefits-title">Tiện ích khi đăng nhập</p>
         <ul>
           <li>Lưu và quản lý danh sách mẫu xe yêu thích</li>
@@ -606,7 +606,7 @@ export function mountNavigation() {
   }
 
   function updateStrength() {
-    const show = mode !== 'login';
+    const show = mode === 'register';
     strengthMeter.hidden = !show;
     if (!show) return;
     const { level, label } = passwordStrength(password.value);
@@ -641,11 +641,12 @@ export function mountNavigation() {
       '[data-name-field], [data-confirm-field]',
     )) {
       const visible =
-        register || (recover && label.hasAttribute('data-confirm-field'));
+        register;
       label.hidden = !visible;
       label.querySelector('input').disabled = !visible;
       label.querySelector('input').required = visible;
     }
+    password.closest('.account-password-field').hidden=recover;password.disabled=recover;password.minLength=register?8:6;password.placeholder=localizeText(register?'Ít nhất 8 ký tự':'Mật khẩu');
     password.autocomplete =
       mode === 'login' ? 'current-password' : 'new-password';
     password.labels[0].textContent = recover ? 'Mật khẩu mới' : 'Mật khẩu';
@@ -656,7 +657,7 @@ export function mountNavigation() {
     altSection.hidden = recover;
     intro.hidden = !recover;
     intro.textContent = recover
-      ? 'Nhập email đã đăng ký và mật khẩu mới để đặt lại trên trình duyệt này.'
+      ? 'Nhập email để nhận liên kết đặt lại mật khẩu.'
       : '';
     dialog.querySelector('h2').textContent = recover
       ? 'Khôi phục mật khẩu'
@@ -704,7 +705,7 @@ export function mountNavigation() {
   const demoControls = dialog.querySelectorAll('.account-form input, .account-form button, .account-tabs, [data-quick-demo], [data-social-provider]:not([data-social-provider=Google])');
   let googlePending = false;
   googleButton.addEventListener('click', async () => {
-    if (googlePending) return;
+    if (googlePending || submit.disabled) return;
     googlePending = true;
     revision++;
     googleButton.disabled = true;
@@ -724,15 +725,6 @@ export function mountNavigation() {
     }
   });
 
-  dialog.querySelectorAll('[data-social-provider]:not([data-social-provider="Google"])').forEach((button) => {
-    button.addEventListener('click', () => {
-      setFeedback(
-        `Đăng nhập bằng ${button.dataset.socialProvider} chỉ để minh họa giao diện. Hãy dùng email thử nghiệm hoặc nút "Trải nghiệm nhanh".`,
-        'info',
-      );
-    });
-  });
-
   accountForm.addEventListener('input', (event) => {
     confirmation.setCustomValidity('');
     setFeedback('');
@@ -744,7 +736,7 @@ export function mountNavigation() {
   accountForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (submit.disabled || googlePending) return;
-    if (mode !== 'login' && confirmation.value !== password.value) {
+    if (mode === 'register' && confirmation.value !== password.value) {
       confirmation.setCustomValidity(localizeText('Mật khẩu xác nhận chưa khớp.'));
       confirmation.reportValidity();
       return;
@@ -753,38 +745,38 @@ export function mountNavigation() {
     submit.disabled = true;
     setFeedback('Đang xử lý…', 'info');
     try {
-      const message = await checkDemoAccount(email.value, password.value, mode);
-      if (current !== revision || !dialog.open) return;
-      if (message) {
-        setFeedback(message, 'error');
-        return;
-      }
-      if (mode === 'recover') {
+      const action=mode;
+      await emailAuth(action,email.value,password.value,accountForm.elements.namedItem('name').value,remember.checked);
+      if(action==='register')window.alert(localizeText('Kiểm tra email để xác minh tài khoản.'));
+      if(current!==revision||!dialog.open)return;
+      if(action==='recover'){
         switchWithEmail('login');
-        setFeedback(
-          'Đã đổi mật khẩu mô phỏng. Bạn có thể đăng nhập bằng mật khẩu mới.',
-          'success',
-        );
-        password.focus();
-        return;
-      }
-      setDemoSession(true, mode === 'login' && Boolean(remember?.checked));
-      dialog.close();
-      openAccountMenu();
-      accountTrigger.focus();
-    } catch {
-      if (current === revision)
-        setFeedback(
-          'Không thể mở tài khoản mô phỏng. Hãy dùng HTTPS hoặc localhost và cho phép lưu dữ liệu trình duyệt.',
-          'error',
-        );
+        setFeedback('Nếu email hợp lệ, hãy kiểm tra hộp thư.','success');
+      }else dialog.close();
+    } catch(error){
+      const text=({
+      'auth/weak-password':'Dùng ít nhất 8 ký tự và đáp ứng chính sách mật khẩu Firebase.',
+      'auth/password-does-not-meet-requirements':'Dùng ít nhất 8 ký tự và đáp ứng chính sách mật khẩu Firebase.',
+      'auth/email-already-in-use':'Email đã được sử dụng. Hãy đăng nhập bằng phương thức ban đầu.',
+      'auth/account-exists-with-different-credential':'Email đã được sử dụng. Hãy đăng nhập bằng phương thức ban đầu.',
+      'auth/operation-not-allowed':'Đăng nhập email chưa được bật.',
+      'auth/too-many-requests':'Quá nhiều yêu cầu. Vui lòng thử lại sau.',
+      'auth/network-request-failed':'Không thể tải dữ liệu. Vui lòng thử lại.'
+      })[error.code]||'Kiểm tra thông tin và thử lại.';
+      if(current===revision)setFeedback(localizeText(text),'error');
+      else if(!dialog.open)window.alert(localizeText(text));
     } finally {
       if (current === revision) submit.disabled = false;
     }
   });
 
   renderAccountMenu();
-  observeAccount((user) => {
+  const profileButton=accountMenu.querySelector('[data-profile]');
+ profileButton.onclick=async()=>{dismissPanel('member');(await import('./profile.js')).showProfile()};
+ window.addEventListener('recentchange',renderAccountMenu);
+ observeAccount((user) => {
+ profileButton.hidden=!user;
+ setMember(user);
     const previous = firebaseUser;
     firebaseUser = user;
     if (user) {

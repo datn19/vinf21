@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Kiểm tra đồng bộ Firebase</title>
+<pre id="result">Chỉ dùng trên http://127.0.0.1:5500/</pre>
+<a href="/">Quay về trang đăng nhập</a>
+<script type="module">
+  import { loadAuth } from './firebase-auth.js';
+  const out = document.getElementById('result');
+  async function check() {
+    out.textContent = 'Đang tải Firebase…';
+    const { auth } = await loadAuth();
+    const user = auth.currentUser;
+    if (!user) {
+      out.textContent = 'Chưa có phiên Firebase trong tab này';
+      return;
+    }
+    out.textContent = 'Có phiên Firebase';
+    const token = await user.getIdToken();
+    for (const path of ['auth/check', 'auth/sync', 'users/me']) {
+      if (auth.currentUser !== user) return;
+      out.textContent += '\n' + path + ' ';
+      const response = await fetch('http://127.0.0.1:3000/api/' + path, {
+        headers: { Authorization: 'Bearer ' + token },
+        method: path === 'auth/sync' ? 'POST' : 'GET',
+        redirect: 'error',
+        cache: 'no-store',
+        credentials: 'omit',
+      });
+      out.textContent += response.status;
+      if (response.ok) {
+        const profile = await response.json();
+        out.textContent += (profile.uid ?? profile.firebaseUid) === user.uid
+          ? ' UID khớp' : ' UID sai';
+      }
+    }
+  }
+  if (location.origin === 'http://127.0.0.1:5500') {
+    check().catch(() => {
+      out.textContent += ' Lỗi kết nối hoặc khôi phục phiên';
+    });
+  }
+</script>
+</html>

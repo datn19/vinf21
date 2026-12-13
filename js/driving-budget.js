@@ -7,7 +7,7 @@ import { exteriorColors } from '../data/exterior-colors.js';
 import { typePicker, vehicleType, fillModels } from './tool-vehicle-picker.js';
 import { localURL } from './routes.js';
 import { pageHeading, sourceMarkup } from './destination-shared.js';
-import { onRoadCost, operatingCost } from './cost-calculations.js';
+import { plateEstimate, onRoadCost, operatingCost } from './cost-calculations.js';
 
 // Giá gồm VAT theo bảng VinFast áp dụng từ 02/12/2026, đơn vị đồng.
 const batteryPrices = {
@@ -104,17 +104,7 @@ function energyFields() {
   );
 }
 
-function plateEstimate(product, price, province, special) {
-  if (!province) return 0;
-  const urban = !special && ['Hà Nội', 'Hồ Chí Minh'].includes(province);
-  if (vehicleType(product) === 'car') {
-    if (['ecvan', 'ebus'].includes(product.id)) return urban ? 350000 : 100000;
-    return urban ? 14000000 : 140000;
-  }
-  if (!urban) return 105000;
-  if (price <= 15000000) return 700000;
-  return price <= 40000000 ? 1400000 : 2800000;
-}
+
 
 function drawComparisonCanvas(canvas, electricTotal, petrolTotal, modelName) {
   const ctx = canvas.getContext('2d');

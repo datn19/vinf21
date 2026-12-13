@@ -1,0 +1,14 @@
+**/.env*
+**/node_modules
+**/*.pem
+**/*.key
+**/*.p12
+**/*firebase-adminsdk*.json
+**/*service-account*.json
+backups
+research
+tests
+.format-work
+dist
+debug.log
+js/local-sync-check.html

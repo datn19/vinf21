@@ -1,0 +1,27 @@
+{
+  "name": "vinf21-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "import:data": "node scripts/import-data.js",
+    "import:data:check": "node scripts/import-data.js --dry-run",
+    "db:inspect": "node scripts/inspect-database.js",
+    "db:backup": "node scripts/backup-database.js",
+    "db:migrate:model-review": "node scripts/migrate-model-review.js",
+    "db:migrate:user-sync": "node scripts/migrate-user-sync.js",
+    "check": "node --check src/server.js && node --check scripts/import-data.js"
+  },
+  "dependencies": {
+    "bson": "7.3.4",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "firebase-admin": "^13.4.0",
+    "mongoose": "9.13.4"
+  }
+}

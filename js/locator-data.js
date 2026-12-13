@@ -1,3 +1,4 @@
+import { api, allPublic } from './api.js';
 import { localURL } from './routes.js';
 import { hasCoordinates } from './locator-quality.js';
 
@@ -90,7 +91,11 @@ export function unpackStations(data) {
 }
 export async function loadLocatorData(tab, wards) {
   const [data, scooters] = await Promise.all([
-    readData('locator/' + (tab === 'stations' ? 'stations.min' : 'showrooms')),
+    tab === 'stations'
+      ? readData('locator/stations.min')
+      : allPublic('showrooms', 489)
+          .then((locations) => ({ locations }))
+          .catch(() => readData('locator/showrooms')),
     readData('locator/' + tab + '-scooter'),
   ]);
   const primary =
@@ -130,6 +135,9 @@ export async function loadLocatorData(tab, wards) {
 }
 
 export async function stationDetail(item) {
+  try {
+    return await api('charging-stations/' + encodeURIComponent(item.id));
+  } catch {}
   const index = await readData('locator/station-index');
   const shard = await readData(
     'locator/stations-' + index.provinces.indexOf(item.province),

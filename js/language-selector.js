@@ -64,6 +64,7 @@ export function mountLanguageSelector(control, { onOpen, onClose }) {
       );
     },
   });
+  window.addEventListener('profile-language',event=>change(event.detail));
   trigger.addEventListener('click', () => {
     if (panel.inert) open();
     else onClose();

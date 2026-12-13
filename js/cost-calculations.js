@@ -122,3 +122,15 @@ export function operatingCost({
     difference: petrolTotal - electricTotal,
   };
 }
+
+export function plateEstimate(product, price, province, special) {
+  if (!province) return 0;
+  const urban = !special && ['Hà Nội', 'Hồ Chí Minh'].includes(province);
+  if (product.group !== 'scooter') {
+    if (['ecvan', 'ebus'].includes(product.id)) return urban ? 350000 : 100000;
+    return urban ? 14000000 : 140000;
+  }
+  if (!urban) return 105000;
+  if (price <= 15000000) return 700000;
+  return price <= 40000000 ? 1400000 : 2800000;
+}

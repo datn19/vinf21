@@ -1,3 +1,5 @@
+import { ids, change } from './member.js';
+import { products } from '../data/products.js';
 import { VehicleIdStore } from './vehicle-id-store.js';
 
 class RecentVehicles extends VehicleIdStore {
@@ -9,12 +11,15 @@ class RecentVehicles extends VehicleIdStore {
     return super.normalize(values).slice(0, 10);
   }
 
-  record(id) {
-    this.write([id, ...this.read().filter((previous) => previous !== id)]);
+  read() {
+    return ids('history', { read: () => super.read() });
   }
-
+  record(id) {
+    const p = products.find((p) => p.id === id || p.detailPath === id);
+    if (p) change('history', this, p.id);
+  }
   clear() {
-    this.write([]);
+    change('history', this);
   }
 }
 

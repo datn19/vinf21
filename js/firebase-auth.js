@@ -1,3 +1,5 @@
+import { applyTheme } from './theme.js';
+import { api } from './api.js';
 // Public Firebase Web App identifiers. Session storage belongs to Firebase.
 const firebaseConfig = {
   apiKey: 'AIzaSyBr1s58TDg2hRtcTI13frfOMqEaltoivkQ',
@@ -12,6 +14,45 @@ const firebaseConfig = {
 let client;
 let activeAuth;
 const listeners = new Set();
+let profileSync;
+
+function syncProfile(user) {
+  if (profileSync?.user === user) return;
+  profileSync?.controller.abort();
+  profileSync = undefined;
+  if (!user) return;
+  const controller = new AbortController();
+  profileSync = { user, controller };
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  void (async () => {
+    const token = await user.getIdToken();
+    if (controller.signal.aborted) return;
+    const { preferences } = await api('auth/sync', {
+      method: 'POST',
+      token,
+      signal: controller.signal,
+    });
+    if (preferences && !controller.signal.aborted) {
+      const last = 'vinf21-pref-' + user.uid;
+      const stamp = JSON.stringify(preferences);
+      if (sessionStorage.getItem(last) !== stamp) {
+        if (preferences.theme) applyTheme(preferences.theme, true);
+        if (preferences.language)
+          window.dispatchEvent(
+            new CustomEvent('profile-language', {
+              detail: preferences.language,
+            }),
+          );
+        sessionStorage.setItem(last, stamp);
+      }
+    }
+  })()
+    .catch(() => {
+      // A later session restore can retry without blocking Firebase login.
+      if (profileSync?.controller === controller) profileSync = undefined;
+    })
+    .finally(() => clearTimeout(timeout));
+}
 
 function profile(user) {
   if (!user) return null;
@@ -30,6 +71,7 @@ async function initialize() {
   await auth.authStateReady();
   sdk.onAuthStateChanged(auth, (user) => {
     activeAuth = auth;
+    syncProfile(user);
     for (const listener of listeners) listener(profile(user));
   });
   return { auth, sdk, provider };
@@ -96,4 +138,51 @@ export function googleErrorMessage(error) {
         ? 'Không thể kết nối. Hãy kiểm tra mạng rồi thử lại.'
         : 'Không thể đăng nhập Google. Vui lòng thử lại.';
   }
+}
+
+export async function emailAuth(mode, address, password, name, remember) {
+  const { auth, sdk } = await loadAuth();
+  auth.languageCode = document.documentElement.lang.split('-')[0];
+  const email = address.trim();
+  if (mode === 'recover') return sdk.sendPasswordResetEmail(auth, email);
+  await sdk.setPersistence(
+    auth,
+    remember ? sdk.browserLocalPersistence : sdk.browserSessionPersistence,
+  );
+  if (mode === 'login')
+    return sdk.signInWithEmailAndPassword(auth, email, password);
+  if (mode !== 'register' || !name.trim()) throw Error();
+  const policy = await sdk.validatePassword(auth, password);
+  if (!policy.isValid || password.length < 8)
+    throw Object.assign(Error(), { code: 'auth/weak-password' });
+  const { user } = await sdk.createUserWithEmailAndPassword(
+    auth,
+    email,
+    password,
+  );
+  try {
+    await sdk.updateProfile(user, { displayName: name.trim() });
+    await user.getIdToken(true);
+    if (auth.currentUser === user) {
+      for (const listener of listeners) listener(profile(user));
+      profileSync?.controller.abort();
+      profileSync = undefined;
+      syncProfile(user);
+    }
+  } finally {
+    await sdk.sendEmailVerification(user);
+  }
+}
+export async function verifyMail() {
+  const { auth, sdk } = await loadAuth();
+  const u = auth.currentUser;
+  if (!u) return false;
+  await u.reload();
+  if (!u.emailVerified) {
+    await sdk.sendEmailVerification(u);
+    return false;
+  }
+  const token = await u.getIdToken(true);
+  await api('auth/sync', { method: 'POST', token });
+  return true;
 }

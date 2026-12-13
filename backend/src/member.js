@@ -1,0 +1,109 @@
+import { present } from './reference.js';
+import { notify } from './mail.js';
+import { Favorite, ViewHistory, Vehicle, Order, TestDrive } from './models.js';
+import { metadata, reject } from './catalog.js';
+import { createHash } from 'node:crypto';
+export const key = (...parts) =>
+  createHash('sha256').update(JSON.stringify(parts)).digest('hex').slice(0, 24);
+export const owner = (req) => ({ userUid: req.firebaseUser.uid });
+const validId = (id) => {
+  if (!/^[a-f0-9]{24}$/.test(id)) reject();
+};
+export function mountMember(app, auth, db) {
+  for (const [name, M] of [
+    ['favorites', Favorite],
+    ['history', ViewHistory],
+  ]) {
+    const path = '/api/' + name;
+    app.get(path, auth, db, async (req, res) => {
+      const rows = await M.find(owner(req))
+        .sort(M === Favorite ? { createdAt: -1 } : { viewedAt: -1 })
+        .limit(M === Favorite ? 100 : 10)
+        .lean();
+      res.json(
+        rows.map((x) => metadata.get(x.vehicleId)?.productId).filter(Boolean),
+      );
+    });
+    app.put(path + '/:id', auth, db, async (req, res) => {
+      const vehicleId = [...metadata].find(
+        ([id, p]) => id === req.params.id || p.productId === req.params.id,
+      )?.[0];
+      if (!vehicleId || !(await Vehicle.exists({ id: vehicleId }))) reject(404);
+      const filter = { ...owner(req), vehicleId };
+      const update = {
+        $setOnInsert: { _id: key(name, filter.userUid, vehicleId) },
+        ...(M === ViewHistory ? { $currentDate: { viewedAt: true } } : {}),
+      };
+      try {
+        await M.updateOne(filter, update, {
+          upsert: true,
+          setDefaultsOnInsert: false,
+        });
+      } catch (e) {
+        if (e.code !== 11000 || !(await M.exists(filter))) throw e;
+      }
+      res.json({ ok: true });
+    });
+  }
+  app.delete('/api/favorites/:id', auth, db, async (req, res) => {
+    const vehicleId = [...metadata].find(
+      ([id, p]) => id === req.params.id || p.productId === req.params.id,
+    )?.[0];
+    if (!vehicleId) reject();
+    await Favorite.deleteOne({ ...owner(req), vehicleId });
+    res.json({ ok: true });
+  });
+  app.delete('/api/history', auth, db, async (req, res) => {
+    await ViewHistory.deleteMany(owner(req));
+    res.json({ ok: true });
+  });
+  for (const [name, M] of [
+    ['orders', Order],
+    ['test-drives', TestDrive],
+  ]) {
+    const path = '/api/' + name;
+    app.get(path, auth, db, async (req, res) => {
+      if (
+        Object.keys(req.query).some((k) => k !== 'page') ||
+        Array.isArray(req.query.page)
+      )
+        reject();
+      const page = Number(req.query.page ?? 1);
+      if (!Number.isInteger(page) || page < 1 || page > 10000) reject();
+      res.json(
+        (
+          await M.find(owner(req), '-userUid -contact')
+            .sort({ createdAt: -1, _id: -1 })
+            .skip((page - 1) * 50)
+            .limit(50)
+            .lean()
+        ).map(present),
+      );
+    });
+    app.get(path + '/:id', auth, db, async (req, res) => {
+      validId(req.params.id);
+      const item = await M.findOne(
+        { ...owner(req), _id: req.params.id },
+        '-userUid -contact',
+      ).lean();
+      if (!item) reject(404);
+      res.json(present(item));
+    });
+    app.post(path + '/:id/cancel', auth, db, async (req, res) => {
+      validId(req.params.id);
+      const item = await M.findOneAndUpdate(
+        {
+          ...owner(req),
+          _id: req.params.id,
+          status: 'pending',
+          ...(M === TestDrive ? { scheduledAt: { $gte: new Date() } } : {}),
+        },
+        { $set: { status: 'cancelled' } },
+        { returnDocument: 'after' },
+      ).lean();
+      if (!item) reject(409);
+      await notify(req, name + '-cancel', item);
+      res.json({ status: item.status });
+    });
+  }
+}

@@ -12,42 +12,36 @@
 
 ## Các tệp và luồng phiên
 
-- `js/firebase-auth.js` tải Firebase App và Auth Modular 13.4.0 từ CDN chính thức khi trình duyệt rảnh hoặc người dùng mở tài khoản. Cập nhật cả hai URL cùng phiên bản. Không khởi tạo Analytics, Firestore hay dịch vụ backend.
+- `js/firebase-auth.js` tải Firebase App và Auth Modular 13.4.0 từ CDN chính thức khi trình duyệt rảnh hoặc người dùng mở tài khoản. Cập nhật cả hai URL cùng phiên bản. Không khởi tạo Analytics, Firestore hay Cloud Functions.
 - `observeAccount(listener)` trả hàm hủy đăng ký. Listener nhận `null` hoặc hồ sơ gồm `uid`, `displayName`, `email`, `photoURL`, `emailVerified`. Chờ thông báo đầu tiên trước khi kết luận về phiên hiện có. Nếu CDN lỗi, thao tác mở tài khoản sẽ thử tải lại.
 - `signInWithGoogle(remember, language)` gọi GoogleAuthProvider với `prompt=select_account`, chỉ dùng quyền cơ bản OpenID, email và hồ sơ. Bật Ghi nhớ phiên dùng `browserLocalPersistence`. Tắt dùng `browserSessionPersistence` trong tab hiện tại. Firebase quản lý thông tin phiên. `signOutAccount()` gọi Firebase signOut.
 - `js/navigation.js` và `css/styles.css` quản lý modal, trạng thái chờ, lỗi, ảnh đại diện và menu. `data/english.json`, `locales/fr.json`, `locales/de.json` bổ sung bản dịch trên nội dung tiếng Việt. `js/destination-services.js` hiển thị thông tin quyền riêng tư.
-- `js/demo-account.js` chỉ dành cho email và mật khẩu thử nghiệm cục bộ. IndexedDB lưu mã băm email, salt và bộ kiểm tra PBKDF2. Trải nghiệm nhanh và form demo chỉ đặt cờ `vinfast-demo-signed-in`. Không dùng cờ đó để cấp quyền hoặc liên kết tài khoản. Không nhập mật khẩu thật vào form demo. Google xác thực trong cửa sổ của Google.
-- Yêu thích và lịch sử xem vẫn lưu trên thiết bị. Đăng xuất Google không xóa chúng. Không tự ghi mật khẩu hoặc token vào bộ nhớ trình duyệt, URL, log hoặc công cụ phân tích.
+- Trải nghiệm nhanh chỉ đặt cờ cục bộ và không cấp ID token. Đã gỡ đăng nhập mật khẩu giả. Không đọc lại kho demo cũ, không di chuyển mật khẩu hoặc gộp UID theo email.
+- Dữ liệu của khách tách khỏi hồ sơ Firebase. Danh sách của thành viên chỉ ghi thành công sau phản hồi API. Đồng bộ tùy chọn được bật bằng nút trong hồ sơ.
 
 Website hiện không đăng ký service worker. Nếu bổ sung sau này, bỏ qua yêu cầu OAuth, Firebase Auth, `/__/auth/`, yêu cầu có Authorization và phản hồi dữ liệu riêng tư khi lưu cache.
 
-## Hợp đồng backend MongoDB dự kiến
+## Đồng bộ hồ sơ với MongoDB
 
-Backend chưa được triển khai. Khi bổ sung API, gọi từ module frontend như sau, thay `apiOrigin` bằng origin HTTPS tin cậy do ứng dụng cấu hình.
+Chạy `npm start --prefix backend` và mở website qua HTTP trên localhost hoặc 127.0.0.1 cổng 5500. Khi Firebase xác nhận hoặc khôi phục phiên, `js/firebase-auth.js` gửi ID token bằng Authorization Bearer tới POST /api/auth/sync trên cùng hostname cổng 3000. Bản HTTPS trên Vercel dùng /api cùng origin. GitHub Pages và chế độ demo không gửi yêu cầu này.
 
-```js
-import { getFirebaseIdToken } from './firebase-auth.js';
+Backend xác minh token trước khi ghi UID, tên, email, trạng thái xác minh, ảnh đại diện và thời gian vào users. Đăng xuất hủy yêu cầu đang chờ và kết thúc phiên Firebase trên thiết bị. Lỗi API không chặn đăng nhập. Tải lại trang sau khi backend hoạt động để đồng bộ lại. Xem backend/API.md và backend/HANDOVER.md về CORS, Vercel và giới hạn kiểm tra thu hồi.
 
-async function fetchMyProfile(apiOrigin) {
-  const token = await getFirebaseIdToken();
-  if (!token) throw new Error('Authentication required');
-  return fetch(new URL('/api/me', apiOrigin), {
-    headers: { Authorization: 'Bearer ' + token },
-    cache: 'no-store',
-  });
-}
-```
-
-1. Server đọc Bearer token, khởi tạo Firebase Admin SDK cho đúng dự án bằng danh tính máy chủ hoặc kho bí mật. Không đặt OAuth Client Secret, khóa Service Account hoặc MongoDB URI trong frontend, Git hay thư mục build.
-2. **Bắt buộc** gọi `getAuth().verifyIdToken(idToken)` trên server trước khi truy vấn dữ liệu người dùng. Từ chối token thiếu, sai hoặc hết hạn bằng HTTP 401. Kiểm tra thu hồi khi cần. Phân quyền theo tài nguyên và trả 403 khi người dùng thiếu quyền.
-3. Tạo chỉ mục duy nhất cho `users.firebaseUid`. Tìm hoặc upsert theo `decoded.uid` đã xác minh. Không dùng email làm khóa liên kết và không tin UID, vai trò hay trạng thái xác minh do JavaScript gửi trực tiếp. Chỉ đồng bộ trường hồ sơ cần thiết.
-4. Giới hạn CORS cho các origin được phép. Không ghi log Authorization. Đặt `Cache-Control: no-store` cho phản hồi riêng tư. Nếu API báo token hết hạn, frontend có thể gọi `getFirebaseIdToken(true)` và thử lại một lần.
+Để kiểm thử, đăng nhập Google, chuyển trang, đăng xuất rồi đăng nhập lại cùng tài khoản. Kiểm tra mã HTTP 200 của POST trong Network, chỉ một hồ sơ cho UID đó, createdAt giữ nguyên và lastLoginAt phản ánh lần đăng nhập mới. GET /api/users/me cần cùng loại ID token. Không sao chép token hoặc xuất nhật ký mạng.
 
 ## Kiểm thử trước khi phát hành
 
 - Đăng nhập Google với tài khoản thử nghiệm. Kiểm tra chọn tài khoản, tự đóng modal, tên và avatar. Hủy popup rồi thử lại. Firebase có thể mất vài giây để nhận biết cửa sổ đã đóng.
 - Với cả hai trạng thái Ghi nhớ phiên, tải lại và chuyển trang trong cùng tab. Đóng tab rồi mở mới để phân biệt hai chế độ. Kiểm tra đăng xuất và tải lại. Thử riêng từng origin.
 - Kiểm tra lỗi mạng, chặn popup, tên miền chưa cho phép, VI/EN/FR/DE, hai theme và màn hình nhỏ. Xác nhận demo không cấp ID token khi Firebase đã đăng xuất.
-- Đợt tích hợp đã mở và hủy popup thật ở hai origin cục bộ. Luồng thành công và khôi phục phiên được kiểm tra bằng SDK mô phỏng trong trình duyệt thử nghiệm. Cần kiểm tra lại với tài khoản Google thực và bản GitHub Pages đã triển khai.
+- Sau khi đăng nhập trên 127.0.0.1, mở /js/local-sync-check.html trong cùng tab để kiểm tra ba API bằng phiên hiện tại. Trang này chỉ hoạt động trên cổng 5500 của 127.0.0.1 và không được đóng gói vào bản public. Atlas đã ghi nhận một UID duy nhất sau nhiều lần đồng bộ. Cần kiểm tra riêng bản GitHub Pages khi triển khai.
 
 Tài liệu Firebase hướng dẫn [đăng nhập Google](https://firebase.google.com/docs/auth/web/google-signin), [duy trì phiên](https://firebase.google.com/docs/auth/web/auth-state-persistence) và [xác minh ID token](https://firebase.google.com/docs/auth/admin/verify-id-tokens).
+
+## Email và mật khẩu
+
+Trong Firebase Console → Authentication → Sign-in method, bật Email/Password bên cạnh Google. Settings → Password policy, đặt tối thiểu 8 ký tự và bật chế độ yêu cầu. Giao diện gọi validatePassword theo chính sách Firebase khi tạo mới. Kiểm tra Templates cho xác minh và đặt lại mật khẩu, hostname chuyển hướng và cơ chế chống dò email.
+
+Đăng ký gọi createUserWithEmailAndPassword, updateProfile rồi sendEmailVerification. Mở liên kết và quay lại hồ sơ để xác nhận hoặc yêu cầu gửi lại. Quên mật khẩu chỉ cần email, dùng sendPasswordResetEmail. Không đưa mật khẩu qua Express. Nếu trùng email, dùng phương thức ban đầu. Backend nhận Google và password, chỉ nhận yêu cầu đặt xe hoặc lái thử khi email_verified là true. Kiểm tra thu hồi cần quyền bổ sung theo backend/HANDOVER.md.
+
+Đã thử đăng ký, xác minh, đăng nhập và khôi phục trong Firebase Auth Emulator cô lập. Chính sách Firebase hiện cho phép tối thiểu 6 ký tự. Cần nâng lên 8 để đồng bộ. Chưa gửi email hoặc tạo tài khoản thử thật. Khi được phép hãy kiểm tra tài khoản mới, email trùng, liên kết hết hạn, đăng xuất, đăng nhập lại, khôi phục mật khẩu và UID trong Atlas.

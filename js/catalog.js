@@ -1,3 +1,4 @@
+import {allPublic} from './api.js';
 import { vehicleAsset } from '../data/vehicle-media.js';
 import { products, money, normalize } from '../data/products.js';
 import {
@@ -262,6 +263,7 @@ function filterMarkup(seatOptions) {
 }
 
 export function renderCatalog(main) {
+ let catalogRows=products;
   const params = new URLSearchParams(location.search);
   const seatOptions = [
     ...new Set(products.map((p) => p.seats).filter(Boolean)),
@@ -388,6 +390,7 @@ export function renderCatalog(main) {
   mountAdvisor(main.querySelector('#ev-advisor'));
 
   const recentSection = main.querySelector('[data-recent-vehicles]');
+  window.addEventListener('recentchange',renderRecent);
   function renderRecent() {
     const recent = recentVehicles
       .read()
@@ -643,7 +646,7 @@ export function renderCatalog(main) {
       needActive = need !== '',
       invalidRange = min !== null && max !== null && min > max;
 
-    const base = products.filter((p) => {
+    const base = catalogRows.filter((p) => {
       const info = highlightsById.get(p.id);
       const matchNeed =
         !needActive ||
@@ -865,4 +868,12 @@ export function renderCatalog(main) {
   });
   filter();
   syncCompareUI();
+  allPublic('vehicles', products.length).then((rows) => {
+    const byId = new Map(rows.map((x) => [x.productId, x]));
+    catalogRows = products.map((p) => {
+      const v = byId.get(p.id);
+      return v && Number.isFinite(v.price) ? { ...p, price: v.price } : p;
+    });
+    if (catalogRows.some((p,i) => p.price !== products[i].price)) filter();
+  }).catch(() => {});
 }
