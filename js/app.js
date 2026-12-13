@@ -223,6 +223,7 @@ export const pageReady = renderPage();
 // Tải trước (Prefetch) các trang nội bộ khi người dùng rê chuột vào link
 const prefetchedUrls = new Set();
 document.addEventListener('pointerenter', (e) => {
+  if (!(e.target instanceof Element)) return; 
   const link = e.target.closest('a[href]');
   if (!link) return;
   const url = link.href;
