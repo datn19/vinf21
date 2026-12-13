@@ -60,7 +60,8 @@ export function renderPolicy(main, page) {
     `<section class="container narrow">
     <h2>Nội dung chính từ nguồn</h2><p>${content.summary}</p>${content.version ? `<p class="muted">${content.version}</p>` : ''}
     <h2>Lưu ý khi sử dụng</h2><ul>${content.points.map((point) => `<li>${point}</li>`).join('')}</ul>
-    <h2>Trong website mô phỏng này</h2><p>Công cụ tính toán và chọn xe chạy trong trình duyệt. Không tạo tài khoản, không gửi hồ sơ mua xe, không xử lý thanh toán. Tệp tải về do bạn chủ động lưu trên thiết bị.</p>
+    <h2>Trong website mô phỏng này</h2><p>Công cụ tính toán và chọn xe chạy trong trình duyệt. Website không tạo tài khoản VinFast, gửi hồ sơ mua xe hoặc xử lý thanh toán. Tệp tải về do bạn chủ động lưu trên thiết bị.</p>
+    ${page.id === 'privacy' ? '<p>Khi bạn đăng nhập Google, Firebase Authentication quản lý phiên và cung cấp mã người dùng, tên, email, trạng thái xác minh email và ảnh đại diện cho website đồ án này. Danh sách xe yêu thích và lịch sử xem vẫn nằm trên thiết bị.</p>' : ''}
     ${accordionMarkup(page.id + '-original', 'Đọc văn bản đầy đủ', `<p>Bản gốc có điều kiện, phạm vi và ngoại lệ không được chép lại đầy đủ tại đây.</p>${officialLink(page.source, 'Đọc văn bản chính thức đúng mục')}`)}
     <div class="detail-links">${link('contracts', 'Hợp đồng và chính sách')}${page.id === 'complaints' ? '' : link('complaints', 'Hướng dẫn kênh phản ánh')}${page.id === 'privacy' ? '' : link('privacy', 'Thông tin dữ liệu cá nhân')}</div>
     </section>${sourceMarkup(page)}`;

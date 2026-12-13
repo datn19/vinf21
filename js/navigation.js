@@ -2,6 +2,13 @@ import { vehicleAsset } from '../data/vehicle-media.js';
 import { homeMenuMarkup, homeFooterMarkup } from './home-chrome.js';
 import { initTabs } from './components.js';
 import { products } from '../data/products.js';
+import {
+  observeAccount,
+  loadAuth,
+  signInWithGoogle,
+  signOutAccount,
+  googleErrorMessage,
+} from './firebase-auth.js';
 import { checkDemoAccount } from './demo-account.js';
 import { favoriteIds } from './favorite-store.js';
 import { recentVehicles } from './recent-vehicles.js';
@@ -145,7 +152,8 @@ export function mountNavigation() {
               <circle cx="12" cy="8" r="4" />
               <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
             </svg>
-            <span data-account-label data-i18n-compact>Tài khoản</span>
+            <img data-account-photo alt="" referrerpolicy="no-referrer" hidden />
+            <span id="account-user-label" data-account-label data-i18n-compact>Tài khoản</span>
           </button>
           <section
             class="account-menu"
@@ -155,9 +163,10 @@ export function mountNavigation() {
           >
             <div class="account-menu-heading">
               <span class="account-avatar" aria-hidden="true">VF</span>
+              <img class="account-avatar" data-account-photo alt="" referrerpolicy="no-referrer" hidden />
               <div>
                 <strong data-menu-name>Xin chào bạn</strong>
-                <small>Thành viên VinFast</small>
+                <small data-account-identity>Phiên trải nghiệm</small>
               </div>
             </div>
             <div class="account-stats" aria-label="Thống kê cá nhân">
@@ -210,6 +219,7 @@ export function mountNavigation() {
                 <span class="theme-switch-thumb" aria-hidden="true"></span>
               </button>
             </div>
+            <p class="account-feedback" role="status" data-signout-error></p>
             <button class="account-signout" type="button" data-signout>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
@@ -250,7 +260,7 @@ export function mountNavigation() {
       <div class="account-dialog-brand">
         <span class="account-brand-badge" aria-hidden="true">VF</span>
         <div>
-          <p class="eyebrow">VINFAST ID</p>
+          <p class="eyebrow">Website đồ án, không phải trang chính thức của VinFast</p>
           <h2 id="account-title">Chào mừng trở lại</h2>
         </div>
       </div>
@@ -268,6 +278,7 @@ export function mountNavigation() {
         </button>
       </div>
       <form class="account-form" method="dialog">
+        <small class="account-demo-warning">Email và mật khẩu chỉ dùng cho bản demo. Không nhập mật khẩu thật.</small>
         <label data-name-field hidden
           >Họ và tên<input
             name="name"
@@ -312,7 +323,7 @@ export function mountNavigation() {
           </svg>
           <span data-i18n-compact>Trải nghiệm nhanh</span>
         </button>
-        <div class="account-social-row" aria-label="Đăng nhập liên kết mô phỏng">
+        <div class="account-social-row" aria-label="Đăng nhập liên kết">
           <button type="button" class="account-social-btn" data-social-provider="Google">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4Z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z" fill="#34A853"/><path d="M6.4 14a6 6 0 0 1 0-4V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14Z" fill="#FBBC05"/><path d="M12 5.9c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1Z" fill="#EA4335"/></svg>
             <span>Google</span>
@@ -336,7 +347,7 @@ export function mountNavigation() {
         </ul>
       </div>
       <p class="account-legal">
-        Dữ liệu không gửi lên máy chủ. Xem thêm
+        <span>Đăng nhập Google sử dụng Firebase Authentication.</span>
         <a href="${pageURL('privacy')}">Chính sách bảo vệ dữ liệu</a>.
       </p>
     </dialog>`;
@@ -423,14 +434,15 @@ export function mountNavigation() {
   syncThemeControls();
 
   removeLegacyAccount();
-  let signedIn = false;
+  let demoActive = false;
+  let firebaseUser = null;
   try {
-    signedIn =
+    demoActive =
       sessionStorage.getItem(sessionKey) === '1' ||
       localStorage.getItem(sessionKey) === '1';
   } catch {}
-  function setSignedIn(value, remember = false) {
-    signedIn = value;
+  function setDemoSession(value, remember = false) {
+    demoActive = value;
     try {
       if (value) {
         sessionStorage.setItem(sessionKey, '1');
@@ -443,10 +455,38 @@ export function mountNavigation() {
     } catch {}
   }
 
+  const photos = document.querySelectorAll('[data-account-photo]');
+  function setPhoto(url) {
+    for (const image of photos) {
+      const fallback = image.previousElementSibling;
+      image.hidden = true;
+      fallback.removeAttribute('hidden');
+      image.removeAttribute('src');
+      if (!url || !/^https:\/\//i.test(url)) continue;
+      image.onload = () => {
+        if (image.getAttribute('src') !== url) return;
+        fallback.setAttribute('hidden', '');
+        image.hidden = false;
+      };
+      image.src = url;
+    }
+  }
+
   function renderAccountMenu() {
-    accountTrigger.querySelector('[data-account-label]').textContent = signedIn
-      ? 'Thành viên'
-      : 'Tài khoản';
+    const signedIn = Boolean(firebaseUser || demoActive);
+    const label = accountTrigger.querySelector('[data-account-label]');
+    const name = accountMenu.querySelector('[data-menu-name]');
+    const identity = accountMenu.querySelector('[data-account-identity]');
+    const displayName = firebaseUser?.displayName || firebaseUser?.email || 'Google';
+    for (const el of [label, name, identity]) {
+      if (firebaseUser) el.setAttribute('translate', 'no');
+      else el.removeAttribute('translate');
+    }
+    if (firebaseUser) accountTrigger.setAttribute('aria-labelledby', 'account-user-label');
+    else accountTrigger.removeAttribute('aria-labelledby');
+    label.textContent = firebaseUser ? displayName : demoActive ? 'Trải nghiệm nhanh' : 'Tài khoản';
+    name.textContent = firebaseUser ? displayName : 'Xin chào bạn';
+    identity.textContent = firebaseUser?.email || (firebaseUser ? 'Google' : 'Phiên trải nghiệm');
     accountTrigger.classList.toggle('is-signed-in', signedIn);
     accountTrigger.setAttribute(
       'aria-controls',
@@ -455,10 +495,6 @@ export function mountNavigation() {
     if (signedIn) accountTrigger.removeAttribute('aria-haspopup');
     else accountTrigger.setAttribute('aria-haspopup', 'dialog');
     accountTrigger.setAttribute('aria-expanded', String(!accountMenu.hidden));
-    accountMenu.querySelector('[data-menu-name]').textContent = signedIn
-      ? 'Xin chào bạn'
-      : 'Xin chào';
-
     const ids = favoriteIds();
     const saved = [...ids]
       .map((id) => products.find((product) => product.id === id))
@@ -503,24 +539,38 @@ export function mountNavigation() {
   }
 
   accountTrigger.addEventListener('click', () => {
-    if (signedIn) {
+    if (firebaseUser || demoActive) {
       if (activePanel?.kind === 'member') dismissPanel('member');
       else openAccountMenu();
     } else {
       closeMobile();
       dismissPanel();
       dialog.showModal();
+      if (googlePending) setFeedback('Đang đăng nhập Google…', 'info');
+      loadAuth().catch(() => {});
     }
   });
   accountTrigger.closest('.account-area').addEventListener('pointerenter', (event) => {
     if (event.pointerType !== 'touch') dismissPanel('mega');
   });
   window.addEventListener('favoriteschange', renderAccountMenu);
-  accountMenu.querySelector('[data-signout]').addEventListener('click', () => {
-    setSignedIn(false);
-    dismissPanel('member');
-    renderAccountMenu();
-    accountTrigger.focus();
+  const signout = accountMenu.querySelector('[data-signout]');
+  const signoutError = accountMenu.querySelector('[data-signout-error]');
+  signout.addEventListener('click', async () => {
+    signout.disabled = true;
+    signoutError.textContent = '';
+    try {
+      if (firebaseUser) await signOutAccount();
+      else setDemoSession(false);
+      dismissPanel('member');
+      renderAccountMenu();
+      accountTrigger.focus();
+    } catch {
+      signoutError.dataset.tone = 'error';
+      signoutError.textContent = 'Không thể đăng xuất. Vui lòng thử lại.';
+    } finally {
+      signout.disabled = false;
+    }
   });
 
   const accountForm = dialog.querySelector('.account-form');
@@ -600,7 +650,7 @@ export function mountNavigation() {
       mode === 'login' ? 'current-password' : 'new-password';
     password.labels[0].textContent = recover ? 'Mật khẩu mới' : 'Mật khẩu';
     dialog.querySelector('.account-tabs').hidden = recover;
-    loginOptions.hidden = mode !== 'login';
+    loginOptions.hidden = recover;
     forgot.hidden = mode !== 'login';
     back.hidden = !recover;
     altSection.hidden = recover;
@@ -644,13 +694,37 @@ export function mountNavigation() {
 
   dialog.querySelector('[data-quick-demo]').addEventListener('click', (event) => {
     event.stopPropagation();
-    setSignedIn(true, Boolean(remember?.checked));
+    setDemoSession(true, Boolean(remember?.checked));
     dialog.close();
     openAccountMenu();
     accountTrigger.focus();
   });
 
-  dialog.querySelectorAll('[data-social-provider]').forEach((button) => {
+  const googleButton = dialog.querySelector('[data-social-provider="Google"]');
+  const demoControls = dialog.querySelectorAll('.account-form input, .account-form button, .account-tabs, [data-quick-demo], [data-social-provider]:not([data-social-provider=Google])');
+  let googlePending = false;
+  googleButton.addEventListener('click', async () => {
+    if (googlePending) return;
+    googlePending = true;
+    revision++;
+    googleButton.disabled = true;
+    googleButton.setAttribute('aria-busy', 'true');
+    for (const control of demoControls) control.inert = true;
+    setFeedback('Đang đăng nhập Google…', 'info');
+    try {
+      await signInWithGoogle(remember.checked, document.documentElement.lang);
+    } catch (error) {
+      setFeedback(googleErrorMessage(error), 'error');
+    } finally {
+      googlePending = false;
+      googleButton.disabled = false;
+      googleButton.removeAttribute('aria-busy');
+      for (const control of demoControls) control.inert = false;
+      submit.disabled = false;
+    }
+  });
+
+  dialog.querySelectorAll('[data-social-provider]:not([data-social-provider="Google"])').forEach((button) => {
     button.addEventListener('click', () => {
       setFeedback(
         `Đăng nhập bằng ${button.dataset.socialProvider} chỉ để minh họa giao diện. Hãy dùng email thử nghiệm hoặc nút "Trải nghiệm nhanh".`,
@@ -669,7 +743,7 @@ export function mountNavigation() {
 
   accountForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (submit.disabled) return;
+    if (submit.disabled || googlePending) return;
     if (mode !== 'login' && confirmation.value !== password.value) {
       confirmation.setCustomValidity(localizeText('Mật khẩu xác nhận chưa khớp.'));
       confirmation.reportValidity();
@@ -694,7 +768,7 @@ export function mountNavigation() {
         password.focus();
         return;
       }
-      setSignedIn(true, mode === 'login' && Boolean(remember?.checked));
+      setDemoSession(true, mode === 'login' && Boolean(remember?.checked));
       dialog.close();
       openAccountMenu();
       accountTrigger.focus();
@@ -710,6 +784,22 @@ export function mountNavigation() {
   });
 
   renderAccountMenu();
+  observeAccount((user) => {
+    const previous = firebaseUser;
+    firebaseUser = user;
+    if (user) {
+      setDemoSession(false);
+      if (dialog.open) {
+        dialog.close();
+        accountTrigger.focus();
+      }
+    } else if (previous) {
+      dismissPanel('member');
+    }
+    signoutError.textContent = '';
+    setPhoto(user?.photoURL);
+    renderAccountMenu();
+  });
   const header = document.querySelector('#site-header'),
     nav = header.querySelector('nav'),
     toggle = header.querySelector('.menu-toggle'),
