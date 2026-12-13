@@ -442,7 +442,7 @@ async function check(page, url, width, theme, locale) {
     for (const [index, id] of ['ecvan', 'ebus', 'vf5-green', 'vf8'].entries())
       await models.nth(index).selectOption(id);
     const cells = (id) => region.locator('[data-field="' + id + '"] td');
-    assert.equal(await cells('seats').nth(1).textContent(), 'Cần xác nhận');
+    assert.equal(await cells('seats').nth(1).textContent(), '');
     assert.equal(await cells('tro_ly_ao').nth(2).textContent(), 'Không');
     assert.equal(
       await cells('range_nedc').nth(3).getAttribute('data-status'),

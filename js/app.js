@@ -29,7 +29,7 @@ const sourceLink = (url) =>
     href="${url}"
     target="_blank"
     rel="noopener noreferrer"
-    >Trang tham chiếu chính thức ↗</a
+    >Xem chính sách trên VinFast ↗</a
   >`;
 
 function warranty() {
@@ -38,7 +38,7 @@ function warranty() {
         <p class="eyebrow">Dịch vụ hậu mãi · Ô tô điện</p>
         <h1>Chính sách bảo hành</h1>
         <p>
-          Bản tóm tắt phục vụ đồ án. Điều kiện chính thức cần xem tại nguồn.
+          Bản mô phỏng tóm tắt; điều khoản áp dụng tùy mẫu xe và hợp đồng.
         </p>
       </div>
     </section>
@@ -58,7 +58,7 @@ function warranty() {
           </p>
         </section>
         <section id="period">
-          <h2>Thời hạn tham chiếu cho VF 6</h2>
+          <h2>Thời hạn bảo hành VF 6</h2>
           <p>
             Ở điều kiện sử dụng tiêu chuẩn: 7 năm hoặc 160.000 km, tùy điều kiện
             nào đến trước. Đây không phải toàn bộ chính sách cho mọi loại xe và
@@ -69,7 +69,7 @@ function warranty() {
         <section id="questions">
           <h2>Câu hỏi thường gặp</h2>
           <a href="${pageURL('car-documents')}">Tra cứu sổ bảo hành ô tô</a>
-          ${accordionMarkup('warranty-book', 'Tra cứu sổ bảo hành', '<p>Trang tham chiếu cho biết VinFast sử dụng sổ bảo hành điện tử. Khách hàng được đại lý hướng dẫn khi bàn giao xe.</p>')}${accordionMarkup('warranty-conditions', 'Thời hạn theo mẫu xe', '<p>Không. Mẫu xe và mục đích sử dụng có thể có điều kiện khác nhau. Hãy xem toàn bộ chính sách tại nguồn chính thức.</p>')}
+          ${accordionMarkup('warranty-book', 'Tra cứu sổ bảo hành', '<p>VinFast sử dụng sổ bảo hành điện tử. Khách hàng được đại lý hướng dẫn khi bàn giao xe.</p>')}${accordionMarkup('warranty-conditions', 'Thời hạn theo mẫu xe', '<p>Không. Mẫu xe và mục đích sử dụng có thể có điều kiện khác nhau. Mở chính sách bảo hành VinFast để xem đầy đủ điều khoản.</p>')}
         </section>
         ${sourceLink('https://vinfastauto.com/vn_vi/chinh-sach-bao-hanh-oto')}
       </article>
@@ -88,7 +88,7 @@ function battery() {
       <aside class="info">
         <h2>Thông báo dịch vụ</h2>
         <p>
-          Theo trang tham chiếu, dịch vụ thuê pin ô tô ngừng cung cấp mới từ
+          Dịch vụ thuê pin ô tô ngừng cung cấp mới từ
           01/03/2025; chương trình chuyển thuê sang mua ngừng hỗ trợ từ
           01/05/2026. Khách hàng hiện hữu và hợp đồng đang thực hiện có điều
           kiện riêng.
@@ -103,11 +103,11 @@ function battery() {
       ${tabsMarkup('battery', [
         {
           title: 'Pin ô tô',
-          content: `<h2>Thông tin pin</h2><p>Trang nguồn lưu chính sách theo dòng xe và thời điểm hợp đồng. Người đang thuê pin cần đối chiếu hồ sơ của mình; bản mô phỏng không tính phí thuê hoặc quản lý hợp đồng.</p><a href="${pageURL('car-documents')}">Tra cứu sổ bảo hành ô tô</a>`,
+          content: `<h2>Thông tin pin</h2><p>Chính sách pin tùy theo dòng xe và thời điểm hợp đồng. Người đang thuê pin cần đối chiếu hồ sơ của mình; bản mô phỏng không tính phí thuê hoặc quản lý hợp đồng.</p><a href="${pageURL('car-documents')}">Tra cứu sổ bảo hành ô tô</a>`,
         },
         {
           title: 'Giải pháp sạc',
-          content: `<h2>Các hình thức sạc</h2><p>Nguồn giới thiệu sạc công cộng và thiết bị sạc di động. Chọn thiết bị tương thích theo tài liệu xe; tốc độ sạc phụ thuộc xe, nguồn điện và điều kiện vận hành.</p><a href="${pageURL('locations')}">Tra cứu địa điểm và mở hệ thống bản đồ chính thức</a><p class="muted">Không hiển thị trạng thái cổng sạc trực tiếp trong bản mô phỏng.</p>`,
+          content: `<h2>Các hình thức sạc</h2><p>Có thể chọn giữa sạc công cộng và thiết bị sạc di động. Chọn thiết bị tương thích theo tài liệu xe; tốc độ sạc phụ thuộc xe, nguồn điện và điều kiện vận hành.</p><a href="${pageURL('locations')}">Tra cứu địa điểm và mở hệ thống bản đồ chính thức</a><p class="muted">Không hiển thị trạng thái cổng sạc trực tiếp trong bản mô phỏng.</p>`,
         },
       ])}${sourceLink('https://vinfastauto.com/vn_vi/dich-vu-pin-oto-dien')}
     </section>`;

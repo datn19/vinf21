@@ -12,7 +12,7 @@ const GROUPS = {
   personal: 'Xe cá nhân',
   service: 'Xe dịch vụ',
   scooter: 'Xe máy điện',
-  historical: 'Xe xăng lịch sử',
+  historical: 'Xe xăng',
 };
 const esc = (s) =>
   String(s).replace(
@@ -43,9 +43,6 @@ export function summarize(models = vehicleSpecifications) {
       complete: m.status === 'COMPLETE',
       checks,
       other: m.missing.filter((text) => !checkTexts.includes(text)),
-      conflicts: m.conflicts,
-      date: m.sourceDate,
-      source: m.source,
       href: product
         ? product.detailPath
           ? pageURL(product.detailPath)
@@ -80,19 +77,10 @@ function row(v) {
     <div class="ds-body">
       ${
         todo.length
-          ? `<p>Chưa xác minh được:</p><ul>${todo.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
+          ? `<p>Còn thiếu:</p><ul>${todo.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
           : '<p>Các tiêu chí chuẩn đều đã có dữ liệu.</p>'
       }
-      ${
-        v.conflicts.length
-          ? `<p>Nguồn chưa thống nhất:</p><ul>${v.conflicts.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`
-          : ''
-      }
-      <p class="muted">
-        Đối chiếu lần cuối: ${esc(v.date || 'chưa ghi')}.
-        ${v.href ? `<a class="text-link" href="${v.href}">Xem trang xe</a>` : ''}
-        ${v.source ? ` <a class="text-link" href="${esc(v.source)}" rel="noopener">Nguồn hãng</a>` : ''}
-      </p>
+      ${v.href ? `<p class="muted"><a class="text-link" href="${v.href}">Xem trang xe</a></p>` : ''}
     </div>
   </details>`;
 }
@@ -103,10 +91,7 @@ export function renderDataStatus(main) {
   main.innerHTML = /* HTML */ `<section class="container data-status">
     <h1>Trạng thái dữ liệu thông số</h1>
     <p class="muted">
-      Trang này cho biết mỗi mẫu xe đã có những thông số nào và còn thiếu gì.
-      “Còn thiếu” nghĩa là dự án chưa xác minh được từ nguồn hãng, không có
-      nghĩa hãng không công bố. Dự án chọn để trống thay vì suy diễn.
-    </p>
+      Trang này tóm tắt thông số hiện có và các trường còn thiếu của từng mẫu xe.</p>
     <p class="ds-summary" role="status">
       <strong>${all.length}</strong> mẫu xe · <strong>${complete}</strong> đầy
       đủ · <strong>${all.length - complete}</strong> còn thiếu ít nhất một mục.

@@ -54,7 +54,7 @@ export const advisorKinds = [
     ['cargo', 'taxi', 'passenger', 'value', 'longrange'],
   ],
   ['bus', 'Xe buýt', 3e9, 1e7, ['transit', 'longrange']],
-  ['petrol', 'Xe xăng lịch sử', 5e9, 1e7, []],
+  ['petrol', 'Xe xăng', 5e9, 1e7, []],
 ];
 
 // Giá, quãng đường, an toàn, tiện nghi, hiệu năng, tính thực dụng.

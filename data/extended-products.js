@@ -665,7 +665,7 @@ const facts = {
     ],
     [['Thiết kế', 'Khung nhôm; lốp rộng; cảm biến mô-men xoắn']],
     {
-      note: 'Nguồn shop và trang chính có thông tin bảo hành không thống nhất. Không áp dụng mặc định bảo hành xe máy điện cho DrgnFly; cần xác nhận theo hồ sơ xe.',
+      note: 'Nguồn shop và trang chính có thông tin bảo hành không thống nhất. Không áp dụng mặc định bảo hành xe máy điện cho DrgnFly;  theo hồ sơ xe.',
       documents: [
         {
           title: 'Thông số và chính sách DrgnFly tại shop',

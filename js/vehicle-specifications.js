@@ -9,6 +9,7 @@ import { initHorizontalScroll } from './swipe.js';
 import { localURL } from './routes.js';
 import { money } from '../data/products.js';
 import { favoriteIds } from './favorite-store.js';
+import { localizeText as t } from './language.js';
 
 const element = (tag, text, className) => {
   const node = document.createElement(tag);
@@ -48,7 +49,7 @@ function table(rows, headingId) {
     const value = element('td');
     if (field.status === 'conflicted') {
       if (field.value != null) value.append(element('span', field.value));
-      value.append(element('span', 'Cần xác nhận', 'spec-confirm'));
+      value.append(element('span', '', 'spec-confirm'));
     } else value.textContent = field.value;
     row.append(label, value);
   }
@@ -252,9 +253,8 @@ export function mountVehicleSpecifications(main, viewer) {
     const price = element(
       'p',
       variant.price != null
-        ? money(variant.price)
-        : referencePrice(model, variant) ||
-            '\u0047i\u00e1: ch\u01b0a x\u00e1c minh theo phi\u00ean b\u1ea3n/th\u1eddi \u0111i\u1ec3m',
+        ? `${t(model.historical ? 'Giá tham khảo:' : 'Giá bán:')} ${money(variant.price)}`
+        : referencePrice(model, variant) || t('Chưa công bố'),
       'vehicle-summary-price',
     );
     const favoriteButton = element('button');
@@ -321,16 +321,6 @@ export function mountVehicleSpecifications(main, viewer) {
       observer.observe(content);
       observer.observe(content.firstElementChild);
     }
-    const caution = element('p', null, 'vehicle-source-note');
-    caution.append(
-      element('span', 'Giá không phải báo giá.'),
-      ' ',
-      element(
-        'span',
-        'Quãng đường, thời gian sạc phụ thuộc điều kiện thử nghiệm.',
-      ),
-    );
-    specifications.append(caution);
     loading.textContent =
       !image && !showroom && variant.image
         ? 'Không tải được ảnh phiên bản.'

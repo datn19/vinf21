@@ -170,10 +170,6 @@ export function renderEvoGrand(main) {
           ]),
         },
       ])}S
-      <p class="muted">
-        Dữ liệu tham chiếu ngày 10/11/2026. Hình ảnh minh họa; giá không phải
-        báo giá.
-      </p>
     </section>
     <section class="container detail-links">
       <h2>Đồng hành cùng Evo Grand</h2>

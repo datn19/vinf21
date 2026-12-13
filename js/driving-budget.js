@@ -1,4 +1,3 @@
-import {saveControls,estimateData,restoreInputs} from './saved-tools.js';
 import { moneyInputs, amountWords } from './money-input.js';
 import { vehicleAsset } from '../data/vehicle-media.js';
 import { localizeText } from './language.js';
@@ -197,7 +196,7 @@ export function renderDrivingBudget(main, page) {
   const result = main.querySelector('[data-cost-result]');
   const nextActions = main.querySelector('[data-next-actions]');
   const canvas = main.querySelector('canvas');
-  let product, versions, colors, estimateTotal,snapshot;
+  let product, versions, colors, estimateTotal;
   let lastChartState = null;
 
   function populatePetrolPresets(kind) {
@@ -302,7 +301,6 @@ export function renderDrivingBudget(main, page) {
     );
   }
   function update() {
-    snapshot=undefined;
     const variant = road && versions[f.variant.value];
     const color = road && colors[f.color.value];
     const image = main.querySelector('[data-preview]');
@@ -353,9 +351,6 @@ export function renderDrivingBudget(main, page) {
       };
       const { registration, total } = onRoadCost(fees);
       estimateTotal = total;
-      snapshot=estimateData(form,'on-road-cost',{registration,total});
-      if(variant)snapshot.inputs.variantKey=variant.id;
-      if(color)snapshot.inputs.colorName=color.name;
       const expanded = result.querySelector('details')?.open;
       result.innerHTML =
         row('Giá phiên bản', money(values.price)) +
@@ -388,7 +383,6 @@ export function renderDrivingBudget(main, page) {
     } else {
       const { distance, electricTotal, petrolTotal, difference } =
         operatingCost(values);
-      snapshot=estimateData(form,'operating-cost',{electricTotal,petrolTotal,difference});
       const percent = petrolTotal
         ? ((Math.abs(difference) / petrolTotal) * 100).toLocaleString('vi-VN', {
             maximumFractionDigits: 1,
@@ -515,24 +509,4 @@ export function renderDrivingBudget(main, page) {
   });
   form.addEventListener('reset', () => queueMicrotask(initialize));
   initialize();
-  saveControls(result,'saved-estimates',()=>snapshot,{tool:page.id,refreshPrice:road?()=>{setPrice();update()}:undefined,restore(row){
-    f.vehicleType.value=row.inputs.vehicleType;
-    if(!road)applyKindDefaults(f.vehicleType.value);
-    loadModels(row.inputs.model);
-    if(f.special)f.special.checked=false;
-    const inputs={...row.inputs};
-    if(road&&inputs.variantKey){
-      const index=versions.findIndex(v=>v.id===inputs.variantKey);
-      if(index<0)throw Error('Variant unavailable');
-      inputs.variant=String(index);
-    }
-    if(road&&inputs.colorName){
-      const index=colors.findIndex(c=>c.name===inputs.colorName);
-      if(index<0)throw Error('Color unavailable');
-      inputs.color=String(index);
-    }
-    restoreInputs(form,inputs);
-    if(road)form.querySelector('[data-zone]').hidden=!['Hà Nội','Hồ Chí Minh'].includes(f.province.value);
-    update();
-  }});
 }

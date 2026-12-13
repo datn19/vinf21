@@ -13,14 +13,6 @@ export function mountVehicleFeatures(main, viewer) {
   const section = node('section', null, 'container vehicle-features');
   section.dataset.vehicleFeatures = model.id;
   section.append(node('h2', 'Đặc điểm nổi bật'));
-  if (model.historical)
-    section.append(
-      node(
-        'p',
-        'Thông tin tham khảo của mẫu xe đã dừng kinh doanh mới.',
-        'vehicle-source-note',
-      ),
-    );
   const tabs = node('div', null, 'vehicle-feature-tabs');
   tabs.setAttribute('role', 'tablist');
   tabs.setAttribute('aria-label', 'Đặc điểm nổi bật ' + model.name);

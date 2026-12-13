@@ -226,11 +226,6 @@ export function renderPremia(main) {
           ]),
         },
       ])}
-      <p class="muted">
-        Quãng đường thực tế phụ thuộc tải trọng, địa hình, tốc độ và điều kiện
-        sử dụng. Dữ liệu tham chiếu ngày 10/11/2026; giá hiển thị không phải báo
-        giá.
-      </p>
     </section>
     <section class="container premia-services">
       <h2>Hệ sinh thái toàn diện</h2>

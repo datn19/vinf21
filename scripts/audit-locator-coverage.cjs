@@ -122,7 +122,7 @@ Mốc thực tế: locatorCoverageBaseline gồm ${a.records} bản ghi; sau s�
 
 Thêm ${added.length} bản ghi: 12 khuôn viên OSM, 1 điểm Open Charge Map. Tọa độ mới gồm **12 điểm đại diện tính bên trong polygon**, không phải tọa độ lối vào; **1 điểm nguồn OCM**. Giữ nguyên 583 bản ghi mốc và tọa độ cũ. Không xóa bản ghi nào vì chưa đủ bằng chứng trùng cơ sở. Không có điểm cũ nằm trong 12 polygon mới; các polygon được chọn không giao nhau.
 
-Có ${b.records - b.official} bản ghi thiếu địa chỉ chính thức đầy đủ. Mọi bản ghi vẫn cần xác nhận hiện trạng; không gọi ${b.records} là số cơ sở đã xác minh toàn diện. Hai bản ghi có đối chiếu địa chỉ hãng và nguồn tọa độ cộng đồng (GO! Tân Hiệp, Vincom Phan Văn Trị).
+Có ${b.records - b.official} bản ghi thiếu địa chỉ chính thức đầy đủ. Mọi bản ghi vẫn  hiện trạng; không gọi ${b.records} là số cơ sở đã xác minh toàn diện. Hai bản ghi có đối chiếu địa chỉ hãng và nguồn tọa độ cộng đồng (GO! Tân Hiệp, Vincom Phan Văn Trị).
 
 ## Toàn bộ 34 tỉnh/thành
 

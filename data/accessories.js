@@ -13,7 +13,7 @@ export const accessories = [
       ['Độ dày', '1,0 mm'],
       ['Bề mặt', 'Sơn đen nhám'],
     ],
-    note: 'Nguồn ghi nhận tại showroom và có lắp đặt. Cần xác nhận đúng phiên bản xe.',
+    note: 'Nguồn ghi nhận tại showroom và có lắp đặt.  đúng phiên bản xe.',
   },
   {
     id: 'ACS10000246',

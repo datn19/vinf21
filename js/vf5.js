@@ -171,10 +171,6 @@ export function renderVF5(main) {
           ]),
         },
       ])}
-      <p class="muted">
-        Số liệu tham chiếu ngày 08/11/2026. Giá không phải báo giá. Trang nguồn
-        ghi đơn vị công suất “100 kW/hp”; chưa chuẩn hóa đơn vị này.
-      </p>
     </section>
     <section class="container detail-links">
       <h2>Dịch vụ đồng hành</h2>

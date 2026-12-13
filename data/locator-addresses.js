@@ -290,7 +290,7 @@ export const addressLocations = records.map(
     verification:
       'Đã đối chiếu địa chỉ công bố; chưa xác nhận hoạt động thực địa',
     license: 'Factual reference; no open licence claimed',
-    note: `Chưa có tọa độ xác minh; chỉ đường bằng địa chỉ.${sourceUpdated ? ` Nguồn: ${sourceUpdated}; cần xác nhận lại hoạt động và địa chỉ hiện hành.` : ' Địa chỉ theo trang liên hệ; vui lòng xác nhận trước khi đi.'}`,
+    note: `Chưa có tọa độ xác minh; chỉ đường bằng địa chỉ.${sourceUpdated ? ` Nguồn: ${sourceUpdated};  lại hoạt động và địa chỉ hiện hành.` : ' Địa chỉ theo trang liên hệ; vui lòng xác nhận trước khi đi.'}`,
   }),
 );
 

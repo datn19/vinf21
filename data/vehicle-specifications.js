@@ -55,7 +55,7 @@ export const vehicleSpecifications = vehicleViewers.map((viewer) => {
             ? 'Hồ sơ lịch sử'
             : extended?.variantName || 'Cấu hình tham chiếu',
         image: viewer.image,
-        price: product.group === 'historical' ? null : product.price,
+        price: product.price,
         quick: [
           ...(extended?.variantId ? [['Dòng xe', extended.segment]] : []),
           ['Quãng đường', product.range],
@@ -224,7 +224,14 @@ get('kinet').variants[0].quick = [
   ['Công suất', '5.200 W'],
   ['Cốp', '22 L'],
 ];
+get('ebus').variants[0].quick.push(
+  ['Loại phương tiện', 'Xe buýt điện EB 6, 6,2 m'],
+  ['Mục đích sử dụng', 'Xe buýt đô thị và đưa đón học sinh'],
+  ['Sức chứa xe buýt đô thị', '30 người: 11 ghế hành khách, 1 vị trí xe lăn, 17 chỗ đứng và tài xế'],
+  ['Sức chứa phiên bản học sinh', 'Tối đa 30 người'],
+);
 get('ebus').missing.push(
+  'Số ghế riêng của phiên bản đưa đón học sinh chưa được công bố rõ',
   'Thông số các dòng EBus ngoài cấu hình EB6 hiện có; không dùng số chỗ từ menu',
 );
 // Bổ sung trường còn thiếu từ từng trang hãng đọc ngày 15/11/2026.
@@ -1017,7 +1024,7 @@ export function getSpecificationFields(model, index = 0, dataset = research) {
     const previous = fields.get(id);
     if (previous && !isMissingSpecification(previous.value) &&
         previous.value !== verifiedPrevious &&
-        !/^(?:Chưa cập nhật|Cần xác nhận)$/iu.test(String(previous.value).trim())) continue;
+        !/^(?:Chưa cập nhật|)$/iu.test(String(previous.value).trim())) continue;
     fields.set(id, {
       id, label, group, value, source, variant, supplied: true,
       alternatives: previous ? [previous] : [],

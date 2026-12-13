@@ -5,7 +5,7 @@ export function renderTestDrive(main){
  function dateText(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
  function bounds(){const today=new Date(),last=new Date(today);last.setDate(today.getDate()+30);date.min=dateText(today);date.max=dateText(last);}
  bounds();main.querySelector('#model').value=new URLSearchParams(location.search).get('model')||'';
- const errors={model:'Hãy chọn mẫu xe.',city:'Hãy chọn khu vực.',date:'Chọn ngày từ hôm nay đến 30 ngày tới.',consent:'Bạn cần xác nhận hiểu đây là mô phỏng.'};
+ const errors={model:'Hãy chọn mẫu xe.',city:'Hãy chọn khu vực.',date:'Chọn ngày từ hôm nay đến 30 ngày tới.',consent:'Bạn  hiểu đây là mô phỏng.'};
  function validate(input){const valid=input.checkValidity();input.setAttribute('aria-invalid',String(!valid));main.querySelector('#'+input.id+'-error').textContent=valid?'':errors[input.id];return valid;}
  form.addEventListener('submit',e=>{e.preventDefault();bounds();const invalid=[...form.querySelectorAll('[required]')].filter(input=>!validate(input));if(invalid.length){main.querySelector('#form-status').textContent=`Có ${invalid.length} mục cần kiểm tra.`;invalid[0].focus();return;}main.querySelector('#form-status').textContent='Dữ liệu mô phỏng hợp lệ.';const model=products.find(p=>p.id===main.querySelector('#model').value);main.querySelector('#summary').textContent=`${model.name} · ${main.querySelector('#city').value} · ${date.value}`;dialog.showModal();});
  form.addEventListener('input',e=>{if(e.target.matches('[required]'))validate(e.target);main.querySelector('#form-status').textContent='';});

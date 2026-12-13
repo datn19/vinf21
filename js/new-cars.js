@@ -124,10 +124,6 @@ export function renderNewCar(main, id) {
         { title: 'Pin & Sạc', content: specTableMarkup(model.battery) },
         { title: 'Trang bị', content: specTableMarkup(model.equipment) },
       ])}
-      <p class="muted">
-        Quãng đường thực tế phụ thuộc điều kiện vận hành, tải trọng và cách sử
-        dụng. Nội dung là dữ liệu tham chiếu ngày 10/11/2026.
-      </p>
     </section>
     ${productServicesMarkup(id)}
   `;

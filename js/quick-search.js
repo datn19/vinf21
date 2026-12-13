@@ -104,7 +104,7 @@ function getIndex() {
     personal: 'Ô tô cá nhân',
     service: 'Ô tô dịch vụ',
     scooter: 'Xe máy / Xe đạp điện',
-    historical: 'Xe xăng lịch sử',
+    historical: 'Xe xăng',
   };
   const vehicleEntries = products.map((p) => {
     const info = getVehicleHighlights(p);

@@ -194,8 +194,5 @@ export function homeFooterMarkup() {
           .join('')}
       </div>
     </div>
-    <p class="footer-note">
-      Bản mô phỏng học tập — không phải dịch vụ chính thức. Không nhận đặt cọc,
-      không thanh toán và không gửi dữ liệu cá nhân.
-    </p>`;
+    <p class="footer-note">Website đồ án, không phải trang chính thức của VinFast. Giá và thông số chỉ mang tính tham khảo.</p>`;
 }

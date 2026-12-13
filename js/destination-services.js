@@ -29,7 +29,7 @@ export function renderService(main, page) {
     pageHeading(page, content.intro) +
     `<div class="container support-layout"><nav aria-label="Mục lục">${content.sections.map(([title], index) => `<a href="#service-${index}">${title}</a>`).join('')}${link(content.docs, 'Tài liệu xe')}</nav><article>
     ${content.sections.map(([title, text], index) => `<section id="service-${index}"><h2>${title}</h2><p>${text}</p></section>`).join('')}
-    ${content.milestones ? `<section><h2>Một số mốc trong lịch nguồn</h2>${specTableMarkup(content.milestones)}<p>Chọn mốc đến trước; mở lịch chính thức để xem đầy đủ hạng mục cho từng kỳ.</p></section>` : ''}
+    ${content.milestones ? `<section><h2>Mốc bảo dưỡng tiêu biểu</h2>${specTableMarkup(content.milestones)}<p>Chọn mốc đến trước; mở lịch chính thức để xem đầy đủ hạng mục cho từng kỳ.</p></section>` : ''}
     <section><h2>Chuẩn bị sử dụng dịch vụ</h2>${accordionMarkup(page.id + '-prepare', 'Tra cứu đúng hồ sơ', `<p>Chọn mẫu xe và loại tài liệu trước khi trao đổi với đơn vị dịch vụ.</p>${link(content.docs, 'Mở danh mục tài liệu')}`)}${accordionMarkup(page.id + '-simulation', 'Đặt lịch mô phỏng', `<p>Chức năng đặt lịch chỉ kiểm tra lựa chọn, không gửi yêu cầu tới VinFast.</p>${link('service-booking', 'Thử đặt lịch mô phỏng')}`)}</section></article></div>${sourceMarkup(page)}`;
 }
 
@@ -38,9 +38,9 @@ export function renderDocuments(main, page) {
   main.innerHTML =
     pageHeading(
       page,
-      'Tìm theo mẫu xe và mở tài liệu PDF từ nguồn chính thức',
+      'Tìm mẫu xe và mở sổ bảo hành PDF',
     ) +
-    `<section class="container"><aside class="info"><h2>Chọn đúng tài liệu và phiên bản</h2><p>Danh mục chọn lọc đã kiểm tra liên kết ngày 12/11/2026. Sổ bảo hành không thay thế hướng dẫn sử dụng; hãy đối chiếu đời xe và phiên bản ghi trong PDF.</p><p>Danh mục này không bao gồm mọi phiên bản. ${officialLink(page.source, 'Mở tra cứu đầy đủ của VinFast')}.</p>${page.id !== 'scooter-documents' ? '<p>Cổng hướng dẫn ô tô/EBus được nguồn liên kết chưa trả nội dung khi kiểm tra; bên dưới vẫn có các sổ bảo hành PDF truy cập được.</p>' : ''}</aside>
+    `<section class="container"><aside class="info"><h2>Chọn đúng tài liệu và phiên bản</h2><p>Chọn đúng đời xe và phiên bản. Sổ bảo hành không thay thế hướng dẫn sử dụng.</p><p>Danh mục này không bao gồm mọi phiên bản. ${officialLink(page.source, 'Mở tra cứu đầy đủ của VinFast')}.</p></aside>
     ${searchForm('Tìm tên mẫu xe', [...new Set(items.map((item) => item.category))])}<div class="destination-grid" data-results></div></section>${sourceMarkup(page)}`;
   filterCards(
     main,
@@ -58,7 +58,7 @@ export function renderPolicy(main, page) {
       'Bản hướng dẫn đọc nguồn · Không thay thế văn bản pháp lý hoặc hợp đồng',
     ) +
     `<section class="container narrow">
-    <h2>Nội dung chính từ nguồn</h2><p>${content.summary}</p>${content.version ? `<p class="muted">${content.version}</p>` : ''}
+    <h2>Nội dung chính</h2><p>${content.summary}</p>${content.version ? `<p class="muted">${content.version}</p>` : ''}
     <h2>Lưu ý khi sử dụng</h2><ul>${content.points.map((point) => `<li>${point}</li>`).join('')}</ul>
     <h2>Trong website mô phỏng này</h2><p>Công cụ tính toán và chọn xe chạy trong trình duyệt. Website không tạo tài khoản VinFast, gửi hồ sơ mua xe hoặc xử lý thanh toán. Tệp tải về do bạn chủ động lưu trên thiết bị.</p>
     ${page.id === 'privacy' ? '<p>Khi bạn đăng nhập, Firebase quản lý phiên. Khi kết nối API, MongoDB Atlas lưu mã người dùng, tên, email, trạng thái xác minh, ảnh đại diện, thời điểm đăng nhập, xe yêu thích, lịch sử xem, tùy chọn đã đồng bộ và yêu cầu mô phỏng của bạn. Hồ sơ lái thử gồm số điện thoại. Dự án có thể gửi email xác nhận đến địa chỉ đã xác minh.</p>' : ''}
@@ -92,7 +92,7 @@ export function renderNews(main, page) {
   main.innerHTML =
     pageHeading(
       page,
-      'Tuyển chọn tin từ nguồn VinFast · Snapshot ngày 12/11/2026',
+      'Tin doanh nghiệp',
     ) +
     `<section class="container destination-news"><nav class="destination-inline" aria-label="Chuyên mục tin">${destinations
       .filter((item) => item.kind === 'news')
@@ -102,7 +102,7 @@ export function renderNews(main, page) {
       )
       .join(
         '',
-      )}</nav><p>Ngày trên mỗi bài là ngày công bố. Danh mục không tự cập nhật; xem nguồn để biết thông tin mới hơn.</p>${searchForm('Tìm tin theo chủ đề hoặc ngày')}<div class="destination-grid" data-results></div></section>${sourceMarkup(page)}`;
+      )}</nav><p></p>${searchForm('Tìm tin theo chủ đề hoặc ngày')}<div class="destination-grid" data-results></div></section>${sourceMarkup(page)}`;
   filterCards(
     main,
     (item) =>
@@ -143,7 +143,7 @@ export function renderEnergy(main, page) {
 export function renderEstore(main, page) {
   main.innerHTML =
     pageHeading(page, 'Tìm hiểu các nhóm dịch vụ phần mềm trên xe') +
-    `<section class="container detail-intro"><div><h2>Kết nối cùng chiếc xe</h2><p>Nguồn giới thiệu VF Connect Basic miễn phí và các nhóm Smart Connect Upper, Pro, Premium, Prime trả phí. Tính khả dụng phụ thuộc mẫu xe, phần mềm và gói dịch vụ.</p></div><img class="support-photo" src="${localURL('assets/home/hinh-anh-trai-nghiem-smart-connect-desktop-0210.webp')}" alt="Giới thiệu dịch vụ Smart Connect VinFast" /></section><section class="container"><h2>Nhóm tính năng</h2>${tabsMarkup(
+    `<section class="container detail-intro"><div><h2>Kết nối cùng chiếc xe</h2><p>VF Connect Basic miễn phí và các nhóm Smart Connect Upper, Pro, Premium, Prime trả phí. Tính khả dụng phụ thuộc mẫu xe, phần mềm và gói dịch vụ.</p></div><img class="support-photo" src="${localURL('assets/home/hinh-anh-trai-nghiem-smart-connect-desktop-0210.webp')}" alt="Giới thiệu dịch vụ Smart Connect VinFast" /></section><section class="container"><h2>Nhóm tính năng</h2>${tabsMarkup(
       'estore-features',
       [
         {
@@ -167,5 +167,5 @@ export function renderEstore(main, page) {
             '<h3>Thông tin hành trình</h3><p>Nhóm dịch vụ bản đồ và hỗ trợ hành trình; xem phạm vi trong từng gói.</p>',
         },
       ],
-    )}</section><section class="container"><h2>Kiểm tra trước khi đăng ký</h2><p>Đối chiếu mẫu xe, phiên bản phần mềm, thời hạn và bảng tính năng ở nguồn. Bản mô phỏng không kích hoạt gói, đăng nhập tài khoản hay thu phí.</p>${officialLink(page.source, 'Xem bảng gói dịch vụ tại VF eStore')}</section>${sourceMarkup(page)}`;
+    )}</section><section class="container"><h2>Kiểm tra trước khi đăng ký</h2><p>Đối chiếu mẫu xe, phiên bản phần mềm, thời hạn và bảng tính năng liên quan. Bản mô phỏng không kích hoạt gói, đăng nhập tài khoản hay thu phí.</p>${officialLink(page.source, 'Xem bảng gói dịch vụ tại VF eStore')}</section>${sourceMarkup(page)}`;
 }

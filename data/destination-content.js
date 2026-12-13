@@ -353,7 +353,7 @@ export const locations = [
     title: 'VinFast Hòa Diệp',
     category: 'Đại lý xe máy điện',
     address: '239 Lạch Tray, Ngô Quyền, Hải Phòng',
-    description: 'Đại lý trong danh sách năm 2023; cần xác nhận trước khi đến.',
+    description: 'Đại lý trong danh sách năm 2023;  trước khi đến.',
     date: '2023-07-07',
     url: official + 'dai-ly-xe-may-dien-vinfast-vung-dong-bang-song-hong',
   },

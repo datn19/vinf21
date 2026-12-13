@@ -109,7 +109,7 @@ export function renderAbout(main) {
           '<h3>02.09.2017</h3><p>Khởi công xây dựng nhà máy VinFast.</p>',
       },
     ],
-  )}<p class="muted">Các mốc tiêu biểu trong lịch sử thương hiệu.</p></section><section class="container"><h2>Giải thưởng và đánh giá an toàn</h2><ul><li>2019: Lux A2.0 và Lux SA2.0 đạt 5 sao ASEAN NCAP; Fadil đạt 4 sao theo công bố tại thời điểm đó.</li><li>2020: giải Grand Prix của ASEAN NCAP về cam kết an toàn của hãng xe mới.</li><li>2021: được ghi nhận về chất lượng dịch vụ tại Car Awards do VnExpress-Xe tổ chức.</li></ul><p>Đây là các ghi nhận lịch sử, không phải đánh giá cho mọi phiên bản hiện tại.</p><p>${officialLink('https://vinfastauto.com/vn_vi/ve-chung-toi', 'Lịch sử và giải thưởng tại nguồn VinFast')}</p><div class="inline-links"><a class="button secondary" href="${localURL('index.html#oto')}">Khám phá các dòng xe</a><a href="${localURL('pages/company-news.html')}">Tin công ty</a></div></section>`;
+  )}<p class="muted">Các mốc tiêu biểu trong lịch sử thương hiệu.</p></section><section class="container"><h2>Giải thưởng và đánh giá an toàn</h2><ul><li>2019: Lux A2.0 và Lux SA2.0 đạt 5 sao ASEAN NCAP; Fadil đạt 4 sao theo công bố tại thời điểm đó.</li><li>2020: giải Grand Prix của ASEAN NCAP về cam kết an toàn của hãng xe mới.</li><li>2021: được ghi nhận về chất lượng dịch vụ tại Car Awards do VnExpress-Xe tổ chức.</li></ul><p>Đây là các ghi nhận lịch sử, không phải đánh giá cho mọi phiên bản hiện tại.</p><p>${officialLink('https://vinfastauto.com/vn_vi/ve-chung-toi', 'Khám phá lịch sử và giải thưởng VinFast ↗')}</p><div class="inline-links"><a class="button secondary" href="${localURL('index.html#oto')}">Khám phá các dòng xe</a><a href="${localURL('pages/company-news.html')}">Tin công ty</a></div></section>`;
 }
 
 export function renderMaintenanceContent(main) {
@@ -251,7 +251,7 @@ export function renderScooterBattery(main) {
           {
             title: 'Trả trước',
             content:
-              '<h3>Dòng MAX và pin rời</h3><p>Nguồn phân biệt chính sách MAX từ tháng 03/2026 và các dòng pin rời cũ. Chu kỳ MAX tính theo tháng dương lịch.</p>',
+              '<h3>Dòng MAX và pin rời</h3><p>Chính sách MAX áp dụng từ tháng 03/2026; các dòng pin rời cũ có chu kỳ riêng. Chu kỳ MAX tính theo tháng dương lịch.</p>',
           },
           {
             title: 'Trả sau',
@@ -274,7 +274,7 @@ export function renderScooterBattery(main) {
       </section>
       <section class="container">
         <h2>Trạm sạc</h2>
-        <p>Thông tin tư vấn trạm sạc trên nguồn: 1900 23 23 89, phím 5.</p>
+        <p>Tư vấn trạm sạc: 1900 23 23 89, phím 5.</p>
         <p>
           <a href="${localURL('pages/locations.html')}"
             >Tra cứu địa điểm và mở bản đồ chính thức</a

@@ -122,11 +122,6 @@ export function renderWild(main) {
           ]),
         },
       ])}
-      <p class="muted">
-        Ảnh tiền thương mại và thông số có thể thay đổi theo nguồn. Quãng đường
-        thực tế phụ thuộc điều kiện vận hành. Các mục an toàn chưa đủ dữ liệu để
-        tái tạo đầy đủ.
-      </p>
       <a
         class="button"
         href="${localURL('pages/test-drive.html?model=vf-wild')}"

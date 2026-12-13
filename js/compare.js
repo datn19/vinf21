@@ -1,4 +1,3 @@
-import {saveControls} from './saved-tools.js';
 import { vehicleAsset } from '../data/vehicle-media.js';
 import {
   vehicleTypePicker,
@@ -169,7 +168,7 @@ function rowsMarkup(rows) {
       const cells = values.map((value, index) => {
         const status = statuses[index];
         if (status === 'conflicted' && isMissingSpecification(value))
-          return '<td data-status="conflicted"><span class="compare-missing">Cần xác nhận</span></td>';
+          return '<td data-status="conflicted"><span class="compare-missing"></span></td>';
         const reason = absence(value);
         const display = reason
           ? missingMarkup(reason)
@@ -181,7 +180,7 @@ function rowsMarkup(rows) {
                   : value,
             );
         const attributes = status ? ` data-status="${status}"` : '';
-        const hint = status === 'conflicted' ? ' title="Cần xác nhận"' : '';
+        const hint = status === 'conflicted' ? ' title=""' : '';
         return `<td${attributes}${hint} class="${winners.has(index) ? 'is-best' : ''}">${display}${winners.has(index) ? '<span class="compare-best-mark" title="Chỉ số nổi bật"><span class="visually-hidden">Chỉ số nổi bật</span></span>' : ''}</td>`;
       });
       return `<tr data-field="${esc(id)}"><th scope="row"><span>${esc(label)}</span>${unit && !label.includes(`(${unit})`) ? ` <span class="compare-unit">(${esc(unit)})</span>` : ''}</th>${cells.join('')}</tr>`;
@@ -601,13 +600,4 @@ export function renderCompare(main) {
 
   if (presets.length) type.value = vehicleType(presets[0].product);
   reset(presets, Math.max(minVehicles, presets.length));
-  saveControls(main.querySelector('.compare-toolbar'),'saved-comparisons',()=>{
-    const vehicles=selections.map(({product,variantId})=>({modelId:product.id,variantId}));
-    if(new Set(vehicles.map(x=>x.modelId+':'+x.variantId)).size!==vehicles.length)return;
-    return {vehicles};
-  },{restore(row){
-    const choices=row.vehicles.map(x=>({product:byId.get(x.modelId),variantId:x.variantId}));
-    if(choices.some(x=>!x.product||!modelOf(x.product).variants.some(v=>v.id===x.variantId)))throw Error();
-    type.value=vehicleType(choices[0].product);reset(choices,choices.length);
-  }});
 }

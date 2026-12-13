@@ -41,15 +41,10 @@ export function renderAccessories(main) {
   main.innerHTML = /* HTML */ `<section class="page-heading">
       <div class="container">
         <h1>Phụ kiện xe</h1>
-        <p>Phụ kiện và thiết bị đã có tài liệu tham chiếu trong đồ án.</p>
       </div>
     </section>
     <section class="container">
       ${tabsMarkup('accessories', [{ title: 'Tất cả', content: cards(accessories) }, ...['Bảo vệ xe', 'Thiết bị sạc', 'Phong cách sống'].map((category) => ({ title: category, content: cards(accessories.filter((item) => item.category === category)) }))])}
-      <p class="muted">
-        Giá tham chiếu ngày 08/11/2026. Danh mục chưa bao phủ toàn bộ cửa hàng
-        gốc. Không bán hàng hoặc thanh toán.
-      </p>
     </section>`;
   mountCart(main);
 }

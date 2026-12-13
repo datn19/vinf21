@@ -160,9 +160,6 @@ export function renderViper(main) {
           ]),
         },
       ])}
-      <p class="muted">
-        Thông tin tham chiếu ngày 08/11/2026; giá không phải báo giá.
-      </p>
     </section>
     <section class="container detail-links">
       <a

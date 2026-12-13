@@ -204,7 +204,7 @@ for (const model of extendedProducts) {
           : 'service',
     segment:
       model.segment ?? (model.kind === 'historical'
-        ? 'Xe xăng lịch sử'
+        ? 'Xe xăng'
         : model.kind === 'scooter'
           ? 'Xe hai bánh điện'
           : 'Xe dịch vụ'),

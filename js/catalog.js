@@ -1,4 +1,5 @@
 import {allPublic} from './api.js';
+import { localizeText as t } from './language.js';
 import { vehicleAsset } from '../data/vehicle-media.js';
 import { products, money, normalize } from '../data/products.js';
 import {
@@ -83,14 +84,15 @@ function productCard(p, favorites, compareSet = new Set(), eager = false) {
     </div>
     <h3>${p.name}</h3>
     ${needTagsMarkup}
+    ${p.id === 'ebus' ? `<div class="product-tags ebus-card-meta"><span class="product-tag" data-i18n-compact>Xe buýt điện EB 6 · 6,2 m</span><span class="product-tag" data-i18n-compact>Đô thị: tổng sức chứa 30 người</span><span class="product-tag" data-i18n-compact>Học sinh: tối đa 30 người</span></div>` : ''}
     <div class="product-price-row">
       <p>
         ${
           p.group === 'historical'
-            ? 'Hồ sơ lịch sử · Đã dừng kinh doanh xe mới'
+            ? Number.isFinite(p.price) ? t('Giá tham khảo:') + ' ' + money(p.price) : t('Chưa công bố')
             : Number.isFinite(p.price)
-              ? 'Giá snapshot: ' + money(p.price)
-              : 'Xem cấu hình tại trang chi tiết'
+              ? t('Giá bán:') + ' ' + money(p.price)
+              : t('Chưa công bố')
         }
       </p>
       <button
@@ -129,7 +131,7 @@ const catalogGroups = [
   ['personal', 'Xe cá nhân'],
   ['service', 'Xe dịch vụ'],
   ['scooter', 'Xe máy điện'],
-  ['historical', 'Xe xăng lịch sử'],
+  ['historical', 'Xe xăng'],
 ];
 
 const catalogNeeds = [
@@ -275,7 +277,7 @@ export function renderCatalog(main) {
       <p class="muted">
         Bộ lọc, tìm kiếm và trợ lý gợi ý chọn xe là chức năng nâng cao cho đồ án.
         Danh mục hiện có ${products.length} mẫu trong dự án, gồm cả hồ sơ xe xăng
-        lịch sử. Giá snapshot không phải báo giá hiện tại.
+        lịch sử.
         <a class="text-link" href="${pageURL('data-status')}"
           >Xem trạng thái dữ liệu thông số</a
         >.

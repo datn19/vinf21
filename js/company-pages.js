@@ -25,7 +25,7 @@ export function renderVingroup(main) {
         Vinpearl hợp nhất dưới tên Vingroup.
       </p>
       <p>
-        Trang tham chiếu giới thiệu ba lĩnh vực: công nghiệp, công nghệ và
+        Giới thiệu ba lĩnh vực hoạt động: công nghiệp, công nghệ và
         thương mại – dịch vụ.
       </p>
     </section>
@@ -48,7 +48,7 @@ export function renderVingroup(main) {
     </section>
     <section class="container">
       <h2>Hệ sinh thái Vingroup</h2>
-      ${image('ecosystem.png', 'Hệ sinh thái Vingroup theo trang tham chiếu')}
+      ${image('ecosystem.png', 'Hệ sinh thái Vingroup')}
     </section>
     <section class="container">
       <h2>Giá trị cốt lõi</h2>
@@ -101,7 +101,7 @@ export function renderScooterWarranty(main) {
           ${image('warranty-scooter.jpg', 'Thời hạn bảo hành xe máy điện')}
           <p>
             Xe dùng pin LFP: 6 năm; pin LFP: tới 8 năm. Dòng khác: 3 năm. Không
-            giới hạn quãng đường theo thông tin nguồn.
+            giới hạn quãng đường theo điều kiện sử dụng.
           </p>
         </section>
         <section id="limited">
@@ -140,10 +140,10 @@ export function renderScooterWarranty(main) {
         </section>
         <section id="faq">
           <h2>Câu hỏi thường gặp</h2>
-          ${accordionMarkup('warranty-old', 'Bảo hành xe đã mua', '<p>Áp dụng chính sách có hiệu lực tại thời điểm mua theo nguồn.</p>')}${accordionMarkup('warranty-aging', 'Bảo hành khi pin chai?', '<p>Chai pin thông thường được phân loại là hao mòn tự nhiên.</p>')}
+          ${accordionMarkup('warranty-old', 'Bảo hành xe đã mua', '<p>Áp dụng chính sách có hiệu lực tại thời điểm mua.</p>')}${accordionMarkup('warranty-aging', 'Bảo hành khi pin chai?', '<p>Chai pin thông thường được phân loại là hao mòn tự nhiên.</p>')}
         </section>
         <p class="muted">
-          Bản tóm tắt tham chiếu, không thay thế sổ bảo hành và không xác định
+          Bản tóm tắt, không thay thế sổ bảo hành và không xác định
           quyền lợi cho trường hợp cụ thể.
         </p>
         <a class="button" href="${localURL('pages/service-booking.html')}"

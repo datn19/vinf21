@@ -1,4 +1,3 @@
-import {saveControls,estimateData,restoreInputs} from './saved-tools.js';
 import { moneyInputs } from './money-input.js';
 import { mountLoanChart } from './loan-chart.js';
 import { products, money } from '../data/products.js';
@@ -16,11 +15,11 @@ const activeProducts = () =>
 const numeric = (name, label, value, max = 1e10, step = 'any') =>
   `<label>${label}<input name="${name}" type="number" min="0" max="${max}" step="${step}" value="${value}" required /></label>`;
 const sampleModels = () =>
-  `<label>Điền giá từ snapshot danh mục (tùy chọn)<select data-price-model><option value="">Tự nhập giá giả định</option>${activeProducts()
+  `<label>Điền giá theo danh mục (tùy chọn)<select data-price-model><option value="">Tự nhập giá giả định</option>${activeProducts()
     .map((product) => `<option value="${product.id}">${product.name}</option>`)
     .join(
       '',
-    )}</select></label><p class="muted">Giá danh mục là snapshot của đồ án, không phải báo giá hiện tại. Có thể sửa số tiền bên dưới.</p>`;
+    )}</select></label><p class="muted">Chọn mức giá tham khảo có sẵn; bạn có thể sửa số tiền bên dưới.</p>`;
 const actions =
   '<div class="destination-inline"><button class="button" type="submit">Tính dự toán</button><button class="button secondary" type="reset">Đặt lại giả định</button></div>';
 
@@ -79,9 +78,7 @@ export async function renderCostTool(main, page) {
   const handoffNote = main.querySelector('[data-handoff-note]');
   const chartHost = main.querySelector('[data-loan-chart]');
   let disposeChart;
-  let schedule = null,snapshot;
-  saveControls(result,'saved-estimates',()=>snapshot,{tool:'installment',refreshPrice:()=>{if(modelSelect.value){applyModelPrice(modelSelect.value);form.requestSubmit()}},restore(row){restoreInputs(form,row.inputs);form.requestSubmit()}});
-
+  let schedule = null;
   const modelSelect = form.querySelector('[data-price-model]');
   function applyModelPrice(id) {
     const product = activeProducts().find((product) => product.id === id);
@@ -127,7 +124,7 @@ export async function renderCostTool(main, page) {
     scheduleHost.replaceChildren();
     exportButton.hidden = true;
     printButton.hidden = true;
-    schedule = null;snapshot=undefined;
+    schedule = null;
   }
   form.addEventListener('input', clearResult);
   form.addEventListener('change', clearResult);
@@ -144,7 +141,6 @@ export async function renderCostTool(main, page) {
     try {
       const calculated = loanSchedule(values);
       const {principal,totalInterest,total}=calculated;
-      snapshot=estimateData(form,'installment',{principal,totalInterest,total,includingDownPayment:total+values.downPayment});
 
       disposeChart?.();
       schedule = calculated.schedule;
