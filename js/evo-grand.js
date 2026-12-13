@@ -169,7 +169,7 @@ export function renderEvoGrand(main) {
             ['Thông tin pin (tùy chọn)', 'Hiển thị qua ứng dụng'],
           ]),
         },
-      ])}
+      ])}S
       <p class="muted">
         Dữ liệu tham chiếu ngày 10/11/2026. Hình ảnh minh họa; giá không phải
         báo giá.

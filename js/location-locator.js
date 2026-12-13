@@ -1,449 +1,510 @@
-import { loadLocatorData } from './locator-data.js';
-import { locations as historicalLocations } from '../data/destination-content.js';
-import { localURL } from './routes.js';
-import { escapeHTML as esc } from './destination-shared.js';
 import {
-  hasCoordinates,
-  directions,
-  addressText,
-  searchText,
-} from './locator-quality.js';
+  readData,
+  loadLocatorData,
+  stationDetail,
+  distance,
+  fold,
+} from './locator-data.js';
+import { directions } from './locator-quality.js';
+import { escapeHTML as esc } from './destination-shared.js';
+import { createMap } from './locator-map.js';
+import { localizeText as t, currentLocale } from './language.js';
 
-const normalize = (value) =>
-  value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[đĐ]/g, 'd')
-    .toLowerCase();
-const mounted = new WeakMap();
-const libraries = new Map();
-const PAGE_SIZE = 30;
-const unique = (values) => [...new Set(values.filter(Boolean))];
-function addressMarkup(item) {
-  const text = addressText(item);
-  const separator = text.indexOf(': ');
-  if (separator === -1) return esc(text);
-  return `${esc(text.slice(0, separator + 1))} <span translate="no">${esc(text.slice(separator + 2))}</span>`;
+const labels = {
+  car_showroom: 'Showroom',
+  car_service_center: 'Xưởng dịch vụ',
+  car_dealer: 'Đại lý',
+  charge: 'Trạm sạc xe máy điện',
+  swap: 'Trạm đổi pin',
+  AC: 'Sạc AC',
+  DC: 'Sạc DC',
+};
+const paths = {
+  search: 'M17 17L22 22M19 11A8 8 0 1 1 3 11A8 8 0 1 1 19 11',
+  locate:
+    'M12 2V5M12 19V22M2 12H5M19 12H22M19 12A7 7 0 1 1 5 12A7 7 0 1 1 19 12M14 12A2 2 0 1 1 10 12A2 2 0 1 1 14 12',
+  plus: 'M5 12H19M12 5V19',
+  minus: 'M5 12H19',
+  reset: 'M4 5V11H10M4 11A8 8 0 1 1 5 17',
+  full: 'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15',
+  route: 'M12 2L22 12L12 22L2 12ZM9 15V11H15M13 9L15 11L13 13',
+  pin: 'M12 22Q4 14 4 10A8 8 0 0 1 20 10Q20 14 12 22ZM15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10',
+};
+const icon = (name) =>
+  `<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
+const options = (select, placeholder, items) => {
+  const previous = select.value;
+  select.replaceChildren(new Option(t(placeholder), ''));
+  for (const [id, label] of items) select.add(new Option(label, id));
+  if ([...select.options].some((x) => x.value === previous))
+    select.value = previous;
+};
+function hours(data) {
+  return ['sales', 'service']
+    .map((key) => {
+      const time = data?.[key];
+      if (!time?.open || !time.close) return '';
+      const pause = time.break;
+      const ranges = pause
+        ? time.open + '–' + pause.open + ' · ' + pause.close + '–' + time.close
+        : time.open + '–' + time.close;
+      return `<div>${t(key === 'sales' ? 'Bán hàng' : 'Dịch vụ')} · ${esc(ranges)}</div>`;
+    })
+    .join('');
 }
-
-function locationDetails(item) {
-  const coordinates = hasCoordinates(item)
-    ? '<p class="locator-note">' +
-      (item.coordinateStatus === 'AREA_REPRESENTATIVE'
-        ? 'Điểm đại diện khuôn viên (tham khảo): '
-        : 'Tọa độ nguồn: ') +
-      '<span translate="no">' + item.lat.toFixed(6) +
-      ', ' +
-      item.lng.toFixed(6) +
-      '.</span> Chưa xác minh lối vào.</p>'
+function card(item, selected) {
+  const address = [item.address, item.ward, item.province]
+    .filter(
+      (x, i, a) =>
+        x && !a.slice(0, i).some((y) => y && fold(y).includes(fold(x))),
+    )
+    .join(', ');
+  const url =
+    directions(item) ||
+    'https://www.google.com/maps/dir/?api=1&destination=' +
+      encodeURIComponent(item.name + ', ' + address);
+  const phone = item.phone ? String(item.phone) : '';
+  const types = item.types.map((id) => t(labels[id])).join(' · ');
+  const distanceLabel = Number.isFinite(item.km)
+    ? item.km.toLocaleString(currentLocale(), { maximumFractionDigits: 1 }) +
+      ' km'
     : '';
-  const source = item.addressSource
-    ? '<a href="' +
-      esc(item.addressSource) +
-      '" target="_blank" rel="noopener">Nguồn địa chỉ · ' +
-      esc(item.addressVerifiedDate) +
-      '</a>'
-    : '';
-  const issue = item.verificationIssues?.some(
-    (x) => x.field === 'historicalWard',
-  )
-    ? '<p class="locator-note">Các nguồn ghi phường khác nhau; cần xác nhận lại địa chỉ.</p>'
-    : '';
-  return (
-    '<p data-address-confidence="' +
-    esc(item.addressConfidence) +
-    '">' +
-    addressMarkup(item) +
-    '</p><p translate="no">' +
-    esc(item.province) +
-    '</p>' +
-    coordinates +
-    issue +
-    source +
-    '<p class="locator-note">Hoạt động: chưa được xác nhận.</p>'
-  );
+  return `<article data-key="${esc(item.id)}" data-kind="${item.kind}" aria-current="${item === selected}">
+    <div class="geo-meta"><span>${types}</span><b>${distanceLabel}</b></div>
+    <h2>${esc(item.name)}</h2>
+    <p>${item.approximate ? t('Địa chỉ gần đúng') + ' · ' : ''}${esc(address)}</p>
+    ${item.station_code ? `<strong>${item.power_levels_kw.join(' / ')} kW · ${t('Số cổng')} ${item.total_charging_ports}</strong>` : ''}
+    ${phone ? `<div>${item.station_code ? t('Tổng đài') + ' · ' : ''}<a href="tel:${phone.replace(/[^+0-9]/g, '')}">${esc(phone)}</a></div>` : ''}
+    ${hours(item.opening_hours)}
+    ${item.openingHours ? '<div>' + esc(item.openingHours) + '</div>' : ''}
+    <div class="geo-actions">${item.gps ? `<button data-view>${icon('pin')}${t('Xem vị trí')}</button>` : `<span>${t('Thiếu tọa độ')}</span>`}
+    <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icon('route')}${t('Chỉ đường')}</a></div>
+    <details><summary>${t('Chi tiết và nguồn')}</summary><div class="geo-extra"></div></details>
+  </article>`;
 }
-function directionLink(item) {
-  const url = directions(item);
-  return url
-    ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">Chỉ đường</a>'
-    : '<span>Chưa đủ thông tin chỉ đường</span>';
-}
-function distance(from, item) {
-  if (!hasCoordinates(item)) return Infinity;
-  const rad = (value) => (value * Math.PI) / 180;
-  const a =
-    Math.sin(rad(item.lat - from.latitude) / 2) ** 2 +
-    Math.cos(rad(from.latitude)) *
-      Math.cos(rad(item.lat)) *
-      Math.sin(rad(item.lng - from.longitude) / 2) ** 2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-function script(path) {
-  if (!libraries.has(path)) {
-    const promise = new Promise((resolve, reject) => {
-      const node = document.createElement('script');
-      node.src = localURL(path);
-      node.onload = resolve;
-      node.onerror = () => {
-        node.remove();
-        libraries.delete(path);
-        reject(new Error(path));
-      };
-      document.head.append(node);
-    });
-    libraries.set(path, promise);
-  }
-  return libraries.get(path);
-}
-// Biểu tượng cùng nét SVG; không suy loại xe khi nguồn chưa xác định.
-function categoryIcon(category) {
-  const kind = category.includes('đổi pin')
-    ? 'swap'
-    : category.includes('xưởng') || category.includes('dịch vụ')
-      ? 'service'
-      : category.startsWith('Trạm')
-        ? 'charging'
-        : 'showroom';
-  const paths = {
-    swap: 'M4 7h14l-3-3M20 17H6l3 3M20 7v4M4 17v-4',
-    service: 'M14 4a5 5 0 0 0-6 6L3 15l6 6 5-5a5 5 0 0 0 6-6l-4 4-5-5 3-5Z',
-    charging: 'm13 2-8 12h6l-1 8 9-13h-6l1-7Z',
-    showroom: 'M3 10h18M5 10v11h14V10M3 10l3-7h12l3 7M9 21v-7h6v7',
-  };
-  return {
-    kind,
-    html: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[kind]}"/></svg>`,
-  };
-}
-const licenseLabels = new Map([
-  [
-    'Factual reference; no open licence claimed',
-    'Thông tin tham khảo; chưa xác nhận giấy phép mở.',
-  ],
-  [
-    'Public factual reference; no bulk directory redistribution license asserted',
-    'Thông tin tham khảo công khai; chưa xác nhận quyền phân phối lại toàn bộ danh mục.',
-  ],
-]);
-
-function licenseLabel(license) {
-  return licenseLabels.get(license) || license || 'Theo đơn vị công bố';
-}
-
-function provenance(item) {
-  const tags = item.originalOsmTags || {};
-  const sockets = Object.entries(tags).filter(([key]) =>
-    /^socket:[^:]+(:output)?$/.test(key),
-  );
-  return `<details class="locator-provenance"><summary>Nguồn & thông tin địa điểm</summary>${locationDetails(item)}${item.phone ? `<p><span>Điện thoại theo nguồn:</span> <span translate="no">${esc(item.phone)}</span></p>` : ''}${item.openingHours ? `<p><span>Giờ theo nguồn:</span> ${esc(item.openingHours)}</p>` : ''}${sockets.length ? `<p>Đầu sạc theo nguồn OSM (chưa xác nhận hiện trạng): ${sockets.map(([key, value]) => esc(key.replace('socket:', '')) + ': ' + esc(value)).join(' · ')}</p>` : ''}<p>${esc(item.note || '')}</p><a href="${esc(item.source)}" target="_blank" rel="noopener">${esc(item.sourceLabel || 'Nguồn địa điểm')} · ${esc(item.verifiedDate || '')}</a><p class="locator-note"><span>Giấy phép/nguồn gốc:</span> ${esc(licenseLabel(item.license))}</p></details>`;
-}
-export async function mountLocator(main) {
-  mounted.get(main)?.();
-  let disposed = false;
-  const controller = new AbortController();
-  let observer;
-  let map;
-  let searchTimer;
-  const dispose = () => {
-    disposed = true;
-    controller.abort();
-    clearTimeout(searchTimer);
-    observer?.disconnect();
-    map?.remove();
-    window.removeEventListener('pagehide', dispose);
-  };
-  mounted.set(main, dispose);
-  window.addEventListener('pagehide', dispose, { once: true });
-  main.innerHTML =
-    '<section class="container locator-heading" role="status"><h1>Tìm Showroom & Trạm sạc</h1><p>Đang tải dữ liệu địa điểm…</p></section>';
-  let locations;
-  let fallback;
-  try {
-    ({ locations, fallback } = await loadLocatorData(controller.signal));
-  } catch {
-    if (!disposed)
-      main.innerHTML =
-        '<section class="container locator-heading" role="alert"><h1>Chưa tải được dữ liệu địa điểm</h1><p>Vui lòng kiểm tra kết nối và <a href="">tải lại trang</a>.</p></section>';
-    return dispose;
-  }
-  if (disposed) return dispose;
-  if (!locations.length) {
-    main.innerHTML = '<section class="container locator-heading"><h1>Tìm Showroom & Trạm sạc</h1><p role="status">Danh mục hiện chưa có địa điểm.</p></section>';
-    return dispose;
-  }
-  const indexed = new Map(
-    locations.map((x) => [x.id, normalize(searchText(x))]),
-  );
-  const categories = unique(locations.map((item) => item.category));
-  main.innerHTML = `<section class="container locator-heading"><h1>Tìm Showroom & Trạm sạc</h1><p>${locations.length} địa điểm tham khảo có nguồn, gồm ${locations.filter(hasCoordinates).length} điểm bản đồ. Độ phủ còn thiếu; chưa có trạng thái sạc trực tiếp. Xem nhãn địa chỉ và nguồn trước khi đi. <a href="https://vinfastauto.com/vn_vi/tim-kiem-showroom-tram-sac" target="_blank" rel="noopener">Tra cứu chính thức VinFast</a>.</p>${fallback ? '<p role="status" data-locator-fallback>Không tải được danh mục JSON. Đang dùng dữ liệu dự phòng của website.</p>' : ''}</section>
-  <section class="container locator"><div class="locator-switch"><button type="button" data-view="list" aria-pressed="true">Danh sách</button><button type="button" data-view="map" aria-pressed="false">Bản đồ</button></div><aside class="locator-sidebar"><form class="locator-filters" role="search"><label>Tên hoặc địa chỉ<input name="query" type="search" placeholder="Tìm địa điểm" maxlength="150"></label><label>Tỉnh/thành phố<select name="province"><option value="">Tất cả khu vực có dữ liệu</option>${unique(
-    locations.map((x) => x.province),
-  )
-    .map((x) => `<option translate="no">${esc(x)}</option>`)
-    .join(
-      '',
-    )}</select></label><label>Phường/xã (theo nguồn, tham khảo)<select name="ward" disabled><option value="">Chưa có dữ liệu phường/xã</option></select></label><fieldset><legend>Loại địa điểm</legend><div class="locator-category-options">${categories.map((category, index) => `<label><input type="checkbox" name="category" value="${index}">${esc(category)}</label>`).join('')}</div></fieldset><div class="locator-actions"><button type="reset">Xóa bộ lọc</button><button type="button" data-near>Gần tôi</button></div></form><p data-count role="status"></p><p data-geo role="status"></p><div class="locator-results" aria-label="Kết quả địa điểm"></div><nav class="locator-pagination" aria-label="Trang kết quả"><button type="button" data-page="prev" aria-label="Trang trước">←</button><span data-page-status role="status"></span><button type="button" data-page="next" aria-label="Trang sau">→</button></nav></aside><div class="locator-map-panel"><button type="button" data-map-reset>Đặt lại bản đồ</button><p data-map-status role="status">Đang tải bản đồ…</p><div id="locator-map" aria-label="Bản đồ địa điểm"></div></div></section>
-  <section class="container locator-sources"><details><summary>Nguồn dữ liệu & giới hạn phạm vi</summary><p>Dữ liệu ODbL © <a href="https://blokvolt.com/charging-stations/download/">BlokVolt</a>, cộng tác viên <a href="https://www.openstreetmap.org/copyright">OpenStreetMap — ODbL</a>. Tọa độ lấy từ điểm nguồn hoặc điểm đại diện bên trong khuôn viên, chưa xác minh lối vào. Một địa điểm sử dụng dữ liệu © <a href="https://openchargemap.org/site/poi/details/267276">Open Charge Map</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), đối chiếu địa chỉ VinFast. Đường gần ghim và địa giới được đối chiếu ngoại tuyến từ <a href="https://download.geofabrik.de/asia/vietnam.html">OSM / Geofabrik (ODbL)</a>; chỉ dùng tham khảo, không phải địa chỉ hoặc lối vào được hãng xác nhận. Các địa chỉ từ hãng/đại lý có nguồn riêng, không có giấy phép dữ liệu mở. Hãy xác nhận với đơn vị vận hành trước khi đi.</p><details><summary>Địa chỉ trong các bài công bố cũ của VinFast (2022–2023)</summary>${historicalLocations.map((x) => `<p><strong translate="no">${esc(x.title)}</strong> — <span translate="no">${esc(x.address)}</span>. <a href="${esc(x.url)}" target="_blank" rel="noopener">Nguồn ${esc(x.date)}</a>. Chưa đủ tọa độ để đưa lên bản đồ.</p>`).join('')}</details></details></section>`;
-  const root = main.querySelector('.locator'),
-    form = root.querySelector('form'),
-    results = root.querySelector('.locator-results');
-  const status = root.querySelector('[data-map-status]'),
-    geo = root.querySelector('[data-geo]');
-  let cluster,
-    origin,
-    filtered = locations,
-    selected,
-    request = 0,
-    page = 0;
-  const markers = new Map();
-  function fit() {
-    if (!map) return;
-    const mapped = filtered.filter(hasCoordinates);
-    if (mapped.length)
-      map.fitBounds(
-        mapped.map((x) => [x.lat, x.lng]),
-        { padding: [35, 35], maxZoom: 15, animate: false },
-      );
-    else map.setView([16.1, 106.3], 5);
-  }
-  function view(value) {
-    root.dataset.view = value;
-    root
-      .querySelectorAll('[data-view]')
-      .forEach((button) =>
-        button.setAttribute(
-          'aria-pressed',
-          String(button.dataset.view === value),
-        ),
-      );
-    if (map) {
-      map.invalidateSize();
-      fit();
+async function details(target, item) {
+  let info = item;
+  if (item.station_code) {
+    try {
+      info = (await stationDetail(item)) || item;
+    } catch {
+      info = item;
     }
   }
-  function focus(id) {
-    selected = id;
-    const index = filtered.findIndex((x) => x.id === id);
-    if (index >= 0 && Math.floor(index / PAGE_SIZE) !== page) {
-      page = Math.floor(index / PAGE_SIZE);
-      renderCards();
+  const lines = [
+    info.old_address,
+    info.station_codes?.join(' · '),
+    ...(info.port_groups || []).map(
+      (x) => x.type + ' ' + x.kw + ' kW × ' + x.ports,
+    ),
+    info.verified_at || info.verifiedDate,
+    info.license,
+    info.note,
+    ...(info.quality_flags || []),
+  ];
+  target.innerHTML =
+    lines
+      .filter(Boolean)
+      .map((x) => '<div>' + esc(x) + '</div>')
+      .join('') +
+    info.sources
+      .filter((s) => /^https:\/\//.test(s))
+      .map(
+        (s) =>
+          `<a target="_blank" rel="noopener noreferrer" data-official href="${esc(s)}">${esc(new URL(s).hostname)}</a>`,
+      )
+      .join(' · ');
+}
+
+export function mountLocator(main, page) {
+  document.title = page.title;
+  main.innerHTML = `<div class="geo">
+    <aside class="geo-panel">
+      <button class="geo-handle" aria-label="Mở rộng danh sách" aria-expanded="false"></button>
+      <h1 class="visually-hidden">${esc(page.title)}</h1>
+      <div class="geo-tabs" role="group" aria-label="Loại địa điểm">
+        <button data-tab="showrooms">Showroom & dịch vụ</button><button data-tab="stations">Trạm sạc</button>
+      </div>
+      <div class="geo-search"><label>${icon('search')}<input type="search" aria-label="Tên hoặc địa chỉ" placeholder="Tên hoặc địa chỉ"></label>
+      <button data-command="locate">${icon('locate')}<span>Gần tôi</span></button></div>
+      <div class="geo-filters" translate="no">
+      ${['province', 'ward', 'vehicle', 'type', 'power'].map((key) => '<select data-filter="' + key + '"></select>').join('')}
+      </div>
+      <div class="geo-count" translate="no"><span role="status"></span><button data-clear></button></div>
+      <div class="geo-results" translate="no"></div>
+      <small class="geo-credit" translate="no"></small>
+    </aside>
+    <section class="geo-map" aria-label="Bản đồ">
+      <div class="geo-canvas" translate="no"></div>
+      <button class="geo-area" hidden>Tìm trong khu vực này</button>
+      <div class="geo-tools">${Object.entries({
+        plus: 'Phóng to',
+        minus: 'Thu nhỏ',
+        locate: 'Gần tôi',
+        full: 'Toàn màn hình',
+        reset: 'Đặt lại bản đồ',
+      })
+        .map(
+          ([key, name]) =>
+            `<button data-command="${key}" aria-label="${name}" title="${name}">${icon(key)}</button>`,
+        )
+        .join('')}</div>
+      <p class="geo-message" role="status" hidden></p>
+    </section>
+  </div>`;
+  const $ = (s) => main.querySelector(s);
+  const root = $('.geo'),
+    results = $('.geo-results'),
+    search = $('input'),
+    area = $('.geo-area'),
+    status = $('.geo-count span'),
+    message = $('.geo-message');
+  const filters = [...root.querySelectorAll('select')];
+  const [province, ward, vehicle, type, power] = filters;
+  const db = new Map();
+  let tab = '',
+    items = [],
+    matches = [],
+    selected,
+    shown = 0,
+    position,
+    bounds,
+    view,
+    wards = {},
+    timer,
+    locating = false,
+    loading = true,
+    failed = false;
+  let first = 0,
+    noticeTimer;
+  function notify(text) {
+    clearTimeout(noticeTimer);
+    message.textContent = t(text);
+    message.hidden = !text;
+    noticeTimer = setTimeout(() => (message.hidden = true), 6000);
+  }
+  function resize() {
+    root.style.setProperty(
+      '--nav-size',
+      document.querySelector('#site-header').offsetHeight + 'px',
+    );
+  }
+  resize();
+  new ResizeObserver(resize).observe(document.querySelector('#site-header'));
+  function toggleSheet(open) {
+    root.classList.toggle('expanded', open);
+    $('.geo-handle').setAttribute('aria-expanded', String(open));
+    $('.geo-handle').setAttribute(
+      'aria-label',
+      t(open ? 'Thu gọn danh sách' : 'Mở rộng danh sách'),
+    );
+  }
+  $('.geo-handle').onclick = () =>
+    toggleSheet(!root.classList.contains('expanded'));
+  function populate() {
+    const stations = tab === 'stations';
+    const list = Object.keys(wards).sort((a, b) => a.localeCompare(b, 'vi'));
+    options(
+      province,
+      'Tỉnh / Thành phố',
+      list.map((x) => [x, x]),
+    );
+    options(
+      ward,
+      'Phường / Xã / Đặc khu',
+      (wards[province.value] || []).map((x) => [x, x]),
+    );
+    ward.disabled = !province.value;
+    options(
+      vehicle,
+      'Loại phương tiện',
+      [
+        ['car', t('Ô tô điện')],
+        ['bike', t('Xe máy điện')],
+      ].filter(([k]) => items.some((x) => x.vehicle === k)),
+    );
+    const available = items.filter(
+      (x) => !vehicle.value || x.vehicle === vehicle.value,
+    );
+    const kinds = new Set(available.flatMap((x) => x.types));
+    options(
+      type,
+      stations ? 'Tất cả loại trạm' : 'Tất cả loại hình',
+      (stations
+        ? ['AC', 'DC', 'charge', 'swap']
+        : ['car_showroom', 'car_dealer', 'car_service_center']
+      )
+        .filter((x) => kinds.has(x))
+        .map((x) => [x, t(labels[x])]),
+    );
+    // AC and DC ratings are disjoint in the supplied full port_groups.
+    const levels = [
+      ...new Set(available.flatMap((x) => x.power_levels_kw || [])),
+    ]
+      .filter(
+        (kw) =>
+          !type.value ||
+          ([3.5, 7, 7.4, 11].includes(kw) ? 'AC' : 'DC') === type.value,
+      )
+      .sort((a, b) => a - b);
+    power.hidden =
+      !stations || !levels.length || ['charge', 'swap'].includes(type.value);
+    if (power.hidden) power.value = '';
+    options(
+      power,
+      'Công suất sạc',
+      levels.map((x) => [String(x), x + ' kW']),
+    );
+    filters.forEach((el) => el.setAttribute('aria-label', el.options[0].text));
+    $('[data-clear]').textContent = t('Đặt lại');
+    $('.geo-credit').innerHTML =
+      (stations
+        ? '<a href="https://timtramsac.org/" target="_blank" rel="noopener">Tìm Trạm Sạc</a> · ' +
+          t('Số cổng theo nguồn, chưa xác minh quyền vào')
+        : 'VinFast · ' + t('Thông tin tham khảo')) +
+      ' · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OSM</a>' +
+      (stations
+        ? ' · <a href="https://openchargemap.org/site/about/terms" target="_blank" rel="noopener">Open Charge Map (CC BY 4.0)</a>'
+        : '');
+  }
+  function previous() {
+    results.querySelector('[data-previous]')?.remove();
+    const end = first;
+    first = Math.max(0, Math.floor((end - 1) / 20) * 20);
+    results.insertAdjacentHTML(
+      'afterbegin',
+      matches
+        .slice(first, end)
+        .map((x) => card(x, selected))
+        .join(''),
+    );
+    if (first)
+      results.insertAdjacentHTML(
+        'afterbegin',
+        '<button data-previous>' + t('Xem các điểm trước') + '</button>',
+      );
+  }
+  function append() {
+    const batch = matches.slice(shown, shown + 20);
+    results.insertAdjacentHTML(
+      'beforeend',
+      batch.map((item) => card(item, selected)).join(''),
+    );
+    shown += batch.length;
+  }
+  results.onscroll = () => {
+    if (
+      shown < matches.length &&
+      results.scrollTop + results.clientHeight >= results.scrollHeight - 240
+    )
+      append();
+  };
+  function filter(fit = false) {
+    clearTimeout(timer);
+    const words = fold(search.value).split(' ');
+    matches = items.filter(
+      (x) =>
+        (!province.value || x.province === province.value) &&
+        (!ward.value || x.wardKey === ward.value) &&
+        (!vehicle.value || vehicle.value === x.vehicle) &&
+        (!type.value || x.types.includes(type.value)) &&
+        (!power.value || x.power_levels_kw?.includes(Number(power.value))) &&
+        (!bounds || (x.gps && bounds.contains([x.lng, x.lat]))) &&
+        words.every((word) => x.search.includes(word)),
+    );
+    if (position) {
+      for (const x of matches) x.km = x.gps ? distance(position, x) : Infinity;
+      matches.sort((a, b) => a.km - b.km);
+    }
+    status.textContent = loading
+      ? t('Đang tải…')
+      : failed
+        ? t('Không tải được dữ liệu')
+        : matches.length.toLocaleString(currentLocale()) +
+          ' ' +
+          t('địa điểm') +
+          (position ? ' · ' + t('Đường chim bay') : '');
+    results.replaceChildren();
+    first = shown = 0;
+    selected = null;
+    append();
+    if (!loading && !matches.length)
+      results.innerHTML = failed
+        ? '<button data-tab="' + tab + '">' + t('Tải lại') + '</button>'
+        : t('Không tìm thấy địa điểm phù hợp');
+    results.scrollTop = 0;
+    view?.show(matches);
+    if (fit) view?.fit(matches);
+  }
+  function clear() {
+    bounds = null;
+    area.hidden = true;
+    search.value = '';
+    filters.forEach((el) => (el.value = ''));
+    populate();
+    filter();
+  }
+  async function switchTab(next) {
+    if (next === tab && !failed) return;
+    tab = next;
+    items = [];
+    loading = true;
+    failed = false;
+    root
+      .querySelectorAll('[data-tab]')
+      .forEach((el) =>
+        el.setAttribute('aria-pressed', String(el.dataset.tab === tab)),
+      );
+    clear();
+    try {
+      wards = (await readData('locator-wards')).wards;
+      if (!db.has(next)) db.set(next, loadLocatorData(next, wards));
+      const data = await db.get(next);
+      if (tab !== next) return;
+      items = data;
+    } catch {
+      db.delete(next);
+      if (tab !== next) return;
+      failed = true;
+    }
+    loading = false;
+    populate();
+    filter();
+    if (position) view?.locate(position);
+    else view?.reset();
+  }
+  function select(id, fromMap = false) {
+    const index = matches.findIndex((x) => x.id === id);
+    if (index < 0) return;
+    selected = matches[index];
+    if (fromMap) {
+      if (index >= shown || index < first) {
+        results.replaceChildren();
+        first = shown = Math.min(
+          matches.length,
+          (Math.floor(index / 20) + 1) * 20,
+        );
+        previous();
+      }
+      const node = results.querySelector('[data-key="' + CSS.escape(id) + '"]');
+      results.scrollTop +=
+        node.getBoundingClientRect().top - results.getBoundingClientRect().top;
+    } else if (selected.gps) {
+      view?.center(selected);
+      toggleSheet(false);
     }
     results
       .querySelectorAll('article')
-      .forEach((card) =>
-        card.classList.toggle('is-selected', card.dataset.id === id),
+      .forEach((x) =>
+        x.setAttribute('aria-current', String(x.dataset.key === id)),
       );
-    if (!map) return;
-    view('map');
-    map.invalidateSize();
-    const marker = markers.get(id);
-    if (marker) cluster.zoomToShowLayer(marker, () => marker.openPopup());
   }
-  function renderCards() {
-    const slice = filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
-    results.innerHTML = slice.length
-      ? slice
-          .map(
-            (x) =>
-              `<article data-id="${esc(x.id)}" ${hasCoordinates(x) ? 'tabindex="0" aria-labelledby="locator-name-' + esc(x.id) + ' locator-view-' + esc(x.id) + '"' : ''} class="${x.id === selected ? 'is-selected' : ''}"><h2 id="locator-name-${esc(x.id)}" translate="no">${esc(x.name)}</h2><p class="locator-category">${categoryIcon(x.category).html}${esc(x.category)}</p><p data-address-confidence="${esc(x.addressConfidence)}">${addressMarkup(x)}</p>${origin && hasCoordinates(x) ? `<p>Khoảng ${distance(origin, x).toFixed(1)} km đường chim bay</p>` : ''}<div class="locator-actions">${hasCoordinates(x) ? `<button type="button" id="locator-view-${esc(x.id)}" data-focus="${esc(x.id)}">Xem trên bản đồ</button>` : '<span>Chưa có tọa độ xác minh</span>'}${directionLink(x)}</div>${provenance(x)}</article>`,
-          )
-          .join('')
-      : '<p class="locator-empty">Không tìm thấy địa điểm phù hợp. Hãy xóa hoặc đổi bộ lọc.</p>';
-    const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-    root.querySelector('[data-page-status]').textContent =
-      `${page + 1} / ${pages}`;
-    root.querySelector('[data-page=prev]').disabled = page === 0;
-    root.querySelector('[data-page=next]').disabled = page + 1 >= pages;
-    results.scrollTop = 0;
-  }
-  function render() {
-    if (disposed) return;
-    const query = normalize(form.elements.query.value.trim()),
-      province = form.elements.province.value,
-      ward = form.elements.ward.value;
-    const types = [...form.querySelectorAll('[name=category]:checked')].map(
-      (x) => categories[Number(x.value)],
-    );
-    filtered = locations.filter(
-      (x) =>
-        (!query || indexed.get(x.id).includes(query)) &&
-        (!province || x.province === province) &&
-        (!ward || x.ward === ward) &&
-        (!types.length || types.includes(x.category)),
-    );
-    if (origin)
-      filtered.sort((a, b) => distance(origin, a) - distance(origin, b));
-    root.querySelector('[data-count]').textContent =
-      `${filtered.length} địa điểm · ${filtered.filter(hasCoordinates).length} có tọa độ${origin ? ' · sắp xếp theo khoảng cách đường chim bay' : ''}`;
-    page = 0;
-    renderCards();
-    if (!map) return;
-    map.closePopup();
-    cluster.clearLayers();
-
-    filtered.filter(hasCoordinates).forEach((item) => {
-      let marker = markers.get(item.id);
-      if (!marker) {
-        const icon = categoryIcon(item.category);
-        marker = L.marker([item.lat, item.lng], {
-          title: item.name,
-          icon: L.divIcon({
-            className: 'locator-pin ' + icon.kind,
-            html: icon.html,
-            iconSize: [36, 36],
-            iconAnchor: [18, 18],
-          }),
-        });
-        marker.bindPopup(
-          `<strong translate="no">${esc(item.name)}</strong>${locationDetails(item)}${directionLink(item)}${provenance(item)}`,
-        );
-        marker.on('add', () =>
-          marker.getElement()?.setAttribute('translate', 'no'),
-        );
-        marker.on('click', () => {
-          selected = item.id;
-          page = Math.max(
-            0,
-            Math.floor(
-              filtered.findIndex((x) => x.id === selected) / PAGE_SIZE,
-            ),
-          );
-          renderCards();
-          results
-            .querySelectorAll('article')
-            .forEach((card) =>
-              card.classList.toggle(
-                'is-selected',
-                card.dataset.id === selected,
-              ),
-            );
-          results
-            .querySelector(`[data-id="${item.id}"]`)
-            ?.scrollIntoView({ block: 'nearest' });
-        });
-        markers.set(item.id, marker);
-      }
-      cluster.addLayer(marker);
-    });
-    fit();
-  }
-  form.addEventListener('submit', (event) => event.preventDefault());
-  form.addEventListener('input', (event) => {
-    clearTimeout(searchTimer);
-    if (event.target.name === 'query') searchTimer = setTimeout(render, 150);
-    else if (event.target.name !== 'province') render();
-  });
-  form.elements.province.addEventListener('change', () => {
-    const wards = unique(
-      locations
-        .filter((x) => x.province === form.elements.province.value)
-        .map((x) => x.ward),
-    );
-    form.elements.ward.innerHTML =
-      `<option value="">${wards.length ? 'Tất cả phường/xã có dữ liệu' : 'Chưa có dữ liệu đã xác minh'}</option>` +
-      wards.map((x) => `<option translate="no">${esc(x)}</option>`).join('');
-    form.elements.ward.disabled = !wards.length;
-    render();
-  });
-  form.addEventListener('reset', () => {
-    request++;
-    clearTimeout(searchTimer);
-    origin = null;
-    geo.textContent = '';
-    setTimeout(() => {
-      form.elements.province.dispatchEvent(new Event('change'));
-      render();
-    }, 0);
-  });
-  root.querySelector('[data-near]').addEventListener('click', () => {
-    if (!navigator.geolocation) {
-      geo.textContent = 'Trình duyệt không hỗ trợ vị trí.';
+  function locate() {
+    if (position) {
+      bounds = null;
+      area.hidden = true;
+      filter();
+      view?.locate(position);
       return;
     }
-    const ticket = ++request;
-    geo.textContent = 'Đang xác định vị trí…';
+    if (locating) return;
+    if (!navigator.geolocation)
+      return notify('Không lấy được vị trí. Bạn vẫn có thể tìm theo địa chỉ.');
+    locating = true;
     navigator.geolocation.getCurrentPosition(
-      (position) => {
-        if (disposed || ticket !== request) return;
-        origin = position.coords;
-        geo.textContent =
-          'Khoảng cách ước tính theo đường chim bay; vị trí chỉ dùng trong phiên này.';
-        render();
+      ({ coords }) => {
+        locating = false;
+        message.hidden = true;
+        position = {
+          lat: coords.latitude,
+          lng: coords.longitude,
+          accuracy: coords.accuracy,
+        };
+        filter();
+        view?.locate(position);
       },
-      (error) => {
-        if (!disposed && ticket === request)
-          geo.textContent =
-            error.code === 1
-              ? 'Bạn chưa cho phép truy cập vị trí. Vẫn có thể tìm bằng bộ lọc.'
-              : 'Không lấy được vị trí. Vui lòng thử lại.';
+      () => {
+        locating = false;
+        notify('Không lấy được vị trí. Bạn vẫn có thể tìm theo địa chỉ.');
       },
-      { timeout: 10000, maximumAge: 60000, enableHighAccuracy: false },
+      { timeout: 10000, maximumAge: 60000 },
     );
-  });
-  results.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-focus]');
-    if (button) focus(button.dataset.focus);
-    else if (!event.target.closest('a, button, details')) {
-      const card = event.target.closest('article[tabindex]');
-      if (card) focus(card.dataset.id);
-    }
-  });
-  results.addEventListener('keydown', (event) => {
-    if (
-      event.target.matches('article[tabindex]') &&
-      ['Enter', ' '].includes(event.key)
-    ) {
-      event.preventDefault();
-      focus(event.target.dataset.id);
-    }
-  });
-  root.querySelectorAll('[data-page]').forEach((button) =>
-    button.addEventListener('click', () => {
-      page += button.dataset.page === 'next' ? 1 : -1;
-      renderCards();
-      results.querySelector('article')?.focus({ preventScroll: true });
-    }),
-  );
-  root
-    .querySelectorAll('[data-view]')
-    .forEach((button) =>
-      button.addEventListener('click', () => view(button.dataset.view)),
-    );
-  root.querySelector('[data-map-reset]').addEventListener('click', fit);
-  view('list');
-  render();
-  try {
-    await script('assets/vendor/leaflet/leaflet.js');
-    await script('assets/vendor/leaflet/cluster.js');
-    if (disposed) return dispose;
-    map = L.map('locator-map', { zoomAnimation: false }).setView(
-      [21.04, 105.83],
-      11,
-    );
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution:
-        '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    })
-      .on('tileerror', () => {
-        status.textContent =
-          'Không tải được nền bản đồ. Danh sách và chỉ đường vẫn dùng được.';
-      })
-      .addTo(map);
-    cluster = L.markerClusterGroup({
-      showCoverageOnHover: false,
-      animate: false,
-    });
-    map.addLayer(cluster);
-    status.textContent = '';
-    render();
-    observer = new ResizeObserver(() => map.invalidateSize());
-    observer.observe(root.querySelector('.locator-map-panel'));
-  } catch {
-    if (disposed) return dispose;
-    status.textContent =
-      'Không tải được thư viện bản đồ. Bạn vẫn có thể dùng danh sách và Chỉ đường.';
   }
-  return dispose;
+  function command(name) {
+    if (name === 'locate') return locate();
+    if (!view) return;
+    if (name === 'plus') view.map.zoomIn();
+    if (name === 'minus') view.map.zoomOut();
+    if (name === 'reset') {
+      clear();
+      view.reset();
+    }
+    if (name === 'full') {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (root.requestFullscreen) root.requestFullscreen();
+      else root.classList.toggle('geo-full');
+    }
+  }
+  root.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (button?.hasAttribute('data-previous')) previous();
+    if (button?.dataset.tab) switchTab(button.dataset.tab);
+    if (button?.dataset.command) command(button.dataset.command);
+    if (button?.hasAttribute('data-clear')) {
+      clear();
+      view?.reset();
+    }
+    const article = event.target.closest('article');
+    if (article && !event.target.closest('a,details'))
+      select(article.dataset.key);
+  });
+  results.addEventListener(
+    'toggle',
+    (event) => {
+      const item = matches.find(
+        (x) => x.id === event.target.closest('article')?.dataset.key,
+      );
+      if (item && event.target.open)
+        details(event.target.querySelector('.geo-extra'), item);
+    },
+    true,
+  );
+  area.onclick = () => {
+    bounds = view.map.getBounds();
+    area.hidden = true;
+    filter();
+  };
+  root.addEventListener('change', (event) => {
+    if (!filters.includes(event.target)) return;
+    if (event.target === province) ward.value = '';
+    bounds = null;
+    area.hidden = true;
+    populate();
+    clearTimeout(timer);
+    timer = setTimeout(() => filter(true), 120);
+  });
+  search.oninput = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => filter(true), 230);
+  };
+  window.addEventListener('site-language-change', () => {
+    populate();
+    filter();
+  });
+  const mapError = () =>
+    notify('Không tải được bản đồ. Danh sách vẫn khả dụng.');
+  createMap(
+    $('.geo-canvas'),
+    (selectId) => select(selectId, true),
+    () => (area.hidden = false),
+    mapError,
+  )
+    .then((controller) => {
+      view = controller;
+      view.show(matches);
+      if (position) view.locate(position);
+    })
+    .catch(mapError);
+  switchTab('showrooms');
+  locate();
 }
