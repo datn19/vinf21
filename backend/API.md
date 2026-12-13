@@ -58,3 +58,18 @@ All routes require a Firebase Bearer token. Use application/json for bodies up t
 Creation requires vehicleId, variantId, showroomId and a UUID v4 requestId reused on retry. Orders also require color (exact palette name) and accessory (allowed ID or none). Drives require date YYYY-MM-DD in Vietnam and a Vietnamese mobile phone. All fields are strings. Extra fields including prices are rejected. Server derives configuration and estimates. Response contains code, status, vehicleSnapshot and, for orders, priceSnapshot. code is the display reference (DH or LT plus three groups). Use _id only for detail and cancellation API calls. Test-drive records retain vehicleSnapshot.serviceVerified. False or absent means the service is unverified. The simulated test-drive selector includes typed car showrooms and existing scooter directory entries without requiring service evidence. Pickup criteria are unchanged.
 
 400 invalid input, 401 missing/invalid token, 403 forbidden origin/provider or unverified email, 404 unavailable resource, 409 conflicting duplicate or unavailable transition, 413 oversized JSON, 429 rate limit, 503 dependency unavailable. Limits per process are 240 requests/minute per IP and six creation attempts per UID per service per ten minutes.
+
+## So sánh và dự toán cá nhân
+
+`GET /api/saved-comparisons` và `GET /api/saved-estimates` trả tối đa 100 mục theo thời gian cập nhật. `POST` tạo mục mới. `GET /:id`, `PUT /:id` và `DELETE /:id` đọc, cập nhật hoặc xóa một mục thuộc UID từ token. Mục của UID khác trả 404.
+
+- So sánh nhận `{name, vehicles: [{modelId,variantId}]}` cho hai đến bốn cấu hình khác nhau. Model ID là ID dùng trên Catalog. Server đối chiếu biến thể với MongoDB.
+- Dự toán nhận `{name,tool,inputs,totals,calculatedAt}`. Tool là installment, on-road-cost hoặc operating-cost. inputs là bản đồ giá trị chuỗi. totals gồm principal/totalInterest/total/includingDownPayment cho trả góp, registration/total cho lăn bánh, hoặc electricTotal/petrolTotal/difference cho chi phí sử dụng. Server lưu VND. Đây là kết quả mô phỏng của công cụ và không dùng để định giá đơn.
+- Giới hạn tên 80 ký tự. Giới hạn 30 lượt lưu mỗi phút theo UID và từng nhóm trên mỗi instance.
+
+## Bảo dưỡng và phụ kiện
+
+- `GET /api/service-locations/:id` trả trung tâm có loại phù hợp và danh sách mã dịch vụ có bằng chứng theo hồ sơ MongoDB.
+- `POST /api/service-bookings` nhận `{requestId,vehicleId,showroomId,service,date}`. Dịch vụ là maintenance, repair hoặc battery-check khi được xác minh cho trung tâm. Ngày tính theo giờ Việt Nam.
+- `POST /api/accessory-orders` nhận `{requestId,items:[{id,quantity}]}`. Server lấy giá từ danh mục nguồn, bỏ SKU thiếu giá và chỉ cho 1–10 sản phẩm mỗi SKU.
+- Cả hai route tạo yêu cầu cần email Firebase đã xác minh và requestId UUID v4. `GET` danh sách, `GET /:id` và `POST /:id/cancel` theo cùng quy ước lịch sử hiện có. Mã hiển thị dùng tiền tố BD hoặc PK. Hủy chỉ chuyển trạng thái. Hạn mức tạo là sáu yêu cầu mỗi mười phút theo UID, từng nhóm và từng instance.

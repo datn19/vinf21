@@ -261,3 +261,26 @@ Logical backup before adding indexes and preferences is in the ignored backups/m
 The first 24 hex characters of SHA-256 over model name, UID and requestId form the booking ObjectId. Pending unique indexes also cover UID, vehicle, variant and showroom plus scheduledAt for drives or color and accessoryId for orders. Cancelled records remain in history. The snapshot freezes name, variant, showroom, province, color, basePrice, paint surcharge, accessory and price, estimated plate and total where applicable. priceSnapshot.amount is the estimated total in whole VND. No payment is processed.
 
 Showroom service evidence is optional in source data. verifiedServices entries must specify service, type, source, verifiedAt and optionally vehicleIds. Only populate after reviewing supported services and matching the exact ID. Pickup also accepts car_showroom records verified for vehicle sales with the official sales source. Service centers and unverified scooter addresses alone do not qualify. No test-drive service was identified in Atlas. Simulated drives allow car_showroom and existing scooter directory entries with their original IDs. The optional vehicleSnapshot.serviceVerified boolean records service evidence separately. The display reference is derived at read time with no change to ObjectId or prior documents.
+
+## Bổ sung giai đoạn cuối
+
+~~~mermaid
+erDiagram
+  USERS ||--o{ SAVED_COMPARISONS : "firebaseUid = userUid"
+  USERS ||--o{ SAVED_ESTIMATES : "firebaseUid = userUid"
+  USERS ||--o{ SERVICE_BOOKINGS : "firebaseUid = userUid"
+  USERS ||--o{ ACCESSORY_ORDERS : "firebaseUid = userUid"
+  VEHICLES ||--o{ SERVICE_BOOKINGS : "id = vehicleId"
+  SHOWROOMS ||--o{ SERVICE_BOOKINGS : "id = vehicleSnapshot.showroomId"
+~~~
+
+| Collection | Trường bổ sung ngoài _id, userUid, createdAt, updatedAt | Chỉ mục |
+| --- | --- | --- |
+| saved_comparisons | name string, vehicles 2–4 cặp modelId/variantId | userUid + updatedAt |
+| saved_estimates | name, tool, inputs, totals, currency VND, calculatedAt | userUid + updatedAt |
+| service_bookings | requestKey string, status pending/cancelled, vehicleId, scheduledAt, vehicleSnapshot | userUid + createdAt, unique userUid + requestKey khi pending |
+| accessory_orders | requestKey string, status pending/cancelled, vehicleSnapshot.items, priceSnapshot | userUid + createdAt, unique userUid + requestKey khi pending |
+
+Đơn phụ kiện lưu riêng để giữ validator đơn xe bắt buộc vehicleId/variantId và giữ tương thích đơn cũ. SKU lấy trực tiếp từ data/accessories.js. Giỏ lưu trên thiết bị. Không cần collection phụ kiện hoặc giỏ. Snapshot đơn giữ tên, SKU, ảnh, đơn giá và số lượng tại lúc tạo.
+
+Sau sao lưu, chạy `node backend/scripts/enable-final-workflows.js --backup-completed`. Script kiểm tra tài liệu đã có trước khi áp lại validator, thêm index và giữ nguyên các collection cũ. Sao lưu tiếp theo bao gồm bốn collection mới.

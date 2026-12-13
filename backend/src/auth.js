@@ -2,7 +2,7 @@ import { cert, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 
 const projectId = process.env.FIREBASE_PROJECT_ID || 'vinf21-9fd1e';
-const checkRevoked = process.env.FIREBASE_CHECK_REVOKED === 'true';
+const checkRevoked = process.env.FIREBASE_CHECK_REVOKED === 'true' || process.env.VERCEL_ENV === 'production';
 let verifier;
 
 function getVerifier() {

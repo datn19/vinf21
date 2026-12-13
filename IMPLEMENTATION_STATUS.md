@@ -33,3 +33,20 @@ Nút hồ sơ riêng trong menu. Hộp hồ sơ hiển thị 4 tab, ảnh xe, gi
 - Build và triển khai gồm scripts/build.cjs, api/index.mjs, vercel.json, .vercelignore, .gitignore.
 - Tài liệu gồm backend/API.md, backend/DATABASE.md, backend/HANDOVER.md, FIREBASE_AUTH.md, DEPLOYMENT.md, IMPLEMENTATION_STATUS.md.
 
+
+## Giai đoạn cuối · 13/12/2026
+
+| Nhóm | Kết quả |
+| --- | --- |
+| Firebase | Giữ Google và luồng email đã qua emulator ở giai đoạn trước. Giữ thông báo đặt lại mật khẩu chung cho cả địa chỉ chưa tồn tại. Production Vercel bắt buộc kiểm tra thu hồi. Chưa xác minh quyền Admin, tài khoản thật hoặc việc thư đến hộp thư trong đợt này. |
+| So sánh | Lưu nhiều bảng theo Firebase UID, giữ ID mẫu và phiên bản. Mở, chỉnh, lưu lại và xóa có xác nhận. CRUD và phân quyền đã qua transaction hoàn tác trên Atlas. |
+| Dự toán | Lưu cả ba công cụ, gồm đầu vào, kết quả, VND và thời điểm tính. Mở lại để đối chiếu bản đã lưu với lần tính theo đầu vào đã khôi phục. Lăn bánh và trả góp có thể dùng giá tham chiếu của danh mục hiện tại. CRUD đã thử trên Atlas. |
+| Bảo dưỡng | 257 trung tâm ô tô đủ nguồn cho mẫu kiểm tra VF 3. Chưa có trung tâm dịch vụ xe máy đủ bằng chứng. Lưu, xem và hủy lịch mô phỏng đã qua transaction hoàn tác trên Atlas. |
+| Phụ kiện | Giỏ trên thiết bị, kiểm tra SKU, giá và số lượng ở server, snapshot đơn và hủy có xác nhận. SKU thiếu giá không đặt được. Đọc chéo UID, gửi lặp và giá do trình duyệt gửi bị chặn trong kiểm thử. |
+| Email | 36 tổ hợp sự kiện/ngôn ngữ đã kiểm thử HTML. Thư nghiệp vụ yêu cầu email đã xác minh và dùng khóa idempotency hiện có. Chế độ kiểm thử không gửi thật. |
+| MongoDB | Sao lưu lúc 11:31:24 UTC ngày 13/12/2026 trước migration. Bổ sung bốn collection, validator và index. Transaction thử đã hoàn tác. |
+| Bảo mật | Audit mặc định frontend và backend đều 0. Cài cả phụ thuộc tùy chọn báo 8 moderate, 0 critical. Không đổi MongoDB Driver khỏi 7.9.1 hoặc Mongoose khỏi 9.13.4. Quét tên tệp cấu hình và mẫu URI/key qua Git history không thấy kết quả nghi vấn. Đây là kiểm tra theo mẫu. |
+
+Đã kiểm thử DOM cục bộ cho so sánh, lăn bánh, danh mục và giỏ phụ kiện, chọn trung tâm bảo dưỡng, thẻ xác nhận. Các route riêng tư trả 401 khi không có token. Kiểm thử hai UID xác minh truy vấn dữ liệu và thao tác ở cấp handler trong giao dịch hoàn tác. Cần kiểm thử Preview trên thiết bị thật, hai phiên Firebase thật, xác minh thư thực tế khi được phép và kiểm tra MapLibre/3D trên trình duyệt.
+
+Kiểm tra cuối xác nhận migration chạy lại thành công, dữ liệu hiện có gồm 45 xe, 489 showroom, 6.486 trạm sạc, 1 tài khoản, 1 yêu thích, 1 lịch sử xem và 1 đơn xe đang chờ. Thử mất kết nối trả 503, thiếu token trả 401, origin lạ trả 403, và mô phỏng Resend lỗi bằng fetch cục bộ. Build tạo 90 trang, 664 tham chiếu tĩnh hợp lệ, đủ 45 route chi tiết. Quét 790 tệp văn bản của mã nguồn và build theo mẫu URI/token/private key không phát hiện bí mật. Không chạy Playwright hoặc deploy. Localhost phục vụ bản mới với Resend tắt.

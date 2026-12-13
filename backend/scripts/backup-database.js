@@ -22,6 +22,10 @@ const collectionNames = [
   'view_history',
   'test_drives',
   'orders',
+  'saved_comparisons',
+  'saved_estimates',
+  'service_bookings',
+  'accessory_orders',
 ];
 
 try {

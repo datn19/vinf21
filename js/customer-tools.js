@@ -1,3 +1,4 @@
+import {saveControls,estimateData,restoreInputs} from './saved-tools.js';
 import { moneyInputs } from './money-input.js';
 import { mountLoanChart } from './loan-chart.js';
 import { products, money } from '../data/products.js';
@@ -78,7 +79,9 @@ export async function renderCostTool(main, page) {
   const handoffNote = main.querySelector('[data-handoff-note]');
   const chartHost = main.querySelector('[data-loan-chart]');
   let disposeChart;
-  let schedule = null;
+  let schedule = null,snapshot;
+  saveControls(result,'saved-estimates',()=>snapshot,{tool:'installment',refreshPrice:()=>{if(modelSelect.value){applyModelPrice(modelSelect.value);form.requestSubmit()}},restore(row){restoreInputs(form,row.inputs);form.requestSubmit()}});
+
   const modelSelect = form.querySelector('[data-price-model]');
   function applyModelPrice(id) {
     const product = activeProducts().find((product) => product.id === id);
@@ -124,7 +127,7 @@ export async function renderCostTool(main, page) {
     scheduleHost.replaceChildren();
     exportButton.hidden = true;
     printButton.hidden = true;
-    schedule = null;
+    schedule = null;snapshot=undefined;
   }
   form.addEventListener('input', clearResult);
   form.addEventListener('change', clearResult);
@@ -140,6 +143,9 @@ export async function renderCostTool(main, page) {
     );
     try {
       const calculated = loanSchedule(values);
+      const {principal,totalInterest,total}=calculated;
+      snapshot=estimateData(form,'installment',{principal,totalInterest,total,includingDownPayment:total+values.downPayment});
+
       disposeChart?.();
       schedule = calculated.schedule;
       chartHost.innerHTML = `<figure class="destination-loan-chart">

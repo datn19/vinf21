@@ -286,58 +286,6 @@ export function renderScooterBattery(main) {
       </section>`;
 }
 
-export function renderServiceBooking(main) {
-  document.title = 'Đặt lịch dịch vụ — Mô phỏng';
-  main.innerHTML =
-    heading(
-      'Đặt lịch dịch vụ',
-      'Mô phỏng thao tác chọn dịch vụ; không gửi yêu cầu thật.',
-    ) +
-    /* HTML */ `<section class="container narrow">
-      <form id="service-booking">
-        <label
-          >Nhóm xe<select name="vehicle" required>
-            <option value="">Chọn nhóm xe</option>
-            <option>Ô tô điện</option>
-            <option>Xe máy điện</option>
-            <option>Xe bus</option>
-          </select></label
-        ><label
-          >Dịch vụ<select name="service" required>
-            <option value="">Chọn dịch vụ</option>
-            <option>Bảo dưỡng</option>
-            <option>Sửa chữa</option>
-            <option>Kiểm tra pin</option>
-          </select></label
-        ><label>Ngày dự kiến<input type="date" name="date" required /></label
-        ><label class="checkbox"
-          ><input type="checkbox" required /> Tôi hiểu đây là mô phỏng, không có
-          lịch hẹn thật.</label
-        >
-        <div class="actions">
-          <button type="submit">Kiểm tra lựa chọn</button
-          ><button type="reset" class="secondary">Nhập lại</button>
-        </div>
-        <p id="booking-status" role="status"></p>
-      </form>
-    </section>`;
-  const form = main.querySelector('form'),
-    date = form.elements.date;
-  const today = new Date();
-  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-  date.min = today.toISOString().slice(0, 10);
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    main.querySelector('#booking-status').textContent =
-      `Đã kiểm tra: ${form.elements.vehicle.value}, ${form.elements.service.value}, ${date.value}. Không tạo lịch hẹn thật.`;
-  });
-  form.addEventListener(
-    'reset',
-    () => (main.querySelector('#booking-status').textContent = ''),
-  );
-}
-
 export function renderMaintenance(main) {
   renderMaintenanceContent(main);
   addMaintenanceChart(main);

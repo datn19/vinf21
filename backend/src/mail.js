@@ -1,4 +1,4 @@
-import {reference} from './reference.js';
+import { reference } from './reference.js';
 import { createHash } from 'node:crypto';
 const copy = {
   vi: [
@@ -42,6 +42,32 @@ const copy = {
     'Wunschtermin',
   ],
 };
+const additional = {
+  vi: [
+    'Đã lưu lịch bảo dưỡng',
+    'Đã hủy lịch bảo dưỡng',
+    'Đã lưu đơn phụ kiện',
+    'Đã hủy đơn phụ kiện',
+  ],
+  en: [
+    'Service booking saved',
+    'Service booking cancelled',
+    'Accessory order saved',
+    'Accessory order cancelled',
+  ],
+  fr: [
+    'Entretien enregistré',
+    'Entretien annulé',
+    'Commande d’accessoires enregistrée',
+    'Commande d’accessoires annulée',
+  ],
+  de: [
+    'Wartung gebucht',
+    'Wartung storniert',
+    'Zubehörbestellung gespeichert',
+    'Zubehörbestellung storniert',
+  ],
+};
 const escape = (s) =>
   String(s)
     .replaceAll('&', '&amp;')
@@ -49,7 +75,17 @@ const escape = (s) =>
     .replaceAll('>', '&gt;');
 export function template(event, language, item = {}) {
   const words = Object.hasOwn(copy, language) ? copy[language] : copy.vi;
+  const extra =
+    additional[Object.hasOwn(additional, language) ? language : 'vi'][
+      [
+        'service-bookings',
+        'service-bookings-cancel',
+        'accessory-orders',
+        'accessory-orders-cancel',
+      ].indexOf(event)
+    ];
   const subject =
+    extra ||
     words[
       [
         'welcome',
@@ -67,6 +103,7 @@ export function template(event, language, item = {}) {
     v.variant,
     v.color,
     v.accessory,
+    ...(v.items || []).map((item) => item.name + ' × ' + item.quantity),
     v.showroom,
     v.date && words[7] + ' · ' + v.date,
     item.priceSnapshot &&

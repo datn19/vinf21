@@ -1,3 +1,4 @@
+import {mountCart} from './accessory-cart.js';
 import { accessories } from '../data/accessories.js';
 import { localURL } from './routes.js';
 import { tabsMarkup } from './components.js';
@@ -15,6 +16,7 @@ const picture = (item) =>
     height="600"
     loading="lazy"
   />`;
+const add = item => Number.isSafeInteger(item.price)&&item.price>0?'<button type="button" class="button secondary" data-add-accessory="'+item.id+'">Thêm vào giỏ</button>':'';
 const cards = (items) =>
   /* HTML */ `<div class="accessories-grid">
     ${items
@@ -27,6 +29,7 @@ const cards = (items) =>
               <h2>${item.name}</h2></a
             >
             <p>${money(item.price)}</p>
+            ${add(item)}
             <a class="text-link" href="${url(item)}">Xem chi tiết</a>
           </article>`,
       )
@@ -48,6 +51,7 @@ export function renderAccessories(main) {
         gốc. Không bán hàng hoặc thanh toán.
       </p>
     </section>`;
+  mountCart(main);
 }
 
 export function renderAccessory(main) {
@@ -105,23 +109,16 @@ export function renderAccessory(main) {
         <p class="order-total">
           <span>Tổng tiền tham chiếu</span><strong>${money(item.price)}</strong>
         </p>
-        <button type="button" data-demo-order>Mua ngay — mô phỏng</button>
+        ${add(item)}
         <p class="muted">
-          Không phải báo giá. Không thanh toán hoặc tạo đơn hàng.
+          Mô phỏng đồ án · Không tạo giao dịch hoặc lịch hẹn thật.
         </p>
       </aside>
     </section>
     <section class="container">
       <h2>Phụ kiện khác</h2>
       ${cards(accessories.filter((other) => other !== item))}
-    </section>
-    <dialog id="accessory-demo">
-      <h2>Mua hàng mô phỏng</h2>
-      <p>
-        Không tạo đơn hàng, không thanh toán, không yêu cầu thông tin cá nhân.
-      </p>
-      <button type="button" data-close-order>Đóng</button>
-    </dialog>`;
+    </section>`;
   const compact = matchMedia('(max-width: 768px)'),
     description = main.querySelector('#accessory-description');
   description.open = !compact.matches;
@@ -129,11 +126,5 @@ export function renderAccessory(main) {
     'change',
     (event) => (description.open = !event.matches),
   );
-  const dialog = main.querySelector('dialog');
-  main
-    .querySelector('[data-demo-order]')
-    .addEventListener('click', () => dialog.showModal());
-  main
-    .querySelector('[data-close-order]')
-    .addEventListener('click', () => dialog.close());
+  mountCart(main);
 }

@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { present } from './reference.js';
 import scooterDirectory from '../../data/locator/showrooms-scooter.json' with { type: 'json' };
 import { limit } from './limits.js';
@@ -93,7 +94,12 @@ export async function selection(req, service, fields) {
     },
   };
 }
-export async function saveRequest(M, req, data) {
+export async function saveRequest(
+  M,
+  req,
+  data,
+  event = M === TestDrive ? 'test-drives' : 'orders',
+) {
   const filter = {
     ...owner(req),
     _id: key(M.modelName, req.firebaseUser.uid, req.body.requestId),
@@ -111,8 +117,7 @@ export async function saveRequest(M, req, data) {
       },
     ).lean();
     item = result.value;
-    if (result.lastErrorObject?.upserted)
-      await notify(req, M === TestDrive ? 'test-drives' : 'orders', item);
+    if (result.lastErrorObject?.upserted) await notify(req, event, item);
   } catch (e) {
     if (e.code !== 11000) throw e;
     item = await M.findOne(filter).lean();
@@ -120,7 +125,7 @@ export async function saveRequest(M, req, data) {
   if (
     !item ||
     Object.entries(data.vehicleSnapshot).some(
-      ([k, v]) => item.vehicleSnapshot[k] !== v,
+      ([k, v]) => !isDeepStrictEqual(item.vehicleSnapshot[k], v),
     ) ||
     item.vehicleId !== data.vehicleId
   )

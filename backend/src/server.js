@@ -1,3 +1,5 @@
+import { mountSimulations } from './simulations.js';
+import { mountLibrary } from './library.js';
 import { limit } from './limits.js';
 import { preferences } from './users.js';
 import { mountBooking } from './booking.js';
@@ -67,6 +69,8 @@ app.put(
 );
 mountMember(app, requireFirebaseUser, requireDatabase);
 mountBooking(app, requireFirebaseUser, requireDatabase);
+mountLibrary(app, requireFirebaseUser, requireDatabase);
+mountSimulations(app, requireFirebaseUser, requireDatabase);
 app.get('/api/health', requireDatabase, async (_req, res) => {
   const database =
     mongoose.connection.readyState === 1 &&

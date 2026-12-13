@@ -56,3 +56,9 @@ Resend is disabled by default. Five events have four languages. The welcome even
 - Decide retention, deletion and consent rules before storing user activity.
 - Re-audit before enabling optional Firebase services, verify cross-account isolation in Preview, add distributed throttling and collect verified service data.
 - Set Vercel secrets and test deployed HTTPS, CORS and Firebase token verification.
+
+## Giai đoạn cuối
+
+library.js xử lý bản lưu cá nhân. simulations.js xử lý bảo dưỡng và đơn phụ kiện. Các luồng dùng lại Firebase UID, lịch sử, mẫu mã hiển thị và Resend. Migration chỉ bổ sung bốn collection. Danh mục phụ kiện tiếp tục dùng snapshot phiên bản trong repo. Cần bổ sung bằng chứng nguồn cho trung tâm bảo dưỡng xe máy trong MongoDB trước khi mở lựa chọn tương ứng.
+
+Cấu hình MAIL_MODE=disabled trong kiểm thử không gửi thư. Khi có tên miền xác minh, thêm MAIL_FROM và RESEND_API_KEY trong môi trường server rồi bật MAIL_MODE=live khi được phép. Thư được gửi sau khi ghi MongoDB. Khi gửi thất bại dữ liệu vẫn tồn tại. Hiện không có hàng đợi gửi lại.

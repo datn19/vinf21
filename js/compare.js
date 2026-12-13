@@ -1,3 +1,4 @@
+import {saveControls} from './saved-tools.js';
 import { vehicleAsset } from '../data/vehicle-media.js';
 import {
   vehicleTypePicker,
@@ -600,4 +601,13 @@ export function renderCompare(main) {
 
   if (presets.length) type.value = vehicleType(presets[0].product);
   reset(presets, Math.max(minVehicles, presets.length));
+  saveControls(main.querySelector('.compare-toolbar'),'saved-comparisons',()=>{
+    const vehicles=selections.map(({product,variantId})=>({modelId:product.id,variantId}));
+    if(new Set(vehicles.map(x=>x.modelId+':'+x.variantId)).size!==vehicles.length)return;
+    return {vehicles};
+  },{restore(row){
+    const choices=row.vehicles.map(x=>({product:byId.get(x.modelId),variantId:x.variantId}));
+    if(choices.some(x=>!x.product||!modelOf(x.product).variants.some(v=>v.id===x.variantId)))throw Error();
+    type.value=vehicleType(choices[0].product);reset(choices,choices.length);
+  }});
 }

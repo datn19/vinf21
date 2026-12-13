@@ -1,3 +1,4 @@
+import { savedLink } from './saved-tools.js';
 import { renderBooking } from './booking-card.js';
 import { verifyMail } from './firebase-auth.js';
 import { privateApi, change, failure } from './member.js';
@@ -8,6 +9,10 @@ import { localizeText as t } from './language.js';
 
 const categories = {
   orders: 'Đơn hàng',
+  'service-bookings': 'Bảo dưỡng',
+  'accessory-orders': 'Đơn phụ kiện',
+  'saved-comparisons': 'So sánh đã lưu',
+  'saved-estimates': 'Dự toán đã lưu',
   'test-drives': 'Lái thử',
   favorites: 'Yêu thích',
   history: 'Đã xem',
@@ -135,6 +140,7 @@ export async function showProfile(first = 'orders', focusId) {
     if (page === 1) body.replaceChildren(node('p', t('Đang tải…'), 'mp-empty'));
     try {
       const rows = await privateApi(path + '?page=' + page);
+      const saved = path.startsWith('saved-');
       if (focusId && page === 1 && path === first) {
         const i = rows.findIndex((row) => row._id === focusId);
         const item =
@@ -151,7 +157,19 @@ export async function showProfile(first = 'orders', focusId) {
         body.append(node('p', t('Chưa có dữ liệu.'), 'mp-empty'));
       for (const row of rows) {
         const card = node('div', '', 'mp-card');
-        if (list) {
+        if (saved) {
+          const a = node('a', row.name);
+          a.href = savedLink(path, row);
+          a.translate = false;
+          card.append(
+            a,
+            action('Xóa bản lưu', async () => {
+              if (!window.confirm(t('Xóa bản lưu?'))) return;
+              await privateApi(path + '/' + row._id, { method: 'DELETE' });
+              await select(path);
+            }),
+          );
+        } else if (list) {
           const v = products.find((x) => x.id === row);
           if (!v) continue;
           const link = vehicle(row),
@@ -181,7 +199,7 @@ export async function showProfile(first = 'orders', focusId) {
             }
           }),
         );
-      if (!list && rows.length === 50)
+      if (!list && !saved && rows.length === 50)
         body.append(
           action('Xem thêm', async (b) => {
             await select(path, page + 1);

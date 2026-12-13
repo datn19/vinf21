@@ -45,3 +45,9 @@ Trong Firebase Console → Authentication → Sign-in method, bật Email/Passwo
 Đăng ký gọi createUserWithEmailAndPassword, updateProfile rồi sendEmailVerification. Mở liên kết và quay lại hồ sơ để xác nhận hoặc yêu cầu gửi lại. Quên mật khẩu chỉ cần email, dùng sendPasswordResetEmail. Không đưa mật khẩu qua Express. Nếu trùng email, dùng phương thức ban đầu. Backend nhận Google và password, chỉ nhận yêu cầu đặt xe hoặc lái thử khi email_verified là true. Kiểm tra thu hồi cần quyền bổ sung theo backend/HANDOVER.md.
 
 Đã thử đăng ký, xác minh, đăng nhập và khôi phục trong Firebase Auth Emulator cô lập. Chính sách Firebase hiện cho phép tối thiểu 6 ký tự. Cần nâng lên 8 để đồng bộ. Chưa gửi email hoặc tạo tài khoản thử thật. Khi được phép hãy kiểm tra tài khoản mới, email trùng, liên kết hết hạn, đăng xuất, đăng nhập lại, khôi phục mật khẩu và UID trong Atlas.
+
+## Kiểm tra thu hồi khi phát hành
+
+Backend Vercel Production bật verifyIdToken với kiểm tra thu hồi. Preview/local có thể bật cùng đường dẫn bằng FIREBASE_CHECK_REVOKED=true để xác nhận quyền. Cần danh tính server có firebaseauth.users.get. Dùng ADC phù hợp môi trường hoặc cấu hình credential server qua kho bí mật. Nếu không truy vấn được Firebase, API cá nhân trả lỗi và không chấp nhận token theo đường dự phòng.
+
+Trong Firebase Console bật Email/Password, bật yêu cầu tối thiểu 8 ký tự, kiểm tra Authorized domains và mẫu email. Thử xác minh, đăng xuất, đăng nhập lại và đặt lại mật khẩu trên tài khoản thử khi được phép gửi. Không gửi mật khẩu hoặc khóa riêng qua chat.

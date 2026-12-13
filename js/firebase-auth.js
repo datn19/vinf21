@@ -144,7 +144,11 @@ export async function emailAuth(mode, address, password, name, remember) {
   const { auth, sdk } = await loadAuth();
   auth.languageCode = document.documentElement.lang.split('-')[0];
   const email = address.trim();
-  if (mode === 'recover') return sdk.sendPasswordResetEmail(auth, email);
+  if (mode === 'recover') {
+    try { await sdk.sendPasswordResetEmail(auth,email); }
+    catch(error){ if(error.code!=='auth/user-not-found')throw error; }
+    return;
+  }
   await sdk.setPersistence(
     auth,
     remember ? sdk.browserLocalPersistence : sdk.browserSessionPersistence,

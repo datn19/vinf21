@@ -4121,3 +4121,7 @@ body:not([data-page='home']) .text-link {
     transition: none;
   }
 }
+
+.saved-tool{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin:16px 0}.saved-tool label{min-width:0;flex:1 1 180px}.saved-tool label input{width:100%}.saved-tool [role=status]{flex-basis:100%;margin:0}.saved-snapshot{padding:10px;background:var(--surface-2);color:var(--ink);overflow-wrap:anywhere}.mp-tabs{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+
+.cart-panel{margin-block:24px}.cart-panel .mp-card input{width:72px}.cart-panel .mp-card strong{flex:1 1 140px}.cart-panel .mp-card button{white-space:normal}.booking-items{padding-inline-start:20px}

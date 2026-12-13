@@ -7,6 +7,29 @@ import { exteriorColors } from '../data/exterior-colors.js';
 
 export const unverified =
   'Dịch vụ lái thử tại địa điểm này chưa được xác minh.';
+export const serviceLabels = {
+  maintenance: 'Bảo dưỡng',
+  repair: 'Sửa chữa',
+  'battery-check': 'Kiểm tra pin',
+};
+const bookingLabels = {
+  orders: ['Đã lưu đơn hàng mô phỏng', 'Xem đơn hàng', 'Hủy đơn hàng'],
+  'test-drives': [
+    'Đã lưu đăng ký lái thử',
+    'Xem đăng ký',
+    'Hủy đăng ký lái thử',
+  ],
+  'service-bookings': [
+    'Đã lưu lịch bảo dưỡng',
+    'Xem lịch bảo dưỡng',
+    'Hủy lịch bảo dưỡng',
+  ],
+  'accessory-orders': [
+    'Đã lưu đơn phụ kiện',
+    'Xem đơn phụ kiện',
+    'Hủy đơn phụ kiện',
+  ],
+};
 const states = {
   pending: 'Chờ xác nhận',
   cancelled: 'Đã hủy',
@@ -22,17 +45,13 @@ function el(tag, cls = '', text = '') {
   n.textContent = text;
   return n;
 }
-function ask(row, order) {
+function ask(row, service) {
   const d = el('dialog', 'booking-confirm');
   d.setAttribute('aria-labelledby', 'cancel-title');
   const title = el('h3', '', t('Xác nhận hủy?'));
   title.id = 'cancel-title';
   const keep = el('button', 'button secondary', t('Quay lại'));
-  const yes = el(
-    'button',
-    'button',
-    t(order ? 'Hủy đơn hàng' : 'Hủy đăng ký lái thử'),
-  );
+  const yes = el('button', 'button', t(bookingLabels[service][2]));
   keep.type = yes.type = 'button';
   keep.onclick = () => d.close();
   yes.onclick = () => d.close('yes');
@@ -40,7 +59,11 @@ function ask(row, order) {
   actions.append(keep, yes);
   d.append(
     title,
-    el('p', '', row.vehicleSnapshot.name + ' · ' + row.code),
+    el(
+      'p',
+      '',
+      (row.vehicleSnapshot.name || t('Đơn phụ kiện')) + ' · ' + row.code,
+    ),
     actions,
   );
   document.body.append(d);
@@ -83,7 +106,7 @@ function dateLabel(value) {
   });
 }
 export function renderBooking(root, row, service, receipt = false) {
-  const order = service === 'orders',
+  const labels = bookingLabels[service],
     s = row.vehicleSnapshot,
     cancelled = row.status === 'cancelled';
   const card = el(
@@ -104,7 +127,7 @@ export function renderBooking(root, row, service, receipt = false) {
   const main = el('div', 'booking-model'),
     info = el('div');
   info.append(
-    el('h3', '', s.name),
+    el('h3', '', s.name || t('Đơn phụ kiện')),
     el(
       'p',
       '',
@@ -117,24 +140,27 @@ export function renderBooking(root, row, service, receipt = false) {
     info.append(
       el('strong', 'booking-total', dateLabel(s.date + 'T00:00:00+07:00')),
     );
-  main.append(carImage(row), info);
+  if (!s.items) main.append(carImage(row));
+  main.append(info);
+  if (s.items) {
+    const items = el('ul', 'booking-items');
+    for (const item of s.items)
+      items.append(
+        el(
+          'li',
+          '',
+          item.name + ' × ' + item.quantity + ' · ' + money(item.unitPrice),
+        ),
+      );
+    info.append(items);
+  }
   if (receipt) {
     const result = el('div', 'booking-result');
     result.tabIndex = -1;
     result.setAttribute('role', 'status');
     result.append(
       el('span', 'booking-check', '✓'),
-      el(
-        'h2',
-        '',
-        t(
-          cancelled
-            ? 'Đã hủy'
-            : order
-              ? 'Đã lưu đơn hàng mô phỏng'
-              : 'Đã lưu đăng ký lái thử',
-        ),
-      ),
+      el('h2', '', t(cancelled ? 'Đã hủy' : labels[0])),
     );
     card.append(result);
   }
@@ -144,11 +170,12 @@ export function renderBooking(root, row, service, receipt = false) {
     if (value) details.append(el('dt', '', t(name)), el('dd', '', value));
   };
   pair('Showroom', s.showroom);
+  if (s.service) pair('Dịch vụ', t(serviceLabels[s.service]));
   pair('Tỉnh/thành', s.province);
   if (s.accessory) pair('Phụ kiện', t(s.accessory));
   if (row.createdAt) pair('Ngày tạo', dateLabel(row.createdAt));
   if (receipt) card.append(details);
-  if (!order && s.serviceVerified !== true)
+  if (service === 'test-drives' && s.serviceVerified !== true)
     card.append(el('p', 'booking-note', t(unverified)));
   const more = el('div', 'booking-more');
   more.hidden = true;
@@ -160,10 +187,10 @@ export function renderBooking(root, row, service, receipt = false) {
   const view = el(
     'button',
     receipt ? 'button' : 'booking-link',
-    t(receipt ? (order ? 'Xem đơn hàng' : 'Xem đăng ký') : 'Chi tiết'),
+    t(receipt ? labels[1] : 'Chi tiết'),
   );
   view.type = 'button';
-  view.setAttribute('aria-expanded', 'false');
+  if (!receipt) view.setAttribute('aria-expanded', 'false');
   view.onclick = async () => {
     if (receipt) {
       const { showProfile } = await import('./profile.js');
@@ -178,16 +205,12 @@ export function renderBooking(root, row, service, receipt = false) {
     row.status === 'pending' &&
     (!row.scheduledAt || Date.parse(row.scheduledAt) >= Date.now());
   if (canCancel) {
-    const cancel = el(
-      'button',
-      'booking-cancel',
-      t(order ? 'Hủy đơn hàng' : 'Hủy đăng ký lái thử'),
-    );
+    const cancel = el('button', 'booking-cancel', t(labels[2]));
     cancel.type = 'button';
     cancel.onclick = async () => {
       cancel.disabled = true;
       try {
-        if (!(await ask(row, order)) || !root.isConnected) return;
+        if (!(await ask(row, service)) || !root.isConnected) return;
         message.textContent = t('Đang xử lý…');
         const updated = await privateApi(service + '/' + row._id + '/cancel', {
           method: 'POST',

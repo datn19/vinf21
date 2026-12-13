@@ -1,3 +1,4 @@
+import { AccessoryOrder, ServiceBooking } from './simulations.js';
 import { present } from './reference.js';
 import { notify } from './mail.js';
 import { Favorite, ViewHistory, Vehicle, Order, TestDrive } from './models.js';
@@ -60,6 +61,8 @@ export function mountMember(app, auth, db) {
   for (const [name, M] of [
     ['orders', Order],
     ['test-drives', TestDrive],
+    ['service-bookings', ServiceBooking],
+    ['accessory-orders', AccessoryOrder],
   ]) {
     const path = '/api/' + name;
     app.get(path, auth, db, async (req, res) => {
@@ -96,7 +99,9 @@ export function mountMember(app, auth, db) {
           ...owner(req),
           _id: req.params.id,
           status: 'pending',
-          ...(M === TestDrive ? { scheduledAt: { $gte: new Date() } } : {}),
+          ...([TestDrive, ServiceBooking].includes(M)
+            ? { scheduledAt: { $gte: new Date() } }
+            : {}),
         },
         { $set: { status: 'cancelled' } },
         { returnDocument: 'after' },
