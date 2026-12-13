@@ -8,6 +8,7 @@ import { exteriorColors } from '../data/exterior-colors.js';
 import { mountExteriorColors } from './exterior-colors.js';
 import { mountVehicleSpecifications } from './vehicle-specifications.js';
 import { mountVehicleFeatures } from './vehicle-features.js';
+import { initSubpageMotion } from './motion.js';
 
 import { recentVehicles } from './recent-vehicles.js';
 
@@ -74,4 +75,5 @@ if (config) {
     );
   mountVehicleSpecifications(main, config);
   mountVehicleFeatures(main, config);
+  initSubpageMotion(main);
 }

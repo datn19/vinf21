@@ -3801,3 +3801,224 @@ html:has(body[data-page='catalog']) {
 @media (max-width: 720px) {
   .info-panel, .info-film { grid-template-columns: minmax(0,1fr); }
 }
+
+
+/* =========================================================
+   Subpage Micro-Interactions & Animations (Borderless / Open)
+   (Keeps all content, specs, layout, and Light/Dark palette intact)
+   ========================================================= */
+@keyframes subpage-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body:not([data-page='home']) main {
+  --sp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sp-ring: 0 0 0 3px rgba(20, 100, 244, 0.14);
+}
+html[data-theme='dark'] body:not([data-page='home']) main {
+  --sp-ring: 0 0 0 3px rgba(59, 130, 246, 0.24);
+}
+
+/* Subtle heading refinement (no extra box) */
+body:not([data-page='home']) .page-heading {
+  position: relative;
+  background:
+    radial-gradient(ellipse 70% 100% at 88% 0%, rgba(20, 100, 244, 0.055), transparent 65%),
+    var(--surface-2);
+}
+html[data-theme='dark'] body:not([data-page='home']) .page-heading {
+  background:
+    radial-gradient(ellipse 70% 100% at 88% 0%, rgba(59, 130, 246, 0.11), transparent 65%),
+    var(--surface-2);
+}
+body:not([data-page='home']) .page-heading h1,
+body:not([data-page='home']) main h1 {
+  letter-spacing: -0.02em;
+}
+body:not([data-page='home']) .page-heading .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--blue);
+  font-weight: 700;
+}
+body:not([data-page='home']) .page-heading .eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: var(--blue);
+}
+
+/* Smooth button & input transitions (preserve original sharp geometry) */
+body:not([data-page='home']) main .button,
+body:not([data-page='home']) main button:not(.favorite-button):not(.dialog-close):not([role='tab']):not([data-accordion]):not(.compare-chip-btn):not(.swatch):not([data-color]) {
+  transition:
+    transform 0.22s var(--sp-ease),
+    box-shadow 0.22s var(--sp-ease),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    filter 0.2s ease;
+}
+body:not([data-page='home']) main .button:not(.secondary):hover,
+body:not([data-page='home']) main button:not(.secondary):not(.favorite-button):not(.dialog-close):not([role='tab']):not([data-accordion]):not(.compare-chip-btn):not(.swatch):not([data-color]):not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(20, 100, 244, 0.2);
+}
+body:not([data-page='home']) main .button:active,
+body:not([data-page='home']) main button:not(.favorite-button):not([disabled]):active {
+  transform: translateY(0) scale(0.985);
+}
+body:not([data-page='home']) main input:not([type='checkbox']):not([type='radio']):not([type='range']),
+body:not([data-page='home']) main select,
+body:not([data-page='home']) main textarea {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+body:not([data-page='home']) main input:not([type='checkbox']):not([type='radio']):not([type='range']):focus,
+body:not([data-page='home']) main select:focus,
+body:not([data-page='home']) main textarea:focus {
+  border-color: var(--blue);
+  box-shadow: var(--sp-ring);
+}
+
+/* Subtle hover lift & transitions without adding box frames */
+body:not([data-page='home']) :is(
+  .product-card,
+  .destination-card,
+  .accessories-grid article,
+  .about-values article,
+  .company-sectors article,
+  .detail-features article,
+  .vehicle-feature-card,
+  .service-paths a,
+  .ds-row
+) {
+  transition:
+    transform 0.28s var(--sp-ease),
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    color 0.2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  body:not([data-page='home']) :is(
+    .product-card,
+    .destination-card,
+    .accessories-grid article,
+    .about-values article,
+    .company-sectors article,
+    .detail-features article,
+    .vehicle-feature-card,
+    .service-paths a,
+    .ds-row
+  ):hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* Smooth image hover zoom */
+body:not([data-page='home']) :is(
+  .product-card > img,
+  .destination-card img,
+  .accessories-grid img,
+  .company-sectors img,
+  .detail-features img,
+  .detail-feature-images img,
+  .detail-gallery img,
+  .service-cover img,
+  .support-photo,
+  .info-panel img,
+  .info-film img
+) {
+  transition: transform 0.42s var(--sp-ease), filter 0.3s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  body:not([data-page='home']) .product-card:hover > img,
+  body:not([data-page='home']) .destination-card:hover img,
+  body:not([data-page='home']) .accessories-grid article:hover img,
+  body:not([data-page='home']) .company-sectors article:hover img,
+  body:not([data-page='home']) .detail-features article:hover img {
+    transform: scale(1.035);
+  }
+}
+
+/* Accordions smooth icon rotation & content reveal (no added outer box) */
+body:not([data-page='home']) .accordion [data-accordion] {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+body:not([data-page='home']) .accordion [data-accordion]:hover {
+  color: var(--blue);
+}
+body:not([data-page='home']) .accordion [data-accordion] > span[aria-hidden='true'] {
+  display: inline-block;
+  transition: transform 0.26s var(--sp-ease);
+}
+body:not([data-page='home']) .accordion [data-accordion][aria-expanded='true'] > span[aria-hidden='true'] {
+  transform: rotate(45deg);
+}
+body:not([data-page='home']) .accordion [role='region']:not([hidden]) {
+  animation: subpage-fade-up 0.26s var(--sp-ease);
+}
+
+/* Sticky sidebar links & spec table row hover */
+body:not([data-page='home']) .article-layout > nav,
+body:not([data-page='home']) .support-layout > nav {
+  top: calc(var(--header-height, 84px) + 20px);
+}
+body:not([data-page='home']) .support-layout > nav > a:not(.button),
+body:not([data-page='home']) .article-layout > nav > a {
+  border-left: 2px solid transparent;
+  padding-left: 10px;
+  transition: padding-left 0.2s var(--sp-ease), border-color 0.2s ease, color 0.2s ease;
+}
+body:not([data-page='home']) .support-layout > nav > a:not(.button):hover,
+body:not([data-page='home']) .article-layout > nav > a:hover {
+  padding-left: 16px;
+  border-left-color: var(--blue);
+  color: var(--blue);
+}
+body:not([data-page='home']) .destination-table th,
+body:not([data-page='home']) .destination-table td {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+body:not([data-page='home']) .vehicle-technical tbody tr,
+body:not([data-page='home']) .destination-table tbody tr {
+  transition: background-color 0.16s ease;
+}
+body:not([data-page='home']) .vehicle-technical tbody tr:hover,
+body:not([data-page='home']) .destination-table tbody tr:hover {
+  background: rgba(20, 100, 244, 0.04);
+}
+html[data-theme='dark'] body:not([data-page='home']) .vehicle-technical tbody tr:hover,
+html[data-theme='dark'] body:not([data-page='home']) .destination-table tbody tr:hover {
+  background: rgba(59, 130, 246, 0.08);
+}
+
+/* Subtle interactive polish on vehicle detail controls & links */
+body:not([data-page='home']) .version-controls button {
+  transition: transform 0.22s var(--sp-ease), box-shadow 0.22s ease, background-color 0.2s ease;
+}
+body:not([data-page='home']) .version-controls button:hover {
+  transform: scale(1.06);
+}
+body:not([data-page='home']) .text-link {
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not([data-page='home']) *,
+  body:not([data-page='home']) *::before,
+  body:not([data-page='home']) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

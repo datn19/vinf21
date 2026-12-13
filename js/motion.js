@@ -1,7 +1,7 @@
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const easing = 'cubic-bezier(.22, 1, .36, 1)';
 
-export function enter(element, distance = 24) {
+export function enter(element, distance = 24, delay = 0) {
   if (!element || reducedMotion.matches) return;
   element.getAnimations().forEach((animation) => animation.cancel());
   element.animate(
@@ -9,7 +9,12 @@ export function enter(element, distance = 24) {
       { opacity: 0, transform: `translateY(${distance}px)` },
       { opacity: 1, transform: 'translateY(0)' },
     ],
-    { duration: 620, easing },
+    {
+      duration: 560,
+      delay,
+      easing,
+      fill: delay ? 'backwards' : 'none',
+    },
   );
 }
 
@@ -29,4 +34,70 @@ export function initScrollMotion(root) {
       '.section-intro, .after-sales-grid article, .green-campaign, .ecosystem-content, .ecosystem-image, .buy-tools-grid, .accessory-list, .estore',
     )
     .forEach((element) => observer.observe(element));
+}
+
+const SUBPAGE_TARGETS = [
+  '.page-heading > .container',
+  '.detail-intro',
+  '.destination-product-hero',
+  '.verified-car-hero > div',
+  '.vf5-source-hero > div',
+  '.detail-summary',
+  '.detail-features article',
+  '.detail-feature-images > *',
+  '.detail-warranty > *',
+  '.destination-card',
+  '.destination-tools > *',
+  '.accessories-grid article',
+  '.accessory-detail > *',
+  '.about-values article',
+  '.company-sectors article',
+  '.support-pair',
+  '.support-layout article > section',
+  '.article-layout article > section',
+  '.vehicle-spec-group',
+  '.vehicle-feature-card',
+  '.product-grid > .product-card',
+  '.info-panel',
+  '.info-film',
+  '.service-cover',
+  '.service-paths > a',
+  '.accordion',
+  '.info',
+  '.ev-advisor',
+  '.ds-row',
+].join(', ');
+
+export function initSubpageMotion(root) {
+  if (!root || reducedMotion.matches || !('IntersectionObserver' in window)) {
+    return;
+  }
+  const elements = [...root.querySelectorAll(SUBPAGE_TARGETS)].filter(
+    (el) => !el.dataset.motionBound && !el.closest('[hidden]'),
+  );
+  if (!elements.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      let batchIndex = 0;
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        observer.unobserve(el);
+        const isSmallCard = el.matches(
+          '.product-card, .destination-card, .accessories-grid article, .detail-features article, .vehicle-feature-card, .vehicle-spec-group, .company-sectors article, .about-values article, .ds-row, .accordion',
+        );
+        const delay = isSmallCard ? Math.min(batchIndex * 45, 225) : 0;
+        const distance = isSmallCard ? 20 : 26;
+        enter(el, distance, delay);
+        batchIndex++;
+      });
+    },
+    { threshold: 0.06, rootMargin: '0px 0px -24px 0px' },
+  );
+
+  elements.forEach((el) => {
+    el.dataset.motionBound = '1';
+    observer.observe(el);
+  });
 }

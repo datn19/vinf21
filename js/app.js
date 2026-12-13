@@ -1,5 +1,6 @@
 import { illustratedPanel, initInfoMedia, serviceLinks } from './info-panels.js';
 import { initHorizontalScroll } from './swipe.js';
+import { initSubpageMotion } from './motion.js';
 import { localizeLinks, siteRoot } from './routes.js';
 import { mountNavigation, prefix, pageURL } from './navigation.js';
 import {
@@ -200,6 +201,7 @@ async function renderPage() {
   localizeLinks();
   initHorizontalScroll(main);
   initFavoriteButtons();
+  if (id !== 'home') initSubpageMotion(main);
   if (
     initialHash &&
     performance.getEntriesByType('navigation')[0]?.type === 'navigate'
