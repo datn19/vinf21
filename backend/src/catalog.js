@@ -54,16 +54,22 @@ export function mountCatalog(app, db) {
   ]) {
     const car = M === Vehicle,
       route = '/api/' + path;
+    const cleanQuery = (req) => {
+      const query = { ...req.query };
+      // Vercel's catch-all rewrite forwards the matched path as ?path=...
+      if (process.env.VERCEL === '1') delete query.path;
+      return query;
+    };
     app.get(route + '/:id', db, async (req, res) => {
       const id = req.params.id;
-      if (!/^[\w.-]{1,100}$/.test(id) || Object.keys(req.query).length)
+      if (!/^[\w.-]{1,100}$/.test(id) || Object.keys(cleanQuery(req)).length)
         reject();
       const item = await M.findOne({ id }, '-_id -__v').lean();
       if (!item) reject(404);
       res.json(car ? { ...item, ...metadata.get(id) } : item);
     });
     app.get(route, db, async (req, res) => {
-      const q = req.query;
+      const q = cleanQuery(req);
       const keys = [
         'page',
         'limit',

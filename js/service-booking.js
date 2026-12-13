@@ -1,3 +1,4 @@
+import { showLoadError } from './load-error.js';
 import { api, allPublic } from './api.js';
 import { signedRequest } from './saved-tools.js';
 import { typePicker } from './tool-vehicle-picker.js';
@@ -62,9 +63,8 @@ export async function renderServiceBooking(main) {
       status.textContent = data.length
         ? ''
         : t('Chưa có trung tâm phù hợp trong dữ liệu.');
-    } catch {
-      if (current === revision)
-        status.textContent = t('Không thể tải dữ liệu. Vui lòng thử lại.');
+    } catch (error) {
+      if (current === revision) showLoadError(status, error, loadPlaces);
     }
   }
   function models() {
@@ -93,7 +93,14 @@ export async function renderServiceBooking(main) {
     try {
       const row = await signedRequest('service-bookings', {
         method: 'POST',
-        body: { requestId, vehicleId, showroomId, date, service },
+        body: {
+          requestId,
+          vehicleId,
+          showroomId,
+          province: values.province,
+          date,
+          service,
+        },
       });
       renderBooking(receipt, row, 'service-bookings', true);
       form.hidden = true;
@@ -116,10 +123,16 @@ export async function renderServiceBooking(main) {
     service();
     f.service.value = value;
   });
-  try {
-    rows = await allPublic('vehicles', 45);
-    await models();
-  } catch {
-    status.textContent = t('Không thể tải dữ liệu. Vui lòng thử lại.');
+  async function loadModels() {
+    fields.disabled = true;
+    status.textContent = t('Đang tải…');
+    try {
+      rows = await allPublic('vehicles', 45);
+      fields.disabled = false;
+      await models();
+    } catch (error) {
+      showLoadError(status, error, loadModels);
+    }
   }
+  await loadModels();
 }

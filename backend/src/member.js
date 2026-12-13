@@ -19,7 +19,6 @@ export function mountMember(app, auth, db) {
     app.get(path, auth, db, async (req, res) => {
       const rows = await M.find(owner(req))
         .sort(M === Favorite ? { createdAt: -1 } : { viewedAt: -1 })
-        .limit(M === Favorite ? 100 : 10)
         .lean();
       res.json(
         rows.map((x) => metadata.get(x.vehicleId)?.productId).filter(Boolean),
@@ -107,8 +106,8 @@ export function mountMember(app, auth, db) {
         { returnDocument: 'after' },
       ).lean();
       if (!item) reject(409);
-      await notify(req, name + '-cancel', item);
-      res.json({ status: item.status });
+      const mailStatus = await notify(req, name + '-cancel', item);
+      res.json({ status: item.status, mailStatus });
     });
   }
 }

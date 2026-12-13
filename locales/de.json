@@ -1,4 +1,9 @@
 {
+  "Điểm nhận xe mô phỏng. Dịch vụ giao xe chưa được xác minh.": "Simulierter Abholort. Fahrzeugübergabe nicht verifiziert.",
+  "Trang này chưa được kết nối với máy chủ.": "Für diese Seite ist kein API-Server eingerichtet.",
+  "Resend đã tiếp nhận thư xác nhận.": "Resend hat die Bestätigungs-E-Mail angenommen.",
+  "Chưa xác định được trạng thái gửi email.": "Der E-Mail-Versandstatus ist unbekannt.",
+  "Đã lưu thay đổi nhưng chưa gửi được email xác nhận.": "Änderungen gespeichert. Die Bestätigungs-E-Mail konnte nicht gesendet werden.",
   "Dùng giá danh mục hiện tại": "Aktuellen Katalogpreis verwenden",
   "Tên bản lưu": "Name der Speicherung",
   "Lưu vào hồ sơ": "Im Profil speichern",

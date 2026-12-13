@@ -13,15 +13,20 @@ const scooterShops = new Map(
       (p) =>
         p.category === 'Showroom xe máy điện' && p.id && p.province && p.name,
     )
-    .map(({ id, name, province }) => [
+    .map(({ id, name, province, address }) => [
       id,
-      { id, name, province, types: ['scooter_showroom'] },
+      { id, name, province, address, types: ['scooter_showroom'] },
     ]),
 );
 function eligible(place, v, service) {
   if (!place.province || !place.types?.includes(v.type + '_showroom'))
     return false;
-  return service === 'test-drive' || hasEvidence(place, v, service);
+  // Directory entries can only represent an unverified simulated handover.
+  return (
+    service === 'test-drive' ||
+    (v.type === 'scooter' && scooterShops.has(place.id)) ||
+    hasEvidence(place, v, service)
+  );
 }
 function hasEvidence(place, v, service) {
   if (!place.verifiedServices && service === 'test-drive') return false;
@@ -53,7 +58,14 @@ export function dayEnd(date) {
 }
 export async function selection(req, service, fields) {
   const b = req.body;
-  const keys = ['vehicleId', 'variantId', 'showroomId', 'requestId', ...fields];
+  const keys = [
+    'vehicleId',
+    'variantId',
+    'showroomId',
+    'province',
+    'requestId',
+    ...fields,
+  ];
   if (
     !b ||
     Object.keys(b).length !== keys.length ||
@@ -65,11 +77,12 @@ export async function selection(req, service, fields) {
     reject();
   const [model, place] = await Promise.all([
     Vehicle.findOne({ id: b.vehicleId }).lean(),
-    service === 'test-drive' && scooterShops.has(b.showroomId)
+    scooterShops.has(b.showroomId)
       ? scooterShops.get(b.showroomId)
       : Showroom.findOne({ id: b.showroomId }).lean(),
   ]);
-  if (!model || model.historical || !place) reject();
+  if (!model || model.historical || !place || b.province !== place.province)
+    reject();
   const v = summary(model),
     variant = v.variants.find((x) => x.id === b.variantId);
   if (
@@ -88,9 +101,8 @@ export async function selection(req, service, fields) {
       showroom: place.name,
       showroomId: place.id,
       province: place.province,
-      ...(service === 'test-drive'
-        ? { serviceVerified: hasEvidence(place, v, service) }
-        : {}),
+      address: place.address,
+      serviceVerified: hasEvidence(place, v, service),
     },
   };
 }
@@ -104,7 +116,7 @@ export async function saveRequest(
     ...owner(req),
     _id: key(M.modelName, req.firebaseUser.uid, req.body.requestId),
   };
-  let item;
+  let item, inserted;
   try {
     const result = await M.findOneAndUpdate(
       filter,
@@ -117,7 +129,7 @@ export async function saveRequest(
       },
     ).lean();
     item = result.value;
-    if (result.lastErrorObject?.upserted) await notify(req, event, item);
+    inserted = !!result.lastErrorObject?.upserted;
   } catch (e) {
     if (e.code !== 11000) throw e;
     item = await M.findOne(filter).lean();
@@ -131,7 +143,8 @@ export async function saveRequest(
   )
     reject(409);
   const { userUid, contact, ...safe } = item;
-  return present(safe);
+  const mailStatus = inserted ? await notify(req, event, item) : 'duplicate';
+  return { ...present(safe), mailStatus };
 }
 export function verified(req, res, next) {
   if (req.firebaseUser.email_verified !== true || !req.firebaseUser.email)
@@ -151,11 +164,11 @@ export function mountBooking(app, auth, db) {
     const v = summary(model);
     const locations = await Showroom.find(
       { types: v.type + '_showroom' },
-      'id name types province verifiedServices sources verification',
+      'id name types address province verifiedServices sources verification',
     )
       .limit(1000)
       .lean();
-    if (service === 'test-drive' && v.type === 'scooter')
+    if (v.type === 'scooter')
       for (const p of scooterShops.values())
         if (!locations.some((x) => x.id === p.id)) locations.push(p);
     res.json(
@@ -165,9 +178,8 @@ export function mountBooking(app, auth, db) {
           id: p.id,
           name: p.name,
           province: p.province,
-          ...(service === 'test-drive'
-            ? { serviceVerified: hasEvidence(p, v, service) }
-            : {}),
+          address: p.address,
+          serviceVerified: hasEvidence(p, v, service),
         })),
     );
   });

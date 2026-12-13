@@ -1,18 +1,15 @@
-const local = ['localhost', '127.0.0.1'].includes(location.hostname);
-const base =
-  local && location.protocol === 'http:'
-    ? 'http://' + location.hostname + ':3000/api'
-    : location.protocol === 'https:' &&
-        !location.hostname.endsWith('.github.io')
-      ? '/api'
-      : null;
+import { apiBase } from './api-origin.js';
+const base = apiBase(location);
 export async function api(path, { method = 'GET', body, token, signal } = {}) {
-  if (!base) throw Error('offline');
+  if (!base)
+    throw Object.assign(Error('API not configured'), {
+      code: 'api/unconfigured',
+    });
   const controller = new AbortController();
   const abort = () => controller.abort();
   if (signal?.aborted) abort();
   signal?.addEventListener('abort', abort);
-  const timer = setTimeout(abort, token ? 15000 : 5000);
+  const timer = setTimeout(abort, token ? 24000 : 12000);
   try {
     const res = await fetch(base + '/' + path, {
       signal: controller.signal,

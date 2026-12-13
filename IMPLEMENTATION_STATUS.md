@@ -1,5 +1,30 @@
 # VINf21 · 13/12/2026
 
+## Production Vercel · 22:34 giờ Việt Nam
+
+### Cập nhật 22:55
+
+Atlas đã kết nối sau khi chủ dự án tạm mở 0.0.0.0/0. Health 200. API vehicles 45, showrooms 489, charging stations 6486, test-drive VF3 182 và pickup 171 đều 200. Lỗi 400 catalog sau lúc Atlas trở lại trùng thời điểm đang chuyển deployment; deploy cuối Ready đã trả 200 cả catalog và chi tiết VF3. Đã bỏ log chẩn đoán trước bản cuối.
+
+Đã deploy D5J93r4U2wkLcrf8FxHAfPJJ5zGv, API function 2.12 MB ở sin1, alias production chính. Tên miền ổn định vẫn https://vinf21.vercel.app. Npm audit frontend/backend đều 0; fullstack.mjs pass. Token sai trả 401, origin lạ 403. Atlas role listing bị database user từ chối, nên không thể xác minh quyền trực tiếp. Index unique cho users UID, favorites và history theo UID/mẫu, lịch pending được thấy. API data chỉ đọc vẫn dùng allowlist riêng.
+
+Chưa gửi email production hoặc ghi mới bằng token người dùng trong phiên này. Đang chờ xác nhận chủ tài khoản để tạo và dọn một yêu thích/lịch thử mô phỏng. Đặt xe và email Resend sẽ chỉ kiểm tra khi có xác nhận người dùng cho giao dịch mô phỏng. Atlas mở 0.0.0.0/0 là cấu hình có rủi ro, cần gỡ sau khi kiểm tra.
+
+Chủ dự án đã cho phép triển khai production. Vercel CLI đã triển khai dat1911/vinf21 bằng gói Hobby tại https://vinf21.vercel.app. Dùng Node 24, function sin1. GitHub chưa commit hoặc push. js/api-origin.js và dist local đã có URL, Pages vẫn phục vụ bản cũ. Không lặp lại import hay tạo dự án mới.
+
+Website, video và các trang biểu mẫu trả 200. OPTIONS cho Pages, hai origin local và chính Vercel trả 204, origin ngoài danh sách trả 403. Bảy route riêng tư trả 401 khi không có token. Local health kết nối, production health và các API đọc Atlas trả 503. Log server-selection nhận diện 3 node. Cần xác nhận IP Access List. Chưa có quyền quản trị Atlas trong phiên này.
+
+22:37 đã xác nhận đủ 10 biến dạng Secret và redeploy thành công. Firebase đã có cả vinf21.vercel.app và datn19.github.io. Chủ dự án xác nhận đăng nhập Google thấy tên và ảnh trên Vercel. Atlas ban đầu chỉ cho phép IP local. Bản deploy chẩn đoán được phép kiểm tra IP server một lần mỗi instance khi kết nối lỗi đến 23:15 ngày 13/12/2026, không dùng cho các bản deploy sau. Không coi IP động là giải pháp lâu dài.
+
+22:43 đã dừng thử IP theo yêu cầu. IP tạm đầu tiên không còn khớp instance mới, production vẫn 503. Đã đưa bản không có chẩn đoán IP trở lại domain chính bằng vercel promote. Không xin thêm IP lẻ. Cần đường kết nối Atlas ổn định được cấp phép. Chưa kiểm chứng ghi lịch sử, lái thử, đơn ô tô, đơn xe máy hay email production. Không nhầm với kết quả localhost bên dưới.
+
+## Bàn giao kiểm tra 13/12/2026 · sau thử Resend
+
+Đọc BUG_FIX_REPORT.md và checklist cuối DEPLOYMENT.md trước khi làm tiếp. Các ghi chú cũ bên dưới là lịch sử. Backend local đã được khởi động lại, Google UID khớp một hồ sơ Atlas. Thư độc lập và xác nhận lái thử đã được người dùng xác nhận nhận tại Gmail. Atlas có 5 lịch, không gửi lại. Không cần tạo lại database, import hay chạy migration. Đã kiểm tra form, địa chỉ, build 90 trang, audit và route API. Dùng npm run preview sau khi dừng Live Server gốc để tránh phục vụ bản sao lưu.
+
+Chưa có URL Vercel nên pagesBackend đang trống. Chưa deploy, commit hay push. Ưu tiên nâng Firebase từ 6 lên 8, cấp quyền kiểm tra thu hồi, cấu hình mạng Atlas và biến Vercel, xin phép Preview. Sau khi backend hoạt động mới gắn origin thật cho Pages. Dùng hai phiên thật để nghiệm thu quyền, đồng bộ thiết bị, đặt/hủy và bản lưu. Chưa có trung tâm bảo dưỡng xe máy xác minh. Resend chỉ thử cho chủ tài khoản đến khi xác minh domain. Xem bảng nghiệm thu trong báo cáo.
+
+
 ## Kiểm tra trước triển khai · 13/12/2026
 
 - Đã nâng Mongoose 8.24.13 lên 9.13.4, MongoDB Driver 6.20.0 lên 7.9.1 và khai báo BSON 7.3.4 cho các script sao lưu. npm audit ban đầu báo Mongoose 5.7.6–9.11.4 thuộc nhánh bị ảnh hưởng qua driver. Ba khoảng liên quan đến driver là >=3.3.3 <7.8.0, >=6.11.0 <6.22.0 và >=6.7.0 <7.9.0. Đã đổi tùy chọn cập nhật sang returnDocument, kiểm tra lại kết nối bằng ping và cài sạch từ lockfile. Không dùng --force.

@@ -1,4 +1,5 @@
-import { renderBooking, unverified } from './booking-card.js';
+import { renderBooking, unverified, unverifiedPickup } from './booking-card.js';
+import { showLoadError } from './load-error.js';
 import { api, allPublic } from './api.js';
 import { privateApi } from './member.js';
 import { loadAuth } from './firebase-auth.js';
@@ -34,7 +35,7 @@ export async function workflow(main, shop) {
     go = form.querySelector('button:not([data-back])');
   form.after(receipt);
   f.showroomId.closest('label').after(warning);
-  let savedRow;
+  let savedRow, locationError;
   let stage = order ? 1 : 2,
     rows,
     places = [],
@@ -48,8 +49,14 @@ export async function workflow(main, shop) {
     form.hidden = stage === 4;
     main.querySelector('h1').hidden = form.hidden;
     const place = places.find((p) => p.id === f.showroomId.value);
-    warning.textContent =
-      place && !order && place.serviceVerified !== true ? t(unverified) : '';
+    warning.textContent = [
+      place?.address,
+      place &&
+        place.serviceVerified === false &&
+        t(order ? unverifiedPickup : unverified),
+    ]
+      .filter(Boolean)
+      .join(' · ');
     warning.hidden = !warning.textContent;
     one.hidden = (stage > 1 && order) || stage > 2;
     two.hidden = stage !== 2;
@@ -75,13 +82,14 @@ export async function workflow(main, shop) {
   }
   async function model() {
     const n = ++serial;
+    locationError = null;
     active = rows.find((x) => x.id === f.vehicleId.value);
     options(f.variantId, active?.variants || []);
     shop?.colors(f, active);
     places = [];
     options(f.province, []);
     province();
-    status.textContent = '…';
+    status.textContent = t('Đang tải…');
     show();
     if (!active) {
       status.textContent = t('Chưa có dữ liệu.');
@@ -103,9 +111,11 @@ export async function workflow(main, shop) {
       status.textContent = ready
         ? ''
         : t('Chưa có showroom được xác minh cho dịch vụ này.');
-    } catch {
-      if (n === serial)
-        status.textContent = t('Không thể tải dữ liệu. Vui lòng thử lại.');
+    } catch (error) {
+      if (n === serial) {
+        locationError = error;
+        showLoadError(status, error, model);
+      }
     }
     show();
   }
@@ -115,7 +125,7 @@ export async function workflow(main, shop) {
       rows.filter((x) => x.type === f.vehicleType.value),
     );
     if (initial) f.vehicleId.value = initial.id;
-    model();
+    return model();
   }
   try {
     rows = (
@@ -170,6 +180,8 @@ export async function workflow(main, shop) {
       stage === 2 && !ready
         ? t('Chưa có showroom được xác minh cho dịch vụ này.')
         : '';
+    if (stage === 2 && locationError)
+      showLoadError(status, locationError, model);
     show();
   };
   window.addEventListener('memberchange', () => {
@@ -191,10 +203,11 @@ export async function workflow(main, shop) {
   window.addEventListener('booking-cancelled', (event) => {
     if (
       savedRow &&
-      savedRow._id === event.detail &&
+      savedRow._id === event.detail.id &&
       savedRow.status !== 'cancelled'
     ) {
       savedRow.status = 'cancelled';
+      savedRow.mailStatus = event.detail.mailStatus;
       renderBooking(receipt, savedRow, service, true);
     }
   });
@@ -202,6 +215,7 @@ export async function workflow(main, shop) {
     e.preventDefault();
     if (busy || stage === 4) return;
     if (stage === 1) {
+      if (!ready && locationError) showLoadError(status, locationError, model);
       stage++;
       show();
       return;
@@ -230,6 +244,7 @@ export async function workflow(main, shop) {
         vehicleId: active.id,
         variantId: f.variantId.value,
         showroomId: f.showroomId.value,
+        province: f.province.value,
         ...(order
           ? shop.fields(f)
           : { date: f.date.value, phone: f.phone.value }),

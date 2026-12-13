@@ -16,14 +16,14 @@ let activeAuth;
 const listeners = new Set();
 let profileSync;
 
-function syncProfile(user) {
-  if (profileSync?.user === user) return;
+function syncProfile(user, force = false) {
+  if (!force && profileSync?.user === user) return;
   profileSync?.controller.abort();
   profileSync = undefined;
   if (!user) return;
   const controller = new AbortController();
   profileSync = { user, controller };
-  const timeout = setTimeout(() => controller.abort(), 12000);
+  const timeout = setTimeout(() => controller.abort(), 24000);
   void (async () => {
     const token = await user.getIdToken();
     if (controller.signal.aborted) return;
@@ -47,7 +47,12 @@ function syncProfile(user) {
       }
     }
   })()
-    .catch(() => {
+    .catch((error) => {
+      if (!controller.signal.aborted)
+        console.warn(
+          'Account sync',
+          error.status || error.code || 'unavailable',
+        );
       // A later session restore can retry without blocking Firebase login.
       if (profileSync?.controller === controller) profileSync = undefined;
     })
@@ -74,6 +79,29 @@ async function initialize() {
     syncProfile(user);
     for (const listener of listeners) listener(profile(user));
   });
+  // A verification link can be opened in another tab or on another device.
+  let checking = false;
+  async function checkVerified() {
+    const user = auth.currentUser;
+    if (checking || !user || user.emailVerified || document.hidden) return;
+    checking = true;
+    try {
+      await user.reload();
+      if (!user.emailVerified || auth.currentUser !== user) return;
+      await user.getIdToken(true);
+      if (auth.currentUser !== user) return;
+      syncProfile(user, true);
+      for (const listener of listeners) listener(profile(user));
+    } catch {
+      /* Offline. Retry on the next return to the page. */
+    } finally {
+      checking = false;
+    }
+  }
+  document.addEventListener('visibilitychange', checkVerified);
+  window.addEventListener('focus', checkVerified);
+  window.addEventListener('online', () => syncProfile(auth.currentUser));
+  void checkVerified();
   return { auth, sdk, provider };
 }
 
@@ -145,8 +173,11 @@ export async function emailAuth(mode, address, password, name, remember) {
   auth.languageCode = document.documentElement.lang.split('-')[0];
   const email = address.trim();
   if (mode === 'recover') {
-    try { await sdk.sendPasswordResetEmail(auth,email); }
-    catch(error){ if(error.code!=='auth/user-not-found')throw error; }
+    try {
+      await sdk.sendPasswordResetEmail(auth, email);
+    } catch (error) {
+      if (error.code !== 'auth/user-not-found') throw error;
+    }
     return;
   }
   await sdk.setPersistence(
@@ -188,5 +219,7 @@ export async function verifyMail() {
   }
   const token = await u.getIdToken(true);
   await api('auth/sync', { method: 'POST', token });
+  if (auth.currentUser !== u) return false;
+  for (const listener of listeners) listener(profile(u));
   return true;
 }

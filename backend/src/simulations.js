@@ -119,7 +119,7 @@ export function mountSimulations(app, auth, db) {
     const v = await vehicle(req.params.id);
     const rows = await Showroom.find(
       { types: v.type + '_service_center' },
-      'id name province types verifiedServices verification service_id sources',
+      'id name address province types verifiedServices verification service_id sources',
     )
       .limit(1000)
       .lean();
@@ -129,6 +129,7 @@ export function mountSimulations(app, auth, db) {
           id: p.id,
           name: p.name,
           province: p.province,
+          address: p.address,
           services: services(p, v.type, v.id),
         }))
         .filter((p) => p.services.length),
@@ -147,6 +148,7 @@ export function mountSimulations(app, auth, db) {
           'requestId',
           'vehicleId',
           'showroomId',
+          'province',
           'service',
           'date',
         ]) ||
@@ -159,7 +161,12 @@ export function mountSimulations(app, auth, db) {
         vehicle(b.vehicleId),
         Showroom.findOne({ id: b.showroomId }).lean(),
       ]);
-      if (!services(place, v.type, v.id).includes(b.service)) reject();
+      if (
+        typeof b.province !== 'string' ||
+        b.province !== place?.province ||
+        !services(place, v.type, v.id).includes(b.service)
+      )
+        reject();
       const scheduledAt = dayEnd(b.date);
       res.json(
         await saveRequest(
@@ -174,6 +181,7 @@ export function mountSimulations(app, auth, db) {
               showroom: place.name,
               showroomId: place.id,
               province: place.province,
+              address: place.address,
               service: b.service,
               date: b.date,
             },

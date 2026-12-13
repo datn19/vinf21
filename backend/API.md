@@ -27,7 +27,7 @@ Profile fields are firebaseUid, displayName, email, photoURL, emailVerified, cre
 
 Firebase Admin checks signature, issuer, audience and expiry for project vinf21-9fd1e. HTTP 401 covers missing or invalid tokens, 403 covers other providers, 503 indicates unavailable verification or database connectivity, and 500 indicates an unexpected profile error. Revocation checks require additional setup in HANDOVER.md.
 
-Local browser origins default to http://localhost:5500 and http://127.0.0.1:5500. API_ALLOWED_ORIGINS replaces this list with comma-separated exact origins. Allowed preflight returns 204, other origins receive 403 on preflight. Vercel defaults to an empty list. CORS does not grant account access.
+Local browser origins default to http://localhost:5500 and http://127.0.0.1:5500. API_ALLOWED_ORIGINS replaces this list with comma-separated exact origins. Allowed preflight returns 204, other origins receive 403 on preflight. Vercel defaults to https://datn19.github.io and also accepts its own HTTPS origin. CORS does not grant account access.
 
 ## Public catalog
 
@@ -47,7 +47,7 @@ All routes require a Firebase Bearer token. Use application/json for bodies up t
 | PUT /api/users/preferences | Save language and theme (light or dark) |
 | GET /api/favorites | Product IDs for this UID |
 | PUT or DELETE /api/favorites/:id | Save or remove by product or vehicle ID |
-| GET /api/history | Ten most recently viewed product IDs |
+| GET /api/history | All viewed product IDs ordered by last view |
 | PUT /api/history/:id | Record a view or update its time |
 | DELETE /api/history | Clear own viewing history |
 | GET /api/orders or /api/test-drives | Own records, page starts at 1, 50 per page |
@@ -55,7 +55,7 @@ All routes require a Firebase Bearer token. Use application/json for bodies up t
 | POST /api/orders or /api/test-drives | Create a simulation with a verified email |
 | POST /api/orders/:id/cancel or /api/test-drives/:id/cancel | Conditional transition from pending to cancelled. Drives must still be current |
 
-Creation requires vehicleId, variantId, showroomId and a UUID v4 requestId reused on retry. Orders also require color (exact palette name) and accessory (allowed ID or none). Drives require date YYYY-MM-DD in Vietnam and a Vietnamese mobile phone. All fields are strings. Extra fields including prices are rejected. Server derives configuration and estimates. Response contains code, status, vehicleSnapshot and, for orders, priceSnapshot. code is the display reference (DH or LT plus three groups). Use _id only for detail and cancellation API calls. Test-drive records retain vehicleSnapshot.serviceVerified. False or absent means the service is unverified. The simulated test-drive selector includes typed car showrooms and existing scooter directory entries without requiring service evidence. Pickup criteria are unchanged.
+Creation requires vehicleId, variantId, showroomId, province and a UUID v4 requestId reused on retry. Orders also require color (exact palette name) and accessory (allowed ID or none). Drives require date YYYY-MM-DD in Vietnam and a Vietnamese mobile phone. All fields are strings. Extra fields including prices are rejected. Server derives configuration and estimates. Response contains code, status, vehicleSnapshot and, for orders, priceSnapshot. code is the display reference (DH or LT plus three groups). Use _id only for detail and cancellation API calls. Test-drive records retain vehicleSnapshot.serviceVerified. False or absent means the service is unverified. The simulated test-drive selector includes typed car showrooms and existing scooter directory entries without requiring service evidence. Car pickup requires service evidence. Scooter pickup may use existing scooter directory entries for simulation with serviceVerified=false. Province must exactly match the selected location. The server stores the source address when available.
 
 400 invalid input, 401 missing/invalid token, 403 forbidden origin/provider or unverified email, 404 unavailable resource, 409 conflicting duplicate or unavailable transition, 413 oversized JSON, 429 rate limit, 503 dependency unavailable. Limits per process are 240 requests/minute per IP and six creation attempts per UID per service per ten minutes.
 
@@ -70,6 +70,10 @@ Creation requires vehicleId, variantId, showroomId and a UUID v4 requestId reuse
 ## Bảo dưỡng và phụ kiện
 
 - `GET /api/service-locations/:id` trả trung tâm có loại phù hợp và danh sách mã dịch vụ có bằng chứng theo hồ sơ MongoDB.
-- `POST /api/service-bookings` nhận `{requestId,vehicleId,showroomId,service,date}`. Dịch vụ là maintenance, repair hoặc battery-check khi được xác minh cho trung tâm. Ngày tính theo giờ Việt Nam.
+- `POST /api/service-bookings` nhận `{requestId,vehicleId,showroomId,province,service,date}`. Dịch vụ là maintenance, repair hoặc battery-check khi được xác minh cho trung tâm. Ngày tính theo giờ Việt Nam.
 - `POST /api/accessory-orders` nhận `{requestId,items:[{id,quantity}]}`. Server lấy giá từ danh mục nguồn, bỏ SKU thiếu giá và chỉ cho 1–10 sản phẩm mỗi SKU.
 - Cả hai route tạo yêu cầu cần email Firebase đã xác minh và requestId UUID v4. `GET` danh sách, `GET /:id` và `POST /:id/cancel` theo cùng quy ước lịch sử hiện có. Mã hiển thị dùng tiền tố BD hoặc PK. Hủy chỉ chuyển trạng thái. Hạn mức tạo là sáu yêu cầu mỗi mười phút theo UID, từng nhóm và từng instance.
+
+## Trạng thái thư nghiệp vụ
+
+Khi tạo hoặc hủy, mailStatus là accepted, forbidden, failed, unknown, disabled, unconfigured, unverified hoặc duplicate. accepted chỉ xác nhận Resend đã tiếp nhận. Trạng thái được trả ngay trong phản hồi, không lưu trong lịch sử. Giữ requestId khi thử lại. Không gửi lại cho bản ghi đã tồn tại.

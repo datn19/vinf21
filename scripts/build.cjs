@@ -46,6 +46,7 @@ function publicFiles() {
   return [...new Set(paths.split('\0').filter(Boolean))].filter(
     (file) =>
       !/(?:^|\/)(?:\.env|[^/]*(?:firebase-adminsdk|service-account))|\.(?:pem|key|p12)$/i.test(file) &&
+      file !== 'data/package.json' &&
       file !== 'assets/models/lux-a20.glb' &&
       (!file.startsWith('assets/model-preview/') || lineupMedia.test(file)) &&
       !file.startsWith('locales/drafts/') &&
@@ -56,6 +57,22 @@ function publicFiles() {
 
 async function generate(staging) {
   const files = publicFiles();
+  // Keep the Hobby CLI upload small. Ship the identical video in dist.
+  const intro = 'assets/videos/vinfast-intro2.mp4';
+  if (process.env.VERCEL === '1' && !files.includes(intro)) {
+    const video = await fetch('https://datn19.github.io/vinf21/' + intro, {
+      signal: AbortSignal.timeout(60000),
+      redirect: 'error',
+    });
+    if (!video.ok) throw Error('Intro download failed: ' + video.status);
+    const bytes = Buffer.from(await video.arrayBuffer());
+    const sha = require('node:crypto').createHash('sha256').update(bytes).digest('hex');
+    if (sha !== '22fd0745f6ae6c14de62a87135adb8ebdb83f496a3efa864cf864ae4ad2e9458')
+      throw Error('Unexpected intro checksum');
+    const dest = path.join(staging, intro);
+    await fs.mkdir(path.dirname(dest), {recursive: true});
+    await fs.writeFile(dest, bytes);
+  }
   const pages = files.filter(
     (file) =>
       /^(?:pages\/|index\.html$|404\.html$)/.test(file) &&

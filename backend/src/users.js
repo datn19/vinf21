@@ -15,9 +15,6 @@ export async function getProfile(req, res) {
 export async function syncProfile(req, res) {
   const claims = req.firebaseUser;
   const filter = { firebaseUid: claims.uid };
-  const welcome =
-    claims.email_verified === true &&
-    !(await User.exists({ ...filter, emailVerified: true }));
   const fields = { emailVerified: claims.email_verified === true };
   for (const [field, value] of Object.entries({
     displayName: claims.name,
@@ -30,7 +27,7 @@ export async function syncProfile(req, res) {
     $set: fields,
     $max: { lastLoginAt: new Date(claims.auth_time * 1000) },
   };
-  const options = { returnDocument: 'after', runValidators: true };
+  const options = { returnDocument: 'before', runValidators: true };
   const write = (upsert) =>
     User.findOneAndUpdate(filter, update, { ...options, upsert })
       .select(profileFields)
@@ -46,8 +43,11 @@ export async function syncProfile(req, res) {
     profile = await write(false);
     if (!profile) throw error;
   }
-  if (welcome) await notify(req, 'welcome');
-  return res.json(profile);
+  // Only one atomic write can observe the first transition to verified.
+  const welcome = fields.emailVerified && !profile?.emailVerified;
+  const current = await User.findOne(filter).select(profileFields).lean();
+  if (welcome) current.mailStatus = await notify(req, 'welcome');
+  return res.json(current);
 }
 
 export async function preferences(req, res) {

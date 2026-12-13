@@ -5,6 +5,8 @@ import { localURL } from './routes.js';
 import { localizeText as t, currentLocale } from './language.js';
 import { exteriorColors } from '../data/exterior-colors.js';
 
+export const unverifiedPickup =
+  'Điểm nhận xe mô phỏng. Dịch vụ giao xe chưa được xác minh.';
 export const unverified =
   'Dịch vụ lái thử tại địa điểm này chưa được xác minh.';
 export const serviceLabels = {
@@ -170,6 +172,7 @@ export function renderBooking(root, row, service, receipt = false) {
     if (value) details.append(el('dt', '', t(name)), el('dd', '', value));
   };
   pair('Showroom', s.showroom);
+  pair('Địa chỉ', s.address);
   if (s.service) pair('Dịch vụ', t(serviceLabels[s.service]));
   pair('Tỉnh/thành', s.province);
   if (s.accessory) pair('Phụ kiện', t(s.accessory));
@@ -177,6 +180,8 @@ export function renderBooking(root, row, service, receipt = false) {
   if (receipt) card.append(details);
   if (service === 'test-drives' && s.serviceVerified !== true)
     card.append(el('p', 'booking-note', t(unverified)));
+  if (service === 'orders' && s.serviceVerified === false)
+    card.append(el('p', 'booking-note', t(unverifiedPickup)));
   const more = el('div', 'booking-more');
   more.hidden = true;
   if (!receipt) more.append(details);
@@ -184,6 +189,15 @@ export function renderBooking(root, row, service, receipt = false) {
   const tools = el('div', 'booking-tools'),
     message = el('p', 'booking-message');
   message.setAttribute('role', 'status');
+  if (row.mailStatus && row.mailStatus !== 'duplicate') {
+    message.textContent = t(
+      row.mailStatus === 'accepted'
+        ? 'Resend đã tiếp nhận thư xác nhận.'
+        : row.mailStatus === 'unknown'
+          ? 'Chưa xác định được trạng thái gửi email.'
+          : 'Đã lưu thay đổi nhưng chưa gửi được email xác nhận.',
+    );
+  }
   const view = el(
     'button',
     receipt ? 'button' : 'booking-link',
@@ -215,14 +229,11 @@ export function renderBooking(root, row, service, receipt = false) {
         const updated = await privateApi(service + '/' + row._id + '/cancel', {
           method: 'POST',
         });
-        renderBooking(
-          root,
-          { ...row, status: updated.status },
-          service,
-          receipt,
-        );
+        renderBooking(root, { ...row, ...updated }, service, receipt);
         window.dispatchEvent(
-          new CustomEvent('booking-cancelled', { detail: row._id }),
+          new CustomEvent('booking-cancelled', {
+            detail: { id: row._id, mailStatus: updated.mailStatus },
+          }),
         );
       } catch (error) {
         if (error.status === 409) {

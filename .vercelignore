@@ -6,6 +6,11 @@
 **/*firebase-adminsdk*.json
 **/*service-account*.json
 backups
+assets/model-preview
+assets/videos/vinfast-intro2.mp4
+assets/models/lux-a20.glb
+locales/drafts
+.vinf-build-*
 research
 tests
 .format-work

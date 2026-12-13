@@ -95,6 +95,7 @@ export function template(event, language, item = {}) {
         'orders-cancel',
       ].indexOf(event)
     ];
+  const index = Math.max(0, ['vi', 'en', 'fr', 'de'].indexOf(language));
   const v = item.vehicleSnapshot || {};
   const lines = [
     subject,
@@ -105,6 +106,31 @@ export function template(event, language, item = {}) {
     v.accessory,
     ...(v.items || []).map((item) => item.name + ' × ' + item.quantity),
     v.showroom,
+    v.address,
+    !v.address?.includes(v.province) && v.province,
+    v.serviceVerified === false &&
+      [
+        'Dịch vụ tại địa điểm này chưa được xác minh.',
+        'Service at this location is unverified.',
+        'Service non vérifié à cette adresse.',
+        'Service an diesem Standort nicht verifiziert.',
+      ][index],
+    v.service &&
+      {
+        maintenance: ['Bảo dưỡng', 'Maintenance', 'Entretien', 'Wartung'],
+        repair: ['Sửa chữa', 'Repair', 'Réparation', 'Reparatur'],
+        'battery-check': [
+          'Kiểm tra pin',
+          'Battery check',
+          'Contrôle de batterie',
+          'Batterieprüfung',
+        ],
+      }[v.service]?.[index],
+    item.status &&
+      {
+        pending: ['Chờ xác nhận', 'Pending', 'En attente', 'Ausstehend'],
+        cancelled: ['Đã hủy', 'Cancelled', 'Annulé', 'Storniert'],
+      }[item.status]?.[index],
     v.date && words[7] + ' · ' + v.date,
     item.priceSnapshot &&
       item.priceSnapshot.amount.toLocaleString(language) + ' VND',
@@ -126,36 +152,53 @@ export function template(event, language, item = {}) {
 }
 export async function notify(req, event, item) {
   const user = req.firebaseUser;
-  if (
-    !user.email ||
-    user.email_verified !== true ||
-    process.env.MAIL_MODE !== 'live' ||
-    !process.env.RESEND_API_KEY ||
-    !process.env.MAIL_FROM
-  )
-    return 'skipped';
+  if (!user.email || user.email_verified !== true) return 'unverified';
+  if (process.env.MAIL_MODE !== 'live') return 'disabled';
+  if (!process.env.RESEND_API_KEY || !process.env.MAIL_FROM)
+    return 'unconfigured';
   try {
-    const lang = req.get('X-Site-Language') || 'vi';
+    const language = req.get('X-Site-Language');
+    const lang = Object.hasOwn(copy, language) ? language : 'vi';
     const key = createHash('sha256')
       .update([event, user.uid, item?._id].join(':'))
       .digest('hex');
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      redirect: 'error',
-      signal: AbortSignal.timeout(4000),
-      headers: {
-        Authorization: 'Bearer ' + process.env.RESEND_API_KEY,
-        'Content-Type': 'application/json',
-        'Idempotency-Key': key,
-      },
-      body: JSON.stringify({
-        from: process.env.MAIL_FROM,
-        to: [user.email],
-        ...template(event, lang, item),
-      }),
-    });
-    return response.ok ? 'accepted' : 'failed';
-  } catch {
-    return 'failed';
+    const send = () =>
+      fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        redirect: 'error',
+        signal: AbortSignal.timeout(4000),
+        headers: {
+          Authorization: 'Bearer ' + process.env.RESEND_API_KEY,
+          'Content-Type': 'application/json',
+          'Idempotency-Key': key,
+        },
+        body: JSON.stringify({
+          from: process.env.MAIL_FROM,
+          to: [user.email],
+          ...template(event, lang, item),
+        }),
+      });
+    let response = await send();
+    if ([502, 503, 504].includes(response.status)) {
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      response = await send();
+    }
+    const body = await response.json().catch(() => null);
+    if (response.ok && body?.id) return 'accepted';
+    // Never log the provider's message (it can contain addresses).
+    console.warn(
+      'Resend',
+      event,
+      response.status,
+      /^[a-z_]{1,48}$/.test(body?.name || '') ? body.name : 'unknown',
+    );
+    return response.status === 403 ? 'forbidden' : 'failed';
+  } catch (error) {
+    console.warn(
+      'Resend',
+      event,
+      error.name === 'TimeoutError' ? 'timeout' : 'unavailable',
+    );
+    return 'unknown';
   }
 }

@@ -8,6 +8,14 @@ export async function privateApi(path, options = {}, uid = account?.uid) {
   const { auth } = await loadAuth();
   const user = auth.currentUser;
   if (!user || user.uid !== uid) throw Error('session');
+  if (
+    !user.emailVerified &&
+    options.method === 'POST' &&
+    ['service-bookings', 'accessory-orders'].includes(path)
+  ) {
+    await user.reload();
+    if (user.emailVerified) await user.getIdToken(true);
+  }
   const token = await user.getIdToken();
   if (auth.currentUser !== user) throw Error('session');
   const result = await api(path, {
@@ -23,6 +31,10 @@ function refresh() {
   window.dispatchEvent(new Event('recentchange'));
 }
 export function setMember(user) {
+  if (user && account?.uid === user.uid) {
+    account = user;
+    return;
+  }
   session?.abort();
   session = new AbortController();
   account = user;
@@ -47,7 +59,27 @@ export function ids(k, store) {
   return account ? lists[k] || [] : store.read();
 }
 export function failure() {
-  window.alert(t('Không thể kết nối tài khoản. Vui lòng thử lại.'));
+  const host = document.querySelector('dialog[open]') || document.body;
+  let notice = host.querySelector('[data-account-error]');
+  if (!notice) {
+    notice = document.createElement('p');
+    notice.dataset.accountError = '';
+    notice.setAttribute('role', 'alert');
+    notice.className = 'booking-note';
+    host.prepend(notice);
+    if (host === document.body)
+      Object.assign(notice.style, {
+        position: 'fixed',
+        inset: 'auto 1rem 1rem',
+        zIndex: '10000',
+        margin: 'auto',
+        maxWidth: '30rem',
+        pointerEvents: 'none',
+      });
+  }
+  notice.textContent = t('Không thể kết nối tài khoản. Vui lòng thử lại.');
+  clearTimeout(notice.timer);
+  notice.timer = setTimeout(() => notice.remove(), 5000);
 }
 let queue = Promise.resolve();
 export function change(k, store, id, forceRemove = false) {
@@ -75,7 +107,7 @@ export function change(k, store, id, forceRemove = false) {
           uid,
         );
         if (account?.uid !== uid) return;
-        lists[k] = k === 'history' ? next.slice(0, 10) : next;
+        lists[k] = next;
       } else store.write(next);
       refresh();
     })

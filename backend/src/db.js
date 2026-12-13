@@ -23,6 +23,18 @@ export function connectDatabase() {
       })
       .catch((error) => {
         connection = undefined;
+        // Never log the URI, host names or driver messages.
+        const nodes = [...(error.reason?.servers?.values() || [])];
+        const cause = nodes.find((node) => node.error)?.error;
+        const codes = [error.code, cause?.code, cause?.cause?.code];
+        const category = codes.some((code) => [18, 8000].includes(code))
+          ? 'authentication'
+          : codes.some((code) => ['ENOTFOUND', 'EAI_AGAIN'].includes(code))
+            ? 'dns'
+            : error.name === 'MongooseServerSelectionError'
+              ? 'server-selection'
+              : 'connection';
+        console.warn('Atlas connection failed', category, 'nodes', nodes.length);
         throw error;
       });
   }

@@ -103,7 +103,10 @@ export async function showProfile(first = 'orders', focusId) {
   }
   async function identity() {
     try {
-      const p = await privateApi('users/me');
+      const p = await privateApi('users/me').catch((error) => {
+        if (error.status !== 404) throw error;
+        return privateApi('auth/sync', { method: 'POST' });
+      });
       const avatar = node(
         'span',
         (p.displayName || p.email || 'V')[0].toUpperCase(),

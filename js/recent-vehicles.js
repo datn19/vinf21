@@ -7,10 +7,6 @@ class RecentVehicles extends VehicleIdStore {
     super('vinfast-recent-vehicles');
   }
 
-  normalize(values) {
-    return super.normalize(values).slice(0, 10);
-  }
-
   read() {
     return ids('history', { read: () => super.read() });
   }

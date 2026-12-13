@@ -18,7 +18,9 @@ const localOrigins = ['http://localhost:5500', 'http://127.0.0.1:5500'];
 const allowedOrigins = new Set(
   (
     process.env.API_ALLOWED_ORIGINS ??
-    (process.env.VERCEL === '1' ? '' : localOrigins.join(','))
+    (process.env.VERCEL === '1'
+      ? 'https://datn19.github.io'
+      : localOrigins.join(','))
   )
     .split(',')
     .map((origin) => origin.trim())
@@ -36,7 +38,7 @@ app.use('/api', (req, res, next) => {
     process.env.VERCEL === '1' && origin === 'https://' + req.get('host');
   if (origin && !same && !allowedOrigins.has(origin))
     return res.sendStatus(403);
-  if (allowedOrigins.has(origin) || same) {
+  if (origin && (allowedOrigins.has(origin) || same)) {
     res.set('Access-Control-Allow-Origin', origin);
     res.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
     res.set(
@@ -112,7 +114,9 @@ export async function startServer() {
   if (starting) return starting;
   const port = Number(process.env.PORT) || 3000;
   starting = new Promise((resolve, reject) => {
-    const server = app.listen(port, process.env.HOST || '127.0.0.1', () => {
+    const server = app.listen(port, process.env.HOST || '127.0.0.1');
+    server.once('error', reject);
+    server.once('listening', () => {
       process.stdout.write(`Backend listening on port ${port}.\n`);
       resolve(server);
       Promise.resolve()
@@ -124,10 +128,9 @@ export async function startServer() {
           );
         });
     });
-    server.once('error', reject);
   }).catch((error) => {
     process.stderr.write(
-      `Backend startup failed (${error.name || 'Error'}). Check the port configuration.\n`,
+      `Backend startup failed (${error.code === 'EADDRINUSE' ? 'EADDRINUSE' : 'Error'}). Check the port configuration.\n`,
     );
     starting = undefined;
     throw error;
@@ -136,7 +139,9 @@ export async function startServer() {
 }
 
 if (process.env.VERCEL !== '1' && process.env.NODE_ENV !== 'test') {
-  startServer().catch(() => {});
+  startServer().catch(() => {
+    process.exitCode = 1;
+  });
 }
 
 export default app;
