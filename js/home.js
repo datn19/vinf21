@@ -47,6 +47,48 @@ function displayPrice(price) {
     : `${String(price).replace('.', ',')} triệu đồng`;
 }
 
+
+function sceneMarkup(product, isFirst) {
+  const link = productLink(product);
+  const imgAttrs = isFirst
+    ? 'fetchpriority="high" decoding="async"'
+    : 'loading="lazy" decoding="async"';
+
+  return /* HTML */ `
+    <div class="showcase-scene">
+      <div class="showcase-image">
+        <img
+          data-model-image
+          src="${localURL(product.image)}"
+          alt="${product.name}"
+          width="1200"
+          height="637"
+          ${imgAttrs}
+        />
+      </div>
+    </div>
+    <div class="showcase-info" aria-hidden="false">
+      <!-- prettier-ignore -->
+      <h3 class="visually-hidden" data-model-name>${product.name}</h3>
+      <div data-model-specs>${rangeMarkup(product)}</div>
+      <p class="home-price" data-model-price>
+        Giá niêm yết ${displayPrice(product.price)}
+      </p>
+      <a
+        class="button"
+        data-model-link
+        href="${link}"
+        ${link.startsWith('https:') ? 'target="_blank" rel="noopener noreferrer"' : ''}
+        >Xem chi tiết</a
+      ><span
+        class="visually-hidden"
+        data-model-status
+        role="status"
+      ></span>
+    </div>
+  `;
+}
+
 function showcase(id, group) {
   return /* HTML */ `<div class="home-showcase" data-showcase="${id}">
     <div class="model-picker" aria-label="Chọn mẫu xe">
@@ -57,41 +99,8 @@ function showcase(id, group) {
         ${arrowIcon('previous')}
       </button>
       <div class="showcase-content">
-        <div class="showcase-viewport">
-          <div class="showcase-scene">
-            <div class="showcase-image">
-              <img
-                data-model-image
-                src="${localURL(group.items[0].image)}"
-                alt="${group.items[0].name}"
-                width="1200"
-                height="637"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </div>
-        <div class="showcase-details">
-          <div class="showcase-info" aria-hidden="false">
-            <!-- prettier-ignore -->
-            <h3 class="visually-hidden" data-model-name>${group.items[0].name}</h3>
-            <div data-model-specs>${rangeMarkup(group.items[0])}</div>
-            <p class="home-price" data-model-price>
-              Giá niêm yết ${displayPrice(group.items[0].price)}
-            </p>
-            <a
-              class="button"
-              data-model-link
-              href="${productLink(group.items[0])}"
-              ${productLink(group.items[0]).startsWith('https:') ? 'target="_blank" rel="noopener noreferrer"' : ''}
-              >Xem chi tiết</a
-            ><span
-              class="visually-hidden"
-              data-model-status
-              role="status"
-            ></span>
-          </div>
-        </div>
+        <div class="showcase-viewport"></div>
+        <div class="showcase-details"></div>
       </div>
       <button type="button" data-model-next aria-label="Mẫu xe tiếp theo">
         ${arrowIcon('next')}
@@ -99,6 +108,7 @@ function showcase(id, group) {
     </div>
   </div>`;
 }
+
 
 const supportTools = [
   ['Đăng ký lái thử', shop('dang-ky-lai-thu.html'), 'drive.webp'],
@@ -426,9 +436,10 @@ export function renderHome(main) {
     const panels = [];
     const sceneFields = [];
     let selected = -1;
-    const scenes = group.items.map((product) => {
+    const scenes = group.items.map((product, index) => {
       const template = document.createElement('template');
-      template.innerHTML = showcase(id, { items: [product] });
+      const isHeroCar = id === 'cars-0' && index === 0;
+      template.innerHTML = sceneMarkup(product, isHeroCar);
       const scene = template.content.querySelector('.showcase-scene');
       const panel = template.content.querySelector('.showcase-info');
       panel.inert = true;
@@ -470,16 +481,18 @@ export function renderHome(main) {
         ' / ' +
         group.items.length;
       const picker = root.querySelector('.model-picker'),
-        button = buttons[index];
-      picker.scrollTo({
-        left:
-          picker.scrollLeft +
-          button.getBoundingClientRect().left -
-          picker.getBoundingClientRect().left -
-          (picker.clientWidth - button.clientWidth) / 2,
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? 'instant'
-          : 'smooth',
+          button = buttons[index];
+      requestAnimationFrame(() => {
+        picker.scrollTo({
+          left:
+            picker.scrollLeft +
+            button.getBoundingClientRect().left -
+            picker.getBoundingClientRect().left -
+            (picker.clientWidth - button.clientWidth) / 2,
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'instant'
+            : 'smooth',
+        });
       });
     };
     // Preserve swiping across both the image and the stationary details.

@@ -42,7 +42,7 @@ export function card(p) {
   return productCard(p, favoriteIds(), new Set(readCompareTray()));
 }
 
-function productCard(p, favorites, compareSet = new Set()) {
+function productCard(p, favorites, compareSet = new Set(), eager = false) {
   const favorite = favorites.has(p.id);
   const canCompare = specModelIds.has(p.detailPath || p.id);
   const inCompare = compareSet.has(p.id);
@@ -51,7 +51,9 @@ function productCard(p, favorites, compareSet = new Set()) {
     : pageURL('product', '?id=' + p.id);
   const thumbnail = catalogThumbnails[p.image];
   const image = p.image
-    ? `<img src="${vehicleAsset(p.image, prefix)}" alt="${p.name}" loading="lazy" decoding="async"${
+    ? `<img src="${vehicleAsset(p.image, prefix)}" alt="${p.name}" ${
+        eager ? 'fetchpriority="high"' : 'loading="lazy"'
+      } decoding="async"${
         thumbnail
           ? ` srcset="${prefix}assets/${thumbnail[0]} 1x, ${vehicleAsset(p.image, prefix)} 2x" width="${thumbnail[1]}" height="${thumbnail[2]}"`
           : ''
@@ -711,7 +713,9 @@ export function renderCatalog(main) {
     priceMax.setAttribute('aria-invalid', String(invalidRange));
     main.querySelector('#results').innerHTML = sorted.length
       ? sorted
-          .map((product) => productCard(product, favorites, compareSet))
+          .map((product, index) =>
+            productCard(product, favorites, compareSet, index < 3),
+          )
           .join('')
       : '<p>Không tìm thấy mẫu xe. Hãy thử tên khác hoặc xóa bộ lọc.</p>';
 
@@ -738,11 +742,11 @@ export function renderCatalog(main) {
     if (search.value.trim()) query.set('q', search.value.trim());
     if (sortExplicit) query.set('sort', sort);
 
-    history.replaceState(
-      null,
-      '',
-      location.pathname + (query.size ? '?' + query : '') + location.hash,
-    );
+    const nextUrl =
+      location.pathname + (query.size ? '?' + query : '') + location.hash;
+    if (nextUrl !== location.pathname + location.search + location.hash) {
+      history.replaceState(null, '', nextUrl);
+    }
   }
 
   toggle.addEventListener('click', () => setPanel(panel.inert));
@@ -830,8 +834,15 @@ export function renderCatalog(main) {
     (chips.querySelector('button') || search).focus({ preventScroll: true });
   });
   form.addEventListener('submit', (event) => event.preventDefault());
+  let inputTimer;
   form.addEventListener('input', (event) => {
-    if (event.target !== pricePreset) filter();
+    if (event.target === pricePreset) return;
+    clearTimeout(inputTimer);
+    if (event.target.tagName === 'SELECT') {
+      filter();
+    } else {
+      inputTimer = setTimeout(filter, 180);
+    }
   });
   form.addEventListener('reset', (event) => {
     event.preventDefault();
