@@ -3,7 +3,7 @@ import { extendKinet } from './kinet-sections.js';
 import { extendVF6 } from './vf6-sections.js';
 import { products, money } from '../data/products.js';
 import { prefix, pageURL } from './navigation.js';
-import { tabsMarkup, accordionMarkup } from './components.js';
+import { tabsMarkup } from './components.js';
 
 export function renderProduct(main) {
   const p = products.find(
@@ -56,11 +56,8 @@ export function renderProduct(main) {
         <img
           id="vehicle-image"
           src="${prefix}assets/${car ? 'vf6/eco.webp' : 'kinet-do.webp'}"
-          alt="${car ? 'VF 6 Eco — ảnh phiên bản từ trang tham chiếu' : 'Kinet màu Đỏ Đen'}"
+          alt="${car ? 'VF 6 Eco' : 'Kinet màu Đỏ Đen'}"
         />
-        <p class="muted">
-          ${car ? 'Ảnh phiên bản Eco/Plus từ trang tham chiếu; màu ảnh không phải lựa chọn cấu hình đặt mua.' : 'Ảnh sản phẩm theo màu từ trang tham chiếu.'}
-        </p>
       </div>
       <div>
         <p class="eyebrow">${car ? 'Chọn phiên bản' : 'Chọn màu xe'}</p>
@@ -106,20 +103,9 @@ export function renderProduct(main) {
           title: 'Bảo hành',
           content: car
             ? '<p>7 năm hoặc 160.000 km, tùy điều kiện nào đến trước; cần đối chiếu điều kiện áp dụng tại trang chính thức.</p>'
-            : '<p>Bảo hành xe 6 năm, pin 8 năm, không giới hạn số km theo nội dung trang tham chiếu.</p>',
+            : '<p>Bảo hành xe 6 năm, pin 8 năm, không giới hạn số km.</p>',
         },
-      ])}${accordionMarkup(
-        'source-note',
-        'Nguồn và giới hạn',
-        /* HTML */ `<p>
-            Dữ liệu đọc ngày 07/11/2026. Giá trong đồ án không phải báo giá.
-            Chưa tái tạo toàn bộ section và hiệu ứng của sản phẩm.
-          </p>
-          <a href="${p.source}" target="_blank" rel="noopener noreferrer"
-            >Xem trang tham chiếu ↗</a
-          >`,
-      )}
-    </section>`;
+      ])}    </section>`;
   if (car) extendVF6(main);
   else extendKinet(main);
   if (car) {

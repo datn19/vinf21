@@ -44,7 +44,6 @@ export function extendVF6(main) {
       <article>
         ${photo('wheel', 'La-zăng VF 6')}
         <h3>Thiết kế bánh xe</h3>
-        <p>Ảnh ngoại thất tham chiếu từ mẫu VF 6.</p>
       </article>
     </div>
     <h2>Không gian nội thất</h2>

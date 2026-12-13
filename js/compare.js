@@ -240,13 +240,7 @@ function footerMarkup(sides) {
     const query = '?model=' + encodeURIComponent(product.id);
     return `<td><div class="compare-cell-links"><a href="${localURL('pages/on-road-cost.html' + query)}">Tính lăn bánh</a><a href="${localURL('pages/installment.html' + query)}">Trả góp</a></div></td>`;
   });
-  const sources = sides.map(({ model, fields }) => {
-    const urls = new Set(
-      [model.source, ...fields.map((field) => field.source)].filter(Boolean),
-    );
-    return `<td><time datetime="${esc(model.sourceDate)}">${esc(model.sourceDate)}</time><div class="compare-cell-links">${[...urls].map((url, index) => `<a data-official href="${esc(url)}" target="_blank" rel="noopener noreferrer"><span>Nguồn</span> ${index + 1}</a>`).join('')}</div></td>`;
-  });
-  return `<tr><th scope="row">Dự toán chi phí</th>${actions.join('')}</tr><tr><th scope="row">Nguồn và ngày tham chiếu</th>${sources.join('')}</tr>`;
+  return `<tr><th scope="row">Dự toán chi phí</th>${actions.join('')}</tr>`;
 }
 
 function vehicleCell(id, index) {

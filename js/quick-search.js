@@ -55,7 +55,7 @@ const TOOL_ITEMS = [
   },
   {
     title: 'Tìm Showroom, Xưởng dịch vụ & Trạm sạc',
-    subtitle: 'Bản đồ Leaflet 596 địa điểm có nguồn & định vị gần tôi',
+    subtitle: 'Tìm địa điểm gần bạn trên bản đồ',
     category: 'Bản đồ',
     href: 'pages/locations.html',
     keywords: 'tram sac showroom dai ly xuong dich vu ban do gan toi',
@@ -76,7 +76,7 @@ const TOOL_ITEMS = [
   },
   {
     title: 'Danh mục tất cả mẫu xe & Trợ lý chọn xe',
-    subtitle: 'Lọc, sắp xếp 42 mẫu xe và gợi ý xe phù hợp trong 30 giây',
+    subtitle: 'Lọc, sắp xếp và tìm mẫu xe phù hợp',
     category: 'Danh mục',
     href: 'pages/catalog.html',
     keywords: 'danh muc catalog tro ly chon xe goi y',
@@ -266,7 +266,7 @@ export function mountQuickSearch(beforeOpen, afterClose) {
     <a class="qs-catalog-link"
       data-qs-catalog-link
       href="${localURL('pages/catalog.html')}">
-      Xem tất cả trong danh mục xe →
+      <span>Xem tất cả trong danh mục xe</span> <span aria-hidden="true">→</span>
     </a>
   </div>`;
     document.body.append(dialog);
@@ -363,7 +363,7 @@ export function mountQuickSearch(beforeOpen, afterClose) {
       ${history.map((keyword) => `
         <div class="qs-history-item">
           <button type="button"
-            data-qs-history-value="${escapeHTML(keyword)}">
+            translate="no" data-qs-history-value="${escapeHTML(keyword)}">
             ${escapeHTML(keyword)}
           </button>
           <button type="button"
@@ -429,7 +429,7 @@ function renderRecommendations() {
             ${item.image ? `
               <img src="${item.image}" alt="${item.title}" loading="lazy">
             ` : ''}
-            <strong>${item.title}</strong>
+            <strong translate="no">${item.title}</strong>
             <small>${item.price ? money(item.price) : ''}</small>
           </a>
         `;
@@ -528,7 +528,7 @@ resultsEl.innerHTML = matches
       }
 
       <span class="qs-copy">
-        <strong>${item.title}</strong>
+        <strong${item.isVehicle ? ' translate="no"' : ''}>${item.title}</strong>
         <small>${item.subtitle.split(' · ').filter(
   (part) => !item.price || part !== money(item.price)
 ).join(' · ')}</small>
@@ -567,6 +567,10 @@ resultsEl.innerHTML = matches
     sortSelect.value = 'featured';
     renderList('');
   }
+
+  window.addEventListener('site-language-change', () => {
+    if (dialog.open) renderList();
+  });
 
   function openSearch() {
     if (dialog.open) return;

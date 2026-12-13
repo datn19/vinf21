@@ -169,14 +169,8 @@ html[data-theme='dark'] {
   height: clamp(130px, 13vw, 172px);
   object-fit: contain;
 }
-.vehicle-technical figcaption {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.4;
-  text-align: center;
-  margin: 4px 0 10px;
-}
 .vehicle-spec-information {
+  align-self: start;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
@@ -260,19 +254,8 @@ html[data-theme='dark'] {
   font-size: 13px;
   color: var(--secondary);
 }
-.spec-references {
-  font-size: 14px;
-  color: var(--secondary);
-  overflow-wrap: anywhere;
-}
-.spec-references summary {
-  cursor: pointer;
-  padding-block: 10px;
-  width: fit-content;
-  max-width: 100%;
-}
-.spec-references p {
-  margin: 4px 0;
+.vehicle-source-note:empty {
+  display: none;
 }
 @media (min-width: 768px) {
   .vehicle-technical .vehicle-spec-content {
@@ -396,13 +379,6 @@ html[data-theme='dark'] {
 }
 .vehicle-feature-card h3 {
   margin: 0 0 12px;
-}
-.vehicle-feature-card small,
-.vehicle-feature-card a {
-  display: block;
-  font-size: 12px;
-  color: var(--secondary);
-  margin-top: 12px;
 }
 .vehicle-feature-grid[data-card-count='1'] {
   grid-template-columns: minmax(0, 1fr);

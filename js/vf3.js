@@ -75,13 +75,6 @@ export function renderVF3(main) {
       ${image('white', 'VF 3 Infinity Blanc')}
       <p>Infinity Blanc</p>
     </section>
-    <section class="container">
-      <h2>So sánh chi phí sử dụng</h2>
-      <p class="muted">
-        Công cụ trên nguồn chưa được tái tạo: thiếu công thức và điều kiện áp
-        dụng được xác minh. Bản dựng không tính dự toán tài chính.
-      </p>
-    </section>
     <section class="container vf3-center">
       <h2>Thiết kế đô thị</h2>
       <div class="vf3-gallery" data-slider aria-label="Ngoại thất VF 3">
@@ -150,8 +143,7 @@ export function renderVF3(main) {
         },
       ])}
       <p class="muted">
-        Quãng đường thực tế phụ thuộc điều kiện vận hành. Cấu hình trang nguồn
-        chưa tách đầy đủ theo Eco/Plus.
+        Quãng đường thực tế phụ thuộc điều kiện vận hành.
       </p>
     </section>
     <section class="container vf3-center">

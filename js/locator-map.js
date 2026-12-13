@@ -16,23 +16,23 @@ const icons = {
   charge: 'M14 2L4 14H11L10 22L20 10H13Z',
   swap: 'M3 8H20L15 3M21 16H4L9 21',
 };
-function pin(kind) {
+function pin(kind, size = 36) {
   const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 72;
+  canvas.width = canvas.height = size * 2;
   const ctx = canvas.getContext('2d');
   ctx.scale(2, 2);
-  ctx.fillStyle = colors[kind];
+  ctx.fillStyle = colors[kind] || '#1d4ed8';
   ctx.strokeStyle = 'white';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.arc(18, 18, 16, 0, 2 * Math.PI);
+  ctx.arc(size / 2, size / 2, size / 2 - 2, 0, 2 * Math.PI);
   ctx.fill();
   ctx.stroke();
   ctx.translate(6, 6);
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
-  ctx.stroke(new Path2D(icons[kind]));
-  return ctx.getImageData(0, 0, 72, 72);
+  if (kind) ctx.stroke(new Path2D(icons[kind]));
+  return ctx.getImageData(0, 0, canvas.width, canvas.height);
 }
 function script(file) {
   return new Promise((resolve, reject) => {
@@ -85,42 +85,9 @@ export async function createMap(container, select, drag, failed) {
       type: 'geojson',
       data: points,
       cluster: true,
-      clusterMaxZoom: 16,
-      clusterRadius: 44,
-    });
-    const cluster = { source: 'sites', filter: ['has', 'point_count'] };
-    map.addLayer({
-      ...cluster,
-      id: 'groups',
-      type: 'circle',
-      paint: {
-        'circle-radius': ['step', ['get', 'point_count'], 17, 50, 21, 500, 25],
-        'circle-color': '#1d4ed8',
-        'circle-stroke-width': 2,
-        'circle-stroke-color': '#fff',
-      },
-    });
-    map.addLayer({
-      ...cluster,
-      id: 'numbers',
-      type: 'symbol',
-      layout: {
-        'text-field': ['to-string', ['get', 'point_count']],
-        'text-size': 13,
-        'text-font': [fallback ? 'Noto Sans Regular' : 'Noto Sans Bold'],
-        'text-allow-overlap': true,
-      },
-      paint: { 'text-color': '#fff' },
-    });
-    map.addLayer({
-      id: 'pins',
-      type: 'symbol',
-      source: 'sites',
-      filter: ['!', ['has', 'point_count']],
-      layout: {
-        'icon-image': ['concat', 'vf-', ['get', 'kind']],
-        'icon-allow-overlap': true,
-      },
+      maxzoom: 22,
+      clusterMaxZoom: 21,
+      clusterRadius: 68,
     });
     map.addSource('position', { type: 'geojson', data: gps });
     map.addLayer({
@@ -151,6 +118,49 @@ export async function createMap(container, select, drag, failed) {
         'circle-stroke-width': 2,
         'circle-stroke-color': 'white',
       },
+    });
+    map.addLayer({
+      id: 'pins',
+      type: 'symbol',
+      source: 'sites',
+      filter: ['!', ['has', 'point_count']],
+      layout: {
+        'icon-image': ['concat', 'vf-', ['get', 'kind']],
+        'icon-size': ['interpolate', ['linear'], ['zoom'], 4, 0.74, 14, 1],
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true,
+      },
+    });
+    // Keep the background and count in one symbol so tile transitions
+    // cannot draw a new circle with an old (or missing) count.
+    map.addImage('vf-group', pin(null, 56), { pixelRatio: 2 });
+    map.addLayer({
+      id: 'groups',
+      type: 'symbol',
+      source: 'sites',
+      filter: ['has', 'point_count'],
+      layout: {
+        'icon-image': 'vf-group',
+        'icon-size': [
+          'interpolate',
+          ['linear'],
+          ['zoom'],
+          4,
+          ['step', ['get', 'point_count'], 0.6, 50, 0.73, 500, 0.85],
+          14,
+          ['step', ['get', 'point_count'], 0.73, 50, 0.88, 500, 1],
+        ],
+        'icon-allow-overlap': true,
+        'icon-ignore-placement': true,
+        'text-ignore-placement': true,
+        'text-field': ['to-string', ['get', 'point_count']],
+        'text-anchor': 'center',
+        'text-justify': 'center',
+        'text-size': ['interpolate', ['linear'], ['zoom'], 4, 11, 14, 13],
+        'text-font': [fallback ? 'Noto Sans Regular' : 'Noto Sans Bold'],
+        'text-allow-overlap': true,
+      },
+      paint: { 'text-color': '#fff' },
     });
   }
   map.on('style.load', layers);
@@ -200,10 +210,15 @@ export async function createMap(container, select, drag, failed) {
     );
     map.on('mouseleave', layer, () => (map.getCanvas().style.cursor = ''));
   }
-  map.on('click', 'pins', (event) => select(event.features[0].properties.id));
-  map.on('click', 'groups', async (event) => {
-    const feature = event.features[0],
-      source = map.getSource('sites');
+  // Hit testing follows the same priority as the visible layers.
+  map.on('click', async (event) => {
+    if (!ready) return;
+    const [feature] = map.queryRenderedFeatures(event.point, {
+      layers: ['groups', 'pins'],
+    });
+    if (!feature) return;
+    if (feature.layer.id === 'pins') return select(feature.properties.id);
+    const source = map.getSource('sites');
     const zoom = await source
       .getClusterExpansionZoom(feature.properties.cluster_id)
       .catch(() => null);

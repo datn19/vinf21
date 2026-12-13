@@ -77,7 +77,7 @@ export function mountVehicleFeatures(main, viewer) {
         if (initial) image.loading = 'lazy';
         image.decoding = 'async';
         image.src = localURL(card.image);
-        image.alt = model.name + ' — ' + card.imageNote;
+        image.alt = model.name + ' — ' + card.title;
         image.width = 600;
         image.height = 400;
         article.append(image);
@@ -87,12 +87,6 @@ export function mountVehicleFeatures(main, viewer) {
         node('h3', card.title),
         node('p', card.description),
       );
-      if (card.imageNote) body.append(node('small', card.imageNote));
-      const source = node('a', 'Nguồn VinFast');
-      source.href = card.sources[0];
-      source.target = '_blank';
-      source.rel = 'noopener noreferrer';
-      body.append(source);
       article.append(body);
       incoming.append(article);
     }

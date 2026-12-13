@@ -3,13 +3,8 @@ import { localURL } from './routes.js';
 import { tabsMarkup, accordionMarkup } from './components.js';
 import { specTableMarkup, imageGalleryMarkup } from './product-markup.js';
 import { colorGalleryMarkup, initColorGallery } from './color-gallery.js';
-import { escapeHTML, pageHeading, sourceMarkup } from './destination-shared.js';
+import { escapeHTML, pageHeading } from './destination-shared.js';
 import { money } from '../data/products.js';
-
-const historySource = {
-  title: 'Thông báo dừng kinh doanh ô tô xăng ngày 15/07/2022',
-  url: 'https://vinfastauto.com/vn_vi/vinfast-chinh-thuc-dung-kinh-doanh-xe-o-to-chay-xang',
-};
 
 function showroomMarkup(model, scooter) {
   const id = encodeURIComponent(model.productId);
@@ -79,7 +74,7 @@ export function renderDestinationProduct(main, page) {
     `
     <section class="container detail-intro destination-product-hero">
       <div><h2>${historical ? 'Dấu ấn sản phẩm' : 'Tổng quan'}</h2><p>${model.summary}</p>
-        ${historical ? '<p class="info">VinFast thông báo dừng kinh doanh ô tô xăng từ 15/07/2022. Trang này lưu thông tin lịch sử; không cung cấp cấu hình mua xe mới hoặc đặt cọc.</p>' : '<p class="muted">Thông số theo nguồn được đối chiếu ngày 12/11/2026. Giá bán và ưu đãi xem tại nguồn chính thức.</p>'}
+        ${historical ? '<p class="info">VinFast thông báo dừng kinh doanh ô tô xăng từ 15/07/2022. Trang này lưu thông tin lịch sử; không cung cấp cấu hình mua xe mới hoặc đặt cọc.</p>' : ''}
         <div class="detail-links">
           <a class="button" href="#specifications">Xem thông số</a>
         </div>
@@ -88,8 +83,8 @@ export function renderDestinationProduct(main, page) {
     </section>`;
   if (model.variantId) document.title = `${page.title} — VinFast mô phỏng`;
   main.innerHTML = hero + `
-    ${model.note ? `<aside class="container info"><p>${model.note}</p></aside>` : ''}
-    ${colors ? `<section class="container"><h2>Ảnh màu xe trong hồ sơ</h2><p>Ảnh lưu trữ có thể thuộc các phiên bản trang bị khác nhau; đây không phải bộ cấu hình đặt mua.</p>${colorGalleryMarkup(page.id, colors)}</section>` : ''}
+    ${model.note && (bus || page.id === 'drgnfly' || page.id === 'vf5-green') ? `<aside class="container info"><p>${model.note}</p></aside>` : ''}
+    ${colors ? `<section class="container"><h2>Ảnh màu xe trong hồ sơ</h2>${colorGalleryMarkup(page.id, colors)}</section>` : ''}
     ${
       model.gallery?.length
         ? `<section class="container"><h2>Hình ảnh ${page.title}</h2>${
@@ -131,8 +126,7 @@ export function renderDestinationProduct(main, page) {
     ${model.faq?.length ? `<section class="container vehicle-faq"><h2>Câu hỏi thường gặp</h2>
       ${model.faq.map(([question, answer], index) => accordionMarkup(page.id + '-faq-' + index, escapeHTML(question), '<p>' + escapeHTML(answer) + '</p>')).join('')}
     </section>` : ''}
-    <section class="container"><h2>Sản phẩm liên quan</h2><div class="product-grid">${related.map((product) => `<article class="product-card">${product.cardImage || product.image ? `<img src="${localURL(product.cardImage || product.image)}" alt="${product.title}" loading="lazy" />` : ''}<h3>${product.title}</h3><a class="text-link" href="${localURL('pages/' + product.id + '.html')}">Khám phá ${product.title} →</a></article>`).join('')}</div></section>
-    ${sourceMarkup(page, [...(model.documents || []), ...(model.imageSources || []), ...(historical ? [historySource] : [])], model.sourceDate?.split('-').reverse().join('/'))}`;
+    <section class="container"><h2>Sản phẩm liên quan</h2><div class="product-grid">${related.map((product) => `<article class="product-card">${product.cardImage || product.image ? `<img src="${localURL(product.cardImage || product.image)}" alt="${product.title}" loading="lazy" />` : ''}<h3>${product.title}</h3><a class="text-link" href="${localURL('pages/' + product.id + '.html')}">Khám phá ${product.title} →</a></article>`).join('')}</div></section>`;
   if (colors)
     initColorGallery(main.querySelector('[data-color-gallery]'), colors);
 }

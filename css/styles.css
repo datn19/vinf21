@@ -2543,6 +2543,9 @@ html[data-theme='dark'] .product-badge.is-flagship {
 }
 
 .qs-catalog-link {
+  gap: 5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   justify-content: center;

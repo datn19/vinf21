@@ -99,6 +99,7 @@ html[data-theme='dark'] [data-vehicle-viewer] {
   outline: 2px solid var(--viewer-accent);
   outline-offset: -2px;
 }
+[data-vehicle-viewer] .viewer-note:empty { display: none; }
 [data-vehicle-viewer] .viewer-note {
   text-align: center;
   font-size: 14px;

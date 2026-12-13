@@ -79,21 +79,9 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
     <button type="button" data-viewer-zoom-in aria-label="Phóng to ảnh xe">+</button>`;
   const note = document.createElement('p');
   note.className = 'viewer-note';
-  note.textContent =
-    'Ảnh 2D tham chiếu; màu và trang bị có thể khác giữa các phiên bản. ' +
-    config.missing;
-  if (!buttons.length)
-    note.textContent += ' Chưa có bộ ảnh màu riêng đã xác minh cho mẫu xe này.';
-  if (buttons.length === 1)
-    note.textContent +=
-      ' Hiện chỉ có ảnh một màu đã xác minh; chưa hỗ trợ đổi sang màu khác.';
-  const note2D = note.textContent;
   const status = document.createElement('p');
   status.className = 'viewer-note';
   status.setAttribute('role', 'status');
-  const credit = document.createElement('p');
-  credit.className = 'viewer-note';
-  credit.hidden = true;
   const interactive = document.createElement('div');
   interactive.className = 'viewer-interactive';
   interactive.hidden = true;
@@ -103,7 +91,7 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
     'Góc nhìn xe: phím mũi tên để xoay, +/− để thu phóng, Home để đặt lại',
   );
   stage.after(interactive);
-  root.append(controls, status, note, credit);
+  root.append(controls, status, note);
   const modeButtons = [];
   let modes;
   if (hasSequence || hasModel) {
@@ -239,28 +227,14 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
     stopRotation();
     mode = next;
     root.dataset.viewerMode = next;
-    note.textContent =
-      next === '2d'
-        ? note2D
-        : next === '360'
-          ? '360° bằng ảnh: kéo ngang để đổi góc; đây không phải mô hình 3D.'
-          : 'Mô hình 3D: kéo ngang/dọc để xoay, cuộn hoặc chụm hai ngón để thu phóng.' +
-            (config.model.paintFromSwatch ? ' Màu sơn 3D chỉ mang tính tham khảo.' : '');
+    note.textContent = next === '3d'
+      ? 'Mô hình 3D: kéo ngang/dọc để xoay, cuộn hoặc chụm hai ngón để thu phóng.'
+      : next === '360' ? 'Kéo ngang để đổi góc nhìn.' : '';
     const auto = controls.querySelector('[data-viewer-auto]');
     controls.hidden = next === '3d' && hasEmbed3D;
     if (auto)
       auto.disabled =
         next === '2d' || (next === '3d' && !model?.loaded) || motion.matches;
-    credit.hidden = next === '2d';
-    if (next !== '2d') {
-      const asset = next === '3d' ? config.model : colors[selected];
-      const link = document.createElement('a');
-      link.href = asset.source;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = `Nguồn ${next === '3d' ? 'mô hình 3D' : 'chuỗi ảnh 360°'}: ${asset.author || config.name} · ${asset.license || asset.framesLicense}`;
-      credit.replaceChildren(link);
-    }
     stage.hidden = next !== '2d';
     interactive.hidden = next === '2d';
     if (config.model?.paintFromSwatch)

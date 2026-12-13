@@ -66,20 +66,12 @@ if (config) {
   if (!config.image) {
     root.dataset.vehicleViewer = config.id;
     root.dataset.viewerMode = '2d';
-  }
-  else mountVehicleViewer(
-    root,
-    palette
-      ? {
-          ...config,
-          colors: palette.colors,
-          missing: config.model
-            ? ''
-            : 'Chưa có dữ liệu 3D hoặc ảnh đủ 360° đã xác minh.',
-        }
-      : config,
-    elements,
-  );
+  } else
+    mountVehicleViewer(
+      root,
+      palette ? { ...config, colors: palette.colors } : config,
+      elements,
+    );
   mountVehicleSpecifications(main, config);
   mountVehicleFeatures(main, config);
 }
