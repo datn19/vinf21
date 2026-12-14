@@ -199,6 +199,52 @@ html[data-theme='dark'] [data-vehicle-viewer] {
 [data-vehicle-viewer] .exterior-status {
   min-height: 5.6em;
 }
+[data-vehicle-viewer] .viewer-color-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin: 0;
+  padding: 0;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease 40ms,
+    visibility 0s linear 0s;
+}
+[data-vehicle-viewer] .viewer-color-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  transform: translateY(0);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-vehicle-viewer] .viewer-color-panel-inner > .swatches {
+  padding-top: 8px;
+  padding-bottom: 6px;
+}
+[data-vehicle-viewer] .viewer-color-panel-inner > [data-color-name],
+[data-vehicle-viewer] .viewer-color-panel-inner > :last-child {
+  margin-bottom: 0;
+}
+[data-vehicle-viewer][data-viewer-mode='3d'] .viewer-color-panel {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease,
+    visibility 0s linear 280ms;
+}
+[data-vehicle-viewer][data-viewer-mode='3d'] .viewer-color-panel-inner {
+  transform: translateY(-6px);
+}
+[data-vehicle-viewer][data-viewer-mode='3d']
+  .viewer-controls[hidden]
+  + .viewer-note {
+  margin-top: 12px;
+}
 [data-vehicle-viewer] .viewer-modes {
   --viewer-mode-padding: 4px;
   position: relative;
@@ -243,8 +289,13 @@ html[data-theme='dark'] [data-vehicle-viewer] {
   [data-vehicle-viewer] .viewer-stage img,
   [data-vehicle-viewer] .swatches button,
   [data-vehicle-viewer] .viewer-modes button,
-  [data-vehicle-viewer] .viewer-modes::before {
+  [data-vehicle-viewer] .viewer-modes::before,
+  [data-vehicle-viewer] .viewer-color-panel,
+  [data-vehicle-viewer] .viewer-color-panel-inner {
     transition: none;
+  }
+  [data-vehicle-viewer][data-viewer-mode='3d'] .viewer-color-panel-inner {
+    transform: none;
   }
   [data-vehicle-viewer] .swatches button:hover {
     transform: none;

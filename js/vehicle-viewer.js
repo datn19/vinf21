@@ -91,6 +91,23 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
     'Góc nhìn xe: phím mũi tên để xoay, +/− để thu phóng, Home để đặt lại',
   );
   stage.after(interactive);
+  let colorPanel = null;
+  if (swatches && hasModel && swatches.parentElement) {
+    colorPanel = document.createElement('div');
+    colorPanel.className = 'viewer-color-panel';
+    colorPanel.dataset.viewerColorPanel = '';
+    const inner = document.createElement('div');
+    inner.className = 'viewer-color-panel-inner';
+    const parent = swatches.parentElement;
+    const colorNodes = [swatches];
+    if (name && name.parentElement === parent) colorNodes.push(name);
+    const statusNotice = parent.querySelector(':scope > .exterior-status');
+    if (statusNotice && !colorNodes.includes(statusNotice))
+      colorNodes.push(statusNotice);
+    swatches.before(colorPanel);
+    colorPanel.append(inner);
+    inner.append(...colorNodes);
+  }
   root.append(controls, status, note);
   const modeButtons = [];
   let modes;
@@ -237,6 +254,12 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
         next === '2d' || (next === '3d' && !model?.loaded) || motion.matches;
     stage.hidden = next !== '2d';
     interactive.hidden = next === '2d';
+    if (colorPanel) {
+      const hideColors = next === '3d';
+      colorPanel.inert = hideColors;
+      if (hideColors) colorPanel.setAttribute('aria-hidden', 'true');
+      else colorPanel.removeAttribute('aria-hidden');
+    }
     if (config.model?.paintFromSwatch)
       root.dispatchEvent(new Event('vehicle-view-mode'));
     modes.style.setProperty(
