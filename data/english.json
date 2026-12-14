@@ -1,7 +1,7 @@
 {
   "Điểm nhận xe mô phỏng. Dịch vụ giao xe chưa được xác minh.": "Simulated pickup point. Vehicle handover is unverified.",
   "Trang này chưa được kết nối với máy chủ.": "This site has no API server configured.",
-  "Resend đã tiếp nhận thư xác nhận.": "Resend accepted the confirmation email.",
+  "Gmail đã tiếp nhận thư xác nhận.": "Gmail accepted the confirmation email.",
   "Chưa xác định được trạng thái gửi email.": "Email delivery status is unknown.",
   "Đã lưu thay đổi nhưng chưa gửi được email xác nhận.": "Changes saved. The confirmation email could not be sent.",
   "Không thể lưu. Vui lòng thử lại.": "Could not save. Please try again.",

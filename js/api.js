@@ -35,6 +35,22 @@ export async function api(path, { method = 'GET', body, token, signal } = {}) {
     signal?.removeEventListener('abort', abort);
   }
 }
+
+export async function accountApi(path, options, user, isCurrent) {
+  async function request(refresh) {
+    const token = await user.getIdToken(refresh);
+    if (!isCurrent() || options.signal?.aborted) throw Error('session');
+    return api(path, { ...options, token });
+  }
+
+  try {
+    return await request(false);
+  } catch (error) {
+    if (error.status !== 401 || !isCurrent() || options.signal?.aborted)
+      throw error;
+    return request(true);
+  }
+}
 export async function allPublic(path, minimum) {
   const first = await api(path + '?limit=100');
   if (first.total < minimum || first.total > 10000) throw Error('Incomplete');

@@ -1,3 +1,4 @@
+import './env.js';
 import { cert, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 
@@ -65,6 +66,18 @@ export async function requireFirebaseUser(req, res, next) {
     return next();
   } catch (error) {
     const invalid = invalidTokenErrors.has(error.code);
+    if (!invalid) {
+      const code = error?.code;
+      const diagnostic = [
+        'app/invalid-credential',
+        'auth/insufficient-permission',
+        'auth/internal-error',
+        'auth/project-not-found',
+        'app/network-error',
+        'app/network-timeout',
+      ].includes(code) ? code : 'unavailable';
+      console.warn('Firebase token verification failed', diagnostic);
+    }
     return res.status(invalid ? 401 : 503).json({
       error: invalid
         ? 'Invalid or expired token.'

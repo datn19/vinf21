@@ -2,7 +2,7 @@ import { AccessoryOrder, ServiceBooking } from './simulations.js';
 import { present } from './reference.js';
 import { notify } from './mail.js';
 import { Favorite, ViewHistory, Vehicle, Order, TestDrive } from './models.js';
-import { metadata, reject } from './catalog.js';
+import { clientQuery, metadata, reject } from './catalog.js';
 import { createHash } from 'node:crypto';
 export const key = (...parts) =>
   createHash('sha256').update(JSON.stringify(parts)).digest('hex').slice(0, 24);
@@ -65,12 +65,14 @@ export function mountMember(app, auth, db) {
   ]) {
     const path = '/api/' + name;
     app.get(path, auth, db, async (req, res) => {
+      const { page: pageParam = '1', ...extra } = clientQuery(req);
       if (
-        Object.keys(req.query).some((k) => k !== 'page') ||
-        Array.isArray(req.query.page)
+        Object.keys(extra).length ||
+        typeof pageParam !== 'string' ||
+        !/^\d+$/.test(pageParam)
       )
         reject();
-      const page = Number(req.query.page ?? 1);
+      const page = Number(pageParam);
       if (!Number.isInteger(page) || page < 1 || page > 10000) reject();
       res.json(
         (

@@ -20,6 +20,12 @@ export const metadata = new Map(
 export function reject(httpStatus = 400) {
   throw Object.assign(Error(), { httpStatus });
 }
+export function clientQuery(req) {
+  const query = { ...req.query };
+  // Vercel includes the catch-all rewrite's path parameter in req.query.
+  if (process.env.VERCEL === '1') delete query.path;
+  return query;
+}
 function num(s, min, max, integer = false) {
   if (
     !/^-?\d+(\.\d+)?$/.test(s) ||
@@ -54,22 +60,16 @@ export function mountCatalog(app, db) {
   ]) {
     const car = M === Vehicle,
       route = '/api/' + path;
-    const cleanQuery = (req) => {
-      const query = { ...req.query };
-      // Vercel's catch-all rewrite forwards the matched path as ?path=...
-      if (process.env.VERCEL === '1') delete query.path;
-      return query;
-    };
     app.get(route + '/:id', db, async (req, res) => {
       const id = req.params.id;
-      if (!/^[\w.-]{1,100}$/.test(id) || Object.keys(cleanQuery(req)).length)
+      if (!/^[\w.-]{1,100}$/.test(id) || Object.keys(clientQuery(req)).length)
         reject();
       const item = await M.findOne({ id }, '-_id -__v').lean();
       if (!item) reject(404);
       res.json(car ? { ...item, ...metadata.get(id) } : item);
     });
     app.get(route, db, async (req, res) => {
-      const q = cleanQuery(req);
+      const q = clientQuery(req);
       const keys = [
         'page',
         'limit',

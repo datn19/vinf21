@@ -1,7 +1,7 @@
 {
   "Điểm nhận xe mô phỏng. Dịch vụ giao xe chưa được xác minh.": "Simulierter Abholort. Fahrzeugübergabe nicht verifiziert.",
   "Trang này chưa được kết nối với máy chủ.": "Für diese Seite ist kein API-Server eingerichtet.",
-  "Resend đã tiếp nhận thư xác nhận.": "Resend hat die Bestätigungs-E-Mail angenommen.",
+  "Gmail đã tiếp nhận thư xác nhận.": "Gmail hat die Bestätigungs-E-Mail angenommen.",
   "Chưa xác định được trạng thái gửi email.": "Der E-Mail-Versandstatus ist unbekannt.",
   "Đã lưu thay đổi nhưng chưa gửi được email xác nhận.": "Änderungen gespeichert. Die Bestätigungs-E-Mail konnte nicht gesendet werden.",
   "Không thể lưu. Vui lòng thử lại.": "Speichern fehlgeschlagen. Bitte erneut versuchen.",

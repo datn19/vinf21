@@ -1,7 +1,7 @@
 {
   "Điểm nhận xe mô phỏng. Dịch vụ giao xe chưa được xác minh.": "Point de retrait simulé. Service de livraison non vérifié.",
   "Trang này chưa được kết nối với máy chủ.": "Aucun serveur API configuré pour ce site.",
-  "Resend đã tiếp nhận thư xác nhận.": "Resend a accepté le courriel de confirmation.",
+  "Gmail đã tiếp nhận thư xác nhận.": "Gmail a accepté le courriel de confirmation.",
   "Chưa xác định được trạng thái gửi email.": "État d’envoi du courriel inconnu.",
   "Đã lưu thay đổi nhưng chưa gửi được email xác nhận.": "Modifications enregistrées. Le courriel de confirmation n’a pas pu être envoyé.",
   "Không thể lưu. Vui lòng thử lại.": "Enregistrement impossible. Réessayez.",

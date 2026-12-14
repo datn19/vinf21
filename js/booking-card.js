@@ -192,7 +192,7 @@ export function renderBooking(root, row, service, receipt = false) {
   if (row.mailStatus && row.mailStatus !== 'duplicate') {
     message.textContent = t(
       row.mailStatus === 'accepted'
-        ? 'Resend đã tiếp nhận thư xác nhận.'
+        ? 'Gmail đã tiếp nhận thư xác nhận.'
         : row.mailStatus === 'unknown'
           ? 'Chưa xác định được trạng thái gửi email.'
           : 'Đã lưu thay đổi nhưng chưa gửi được email xác nhận.',

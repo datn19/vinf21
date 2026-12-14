@@ -1,3 +1,4 @@
+import nodemailer from 'nodemailer';
 import { reference } from './reference.js';
 import { createHash } from 'node:crypto';
 const copy = {
@@ -150,55 +151,59 @@ export function template(event, language, item = {}) {
       '</div>',
   };
 }
-export async function notify(req, event, item) {
+
+export const gmailSender = 'vinf21.notification@gmail.com';
+
+export function createGmailTransport() {
+  const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, '');
+  if (!/^[a-zA-Z0-9]{16}$/.test(pass || '')) return null;
+  return nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    auth: { user: gmailSender, pass },
+    dnsTimeout: 4000,
+    connectionTimeout: 4000,
+    greetingTimeout: 4000,
+    socketTimeout: 6000,
+  });
+}
+
+export async function notify(
+  req,
+  event,
+  item,
+  createTransport = createGmailTransport,
+) {
   const user = req.firebaseUser;
   if (!user.email || user.email_verified !== true) return 'unverified';
   if (process.env.MAIL_MODE !== 'live') return 'disabled';
-  if (!process.env.RESEND_API_KEY || !process.env.MAIL_FROM)
-    return 'unconfigured';
   try {
-    const language = req.get('X-Site-Language');
-    const lang = Object.hasOwn(copy, language) ? language : 'vi';
+    const transport = createTransport();
+    if (!transport) return 'unconfigured';
     const key = createHash('sha256')
       .update([event, user.uid, item?._id].join(':'))
       .digest('hex');
-    const send = () =>
-      fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        redirect: 'error',
-        signal: AbortSignal.timeout(4000),
-        headers: {
-          Authorization: 'Bearer ' + process.env.RESEND_API_KEY,
-          'Content-Type': 'application/json',
-          'Idempotency-Key': key,
-        },
-        body: JSON.stringify({
-          from: process.env.MAIL_FROM,
-          to: [user.email],
-          ...template(event, lang, item),
-        }),
-      });
-    let response = await send();
-    if ([502, 503, 504].includes(response.status)) {
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      response = await send();
-    }
-    const body = await response.json().catch(() => null);
-    if (response.ok && body?.id) return 'accepted';
-    // Never log the provider's message (it can contain addresses).
-    console.warn(
-      'Resend',
-      event,
-      response.status,
-      /^[a-z_]{1,48}$/.test(body?.name || '') ? body.name : 'unknown',
-    );
-    return response.status === 403 ? 'forbidden' : 'failed';
+    const info = await transport.sendMail({
+      from: { name: 'VINf21', address: gmailSender },
+      to: { address: user.email },
+      messageId: '<' + key + '@gmail.com>',
+      ...template(event, req.get('X-Site-Language'), item),
+    });
+    return info.accepted.length ? 'accepted' : 'failed';
   } catch (error) {
-    console.warn(
-      'Resend',
-      event,
-      error.name === 'TimeoutError' ? 'timeout' : 'unavailable',
-    );
+    const code = error?.code;
+    const known = [
+      'EAUTH',
+      'EENVELOPE',
+      'EMESSAGE',
+      'ETIMEDOUT',
+      'ECONNECTION',
+      'EDNS',
+    ];
+    console.warn('Gmail SMTP', known.includes(code) ? code : 'unavailable');
+    if (code === 'EAUTH') return 'forbidden';
+    if (code === 'EENVELOPE') return 'failed';
     return 'unknown';
   }
 }

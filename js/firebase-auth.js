@@ -1,5 +1,5 @@
 import { applyTheme } from './theme.js';
-import { api } from './api.js';
+import { accountApi, api } from './api.js';
 // Public Firebase Web App identifiers. Session storage belongs to Firebase.
 const firebaseConfig = {
   apiKey: 'AIzaSyBr1s58TDg2hRtcTI13frfOMqEaltoivkQ',
@@ -25,13 +25,12 @@ function syncProfile(user, force = false) {
   profileSync = { user, controller };
   const timeout = setTimeout(() => controller.abort(), 24000);
   void (async () => {
-    const token = await user.getIdToken();
-    if (controller.signal.aborted) return;
-    const { preferences } = await api('auth/sync', {
-      method: 'POST',
-      token,
-      signal: controller.signal,
-    });
+    const { preferences } = await accountApi(
+      'auth/sync',
+      { method: 'POST', signal: controller.signal },
+      user,
+      () => activeAuth?.currentUser === user,
+    );
     if (preferences && !controller.signal.aborted) {
       const last = 'vinf21-pref-' + user.uid;
       const stamp = JSON.stringify(preferences);

@@ -1,4 +1,4 @@
-import { api } from './api.js';
+import { accountApi } from './api.js';
 import { loadAuth } from './firebase-auth.js';
 import { localizeText as t } from './language.js';
 let account,
@@ -16,13 +16,12 @@ export async function privateApi(path, options = {}, uid = account?.uid) {
     await user.reload();
     if (user.emailVerified) await user.getIdToken(true);
   }
-  const token = await user.getIdToken();
-  if (auth.currentUser !== user) throw Error('session');
-  const result = await api(path, {
-    ...options,
-    token,
-    signal: session?.signal,
-  });
+  const result = await accountApi(
+    path,
+    { ...options, signal: session?.signal },
+    user,
+    () => auth.currentUser === user,
+  );
   if (auth.currentUser !== user) throw Error('session');
   return result;
 }

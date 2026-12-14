@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import { apiBase } from '../js/api-origin.js';
 import { notify, template } from '../backend/src/mail.js';
 import { once } from 'node:events';
+import { mountMember } from '../backend/src/member.js';
+import { Order, TestDrive } from '../backend/src/models.js';
+import { AccessoryOrder, ServiceBooking } from '../backend/src/simulations.js';
 const pages = new URL('https://datn19.github.io/vinf21/');
 assert.equal(apiBase(pages, ''), null);
 for (const bad of [
@@ -98,6 +101,79 @@ try {
 } finally {
   server.close();
 }
+
+const memberReads = new Map();
+mountMember(
+  {
+    get: (path, ...handlers) => memberReads.set(path, handlers.at(-1)),
+    put() {},
+    post() {},
+    delete() {},
+  },
+  () => {},
+  () => {},
+);
+for (const [path, Model] of [
+  ['orders', Order],
+  ['test-drives', TestDrive],
+  ['service-bookings', ServiceBooking],
+  ['accessory-orders', AccessoryOrder],
+]) {
+  const handler = memberReads.get('/api/' + path);
+  const originalFind = Model.find;
+  let reads = 0;
+  let offset;
+  Model.find = (filter, projection) => {
+    reads++;
+    assert.deepEqual(filter, { userUid: 'verified-test-uid' });
+    assert.equal(projection, '-userUid -contact');
+    const chain = {
+      sort(value) {
+        assert.deepEqual(value, { createdAt: -1, _id: -1 });
+        return chain;
+      },
+      skip(value) {
+        offset = value;
+        return chain;
+      },
+      limit(value) {
+        assert.equal(value, 50);
+        return chain;
+      },
+      async lean() {
+        return [];
+      },
+    };
+    return chain;
+  };
+  const read = (query) =>
+    handler(
+      { query, firebaseUser: { uid: 'verified-test-uid' } },
+      { json: (rows) => assert.deepEqual(rows, []) },
+    );
+  try {
+    await read({ page: '1', path });
+    assert.equal(offset, 0);
+    await read({ page: '2', path });
+    assert.equal(offset, 50);
+    for (const query of [
+      { page: ['1', '2'], path },
+      { page: '0', path },
+      { page: '10001', path },
+      { page: '1', path, userUid: 'other' },
+    ]) await assert.rejects(read(query), { httpStatus: 400 });
+    delete process.env.VERCEL;
+    await read({});
+    assert.equal(offset, 0);
+    await assert.rejects(read({ page: '1', path }), { httpStatus: 400 });
+    assert.equal(reads, 3);
+  } finally {
+    process.env.VERCEL = '1';
+    Model.find = originalFind;
+  }
+}
+console.log('OK: four account lists handle Vercel rewrite metadata and preserve UID scope and pagination');
+
 for (const language of ['vi', 'en', 'fr', 'de']) {
   const subjects = new Set();
   for (const event of [
@@ -119,31 +195,89 @@ for (const language of ['vi', 'en', 'fr', 'de']) {
   }
   assert.equal(subjects.size, 9);
 }
-// Isolated transport test, no delivery or DB writes.
-const keys = [];
-global.fetch = async (_, init) => {
-  keys.push(init.headers['Idempotency-Key']);
-  return keys.length === 1
-    ? Response.json({}, { status: 503 })
-    : Response.json({ id: 'ok' });
-};
-Object.assign(process.env, {
-  MAIL_MODE: 'live',
-  MAIL_FROM: 'unit@example.invalid',
-  RESEND_API_KEY: 'unused',
+const sent = [];
+const createTransport = () => ({
+  async sendMail(message) {
+    sent.push(message);
+    return { accepted: [message.to.address] };
+  },
 });
+process.env.MAIL_MODE = 'live';
 const req = {
   firebaseUser: { email: 'unit@example.invalid', uid: 'unit' },
-  get: () => 'vi',
+  get: () => 'de',
 };
-assert.equal(await notify(req, 'welcome'), 'unverified');
+assert.equal(await notify(req, 'welcome', undefined, createTransport), 'unverified');
+assert.equal(sent.length, 0);
 req.firebaseUser.email_verified = true;
-assert.equal(await notify(req, 'welcome'), 'accepted');
-assert.equal(keys.length, 2);
-assert.equal(keys[0], keys[1]);
-global.fetch = async () =>
-  Response.json({ name: 'validation_error' }, { status: 403 });
-assert.equal(await notify(req, 'welcome'), 'forbidden');
-console.log(
-  'OK: API routing, preflight, 401, invalid JSON, 36 templates, isolated mail retry and 403',
-);
+assert.equal(await notify(req, 'welcome', undefined, () => null), 'unconfigured');
+assert.equal(await notify(req, 'welcome', undefined, createTransport), 'accepted');
+assert.equal(sent.length, 1);
+assert.equal(sent[0].to.address, req.firebaseUser.email);
+assert.equal(sent[0].from.address, 'vinf21.notification@gmail.com');
+assert.equal(sent[0].subject, template('welcome', 'de').subject);
+assert.match(sent[0].messageId, /^<[a-f0-9]{64}@gmail\.com>$/);
+for (const language of ['vi', 'en', 'fr', 'de']) {
+  const messages = new Set();
+  for (const event of [
+    'welcome',
+    ...['test-drives', 'orders', 'service-bookings', 'accessory-orders']
+      .flatMap((event) => [event, event + '-cancel']),
+  ]) {
+    const item = event === 'welcome' ? undefined : { _id: 'abc' };
+    const request = { ...req, get: () => language };
+    assert.equal(await notify(request, event, item, createTransport), 'accepted');
+    const message = sent.at(-1);
+    assert.equal(message.to.address, req.firebaseUser.email);
+    assert.deepEqual(
+      { subject: message.subject, html: message.html, text: message.text },
+      template(event, language, item),
+    );
+    messages.add(message.messageId);
+  }
+  assert.equal(messages.size, 9);
+}
+let attempts = 0;
+assert.equal(await notify(req, 'orders', {}, () => ({
+  async sendMail() {
+    attempts++;
+    throw Object.assign(new Error(), { code: 'ETIMEDOUT' });
+  },
+})), 'unknown');
+assert.equal(attempts, 1);
+console.log('OK: API routing, CORS, 401, invalid JSON, 36 templates, Gmail recipient and SMTP failure');
+
+globalThis.location = pages;
+globalThis.document = { documentElement: { lang: 'vi' } };
+const { accountApi } = await import('../js/api.js');
+const originalFetch = globalThis.fetch;
+const refreshes = [];
+const firebaseUser = {
+  async getIdToken(refresh) {
+    refreshes.push(refresh);
+    return refresh ? 'fresh' : 'cached';
+  },
+};
+try {
+  globalThis.fetch = async (url, options) => {
+    assert.equal(url, 'https://vinf21.vercel.app/api/auth/sync');
+    assert.equal(options.method, 'POST');
+    return options.headers.Authorization === 'Bearer fresh'
+      ? Response.json({ synced: true })
+      : Response.json({}, { status: 401 });
+  };
+  assert.deepEqual(
+    await accountApi('auth/sync', { method: 'POST' }, firebaseUser, () => true),
+    { synced: true },
+  );
+  assert.deepEqual(refreshes.splice(0), [false, true]);
+  globalThis.fetch = async () => Response.json({}, { status: 503 });
+  await assert.rejects(
+    accountApi('orders', { method: 'POST' }, firebaseUser, () => true),
+    { status: 503 },
+  );
+  assert.deepEqual(refreshes, [false]);
+} finally {
+  globalThis.fetch = originalFetch;
+}
+console.log('OK: authenticated API refreshes once on 401 and never retries a 503');
