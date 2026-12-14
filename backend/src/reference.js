@@ -1,6 +1,5 @@
 import { createHash } from 'node:crypto';
 
-// Stable for existing records too. Ownership checks still use UID and internal ID.
 export function reference(item) {
   const prefix = item.vehicleSnapshot?.items
     ? 'PK'

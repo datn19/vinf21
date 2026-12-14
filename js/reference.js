@@ -1,6 +1,5 @@
 import { homeMenus, footerGroups } from '../data/home-menu.js';
 import { localURL, resolveRoute } from './routes.js';
-// A missing reference is explicitly a missing page, never a completed clone.
 
 export function renderReference(main) {
   const slug = new URLSearchParams(location.search).get('route') || '';
@@ -25,7 +24,7 @@ export function renderReference(main) {
       return false;
     }
   });
-  main.innerHTML = /* HTML */ `
+  main.innerHTML =  `
     <section class="container narrow">
       <h1></h1>
       <p>

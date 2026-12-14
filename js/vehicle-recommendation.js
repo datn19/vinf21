@@ -13,7 +13,6 @@ const HISTORY_KEY = 'vinfast-search-history';
 const HISTORY_LIMIT = 10;
 const vehicleVectors = new WeakMap();
 
-// Đọc lịch sử tìm kiếm
 export function readSearchHistory() {
   try {
     const values = JSON.parse(
@@ -28,7 +27,6 @@ export function readSearchHistory() {
   }
 }
 
-// Lưu lịch sử, không lưu trùng lặp
 export function saveSearchHistory(value) {
   const query = value.trim().slice(0, 80);
   if (!query) return;
@@ -45,7 +43,6 @@ export function saveSearchHistory(value) {
   } catch {}
 }
 
-// Xóa một từ khóa
 export function removeSearchHistory(value) {
   const history = readSearchHistory().filter(
     (item) => normalize(item) !== normalize(value),
@@ -56,14 +53,12 @@ export function removeSearchHistory(value) {
   } catch {}
 }
 
-// Xóa toàn bộ lịch sử
 export function clearSearchHistory() {
   try {
     localStorage.removeItem(HISTORY_KEY);
   } catch {}
 }
 
-// Xây dựng vector đặc trưng của xe
 export function vehicleVector(product) {
   if (vehicleVectors.has(product)) return vehicleVectors.get(product);
   const features = new Map();
@@ -99,7 +94,6 @@ export function vehicleVector(product) {
   return features;
 }
 
-// Độ tương đồng Cosine
 export function cosineSimilarity(a, b, weights) {
   let dot = 0;
   let normA = 0;
@@ -120,7 +114,6 @@ export function cosineSimilarity(a, b, weights) {
     : 0;
 }
 
-// Xây dựng hồ sơ sở thích người dùng
 function buildUserProfile() {
   const profile = new Map();
   const byId = new Map(products.map((p) => [p.id, p]));
@@ -138,17 +131,14 @@ function buildUserProfile() {
     }
   }
 
-  // Xe yêu thích có trọng số cao nhất
   for (const id of favoriteIds()) {
     addVehicle(id, 3);
   }
 
-  // Xe xem gần đây
   recentVehicles.read().forEach((id, index) => {
     addVehicle(id, 2 / (1 + index * 0.15));
   });
 
-  // Từ khóa đã tìm kiếm
   readSearchHistory().forEach((query, index) => {
     const key = normalize(query).replace(/\s+/g, '');
     if (!key) return;
@@ -181,7 +171,6 @@ export function hasRecommendationProfile() {
   return buildUserProfile().size > 0;
 }
 
-// Gợi ý mẫu xe dựa trên Content-based Filtering
 export function recommendVehicles(limit = 4) {
   const profile = buildUserProfile();
   const favorites = favoriteIds();
@@ -205,7 +194,6 @@ export function recommendVehicles(limit = 4) {
     .map((item) => item.product);
 }
 
-// Gợi ý từ khóa khi đang nhập
 export function autocompleteKeywords(query, limit = 5) {
   const key = normalize(query).replace(/\s+/g, '');
   if (!key) return [];

@@ -24,7 +24,7 @@ const minVehicles = 2;
 const ids = ['left', 'right', 'third', 'fourth'];
 const general = 'Thông tin chung';
 const missing = 'Chưa có dữ liệu';
-// Ảnh studio cùng mẫu xe, dùng làm tham chiếu khi ảnh phiên bản có chữ quảng bá.
+
 const comparisonImages = {
   vf2: 'assets/vf2/white.webp',
   vf3: 'assets/vf3.webp',
@@ -120,7 +120,7 @@ function bestIndexes(id, values, measured) {
   const scale = new Set(
     scales.filter(Boolean).map(({ unit, cycle }) => `${unit}/${cycle}`),
   );
-  // Mỗi ô có số phải cùng đơn vị và phép đo. Bỏ qua giá trị có nhiều con số hoặc điều kiện riêng.
+
   if (
     valid.length < 2 ||
     valid.length !== values.filter((value) => !absence(value)).length ||

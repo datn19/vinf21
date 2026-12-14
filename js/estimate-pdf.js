@@ -1,4 +1,4 @@
-// Single A5 page. Mulish.ttf uses a Unicode BMP (format 4) character map.
+
 function mulish(bytes) {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
   const u16 = offset => view.getUint16(offset);
@@ -129,17 +129,31 @@ async function vehiclePhoto(sources) {
       ctx.drawImage(image,(660-w)/2,(410-h)/2,w,h);
       const blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.94));
       return new Uint8Array(await blob.arrayBuffer());
-    } catch { /* Try the model preview if the selected image disallows canvas access. */ }
+    } catch {  }
   }
 }
-export async function downloadEstimate(data,fontURL) {
+export async function createEstimateFile(data,fontURL) {
   const [font,photo] = await Promise.all([
-    fetch(fontURL).then(r=>r.arrayBuffer()),vehiclePhoto(data.images),
+    fetch(fontURL).then(r => {
+      if (!r.ok) throw Error('PDF font unavailable');
+      return r.arrayBuffer();
+    }),
+    vehiclePhoto(data.images),
   ]);
-  const url = URL.createObjectURL(estimatePDF(new Uint8Array(font),photo,data));
+  const name = 'VinFast-'+data.model.replace(/^VinFast\s*/i,'').replace(/[^a-z0-9]+/gi,'-')+'-Du-toan-lan-banh.pdf';
+  return new File([estimatePDF(new Uint8Array(font),photo,data)], name, { type: 'application/pdf' });
+}
+
+export function downloadEstimateFile(file, preview = false) {
+  const url = URL.createObjectURL(file);
   const link = document.createElement('a');
-  link.download = 'VinFast-'+data.model.replace(/^VinFast\s*/i,'').replace(/[^a-z0-9]+/gi,'-')+'-Du-toan-lan-banh.pdf';
+  if (preview) {
+    link.target = '_blank';
+    link.rel = 'noopener';
+  } else link.download = file.name;
   link.href = url;
+  document.body.append(link);
   link.click();
-  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }

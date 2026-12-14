@@ -1,5 +1,4 @@
-/* Chỉ các điều chỉnh cần thiết cho nội dung menu/footer đã xác minh.
-   Chưa phải thông số layout đo từ screenshot trang gốc. Không ảnh hưởng trang con. */
+
 body.shared-chrome .nav-direct > a {
   font-size: 12px;
   display: block;
@@ -396,7 +395,6 @@ body.shared-chrome {
   }
 }
 
-/* Reserve the chevron slot: revealing it must not move menu labels. */
 body.shared-chrome .nav-trigger {
   display: inline-flex;
   align-items: center;
@@ -426,7 +424,6 @@ body.shared-chrome .nav-trigger[aria-expanded='true'] .nav-chevron {
   transform: rotate(180deg);
 }
 
-/* Header scroll glassmorphism, reading progress bar & sliding nav indicator */
 body.shared-chrome #site-header {
   transition: background-color 0.25s ease, box-shadow 0.25s ease, backdrop-filter 0.25s ease;
 }
@@ -566,7 +563,6 @@ body.shared-chrome .menu-toggle svg {
   }
 }
 
-/* Mega-menu product card micro-animations */
 body.shared-chrome .mega-product-card {
   border-radius: 10px;
   border: 1px solid transparent;
@@ -624,7 +620,7 @@ body.shared-chrome .mega-product-card:hover img {
     animation: none !important;
   }
 }
-/* Compact vehicle cards */
+
 @media (min-width: 1280px) {
     #site-header .mega-product-card {
         min-height: 200px;
@@ -642,4 +638,70 @@ body.shared-chrome .mega-product-card:hover img {
         font-size: 16px;
         margin: 4px 0;
     }
+}
+.mobile-nav-close {
+  display: none;
+}
+@media (max-width: 1050px) {
+  body.shared-chrome #main-nav {
+    background: var(--surface);
+    padding: 6px max(14px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(14px, env(safe-area-inset-left));
+    overscroll-behavior: contain;
+    box-shadow: 0 12px 24px #0003;
+  }
+  body.shared-chrome #main-nav .mobile-nav-close {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-inline-start: auto;
+    min-height: 44px;
+    padding: 0 10px;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+  }
+  body.shared-chrome #main-nav :is(.nav-trigger, .nav-direct > a) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 47px;
+    padding: 8px 4px;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+@media (max-width: 768px) {
+  body.shared-chrome .header-inner {
+    gap: 4px;
+    padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+  }
+  body.shared-chrome .header-utilities {
+    gap: clamp(2px, 1vw, 8px);
+    flex: none;
+  }
+  body.shared-chrome .brand img {
+    width: clamp(68px, 23vw, 125px);
+    object-fit: contain;
+  }
+  body.shared-chrome :is(.menu-toggle, .theme-toggle, .account-trigger, .quick-search-trigger) {
+    display: grid;
+    place-items: center;
+    width: clamp(38px, 10vw, 44px);
+    min-height: 44px;
+    padding: 0;
+  }
+  body.shared-chrome .menu-toggle span { display: none; }
+  body.shared-chrome .menu-toggle svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+  }
+  body.shared-chrome .language-trigger {
+    min-height: 44px;
+    padding-inline: 6px;
+  }
 }

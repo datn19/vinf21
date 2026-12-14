@@ -1,4 +1,4 @@
-// Chỉ xử lý bản trích xuất được cấp phép trên máy, không gọi dịch vụ geocoding.
+
 const fs = require('node:fs');
 const path = require('node:path');
 const input = process.argv[2];
@@ -41,7 +41,7 @@ const fullPublishedAddresses = new Set([
   'warranty-camau',
   'warranty-vinhlong',
 ]);
-// Thành phần đọc từ chính địa chỉ công bố; không suy ra số nhà từ tọa độ.
+
 const publishedRoads = {
   'official-laichau': 'Đường 30/4',
   'official-camau-thuduy': 'Lý Thường Kiệt',
@@ -308,7 +308,7 @@ for (const item of supplementalAddressLocations) {
   additional.push(item);
   quality[item.id] = makeQuality(item, null);
 }
-// Hai nguồn cùng số nhà/đường nhưng khác phường: giữ nguyên và nêu xung đột.
+
 quality['haiphong-bachdang'].verificationIssues.push({
   field: 'historicalWard',
   previous: 'Hạ Lý (bài khai trương 2021)',
@@ -318,7 +318,7 @@ quality['haiphong-bachdang'].verificationIssues.push({
 });
 quality['haiphong-bachdang'].addressConfidence = 'UNVERIFIED';
 quality['haiphong-bachdang'].verifiedAddress = null;
-// Cùng showroom Cao Lãnh trong hai tài liệu; bổ sung đường từ danh mục công bố.
+
 Object.assign(quality['drive-dongthap'], {
   addressConfidence: 'VERIFIED_OFFICIAL',
   verifiedAddress:
@@ -400,7 +400,7 @@ for (const osm of geo.locations) {
   additional.push(item);
   quality[item.id] = makeQuality(item, osm);
 }
-// Khoảng cách gần không đủ chứng minh trùng: lưu cặp để rà soát, không tự xóa.
+
 const nearbyPairs = [];
 const combined = [...baseline, ...additional];
 for (let i = 0; i < combined.length; i++) {

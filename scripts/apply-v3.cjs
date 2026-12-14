@@ -1,4 +1,4 @@
-// Compile the supplied Markdown into the same per-variant records as V1/V2.
+
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {

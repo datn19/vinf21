@@ -5,9 +5,9 @@ import { imageGalleryMarkup, specTableMarkup } from './product-markup.js';
 export function renderWild(main) {
   const asset = (file) => localURL(`assets/vf-wild/${file}.webp`);
   const photo = (file, alt) =>
-    /* HTML */ `<img src="${asset(file)}" alt="${alt}" loading="lazy" />`;
+     `<img src="${asset(file)}" alt="${alt}" loading="lazy" />`;
   document.title = 'VF Wild — VinFast mô phỏng';
-  main.innerHTML = /* HTML */ `
+  main.innerHTML =  `
     <section class="verified-car-hero wild-hero">
       <img
         src="${asset('hero')}"

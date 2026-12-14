@@ -9,7 +9,7 @@ const money = (value) =>
     : new Intl.NumberFormat('vi-VN').format(value) + ' VNĐ';
 const url = (item) => localURL('pages/accessory.html?id=' + item.id);
 const picture = (item) =>
-  /* HTML */ `<img
+   `<img
     src="${localURL('assets/accessories/' + item.image)}"
     alt="${item.name}"
     width="600"
@@ -18,11 +18,11 @@ const picture = (item) =>
   />`;
 const add = item => Number.isSafeInteger(item.price)&&item.price>0?'<button type="button" class="button secondary" data-add-accessory="'+item.id+'">Thêm vào giỏ</button>':'';
 const cards = (items) =>
-  /* HTML */ `<div class="accessories-grid">
+   `<div class="accessories-grid">
     ${items
       .map(
         (item) =>
-          /* HTML */ `<article>
+           `<article>
             <a href="${url(item)}"
               >${picture(item)}
               <p class="eyebrow">${item.category}</p>
@@ -38,7 +38,7 @@ const cards = (items) =>
 
 export function renderAccessories(main) {
   document.title = 'Phụ kiện xe — VinFast mô phỏng';
-  main.innerHTML = /* HTML */ `<section class="page-heading">
+  main.innerHTML =  `<section class="page-heading">
       <div class="container">
         <h1>Phụ kiện xe</h1>
       </div>
@@ -54,7 +54,7 @@ export function renderAccessory(main) {
     (item) => item.id === new URLSearchParams(location.search).get('id'),
   );
   if (!item) {
-    main.innerHTML = /* HTML */ `<section class="container">
+    main.innerHTML =  `<section class="container">
       <h1>Không tìm thấy phụ kiện</h1>
       <a class="button" href="${localURL('pages/accessories.html')}"
         >Danh mục phụ kiện</a
@@ -63,7 +63,7 @@ export function renderAccessory(main) {
     return;
   }
   document.title = item.name + ' — VinFast mô phỏng';
-  main.innerHTML = /* HTML */ `<nav
+  main.innerHTML =  `<nav
       class="breadcrumb container"
       aria-label="Đường dẫn"
     >
@@ -85,7 +85,7 @@ export function renderAccessory(main) {
             ${item.specs
               .map(
                 ([name, value]) =>
-                  /* HTML */ `<div>
+                   `<div>
                     <dt>${name}</dt>
                     <dd>${value}</dd>
                   </div>`,

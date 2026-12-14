@@ -1,4 +1,4 @@
-// Compile the supplied Markdown into the shared variant records, after V3.
+
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const {
@@ -144,7 +144,7 @@ function apply(data) {
       const [, label, value] = match;
       bullets++;
       if (label === 'Quãng đường NEDC / Pin / Sạc') {
-        // Petrol vehicles already resolve every field in these groups to N/A.
+
         assert(model.historical && value === 'Không áp dụng');
         processed += 3;
       } else if (label === 'Quãng đường thử nghiệm' && value.includes('; ')) {

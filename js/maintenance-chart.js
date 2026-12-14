@@ -13,10 +13,10 @@ export function addMaintenanceChart(main) {
   const section = main.querySelector('#maintenance-schedule');
   section.insertAdjacentHTML(
     'beforeend',
-    /* HTML */ `<div class="maintenance-chart">
+     `<div class="maintenance-chart">
       <label for="schedule-model">Lịch bảo dưỡng theo mẫu xe</label
       ><select id="schedule-model">
-        ${models.map(([id, name]) => /* HTML */ `<option value="${id}">${name}</option>`).join('')}
+        ${models.map(([id, name]) =>  `<option value="${id}">${name}</option>`).join('')}
       </select>
       <p id="schedule-title" role="status">Lịch bảo dưỡng VF 3</p>
       <div

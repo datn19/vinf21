@@ -110,7 +110,6 @@
   }
 }
 
-/* Preserve the complete photographic composition, including wheels and bumpers. */
 .vf3-hero > img {
   aspect-ratio: 12/5;
   object-fit: contain;

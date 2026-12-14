@@ -37,13 +37,13 @@ export async function syncProfile(req, res) {
   try {
     profile = await write(true);
   } catch (error) {
-    // Concurrent first sign-ins can race on the unique Firebase UID index.
+
     if (error.code !== 11000 || error.keyPattern?.firebaseUid !== 1)
       throw error;
     profile = await write(false);
     if (!profile) throw error;
   }
-  // Only one atomic write can observe the first transition to verified.
+
   const welcome = fields.emailVerified && !profile?.emailVerified;
   const current = await User.findOne(filter).select(profileFields).lean();
   if (welcome) current.mailStatus = await notify(req, 'welcome');

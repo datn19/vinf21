@@ -1,4 +1,4 @@
-// Chỉ dùng khi phát triển: tạo các file HTML đầu vào nhỏ, không phải bước build bắt buộc.
+
 const fs = require('node:fs');
 const entries = [
   ['index.html', 'home', 'Trang chủ'],
@@ -14,7 +14,7 @@ for (const [file, page, title] of entries) {
   const prefix = file.startsWith('pages/') ? '../' : './';
   fs.writeFileSync(
     file,
-    /* HTML */ `<!doctype html>
+     `<!doctype html>
       <html lang="vi">
         <head>
           <meta charset="utf-8" />

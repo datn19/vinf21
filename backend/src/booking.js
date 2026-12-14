@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { present } from './reference.js';
 import scooterDirectory from '../../data/locator/showrooms-scooter.json' with { type: 'json' };
-import { limit } from './limits.js';
+import { accountLimit } from './limits.js';
 import { notify } from './mail.js';
 import { quote } from '../../js/order-pricing.js';
 import { Vehicle, Showroom, TestDrive, Order } from './models.js';
@@ -21,7 +21,7 @@ const scooterShops = new Map(
 function eligible(place, v, service) {
   if (!place.province || !place.types?.includes(v.type + '_showroom'))
     return false;
-  // Directory entries can only represent an unverified simulated handover.
+
   return (
     service === 'test-drive' ||
     (v.type === 'scooter' && scooterShops.has(place.id)) ||
@@ -187,8 +187,8 @@ export function mountBooking(app, auth, db) {
     '/api/orders',
     auth,
     verified,
-    limit('orders', 6, 600000),
     db,
+    accountLimit('orders', 6, 600000),
     async (req, res) => {
       const { v, variant, snapshot } = await selection(req, 'pickup', [
         'color',
@@ -209,8 +209,8 @@ export function mountBooking(app, auth, db) {
     '/api/test-drives',
     auth,
     verified,
-    limit('test-drives', 6, 600000),
     db,
+    accountLimit('test-drives', 6, 600000),
     async (req, res) => {
       const { v, snapshot } = await selection(req, 'test-drive', [
         'date',

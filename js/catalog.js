@@ -76,7 +76,7 @@ function productCard(p, favorites, compareSet = new Set(), eager = false) {
         .join('')}</div>`
     : '';
 
-  return /* HTML */ `<article class="product-card">
+  return  `<article class="product-card">
     ${image}
     <div class="product-card-meta">
       <p class="eyebrow">${p.segment}</p>
@@ -113,7 +113,7 @@ function productCard(p, favorites, compareSet = new Set(), eager = false) {
     <div class="product-card-actions">
       ${
         p.detail || p.detailPath
-          ? /* HTML */ `<a class="text-link" href="${detailHref}">Khám phá ${p.name} →</a>`
+          ?  `<a class="text-link" href="${detailHref}">Khám phá ${p.name} →</a>`
           : '<p class="muted">Đã có dữ liệu danh mục; chưa tái tạo trang chi tiết.</p>'
       }
       ${
@@ -152,7 +152,7 @@ function filterIcon(name) {
 }
 
 function filterMarkup(seatOptions) {
-  return /* HTML */ `<form class="catalog-filter" role="search">
+  return  `<form class="catalog-filter" role="search">
     <div class="catalog-categories" role="group" aria-label="Nhóm xe">
       ${catalogGroups.map(([id, label]) => `<button type="button" data-catalog-group="${id}" aria-pressed="false" data-i18n-compact>${label}</button>`).join('')}
     </div>
@@ -271,7 +271,7 @@ export function renderCatalog(main) {
     ...new Set(products.map((p) => p.seats).filter(Boolean)),
   ].sort((a, b) => a - b);
 
-  main.innerHTML = /* HTML */ `<section class="container">
+  main.innerHTML =  `<section class="container">
       <p class="eyebrow">Khám phá sản phẩm</p>
       <h1>Các dòng xe VinFast</h1>
       <p class="muted">

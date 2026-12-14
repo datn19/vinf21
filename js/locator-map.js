@@ -131,8 +131,7 @@ export async function createMap(container, select, drag, failed) {
         'icon-ignore-placement': true,
       },
     });
-    // Keep the background and count in one symbol so tile transitions
-    // cannot draw a new circle with an old (or missing) count.
+
     map.addImage('vf-group', pin(null, 56), { pixelRatio: 2 });
     map.addLayer({
       id: 'groups',
@@ -180,8 +179,7 @@ export async function createMap(container, select, drag, failed) {
       if (rev !== revision) return;
       if (data.glyphs?.startsWith('/'))
         data.glyphs = new URL(url).origin + data.glyphs;
-      // The live MVT endpoint sends conflicting CORS headers. Use the
-      // provider's range-enabled archive for both colour schemes.
+
       if (!backup && data.sources.vietnam?.tiles) {
         data.sources.vietnam = {
           type: 'vector',
@@ -210,7 +208,7 @@ export async function createMap(container, select, drag, failed) {
     );
     map.on('mouseleave', layer, () => (map.getCanvas().style.cursor = ''));
   }
-  // Hit testing follows the same priority as the visible layers.
+
   map.on('click', async (event) => {
     if (!ready) return;
     const [feature] = map.queryRenderedFeatures(event.point, {

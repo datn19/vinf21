@@ -13,7 +13,7 @@ const colors = [
 
 export function renderEvoGrand(main) {
   document.title = 'Evo Grand — VinFast mô phỏng';
-  main.innerHTML = /* HTML */ ` <section
+  main.innerHTML =  ` <section
       class="detail-intro container scooter-product-hero"
     >
       <div>

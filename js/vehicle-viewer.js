@@ -2,7 +2,7 @@ import { localURL } from './routes.js';
 
 let modelViewerReady;
 function loadModelViewer() {
-  // Không tải thư viện WebGL cho các trang chỉ có ảnh 2D.
+
   if (!modelViewerReady) {
     modelViewerReady =
       import('https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js').catch(
@@ -180,7 +180,7 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
   }
   function fail(message) {
     changeMode('2d');
-    // Bỏ phần tử đã lỗi để lần thử sau thực sự nạp lại GLB.
+
     model = null;
     status.textContent = message + ' Bạn vẫn có thể xem ảnh 2D.';
   }
@@ -193,7 +193,7 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
     image.src = localURL(frames[frame]);
     try {
       await image.decode();
-      // Bỏ kết quả tải cũ khi đổi màu hoặc kéo liên tục.
+
       if (ticket !== request || mode !== '360') return;
       image.style.scale = zoom;
       interactive.replaceChildren(image);
@@ -207,7 +207,7 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
     if (!model?.loaded || !model.model || !colors[selected]) return;
     const swatch = colors[selected];
     const color = config.model.paint?.[swatch.name] || swatch;
-    // Chỉ đổi vật liệu thân xe được khai báo, không tô lại kính/lốp/nội thất.
+
     model.variantName = color.variant ?? null;
     if (color.variant) return;
     for (const material of model.model.materials) {
@@ -350,7 +350,7 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
     if (event.key === 'Home') reset();
     else updateZoom(zoom + (event.key === '-' ? -0.25 : 0.25));
   });
-  // Giữ sự kiện màu và carousel sẵn có; theo dõi màu đã thực sự được chọn.
+
   if (swatches) {
     swatches.setAttribute('role', 'group');
     swatches.setAttribute('aria-label', `Chọn màu ${config.name}`);
@@ -360,7 +360,7 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
       );
       if (index < 0 || index === selected) return;
       selected = index;
-      // Đổi màu chỉ crossfade; giữ mức zoom để xe không đột ngột đổi kích thước.
+
       if (mode === '360') showFrame(frame);
       if (mode === '3d') applyMaterial();
     }).observe(swatches, {
@@ -426,7 +426,7 @@ export function mountVehicleViewer(root, config, { stage, swatches, name }) {
     interactive.addEventListener(event, () => {
       previousX = null;
     });
-  // 2D cuộn trang bình thường; chỉ Ctrl+cuộn khi chủ động xem ảnh lớn.
+
   for (const target of [stage, interactive]) {
     let pinchStart = 0,
       pinchZoom = 1;

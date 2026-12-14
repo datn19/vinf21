@@ -50,7 +50,7 @@ async function touchDrag(
   { steps = 10, delay = 18 } = {},
 ) {
   const p = await center(viewport);
-  // Real browser touch input via CDP, not JavaScript-dispatched PointerEvents.
+
   await cdp.send('Input.dispatchTouchEvent', {
     type: 'touchStart',
     touchPoints: [{ x: p.x, y: p.y, id: 1 }],

@@ -4,7 +4,7 @@ import { Vehicle, Showroom } from './models.js';
 import { reject, summary } from './catalog.js';
 import { dayEnd, saveRequest, verified } from './booking.js';
 import { exact, requestId } from './library.js';
-import { limit } from './limits.js';
+import { accountLimit } from './limits.js';
 
 function model(collection, fields) {
   const schema = new mongoose.Schema(
@@ -139,8 +139,8 @@ export function mountSimulations(app, auth, db) {
     '/api/service-bookings',
     auth,
     verified,
-    limit('service-bookings', 6, 600000),
     db,
+    accountLimit('service-bookings', 6, 600000),
     async (req, res) => {
       const b = req.body;
       if (
@@ -195,8 +195,8 @@ export function mountSimulations(app, auth, db) {
     '/api/accessory-orders',
     auth,
     verified,
-    limit('accessory-orders', 6, 600000),
     db,
+    accountLimit('accessory-orders', 6, 600000),
     async (req, res) => {
       const b = req.body;
       if (!exact(b, ['requestId', 'items']) || !requestId(b.requestId))

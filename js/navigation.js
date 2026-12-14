@@ -28,7 +28,7 @@ export const pageURL = (page, query = '') =>
 const sessionKey = 'vinfast-demo-signed-in';
 
 function removeLegacyAccount() {
-  // Xóa đúng các khóa của bản demo cũ, không đọc lại giá trị.
+
   for (const storageName of ['localStorage', 'sessionStorage']) {
     try {
       const storage = window[storageName];
@@ -36,7 +36,7 @@ function removeLegacyAccount() {
       storage.removeItem('vinfast-accounts');
       storage.removeItem('vinfast-session');
     } catch {
-      // Tính năng demo vẫn dùng được trong trang khi trình duyệt khóa bộ nhớ.
+
     }
   }
 }
@@ -90,7 +90,7 @@ function vehicleThumbLink(product) {
 export function mountNavigation() {
   initTheme();
   document.body.classList.add('shared-chrome');
-  document.querySelector('#site-header').innerHTML = /* HTML */ `<div
+  document.querySelector('#site-header').innerHTML =  `<div
       class="header-inner"
     >
       <a
@@ -104,6 +104,7 @@ export function mountNavigation() {
           height="40"
       /></a>
       <nav id="main-nav" aria-label="Điều hướng chính">
+        <button type="button" class="mobile-nav-close">Đóng <span aria-hidden="true">×</span></button>
         <span class="nav-indicator" aria-hidden="true"></span>${homeMenuMarkup()}
       </nav>
       <a class="button header-cta" href="${pageURL('test-drive')}">
@@ -334,7 +335,6 @@ export function mountNavigation() {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4Z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z" fill="#34A853"/><path d="M6.4 14a6 6 0 0 1 0-4V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14Z" fill="#FBBC05"/><path d="M12 5.9c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1Z" fill="#EA4335"/></svg>
             <span>Google</span>
           </button>
-
 
         </div>
       </div>
@@ -802,6 +802,11 @@ export function mountNavigation() {
     nav.classList.remove('is-open');
     dismissPanel('mega');
   }
+  const closeButton = nav.querySelector('.mobile-nav-close');
+  closeButton.addEventListener('click', () => {
+    closeMobile();
+    toggle.focus();
+  });
   const finePointer = matchMedia('(hover: hover) and (min-width: 1051px)');
   triggers.forEach((trigger) => {
     const panel = document.getElementById(trigger.getAttribute('aria-controls'));
@@ -840,6 +845,7 @@ export function mountNavigation() {
     if (!open) {
       toggle.setAttribute('aria-expanded', 'true');
       nav.classList.add('is-open');
+      nav.scrollTop = 0;
     }
   });
   document.addEventListener('click', (e) => {
@@ -880,7 +886,6 @@ export function mountNavigation() {
     if (a.href === location.href) a.setAttribute('aria-current', 'page');
   });
 
-  // Thanh chỉ báo trượt mượt theo mục đang rê chuột / mở menu trên desktop.
   const indicator = nav.querySelector('.nav-indicator');
   const desktopNav = matchMedia('(min-width: 1051px)');
   const navControls = [...nav.querySelectorAll('.nav-trigger, .nav-direct > a')];
@@ -915,7 +920,6 @@ export function mountNavigation() {
   window.addEventListener('resize', syncActiveIndicator, { passive: true });
   syncActiveIndicator();
 
-  // Hiệu ứng kính mờ khi cuộn trang & thanh tiến độ đọc ở viền dưới header.
   const progressBar = header.querySelector('.header-scroll-progress');
   let scrollRaf = 0;
   function updateScrollEffects() {

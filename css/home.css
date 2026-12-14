@@ -92,7 +92,6 @@ body[data-page='home'] {
   object-fit: contain;
 }
 
-/* Hai nút chuyển xe đồng bộ */
 .showcase-vehicle > button {
   width: 44px;
   height: 44px;
@@ -126,7 +125,6 @@ body[data-page='home'] {
     transform 0.2s ease;
 }
 
-/* Rê chuột vào: nút chuyển xanh */
 .showcase-vehicle > button:hover {
   background: #1464f4;
   color: #ffffff;
@@ -134,14 +132,12 @@ body[data-page='home'] {
   filter: none;
 }
 
-/* Khi click: nút phóng to nhẹ */
 .showcase-vehicle > button:active {
   background: #1464f4;
   color: #ffffff;
   transform: scale(1.06);
 }
 
-/* Hỗ trợ điều hướng bàn phím */
 .showcase-vehicle > button:focus-visible {
   outline: 3px solid #174ea6;
   outline-offset: 3px;
@@ -626,7 +622,6 @@ html {
   }
 }
 
-/* Only vehicle images slide; details retain their own stationary grid cell. */
 .showcase-content {
   min-width: 0;
   touch-action: pan-y pinch-zoom;
@@ -747,7 +742,6 @@ html {
   }
 }
 
-/* Product cutouts already have balanced subject bounds; preserve their whole canvas. */
 .showcase-image img,
 .home-scooters .showcase-image img {
   object-fit: contain;
@@ -757,8 +751,6 @@ html {
   object-position: 50% 50%;
 }
 
-/* Structure supported by the supplied source screenshot: one vehicle scene,
-   specifications to the left and price/CTA to the right. Pixel sizes UNVERIFIED. */
 .showcase-info {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -889,7 +881,6 @@ html {
   background: #000;
 }
 
-/* Dark Mode overrides for Homepage */
 html[data-theme='dark'] .home-scooters {
   background: linear-gradient(var(--surface) 0 62%, var(--bg) 62%);
 }
@@ -948,4 +939,21 @@ html[data-theme='dark'] .buy-tools-grid > a:hover {
 }
 html[data-theme='dark'] .newsletter-field {
   border-bottom-color: var(--line);
+}
+@media (max-width: 768px) {
+  .model-picker {
+    justify-content: safe center;
+    scrollbar-width: none;
+    overscroll-behavior-inline: contain;
+  }
+  .model-picker::-webkit-scrollbar { display: none; }
+  .showcase-image img,
+  .home-scooters .showcase-image img {
+    height: clamp(145px, 48vw, 350px);
+  }
+  .showcase-info .home-specs > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .showcase-info .button { white-space: normal; }
 }

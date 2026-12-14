@@ -1,4 +1,5 @@
 import nodemailer from 'nodemailer';
+import { mailQuota } from './limits.js';
 import { reference } from './reference.js';
 import { createHash } from 'node:crypto';
 const copy = {
@@ -174,6 +175,7 @@ export async function notify(
   event,
   item,
   createTransport = createGmailTransport,
+  takeMailQuota = mailQuota,
 ) {
   const user = req.firebaseUser;
   if (!user.email || user.email_verified !== true) return 'unverified';
@@ -181,6 +183,7 @@ export async function notify(
   try {
     const transport = createTransport();
     if (!transport) return 'unconfigured';
+    if (!(await takeMailQuota(user.uid, event))) return 'rate-limited';
     const key = createHash('sha256')
       .update([event, user.uid, item?._id].join(':'))
       .digest('hex');

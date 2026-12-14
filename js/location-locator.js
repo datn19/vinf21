@@ -120,8 +120,9 @@ export function mountLocator(main, page) {
   document.title = page.title;
   main.innerHTML = `<div class="geo">
     <aside class="geo-panel">
-      <button class="geo-handle" aria-label="Mở rộng danh sách" aria-expanded="false"></button>
+      <button type="button" class="geo-handle" aria-controls="geo-sheet-content" aria-label="Mở rộng danh sách" aria-expanded="true"></button>
       <h1 class="visually-hidden">${esc(page.title)}</h1>
+      <div id="geo-sheet-content" class="geo-sheet-content">
       <div class="geo-tabs" role="group" aria-label="Loại địa điểm">
         <button data-tab="showrooms">Showroom & dịch vụ</button><button data-tab="stations">Trạm sạc</button>
       </div>
@@ -133,6 +134,7 @@ export function mountLocator(main, page) {
       <div class="geo-count" translate="no"><span role="status"></span><button data-clear></button></div>
       <div class="geo-results" translate="no"></div>
       <small class="geo-credit" translate="no"></small>
+      </div>
     </aside>
     <section class="geo-map" aria-label="Bản đồ">
       <div class="geo-canvas" translate="no"></div>
@@ -191,16 +193,58 @@ export function mountLocator(main, page) {
   }
   resize();
   new ResizeObserver(resize).observe(document.querySelector('#site-header'));
-  function toggleSheet(open) {
-    root.classList.toggle('expanded', open);
-    $('.geo-handle').setAttribute('aria-expanded', String(open));
-    $('.geo-handle').setAttribute(
-      'aria-label',
-      t(open ? 'Thu gọn danh sách' : 'Mở rộng danh sách'),
-    );
+  const handle = $('.geo-handle');
+  const sheet = $('.geo-sheet-content');
+  const mobile = matchMedia('(max-width: 840px)');
+  let level = 1;
+  let drag;
+  let ignoreClick = false;
+  function snap(next) {
+    level = Math.max(0, Math.min(2, next));
+    root.dataset.sheet = ['collapsed', 'middle', 'expanded'][level];
+    root.classList.remove('is-dragging-sheet');
+    root.style.removeProperty('--drag-sheet-height');
+    sheet.inert = mobile.matches && level === 0;
+    handle.setAttribute('aria-expanded', String(level > 0));
+    handle.setAttribute('aria-label', t(level === 2 ? 'Thu gọn danh sách' : 'Mở rộng danh sách'));
   }
-  $('.geo-handle').onclick = () =>
-    toggleSheet(!root.classList.contains('expanded'));
+  snap(1);
+  mobile.addEventListener('change', () => snap(level));
+  window.addEventListener('site-language-change', () => snap(level));
+  handle.addEventListener('click', () => {
+    if (!ignoreClick) snap((level + 1) % 3);
+  });
+  handle.addEventListener('keydown', (event) => {
+    if (!['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    snap({ ArrowUp: level + 1, ArrowDown: level - 1, Home: 0, End: 2 }[event.key]);
+  });
+  handle.addEventListener('pointerdown', (event) => {
+    if (!mobile.matches || !event.isPrimary || event.button !== 0) return;
+    ignoreClick = false;
+    drag = { id: event.pointerId, y: event.clientY, height: handle.parentElement.offsetHeight };
+    handle.setPointerCapture(event.pointerId);
+  });
+  handle.addEventListener('pointermove', (event) => {
+    if (drag?.id !== event.pointerId) return;
+    const delta = drag.y - event.clientY;
+    if (Math.abs(delta) > 8) ignoreClick = true;
+    if (ignoreClick) {
+      root.classList.add('is-dragging-sheet');
+      const height = Math.max(44, Math.min(root.clientHeight - 112, drag.height + delta));
+      root.style.setProperty('--drag-sheet-height', height + 'px');
+    }
+  });
+  function finishDrag(event, cancelled) {
+    if (drag?.id !== event.pointerId) return;
+    const delta = drag.y - event.clientY;
+    drag = undefined;
+    snap(!cancelled && Math.abs(delta) >= 26 ? level + Math.sign(delta) : level);
+    if (ignoreClick) setTimeout(() => { ignoreClick = false; }, 0);
+  }
+  handle.addEventListener('pointerup', (event) => finishDrag(event, false));
+  handle.addEventListener('pointercancel', (event) => finishDrag(event, true));
+  handle.addEventListener('lostpointercapture', (event) => finishDrag(event, true));
   function populate() {
     const stations = tab === 'stations';
     const list = Object.keys(wards).sort((a, b) => a.localeCompare(b, 'vi'));
@@ -237,7 +281,7 @@ export function mountLocator(main, page) {
         .filter((x) => kinds.has(x))
         .map((x) => [x, t(labels[x])]),
     );
-    // AC and DC ratings are disjoint in the supplied full port_groups.
+
     const levels = [
       ...new Set(available.flatMap((x) => x.power_levels_kw || [])),
     ]

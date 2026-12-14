@@ -16,7 +16,7 @@ const names = [
 const widths = [1920, 1440, 1366, 1024, 768, 390, 375];
 fs.writeFileSync(
   'tests/phase-one/index.html',
-  /* HTML */ `<!doctype html>
+   `<!doctype html>
     <html lang="vi">
       <meta charset="utf-8" /><meta
         name="viewport"
@@ -74,14 +74,14 @@ fs.writeFileSync(
       ${names
         .map(
           (name, i) =>
-            /* HTML */ `<section>
+             `<section>
               <h2>${name}</h2>
               <nav>
                 ${widths
                   .filter((w) =>
                     fs.existsSync('tests/phase-one/' + w + '-' + i + '.png'),
                   )
-                  .map((w) => /* HTML */ `<a href="${w}-${i}.png">${w}px</a>`)
+                  .map((w) =>  `<a href="${w}-${i}.png">${w}px</a>`)
                   .join('')}
               </nav>
               <details>

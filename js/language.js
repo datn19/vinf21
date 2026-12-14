@@ -251,7 +251,7 @@ function translateText(node) {
   const output = translateCopy(source, contextKey || undefined);
   originalText.set(node, { source, output });
   if (output === node.nodeValue) return;
-  // Giá trị gửi của option mặc định lấy từ nhãn. Ghim giá trị gốc trước khi đổi nhãn.
+
   const option = parent.closest('option');
   if (option && !option.hasAttribute('value')) option.value = option.value;
   node.nodeValue = output;

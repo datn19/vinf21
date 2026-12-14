@@ -1,4 +1,4 @@
-// Lớp cha chia sẻ cách đọc, kiểm tra và ghi danh sách ID xe.
+
 export class VehicleIdStore {
   constructor(key) {
     this.key = key;

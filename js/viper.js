@@ -2,14 +2,13 @@ import { tabsMarkup } from './components.js';
 import { localURL } from './routes.js';
 import { createSwipe } from './swipe.js';
 
-// Viper-specific battery, warranty and equipment; never reuse Kinet values/images.
 const rows = (items) =>
-  /* HTML */ `<table>
+   `<table>
     <tbody>
       ${items
         .map(
           ([label, value]) =>
-            /* HTML */ `<tr>
+             `<tr>
               <th scope="row">${label}</th>
               <td>${value}</td>
             </tr>`,
@@ -24,7 +23,7 @@ const colors = [
   ['black', 'Đen Bóng', '#222'],
 ];
 const photo = (file, alt) =>
-  /* HTML */ `<img
+   `<img
     src="${localURL('assets/viper/' + file + '.webp')}"
     alt="${alt}"
     loading="lazy"
@@ -32,7 +31,7 @@ const photo = (file, alt) =>
 
 export function renderViper(main) {
   document.title = 'Viper — VinFast mô phỏng';
-  main.innerHTML = /* HTML */ `<section
+  main.innerHTML =  `<section
       class="detail-intro container viper-intro"
     >
       <div>
@@ -50,10 +49,10 @@ export function renderViper(main) {
     </section>
     <section class="container viper-colors" aria-label="Màu Viper">
       <div data-viper-colors>
-        ${colors.map(([file, name]) => /* HTML */ `<div>${photo(file, 'Viper màu ' + name)}</div>`).join('')}
+        ${colors.map(([file, name]) =>  `<div>${photo(file, 'Viper màu ' + name)}</div>`).join('')}
       </div>
       <div class="swatches">
-        ${colors.map(([, name, hex], i) => /* HTML */ `<button type="button" data-viper-color="${i}" aria-label="${name}" aria-pressed="${!i}" style="--swatch:${hex}"><span></span></button>`).join('')}
+        ${colors.map(([, name, hex], i) =>  `<button type="button" data-viper-color="${i}" aria-label="${name}" aria-pressed="${!i}" style="--swatch:${hex}"><span></span></button>`).join('')}
       </div>
       <p data-viper-color-name role="status"></p>
     </section>

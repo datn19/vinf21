@@ -1,4 +1,4 @@
-// Dữ liệu dẫn xuất OpenStreetMap, ODbL 1.0; đối chiếu API công khai 16/11/2026.
+
 import { nationalLocations } from './locator-national.js';
 import { addressLocations } from './locator-addresses.js';
 import { coverageLocations, coverageUpdates } from './locator-coverage.js';
@@ -61,7 +61,7 @@ const existingLocations = [
   verificationStatus: 'VERIFIED AND IMPLEMENTED',
   verification: 'Đối chiếu bản ghi OSM; chưa xác nhận hoạt động thực địa',
 }));
-// Một địa điểm chỉ xuất hiện một lần nếu được nhập từ nhiều nguồn.
+
 export const originalLocatorLocations = [
   ...new Map(
     [...existingLocations, ...nationalLocations, ...addressLocations].map(
@@ -69,7 +69,7 @@ export const originalLocatorLocations = [
     ),
   ).values(),
 ];
-// Bản gốc vẫn giữ nguyên; lớp đối chiếu có nguồn riêng và không di chuyển ghim.
+
 export const locatorReferenceLocations = [
   ...originalLocatorLocations,
   ...additionalLocations,

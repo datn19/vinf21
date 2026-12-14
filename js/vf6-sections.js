@@ -2,7 +2,7 @@ import { localURL } from './routes.js';
 import { arrowIcon } from './color-gallery.js';
 
 const photo = (file, alt) =>
-  /* HTML */ `<img
+   `<img
     src="${localURL(`assets/vf6/${file}.webp`)}"
     alt="${alt}"
     loading="lazy"
@@ -11,14 +11,14 @@ const photo = (file, alt) =>
 export function extendVF6(main) {
   const section = document.createElement('section');
   section.className = 'container vf6-details';
-  section.innerHTML = /* HTML */ `<h2>Vững vàng trong từng đường nét</h2>
+  section.innerHTML =  `<h2>Vững vàng trong từng đường nét</h2>
     <div class="detail-gallery" data-slider aria-label="Hình ảnh VF 6">
-      ${[1, 2, 3, 4, 5].map((n, i) => /* HTML */ `<div data-slide ${i ? 'hidden' : ''}>${photo(`gallery-${n}`, `Ngoại thất VF 6 · ảnh ${n}`)}</div>`).join('')}
+      ${[1, 2, 3, 4, 5].map((n, i) =>  `<div data-slide ${i ? 'hidden' : ''}>${photo(`gallery-${n}`, `Ngoại thất VF 6 · ảnh ${n}`)}</div>`).join('')}
       <div class="slider-controls">
         <button type="button" data-prev aria-label="Ảnh trước">
           ${arrowIcon('previous')}
         </button>
-        ${[0, 1, 2, 3, 4].map((i) => /* HTML */ `<button type="button" data-slide-to="${i}" aria-label="Ảnh ${i + 1}" aria-pressed="${i === 0}">${i + 1}</button>`).join('')}
+        ${[0, 1, 2, 3, 4].map((i) =>  `<button type="button" data-slide-to="${i}" aria-label="Ảnh ${i + 1}" aria-pressed="${i === 0}">${i + 1}</button>`).join('')}
         <button type="button" data-next aria-label="Ảnh tiếp theo">
           ${arrowIcon('next')}
         </button>

@@ -1,4 +1,4 @@
-// Run with V1 and V2 paths, or replay the normalized inputs in the audit.
+
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const {
@@ -172,7 +172,7 @@ for (const input of records) {
   let id = aliases[fieldName] || fieldName;
   if (fieldName === 'range_mixed')
     id += model === 'evo-grand' ? '_one_battery' : '_with_optional_battery';
-  // Both scooters quote the pack total, never a measured usable capacity.
+
   if (id === 'battery_usable' && ['sadie', 'rasad', 'drgnfly'].includes(model))
     id = 'battery_configuration';
   if (model === 'evo-grand-premia' && id === 'hsa') id = 'do_xe_ngang_doc';
@@ -193,8 +193,7 @@ metadata.set('range_electric_nedc', {
   label: 'Quãng đường thuần điện NEDC',
   group: 'Quãng đường',
 });
-// Page-level checks against the Vietnamese primary documents. Keep the original
-// proposals in the audit, including the ones contradicted by the source tables.
+
 const documents = [
   'https://static-cms-prod.vinfastauto.com/brochure_vf_2.pdf',
   'https://static-cms-prod.vinfastauto.com/20260717_so-bao-hanh-vf-2_20260824.pdf',
@@ -329,7 +328,7 @@ verify(
     hang_ghe_thu_hai: true,
   },
 );
-// One V2 record contains two measurements. Preserve both seating conditions.
+
 const cargo = records.find(
   (x) => x.batch === 'V2' && x.key === 'vf2/reference/cargo_rear',
 );
@@ -349,7 +348,7 @@ for (const key of Object.keys(checks)) {
   const [model, variant, id] = key.split('/');
   cellFor(model + '/' + variant, id);
 }
-// Hold a fixed comparison scope, including sibling trims even if only one has a value.
+
 for (const model of models) {
   const ids = new Set(
     [...cells.values()].filter((c) => c.model === model).map((c) => c.id),
@@ -773,8 +772,7 @@ for (const x of unresolved) {
   increment(remaining.byGroup, x.specificationGroup);
 }
 const json = (obj) => JSON.stringify(obj, null, 2) + '\n';
-// Only the identities of applicable empty cells are needed by the detail UI.
-// Values and conflict flags continue to come from the shared field resolver.
+
 const gaps = {};
 const labels = {};
 for (const row of unresolved) {

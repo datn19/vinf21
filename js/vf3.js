@@ -3,7 +3,7 @@ import { localURL } from './routes.js';
 import { createSwipe } from './swipe.js';
 
 const image = (name, alt, lazy = true) =>
-  /* HTML */ `<img
+   `<img
     src="${localURL('assets/vf3/' + name + '.webp')}"
     alt="${alt}"
     ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'}
@@ -23,7 +23,7 @@ export function renderVF3(main) {
     ['city', 'VF 3 vàng nhìn phía trước'],
     ['road', 'VF 3 vàng trên phố'],
   ];
-  main.innerHTML = /* HTML */ `<section class="vf3-hero">
+  main.innerHTML =  `<section class="vf3-hero">
       ${image('hero', 'VF 3 trên cao tốc', false)}
       <div>
         <h1>VF 3</h1>
@@ -41,7 +41,7 @@ export function renderVF3(main) {
         ${versions
           .map(
             (version) =>
-              /* HTML */ `<div class="vf3-version-scene">
+               `<div class="vf3-version-scene">
                 <div data-version-image>
                   ${image(version.id, `VF 3 ${version.name}`)}
                 </div>
@@ -78,10 +78,10 @@ export function renderVF3(main) {
     <section class="container vf3-center">
       <h2>Thiết kế đô thị</h2>
       <div class="vf3-gallery" data-slider aria-label="Ngoại thất VF 3">
-        ${gallery.map(([name, alt], i) => /* HTML */ `<div data-slide ${i ? 'hidden' : ''}>${image(name, alt)}</div>`).join('')}
+        ${gallery.map(([name, alt], i) =>  `<div data-slide ${i ? 'hidden' : ''}>${image(name, alt)}</div>`).join('')}
         <div class="slider-controls">
           <button data-prev aria-label="Ảnh trước">←</button
-          >${gallery.map((_, i) => /* HTML */ `<button data-slide-to="${i}" aria-label="Ảnh ${i + 1}" aria-pressed="${!i}">${i + 1}</button>`).join('')}<button
+          >${gallery.map((_, i) =>  `<button data-slide-to="${i}" aria-label="Ảnh ${i + 1}" aria-pressed="${!i}">${i + 1}</button>`).join('')}<button
             data-next
             aria-label="Ảnh tiếp theo"
           >
@@ -201,12 +201,12 @@ export function renderVF3(main) {
 }
 
 function table(rows) {
-  return /* HTML */ `<table>
+  return  `<table>
     <tbody>
       ${rows
         .map(
           ([label, value]) =>
-            /* HTML */ `<tr>
+             `<tr>
               <th scope="row">${label}</th>
               <td>${value}</td>
             </tr>`,

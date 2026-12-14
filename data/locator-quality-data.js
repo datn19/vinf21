@@ -1,4 +1,4 @@
-// ODbL 1.0 for OSM-derived fields. © OpenStreetMap contributors. See LOCATOR_SOURCES.md.
+
 export const locationQuality = {
   'osm-node-13157575597': {
     province: 'Hà Nội',

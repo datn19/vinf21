@@ -3,7 +3,7 @@ const { join } = require('node:path');
 
 async function main() {
   const { locatorLocations } = await import('../data/locator-locations.js');
-  // Metadata phục vụ kiểm kê vẫn nằm ở nguồn gốc. Trang web chỉ tải trường cần dùng.
+
   const fields = [
     'id',
     'name',

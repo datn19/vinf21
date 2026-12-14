@@ -2,7 +2,7 @@ import { localURL } from './routes.js';
 
 export function renderRescue(main) {
   document.title = 'Cứu hộ ô tô — VinFast mô phỏng';
-  main.innerHTML = /* HTML */ `<section class="page-heading">
+  main.innerHTML =  `<section class="page-heading">
       <div class="container"><h1>Thông tin cứu hộ</h1></div>
     </section>
     <div class="container article-layout">

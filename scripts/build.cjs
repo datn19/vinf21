@@ -2,6 +2,7 @@
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { build, transform } = require('esbuild');
+const { seoMarkup } = require('./seo.cjs');
 
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'dist');
@@ -19,7 +20,6 @@ function relative(file, target) {
 
 const lineupMedia = /^assets\/model-preview\/(?:vf5-green|rasad|sadie)\/[a-z0-9-]+\.webp$/;
 function publicFiles() {
-  // Vercel can supply a source archive without Git metadata.
   const paths = process.env.VERCEL === '1' ? [
     'index.html','404.html',...['pages','assets','css','data','locales'].flatMap(dir =>
       require('node:fs').readdirSync(path.join(root,dir), {recursive:true,withFileTypes:true})
@@ -57,7 +57,6 @@ function publicFiles() {
 
 async function generate(staging) {
   const files = publicFiles();
-  // Keep the Hobby CLI upload small. Ship the identical video in dist.
   const intro = 'assets/videos/vinfast-intro2.mp4';
   if (process.env.VERCEL === '1' && !files.includes(intro)) {
     const video = await fetch('https://datn19.github.io/vinf21/' + intro, {
@@ -82,13 +81,12 @@ async function generate(staging) {
   const entries = new Set();
   for (const file of pages) {
     const html = await fs.readFile(path.join(root, file), 'utf8');
-    markup.set(file, html);
+    markup.set(file, seoMarkup(html, file));
     for (const [, , url] of html.matchAll(scriptSource)) {
       if (local(url)) entries.add(resolve(file, url));
     }
   }
 
-  // Flat chunks preserve the directory that import.meta.url uses to find the site root.
   const { metafile } = await build({
     absWorkingDir: root,
     entryPoints: [...entries],
@@ -204,7 +202,6 @@ async function main() {
   const staging = await fs.mkdtemp(path.join(root, '.vinf-build-'));
   try {
     const stats = await generate(staging);
-    // Replace only an output directory recognized by existingBuild().
     if (replace) await fs.rm(output, { recursive: true });
     try {
       await fs.mkdir(output);
@@ -220,7 +217,6 @@ async function main() {
     }
     console.log('Built dist/', stats);
   } finally {
-    // mkdtemp creates this path directly inside the workspace.
     await fs.rm(staging, { recursive: true, force: true });
   }
 }

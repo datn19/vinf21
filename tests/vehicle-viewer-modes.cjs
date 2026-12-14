@@ -1,4 +1,4 @@
-// Dữ liệu hình học/khung màu dưới đây chỉ là fixture, không phải xe VinFast.
+
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -29,7 +29,7 @@ const { start } = require('./static-server.cjs');
     });
     const page = await context.newPage();
     const library = path.join(os.tmpdir(), 'vinf-model-viewer-test.js');
-    // Có thể dùng bản thư viện đã tải vào TEMP để chạy hoàn toàn offline.
+
     if (fs.existsSync(library))
       await page.route(
         'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js',
@@ -72,7 +72,7 @@ const { start } = require('./static-server.cjs');
         },
       ],
     };
-    // Đóng gói hình học kiểm thử thành GLB, chỉ phục vụ trong trình duyệt test.
+
     const json = Buffer.from(JSON.stringify(fixture));
     const padded = (json.length + 3) & ~3;
     const glb = Buffer.alloc(28 + padded + buffer.length, 0x20);

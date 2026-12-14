@@ -1,7 +1,5 @@
 import { lineupAdditions } from './lineup-additions.js';
 
-// Local page inventory. Source pages checked 12 November 2026.
-// A route registration is not, by itself, evidence that its content is complete.
 const official = 'https://vinfastauto.com/vn_vi/';
 const shop = 'https://shop.vinfastauto.com/vn_vi/';
 const entries = [
@@ -224,7 +222,7 @@ export const destinations = entries.map(
 export const destinationRoutes = Object.fromEntries(
   destinations.map((page) => [page.slug.toLowerCase(), page.id + '.html']),
 );
-// Alternate official addresses resolve to the same version, without duplicating pages.
+
 Object.assign(destinationRoutes, {
   'limo-green.html': 'limo-green.html',
   'nerio-green': 'nerio-green.html',

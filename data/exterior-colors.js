@@ -1,5 +1,5 @@
-// Bảng màu chính thức độc lập với ảnh có sẵn; hex chỉ là mẫu màu trên màn hình.
-// Chỉ module trang chi tiết nạp dữ liệu này, không thay đổi dữ liệu sản phẩm.
+
+
 import { vehicleViewers } from './vehicle-viewers.js';
 import { lineupAdditions } from './lineup-additions.js';
 import { localVehicleMedia } from './vehicle-media.js';
@@ -55,7 +55,6 @@ export const exteriorColors = {
   },
 };
 
-// Tên màu theo trang chính thức của đúng phiên bản, không suy từ số ảnh.
 const scooterPalettes = {
   'vero-x': ['Xanh Oliu', 'Trắng Ngọc Trai', 'Xanh Rêu', 'Đen nhám'],
   kyo: ['Đỏ', 'Xanh Oliu', 'Trắng Ngọc Trai', 'Đen Bóng', 'Nâu Ánh Kim'],
@@ -411,7 +410,6 @@ addPalette(
   },
 );
 
-// Bộ ảnh lưu trữ đã đối chiếu cùng góc nhìn; tái sử dụng hai ảnh cũ mỗi xe.
 const archivedPreviews = {
   fadil: [null, null, 'blue', 'silver', 'white'],
   'lux-a': [null, null, 'blue', 'silver', 'white', 'black'],

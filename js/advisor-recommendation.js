@@ -57,7 +57,6 @@ export const advisorKinds = [
   ['petrol', 'Xe xăng', 5e9, 1e7, []],
 ];
 
-// Giá, quãng đường, an toàn, tiện nghi, hiệu năng, tính thực dụng.
 export const advisorNeeds = {
   urban: ['Đi lại trong đô thị', [25, 15, 15, 10, 5, 30]],
   family: ['Gia đình', [15, 15, 30, 25, 5, 10]],
@@ -144,7 +143,7 @@ function profiles() {
         );
         return match ? number(match[1]) : null;
       };
-      // Không dùng quãng đường pin phụ, hỗ trợ đạp hoặc kết hợp xăng/điện làm quãng đường điện tiêu chuẩn.
+
       const rangeKey = [
         'range_nedc',
         'range_wltp',

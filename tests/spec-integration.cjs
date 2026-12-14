@@ -32,7 +32,7 @@ for (const model of models)
     assert(!paths.has(path), path);
     paths.add(path);
     const base = canonicalFields(model, i);
-    // These checks replay the frozen V1/V2 audit before the Markdown supplement.
+
     const fields = getSpecificationFields(model, i).filter(f => !f.supplied);
     const map = new Map(fields.map((f) => [f.id, f]));
     matrix.set(path, map);

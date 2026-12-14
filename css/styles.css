@@ -289,7 +289,7 @@ p {
   background: #edf0f3;
 }
 .home-hero [data-slide] {
-  /* Giữ khung 450px trên desktop; thu theo tỉ lệ 16:9 ở màn hình nhỏ. */
+
   height: min(520px, 56.25vw);
   position: relative;
   overflow: hidden;
@@ -931,7 +931,6 @@ main :is(h1, h2, h3, p, dd, dt, th, td) {
   }
 }
 
-/* Overlap slides throughout their transition without changing hero height. */
 .home-hero[data-slider] {
   display: grid;
   overflow: hidden;
@@ -945,7 +944,6 @@ main :is(h1, h2, h3, p, dd, dt, th, td) {
   overflow: hidden;
 }
 
-/* Shared gesture viewport: vertical touch scrolling stays native. */
 .swipe-viewport {
   display: grid;
   position: relative;
@@ -985,7 +983,6 @@ main :is(h1, h2, h3, p, dd, dt, th, td) {
   outline-offset: -4px;
 }
 
-/* Header utilities & Theme toggle */
 .header-utilities {
   display: inline-flex;
   align-items: center;
@@ -1198,7 +1195,6 @@ html[data-theme='dark'] .theme-toggle .theme-icon-moon {
   }
 }
 
-/* Favorites and redesigned account UI */
 .product-card { position: relative; }
 .favorite-button { position: absolute; z-index: 1; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: #42464d; }
 .favorite-button:hover, .favorite-button.is-favorite { color: #d92d50; border-color: #f1b6c2; background: #fff8fa; }
@@ -1726,14 +1722,10 @@ html[data-theme='dark'] .theme-toggle .theme-icon-moon {
 @keyframes dialog-in { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .account-dialog[open] { animation: none; } }
 
-/* Keep the favorite action visible beside each vehicle price. */
 .product-price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; margin: 0 0 12px; }
 .product-price-row > p { margin: 0; }
 .product-price-row .favorite-button { position: static; inset: auto; z-index: auto; flex: 0 0 44px; }
 
-/* =========================================================
-   Dark Mode (html[data-theme='dark'])
-   ========================================================= */
 html[data-theme='dark'] {
   color-scheme: dark;
   --blue: #60a5fa;
@@ -1941,9 +1933,6 @@ html[data-theme='dark'] .vehicle-feature-card {
   border: 1px solid var(--line);
 }
 
-/* =========================================================
-   Quick Search (Ctrl+K), EV Advisor, Compare Tray & Highlights
-   ========================================================= */
 .quick-search-trigger {
   display: inline-flex;
   align-items: center;
@@ -2591,7 +2580,6 @@ html[data-theme='dark'] .product-badge.is-flagship {
   color: var(--blue);
 }
 
-/* EV Advisor in catalog */
 .ev-advisor {
   margin: 24px 0 8px;
   border: 1px solid var(--line);
@@ -2856,7 +2844,6 @@ html[data-theme='dark'] .ev-match-badge {
   }
 }
 
-/* Catalog filter controls share the theme and visual rhythm of Quick Search. */
 .catalog-filter {
   margin-block: 24px 16px;
 }
@@ -3205,7 +3192,6 @@ html:has(body[data-page='catalog']) {
   }
 }
 
-/* Catalog compare chip & sticky compare tray */
 .product-card-actions {
   display: flex;
   align-items: center;
@@ -3290,7 +3276,6 @@ html:has(body[data-page='catalog']) {
   opacity: 0.55;
 }
 
-/* The table scrolls with the page. The pinned heading follows its horizontal scroll. */
 .compare-page {
   max-width: 1360px;
   padding-block: 26px 56px;
@@ -3711,7 +3696,6 @@ html:has(body[data-page='catalog']) {
     transition: color var(--nav-duration) ease;
   }
 
-  /* Nền và gạch chân dùng chung trạng thái. */
   #site-header #main-nav :is(.nav-trigger, .nav-direct > a)::before,
   #site-header #main-nav :is(.nav-trigger, .nav-direct > a)::after {
     content: '';
@@ -3741,13 +3725,11 @@ html:has(body[data-page='catalog']) {
     transition: transform var(--nav-duration) ease;
   }
 
-  /* Hover, focus và menu đang mở. */
   #site-header #main-nav :is(.nav-trigger, .nav-direct > a):is(:hover, :focus-visible, [aria-expanded='true']) {
     --nav-highlight: 1;
     --nav-color: var(--blue);
   }
 
-  /* Ưu tiên mục đang hover; giữ focus bàn phím. */
   #site-header #main-nav:has(.nav-trigger:hover, .nav-direct > a:hover)
     .nav-trigger[aria-expanded='true']:not(:hover):not(:focus-visible) {
     --nav-highlight: 0;
@@ -3881,7 +3863,6 @@ html:has(body[data-page='catalog']) {
 .member-panel .mp-cancel{max-width:50%}
 .mp-tabs button{min-width:0;hyphens:auto}
 
-/* Shared simulation receipts and account history */
 .booking-card,.booking-confirm{color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow-wrap:anywhere;padding:18px;font-size:14px;line-height:1.5}
 .mp-booking+.mp-booking{margin-top:14px}
 .booking-receipt{max-width:660px;margin:0 auto;padding:clamp(18px,4vw,34px);box-shadow:0 10px 42px #152c5412}
@@ -3924,7 +3905,6 @@ html:has(body[data-page='catalog']) {
  .booking-photo{height:70px}
 }
 
-/* Subpage animations */
 @keyframes subpage-fade-up {
   from {
     opacity: 0;
@@ -3944,7 +3924,6 @@ html[data-theme='dark'] body:not([data-page='home']) main {
   --sp-ring: 0 0 0 3px rgba(59, 130, 246, 0.24);
 }
 
-/* Subtle heading refinement (no extra box) */
 body:not([data-page='home']) .page-heading {
   position: relative;
   background:
@@ -3974,7 +3953,6 @@ body:not([data-page='home']) .page-heading .eyebrow::before {
   background: var(--blue);
 }
 
-/* Smooth button & input transitions (preserve original sharp geometry) */
 body:not([data-page='home']) main .button {
   transition:
     transform 0.22s var(--sp-ease),
@@ -4002,7 +3980,6 @@ body:not([data-page='home']) main textarea:focus {
   box-shadow: var(--sp-ring);
 }
 
-/* Subtle hover lift & transitions without adding box frames */
 body:not([data-page='home']) :is(
   .product-card,
   .destination-card,
@@ -4036,7 +4013,6 @@ body:not([data-page='home']) :is(
   }
 }
 
-/* Smooth image hover zoom */
 body:not([data-page='home']) :is(
   .product-card > img,
   .destination-card img,
@@ -4062,7 +4038,6 @@ body:not([data-page='home']) :is(
   }
 }
 
-/* Accordions smooth icon rotation & content reveal (no added outer box) */
 body:not([data-page='home']) .accordion [data-accordion] {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -4080,7 +4055,6 @@ body:not([data-page='home']) .accordion [role='region']:not([hidden]) {
   animation: subpage-fade-up 0.26s var(--sp-ease);
 }
 
-/* Sticky sidebar links & spec table row hover */
 body:not([data-page='home']) .support-layout > nav > a:not(.button),
 body:not([data-page='home']) .article-layout > nav > a {
   border-left: 2px solid transparent;
@@ -4109,7 +4083,6 @@ html[data-theme='dark'] body:not([data-page='home']) .destination-table tbody tr
   background: rgba(59, 130, 246, 0.08);
 }
 
-/* Subtle interactive polish on vehicle detail controls & links */
 body:not([data-page='home']) .version-controls button {
   transition: transform 0.22s var(--sp-ease), box-shadow 0.22s ease, background-color 0.2s ease;
 }
@@ -4134,3 +4107,16 @@ body:not([data-page='home']) .text-link {
 .mp-tabs{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
 
 .cart-panel{margin-block:24px}.cart-panel .mp-card input{width:72px}.cart-panel .mp-card strong{flex:1 1 140px}.cart-panel .mp-card button{white-space:normal}.booking-items{padding-inline-start:20px}
+@media (max-width: 768px) {
+  .member-panel[open] { max-height: calc(100dvh - 20px - env(safe-area-inset-bottom)); }
+  .member-panel .mp-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .member-panel :is(.mp-tabs button, .mp-head, .mp-actions, .mp-foot) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .member-panel :is(.mp-tabs button, .mp-cancel) { min-height: 44px; }
+  :is(.destination-tools, .booking-form, .configuration) :is(input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+  }
+}

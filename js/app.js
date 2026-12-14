@@ -24,7 +24,7 @@ if (photoFallbacks.size) {
 mountNavigation();
 const main = document.querySelector('main');
 const sourceLink = (url) =>
-  /* HTML */ `<a
+   `<a
     data-official
     href="${url}"
     target="_blank"
@@ -33,7 +33,7 @@ const sourceLink = (url) =>
   >`;
 
 function warranty() {
-  main.innerHTML = /* HTML */ `<section class="page-heading">
+  main.innerHTML =  `<section class="page-heading">
       <div class="container">
         <p class="eyebrow">Dịch vụ hậu mãi · Ô tô điện</p>
         <h1>Chính sách bảo hành</h1>
@@ -77,7 +77,7 @@ function warranty() {
 }
 
 function battery() {
-  main.innerHTML = /* HTML */ `<section class="page-heading">
+  main.innerHTML =  `<section class="page-heading">
       <div class="container">
         <p class="eyebrow">Pin và trạm sạc</p>
         <h1>Pin ô tô điện</h1>
@@ -184,7 +184,7 @@ async function renderPage() {
       const { renderDestination } = await import('./destinations.js');
       await renderDestination(main, page);
     } else {
-      main.innerHTML = /* HTML */ `<section class="container">
+      main.innerHTML =  `<section class="container">
         <h1>404 — Không tìm thấy trang</h1>
         <a class="button" href="${prefix}index.html">Về trang chủ</a>
       </section>`;
@@ -206,7 +206,7 @@ async function renderPage() {
     initialHash &&
     performance.getEntriesByType('navigation')[0]?.type === 'navigate'
   ) {
-    // A lazy renderer can insert the fragment target after native navigation.
+
     requestAnimationFrame(() => {
       if (location.hash !== initialHash || window.scrollY !== 0) return;
       let anchor = initialHash.slice(1);
@@ -222,7 +222,6 @@ async function renderPage() {
 
 export const pageReady = renderPage();
 
-// Tải trước (Prefetch) các trang nội bộ khi người dùng rê chuột vào link
 const prefetchedUrls = new Set();
 document.addEventListener('pointerenter', (e) => {
   if (!(e.target instanceof Element)) return;

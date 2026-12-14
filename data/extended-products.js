@@ -2,8 +2,6 @@ import { destinations } from './destinations.js';
 import { carGroups, scooterGroups } from './home-products.js';
 import { lineupAdditions } from './lineup-additions.js';
 
-// Product-specific facts checked against each destination's official source,
-// 2026-11-12. Do not replace these with generic menu specifications.
 const car = (summary, dimensions, power, battery, equipment, extra = {}) => ({
   summary,
   dimensions,

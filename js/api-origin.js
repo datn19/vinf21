@@ -1,4 +1,4 @@
-// Public HTTPS origin only. Set after approving and verifying the Vercel deployment.
+
 export const pagesBackend = 'https://vinf21.vercel.app';
 
 export function apiBase({ hostname, protocol }, backend = pagesBackend) {

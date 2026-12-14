@@ -1,5 +1,5 @@
-// Chạy ngoại tuyến với các tệp nguồn đã tải hợp lệ; không gọi API khi mở website.
-// node scripts/import-locator-osm.cjs <thư mục chứa vinfast-*.json và geojson>
+
+
 const fs = require('node:fs');
 const path = require('node:path');
 const input = process.argv[2];
@@ -46,7 +46,7 @@ const merged = {
   'Bac Ninh': 'Bắc Ninh',
 };
 const current = (name) => merged[name] || name;
-// Ray casting chỉ gán khu vực tham khảo, không suy đoán địa chỉ hoặc lối vào.
+
 function inside(x, y, ring) {
   let hit = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {

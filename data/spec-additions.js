@@ -1,5 +1,5 @@
-// Thông số bổ sung đã đối chiếu với nguồn hãng.
-// Chỉ thêm dữ liệu có nguồn công khai và ngày đối chiếu; không suy diễn giữa các xe.
+
+
 const date = '2026-12-11';
 const official = 'https://vinfastauto.com/vn_vi/';
 const documents = 'https://static-cms-prod.vinfastauto.com/';
@@ -15,7 +15,7 @@ const addition = (id, source, rows, variant) => ({
   rows,
   variant,
 });
-// Giá trị đối chiếu từ tệp bổ sung chỉ dùng khi trường chuẩn còn trống.
+
 const backfill = (id, source, rows, variant) => ({
   ...addition(id, source, rows, variant),
   fillOnly: true,
@@ -537,7 +537,7 @@ export const specAdditions = [
     documents + '250528-xmd-pin-khac_evo-lite-neo.pdf#page=5',
     [['Bảo hành xe', '3 năm, không giới hạn số km']],
   ),
-  // Các mốc dưới đây áp dụng đúng danh sách xe và điều kiện sử dụng của chính sách Việt Nam.
+
   ...[
     [
       [
@@ -600,7 +600,7 @@ export const specAdditions = [
       ],
     ]),
   ),
-  // Bổ sung thông số so sánh cốt lõi cho các dòng ô tô điện & xe máy điện phổ biến (chỉ điền ô còn trống).
+
   backfill(
     'vf6',
     'https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/dwb2a4c157/Document/VF6_Brochure_T072025.pdf#page=12',
@@ -867,7 +867,7 @@ export const specAdditions = [
     ['Chất liệu bọc ghế', 'Nỉ'],
     ['Cổng USB', 'Có'],
   ]),
-  // Bổ sung thông số so sánh cốt lõi cho xe máy điện & xe đạp điện.
+
   backfill('kinet', official + 'xe-may-dien-vinfast-kinet', [
     ['Chiều dài cơ sở', '1.360 mm'],
     ['Công suất danh định', '3.000 W'],

@@ -1,4 +1,4 @@
-// Chỉ dùng khi phát triển; website không phụ thuộc Node hay Playwright.
+
 const {
   chromium,
 } = require('C:/Users/TIEN DAT/AppData/Local/Python/pythoncore-3.14-64/Lib/site-packages/playwright/driver/package');

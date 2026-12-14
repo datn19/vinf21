@@ -13,7 +13,7 @@ import {
 } from './advisor-recommendation.js';
 
 export function advisorMarkup() {
-  return /* HTML */ ` <details class="ev-advisor" id="ev-advisor">
+  return  ` <details class="ev-advisor" id="ev-advisor">
     <summary class="ev-advisor-summary">
       <div>
         <strong>Trợ lý chọn xe</strong
@@ -181,7 +181,7 @@ export function mountAdvisor(root) {
     minOutput.textContent = money(min);
     maxOutput.textContent = max == null ? 'Không giới hạn' : money(max);
     minimum.setAttribute('aria-valuetext', minOutput.textContent);
-    // Keep unlimited from being announced as a synthetic price.
+
     maximum.setAttribute(
       'aria-valuetext',
       max == null ? '∞' : maxOutput.textContent,

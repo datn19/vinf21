@@ -87,11 +87,63 @@ export async function showProfile(first = 'orders', focusId) {
     notice,
   );
   panel.append(bar, head, tabs, body, footer);
-  panel.onclose = () => panel.remove();
+  const lifecycle = new AbortController();
+  panel.onclose = () => {
+    lifecycle.abort();
+    clearInterval(refreshTimer);
+    panel.remove();
+  };
   document.body.append(panel);
   panel.showModal();
   let current = first,
-    version = 0;
+    version = 0,
+    loadedPages = 1;
+  const deletedBookings = new Set();
+  const isRemovable = (path) => ['orders', 'test-drives'].includes(path);
+  const refreshTimer = setInterval(refreshBookings, 30000);
+  let checkingBookings = false;
+  async function refreshBookings() {
+    const path = current;
+    if (!panel.open || document.hidden || !isRemovable(path) || checkingBookings) return;
+    const generation = version;
+    checkingBookings = true;
+    try {
+      const pages = loadedPages;
+      const batches = await Promise.all(
+        Array.from({ length: pages }, (_, i) => privateApi(path + '?page=' + (i + 1))),
+      );
+      if (generation !== version || !panel.open) return;
+      const rows = batches.flat();
+      const ids = [...body.querySelectorAll('[data-booking-id]')]
+        .map((card) => card.dataset.bookingId).sort();
+      if (ids.join(',') !== rows.map((row) => row._id).sort().join(','))
+        await select(path, 1, batches);
+    } catch {
+      // Preserve the visible list during a temporary connection failure.
+    } finally {
+      checkingBookings = false;
+    }
+  }
+  document.addEventListener('visibilitychange', refreshBookings, { signal: lifecycle.signal });
+  window.addEventListener('online', refreshBookings, { signal: lifecycle.signal });
+  window.addEventListener('booking-cancelled', ({ detail }) => {
+    if (!detail.deleted) return;
+    deletedBookings.add(detail.id);
+    if (current === detail.service) {
+      for (const card of body.querySelectorAll('[data-booking-id]'))
+        if (card.dataset.bookingId === detail.id) card.remove();
+      if (!body.children.length)
+        body.append(node('p', t('Chưa có dữ liệu.'), 'mp-empty'));
+    }
+    const key = detail.alreadyMissing
+      ? 'Giao dịch không còn trong hồ sơ.'
+      : detail.mailStatus === 'accepted'
+        ? 'Đã hủy. Gmail đã tiếp nhận thư xác nhận.'
+        : detail.mailStatus === 'unknown'
+          ? 'Đã hủy. Chưa xác định được trạng thái gửi email.'
+          : 'Đã hủy nhưng chưa gửi được email xác nhận.';
+    notice.textContent = t(key);
+  }, { signal: lifecycle.signal });
   function retry(container, fn) {
     container.replaceChildren(
       node('p', t('Không thể kết nối tài khoản. Vui lòng thử lại.')),
@@ -131,30 +183,37 @@ export async function showProfile(first = 'orders', focusId) {
       retry(head, identity);
     }
   }
-  async function select(path, page = 1) {
+  async function select(path, page = 1, freshPages) {
     current = path;
     const generation = ++version;
     for (const tab of tabs.children)
       tab.setAttribute('aria-pressed', String(tab.dataset.key === path));
     const list = path === 'favorites' || path === 'history';
-    if (page === 1) body.replaceChildren(node('p', t('Đang tải…'), 'mp-empty'));
+    if (page === 1 && !freshPages)
+      body.replaceChildren(node('p', t('Đang tải…'), 'mp-empty'));
     try {
-      const rows = await privateApi(path + '?page=' + page);
+      const rows = freshPages?.flat() ?? await privateApi(path + '?page=' + page);
+      const hasMore = (freshPages?.at(-1) ?? rows).length === 50;
       if (focusId && page === 1 && path === first) {
         const i = rows.findIndex((row) => row._id === focusId);
         const item =
-          i < 0 ? await privateApi(path + '/' + focusId) : rows.splice(i, 1)[0];
-        rows.unshift(item);
+          i < 0 ? await privateApi(path + '/' + focusId).catch((error) => {
+            if (error.status !== 404) throw error;
+          }) : rows.splice(i, 1)[0];
+        if (item) rows.unshift(item);
         focusId = null;
       }
       if (generation !== version || !panel.open) return;
+      loadedPages = freshPages?.length ?? page;
+      const scroll = body.scrollTop;
       if (page === 1) {
         body.replaceChildren();
         body.scrollTop = 0;
       }
-      if (!rows.length && page === 1)
+      if (!rows.some((row) => !deletedBookings.has(row._id)) && page === 1)
         body.append(node('p', t('Chưa có dữ liệu.'), 'mp-empty'));
       for (const row of rows) {
+        if (deletedBookings.has(row._id)) continue;
         const card = node('div', '', 'mp-card');
         if (list) {
           const v = products.find((x) => x.id === row);
@@ -173,6 +232,7 @@ export async function showProfile(first = 'orders', focusId) {
             );
         } else {
           card.className = 'mp-booking';
+          if (isRemovable(path)) card.dataset.bookingId = row._id;
           renderBooking(card, row, path);
         }
         body.append(card);
@@ -186,13 +246,14 @@ export async function showProfile(first = 'orders', focusId) {
             }
           }),
         );
-      if (!list && rows.length === 50)
+      if (!list && hasMore)
         body.append(
           action('Xem thêm', async (b) => {
-            await select(path, page + 1);
+            await select(path, loadedPages + 1);
             b.remove();
           }),
         );
+      if (freshPages) body.scrollTop = scroll;
     } catch {
       if (generation === version) retry(body, () => select(path));
     }

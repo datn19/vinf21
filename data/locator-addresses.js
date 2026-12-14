@@ -1,5 +1,5 @@
-// Các sự kiện địa chỉ được đối chiếu riêng lẻ, không sao chép danh mục thương mại.
-// Không có giấy phép mở cho nội dung website hãng; giữ nguồn và ngữ cảnh lịch sử.
+
+
 const warranty =
   'https://static-cms-prod.vinfastauto.com/20241218_VF5_VN_VN_1.8_SVC73000155AA.pdf';
 const directory =
@@ -9,7 +9,7 @@ const drive =
 const green = 'https://vgreen.net/vi/san-pham-dich-vu?tab=pin';
 const northwest =
   'https://vinfastauto.com/vn_vi/tong-hop-cac-dai-ly-xe-may-dien-vinfast-vung-tay-bac-bo';
-// ID, tên, tỉnh hiện hành, địa chỉ nguồn, loại, nguồn, thời điểm tài liệu, điện thoại, giờ.
+
 const records = [
   [
     'vin3s-laocai',
@@ -294,7 +294,6 @@ export const addressLocations = records.map(
   }),
 );
 
-// Bổ sung từ tài liệu công bố, chưa có tọa độ: không đặt ghim suy đoán.
 const caMauSource =
   'https://vinfastauto.com/vn_vi/danh-sach-tram-sac-vinfast-ca-mau-moi-nhat';
 export const supplementalAddressLocations = [

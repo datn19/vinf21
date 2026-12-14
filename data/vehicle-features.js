@@ -8,8 +8,6 @@ import { lineupAdditions } from './lineup-additions.js';
 import { products } from './products.js';
 import { newCars } from './new-cars.js';
 
-// Tái sử dụng đúng snapshot đã kiểm chứng, không suy tính năng giữa các đời xe.
-// Ảnh tổng thể chỉ minh họa mẫu xe; thiếu ảnh chi tiết được ghi rõ trong checklist.
 const detailImages = {
   kinet: {
     'Màn hình': 'assets/kinet/screen.webp',
@@ -17,7 +15,7 @@ const detailImages = {
   },
   vf6: { 'Màn hình': 'assets/vf6/interior.webp' },
 };
-// Chỉ khai báo ảnh đang tồn tại và đã có nguồn trong manifest của chính mẫu xe.
+
 const modelImagery = {
   vf2: ['assets/vf2/front.webp', 'assets/vf2/interior.webp'],
   vf3: ['assets/vf3/front.webp', 'assets/vf3/interior.webp'],

@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { Vehicle } from './models.js';
 import { metadata, reject } from './catalog.js';
-import { limit } from './limits.js';
+import { accountLimit } from './limits.js';
 import { products } from '../../data/products.js';
 
 const options = { timestamps: true, versionKey: false };
@@ -185,8 +185,8 @@ export function mountLibrary(app, auth, db) {
       const row = await Model.create({ ...fields, ...filter(req) });
       return res.status(201).json({ _id: row.id, name: row.name });
     };
-    app.post(base, auth, limit(path, 30), db, write);
-    app.put(base + '/:id', auth, id, limit(path, 30), db, write);
+    app.post(base, auth, db, accountLimit(path, 30), write);
+    app.put(base + '/:id', auth, id, db, accountLimit(path, 30), write);
     app.delete(base + '/:id', auth, id, db, async (req, res) => {
       if (!(await Model.deleteOne(filter(req))).deletedCount) reject(404);
       res.json({ ok: true });

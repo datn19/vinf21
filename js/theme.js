@@ -1,4 +1,4 @@
-// Quản lý giao diện Sáng / Tối cho toàn bộ website.
+
 const THEME_KEY = 'vinfast-theme';
 const mediaQuery =
   typeof window !== 'undefined' && window.matchMedia
@@ -28,7 +28,7 @@ export function applyTheme(theme, persist = false) {
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch {
-      // Vẫn chuyển giao diện trong phiên hiện tại nếu trình duyệt khóa bộ nhớ.
+
     }
   }
   window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: next } }));

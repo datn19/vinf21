@@ -42,7 +42,7 @@ function prepare(item, wards) {
     directories.set(item.province, index);
   }
   const directory = directories.get(item.province);
-  // Preserve accents when resolving e.g. Mỹ Tho versus Mỹ Thọ.
+
   item.wardKey =
     directory.get('=' + exact(item.ward)) ||
     directory.get(fold(item.ward)) ||

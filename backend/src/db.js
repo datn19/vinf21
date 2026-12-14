@@ -23,7 +23,7 @@ export function connectDatabase() {
       })
       .catch((error) => {
         connection = undefined;
-        // Never log the URI, host names or driver messages.
+
         const nodes = [...(error.reason?.servers?.values() || [])];
         const cause = nodes.find((node) => node.error)?.error;
         const codes = [error.code, cause?.code, cause?.cause?.code];

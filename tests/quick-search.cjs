@@ -85,7 +85,7 @@ async function check(page, home, locale, theme, stale) {
     await page.locator('#comparison [data-swap]:visible').count(),
     3,
   );
-  // The shortcut must also initialize the dialog on a page with no previous click.
+
   await page.keyboard.press('Control+k');
   await dialog.waitFor();
   await dialog.locator('[data-qs-history-value="VF 6"]').waitFor();

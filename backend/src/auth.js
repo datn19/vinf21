@@ -7,7 +7,7 @@ const checkRevoked = process.env.FIREBASE_CHECK_REVOKED === 'true' || process.en
 let verifier;
 
 function getVerifier() {
-  // The Admin SDK accepts unsigned tokens in emulator mode.
+
   if (process.env.FIREBASE_AUTH_EMULATOR_HOST)
     throw new Error('Unexpected Auth emulator.');
   if (verifier) return verifier;

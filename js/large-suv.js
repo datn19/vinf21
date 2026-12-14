@@ -4,7 +4,6 @@ import { createSwipe } from './swipe.js';
 import { imageGalleryMarkup, specTableMarkup } from './product-markup.js';
 import { arrowIcon } from './color-gallery.js';
 
-// Snapshot of the public VF 8 / VF 9 product pages, 2026-11-10.
 const models = {
   vf8: {
     name: 'VF 8',
@@ -153,9 +152,9 @@ export function renderLargeSUV(main, id) {
     )
     .join(', ');
   const photo = (file, alt) =>
-    /* HTML */ `<img src="${asset(file)}" alt="${alt}" loading="lazy" />`;
+     `<img src="${asset(file)}" alt="${alt}" loading="lazy" />`;
   document.title = `${model.name} — VinFast mô phỏng`;
-  main.innerHTML = /* HTML */ `
+  main.innerHTML =  `
     <section class="verified-car-hero">
       <img
         src="${asset('hero')}"
@@ -179,13 +178,13 @@ export function renderLargeSUV(main, id) {
         class="choice-row version-picker"
         aria-label="Phiên bản ${model.name}"
       >
-        ${model.versions.map((version, i) => /* HTML */ `<button type="button" data-suv-version="${i}" aria-pressed="${i === 0}">${model.name} ${version.name}</button>`).join('')}
+        ${model.versions.map((version, i) =>  `<button type="button" data-suv-version="${i}" aria-pressed="${i === 0}">${model.name} ${version.name}</button>`).join('')}
       </div>
       <div data-suv-scenes aria-label="Các phiên bản ${model.name}">
         ${model.versions
           .map(
             (version) =>
-              /* HTML */ `<div class="verified-version-scene">
+               `<div class="verified-version-scene">
                 ${photo(version.id, `${model.name} ${version.name}`)}
                 <h3>${model.name} ${version.name}</h3>
                 <dl class="specs">
@@ -234,7 +233,7 @@ export function renderLargeSUV(main, id) {
         ${model.features
           .map(
             ([file, title]) =>
-              /* HTML */ `<article>
+               `<article>
                 ${photo(file, `${model.name} — ${title}`)}
                 <h3>${title}</h3>
               </article>`,
@@ -249,7 +248,7 @@ export function renderLargeSUV(main, id) {
         ${model.cabin
           .map(
             ([title, description]) =>
-              /* HTML */ `<article>
+               `<article>
                 <h3>${title}</h3>
                 <p>${description}</p>
               </article>`,

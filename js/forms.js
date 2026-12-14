@@ -1,6 +1,6 @@
 import { renderBooking, unverified, unverifiedPickup } from './booking-card.js';
 import { showLoadError } from './load-error.js';
-import { api, allPublic } from './api.js';
+import { allPublic, readLocations } from './api.js';
 import { privateApi } from './member.js';
 import { loadAuth } from './firebase-auth.js';
 import { typePicker } from './tool-vehicle-picker.js';
@@ -35,7 +35,7 @@ export async function workflow(main, shop) {
     go = form.querySelector('button:not([data-back])');
   form.after(receipt);
   f.showroomId.closest('label').after(warning);
-  let savedRow, locationError;
+  let savedRow, locationError, locationRequest;
   let stage = order ? 1 : 2,
     rows,
     places = [],
@@ -81,6 +81,8 @@ export async function workflow(main, shop) {
     ready = !!f.showroomId.value;
   }
   async function model() {
+    locationRequest?.abort();
+    locationRequest = new AbortController();
     const n = ++serial;
     locationError = null;
     active = rows.find((x) => x.id === f.vehicleId.value);
@@ -96,8 +98,9 @@ export async function workflow(main, shop) {
       return;
     }
     try {
-      const data = await api(
+      const data = await readLocations(
         'locations/' + (order ? 'pickup' : 'test-drive') + '/' + active.id,
+        locationRequest.signal,
       );
       if (n !== serial) return;
       places = data;
@@ -207,7 +210,8 @@ export async function workflow(main, shop) {
       savedRow.status !== 'cancelled'
     ) {
       savedRow.status = 'cancelled';
-      savedRow.mailStatus = event.detail.mailStatus;
+      savedRow.mailStatus = event.detail.mailStatus ?? null;
+      savedRow.deleted = event.detail.deleted === true;
       renderBooking(receipt, savedRow, service, true);
     }
   });

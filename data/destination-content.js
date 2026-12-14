@@ -1,5 +1,5 @@
-// Concise paraphrases of public official pages, checked 2026-11-12.
-// No policy here is a replacement contract or a promise of service eligibility.
+
+
 export const serviceContent = {
   'scooter-maintenance': {
     intro: 'Bảo dưỡng theo lịch riêng của từng mẫu xe và cấu hình pin.',

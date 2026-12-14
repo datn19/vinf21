@@ -1,10 +1,6 @@
 import { products } from './products.js';
 import { extendedProducts } from './extended-products.js';
 
-// Chỉ dùng ảnh đúng mẫu xe đã có nguồn trong các manifest của assets/.
-// Tên màu cơ bản mô tả ảnh tham chiếu, không phải mã sơn để đặt mua.
-// Không ghép ảnh quảng bá/khác góc hoặc ảnh Eco/Plus thành bộ đổi màu.
-// Chỉ mở thêm màu khi có ảnh cùng góc, bố cục và phiên bản trang bị.
 const color = (name, hex, image) => ({ name, hex, image: `assets/${image}` });
 const additionalColors = {
   vf2: [color('Trắng', '#eee', 'vf2/white.webp')],
@@ -48,8 +44,6 @@ const referenceSources = {
   'evo-grand': 'xe-may-dien-evo-grand',
 };
 
-// Chỉ đăng ký GLB đã kiểm tra hình dáng và quyền phân phối trên GitHub Pages.
-// Mỗi mục dùng src (đường dẫn local), source, license và tùy chọn bodyMaterials, paint.
 const sketchfab = (uid, slug, author, license = 'Nhúng xem trực tuyến Sketchfab') => ({
   embed: `https://sketchfab.com/models/${uid}/embed?autostart=1&dnt=1&ui_infos=0&ui_stop=0`,
   author: `${author} (Sketchfab)`,
@@ -57,7 +51,6 @@ const sketchfab = (uid, slug, author, license = 'Nhúng xem trực tuyến Sketc
   license,
 });
 
-// Use the user-supplied model on loopback while its redistribution rights are pending.
 const localPreview =
   typeof __VINF_PUBLIC_BUILD__ === 'undefined' &&
   ['localhost', '127.0.0.1', '[::1]'].includes(globalThis.location?.hostname);
@@ -150,7 +143,7 @@ export const vehicleViewers = products.map((product) => {
     colors:
       additionalColors[id] ||
       (singleColors[id] ? [color(...singleColors[id], product.image)] : []),
-    // Chỉ điền model/frames sau khi kiểm tra đúng xe, giấy phép và đủ vòng xoay.
+
     model: modelsByVehicle.get(id) ?? null,
     missing:
       (additionalColors[id]

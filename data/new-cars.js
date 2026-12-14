@@ -1,4 +1,4 @@
-// Public product-page snapshot, 2026-11-10. Model-specific data, not inherited from VF 8.
+
 export const newCars = {
   'vf8-new': {
     name: 'VF 8 Thế hệ mới',

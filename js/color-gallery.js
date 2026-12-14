@@ -1,7 +1,7 @@
 import { createSwipe } from './swipe.js';
 
 export const arrowIcon = (direction) =>
-  /* HTML */ ` <svg
+   ` <svg
     viewBox="0 0 24 24"
     width="24"
     height="24"
@@ -19,7 +19,7 @@ export const arrowIcon = (direction) =>
   </svg>`;
 
 export function colorGalleryMarkup(id, colors) {
-  return /* HTML */ `<div class="color-gallery" data-color-gallery="${id}">
+  return  `<div class="color-gallery" data-color-gallery="${id}">
     <div class="color-gallery-stage">
       <button
         type="button"
@@ -30,7 +30,7 @@ export function colorGalleryMarkup(id, colors) {
         ${arrowIcon('previous')}
       </button>
       <div data-color-viewport>
-        ${colors.map((color) => /* HTML */ `<div><img src="${color.image}" alt="${color.name}" width="1074" height="1074" loading="lazy" /></div>`).join('')}
+        ${colors.map((color) =>  `<div><img src="${color.image}" alt="${color.name}" width="1074" height="1074" loading="lazy" /></div>`).join('')}
       </div>
       <button
         type="button"
@@ -42,7 +42,7 @@ export function colorGalleryMarkup(id, colors) {
       </button>
     </div>
     <div class="swatches" aria-label="Chọn màu xe">
-      ${colors.map((color, i) => /* HTML */ `<button type="button" data-color-index="${i}" aria-label="${color.name}" aria-pressed="${i === 0}" style="--swatch:${color.hex}"><span></span></button>`).join('')}
+      ${colors.map((color, i) =>  `<button type="button" data-color-index="${i}" aria-label="${color.name}" aria-pressed="${i === 0}" style="--swatch:${color.hex}"><span></span></button>`).join('')}
     </div>
     <p data-color-name role="status">${colors[0].name}</p>
   </div>`;

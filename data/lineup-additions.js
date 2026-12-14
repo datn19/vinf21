@@ -1,4 +1,4 @@
-// Dữ liệu thị trường Việt Nam, đối chiếu ngày 12/12/2026.
+
 const official = 'https://vinfastauto.com/vn_vi/';
 const cdn = 'https://static-cms-prod.vinfastauto.com/';
 const pricePolicy = official + 'vinfast-cong-bo-gia-xe-may-dien-thang-12-2026';
@@ -18,7 +18,6 @@ const greenShop =
 
 import { localVehicleMedia } from './vehicle-media.js';
 
-// Only ship files explicitly included in the public asset inventory.
 const publicPhotos = typeof __VINF_LINEUP_MEDIA__ === 'undefined' ? [] : __VINF_LINEUP_MEDIA__;
 export const photoFallbacks = new Map();
 function photo(id, file, officialURL) {

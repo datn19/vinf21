@@ -1,4 +1,4 @@
-// Trang xem ảnh QA, không được import vào website chính.
+
 const fs = require('node:fs');
 const widths = [1440, 1366, 768, 390],
   dir = 'tests/home-visual/';
@@ -14,7 +14,7 @@ const panels = [
 ];
 fs.writeFileSync(
   dir + 'index.html',
-  /* HTML */ `<!doctype html>
+   `<!doctype html>
     <html lang="vi">
       <meta charset="utf-8" /><meta
         name="viewport"
@@ -86,7 +86,7 @@ fs.writeFileSync(
           BLOCKED. Đây là ảnh bản dựng; không phải ảnh trang VinFast gốc.
         </p>
         <nav>
-          ${widths.map((w) => /* HTML */ `<a href="home-${w}.png" target="_blank">Toàn trang ${w}px ↗</a>`).join('')}<a
+          ${widths.map((w) =>  `<a href="home-${w}.png" target="_blank">Toàn trang ${w}px ↗</a>`).join('')}<a
             href="../../index.html"
             >Mở bản dựng</a
           >
@@ -96,7 +96,7 @@ fs.writeFileSync(
           ${panels
             .map(
               ([id, name]) =>
-                /* HTML */ `<details>
+                 `<details>
                   <summary>${name}</summary>
                   <div class="columns">
                     <div>
@@ -128,9 +128,9 @@ fs.writeFileSync(
           ${widths
             .map(
               (w) =>
-                /* HTML */ `<details>
+                 `<details>
                   <summary>${w}px</summary>
-                  ${[1, 2, 4, 5].map((id, i) => /* HTML */ `<a href="menu-menu-${id}-${w}.png" target="_blank">${['Ô tô', 'Xe máy điện', 'Hậu mãi', 'Pin'][i]} ↗</a>`).join(' · ')}
+                  ${[1, 2, 4, 5].map((id, i) =>  `<a href="menu-menu-${id}-${w}.png" target="_blank">${['Ô tô', 'Xe máy điện', 'Hậu mãi', 'Pin'][i]} ↗</a>`).join(' · ')}
                   · <a href="footer-${w}.png" target="_blank">Footer ↗</a>
                 </details>`,
             )

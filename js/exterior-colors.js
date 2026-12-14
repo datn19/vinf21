@@ -47,7 +47,7 @@ export async function paintPreview(color) {
     const rgb = [1, 3, 5].map((start) =>
       parseInt(hex.slice(start, start + 2), 16),
     );
-    // Giữ độ sáng/bóng phản chiếu của ảnh gốc. Ngoài mặt nạ giữ nguyên từng pixel.
+
     for (let i = 0; i < pixels.data.length; i += 4) {
       if (!coverage[i + 3] || !pixels.data[i + 3]) continue;
       const amount = coverage[i + 3] / 255;
@@ -117,7 +117,7 @@ export function mountExteriorColors(root, config, palette, elements) {
     next.src = src;
     next.alt = alt;
     await next.decode();
-    // Đợi lớp đang chuyển hoàn tất; kết quả tải cũ không được ghi đè lựa chọn mới.
+
     if (fade) await fade.finished.catch(() => {});
     if (current !== ticket) return false;
     const previous = picture;

@@ -14,7 +14,6 @@ TOKEN = re.compile(
 )
 NUMBER = re.compile(r"\d{1,3}(?:[.,\u00a0\u202f]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?")
 
-
 def read_json(path):
     def unique(pairs):
         result = {}
@@ -26,9 +25,7 @@ def read_json(path):
 
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
 
-
 SEMANTIC_KEYS = read_json(ROOT / "locales/vi.json")
-
 
 def preserve_tokens(source, target):
     def tokens(value):
@@ -36,10 +33,9 @@ def preserve_tokens(source, target):
 
     return tokens(source) == tokens(target)
 
-
 def numeric_values(value, language):
     if language == "vi":
-        # Weekday names translate as words. The number in "Thứ 2" is not a time.
+
         value = re.sub(r"\bThứ [2-7](?=–Chủ nhật\b)", "Thứ", value)
     items = []
     decimal_mark = "." if language == "en" else ","
@@ -58,7 +54,6 @@ def numeric_values(value, language):
         except ArithmeticError:
             items.append(token)
     return Counter(items)
-
 
 def main():
     english = read_json(ROOT / "data/english.json")
@@ -97,7 +92,6 @@ def main():
     for item in invalid:
         print(item)
     return int(bool(invalid))
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

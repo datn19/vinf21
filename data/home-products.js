@@ -1,7 +1,6 @@
 import { lineupAdditions } from './lineup-additions.js';
 import { studioCards } from './vehicle-media.js';
 
-// Snapshot từ nội dung trang chủ công khai. Không lấy giá từ nguồn khác để trộn phiên bản.
 const asset = (name) => 'assets/home/' + name;
 const item = (id, name, image, stats, price) => ({
   id,

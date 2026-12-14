@@ -1,4 +1,4 @@
-// Dữ liệu phân loại nhu cầu, khoảng giá và nhãn nổi bật/bán chạy (dùng chung cho Tìm kiếm nhanh & Danh mục).
+
 
 export const NEED_OPTIONS = [
   { id: 'family', label: 'Phù hợp gia đình', shortLabel: 'Gia đình' },

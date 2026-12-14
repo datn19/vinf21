@@ -9,7 +9,6 @@ import { localURL } from './routes.js';
 import { pageHeading, sourceMarkup } from './destination-shared.js';
 import { plateEstimate, onRoadCost, operatingCost } from './cost-calculations.js';
 
-// Giá gồm VAT theo bảng VinFast áp dụng từ 02/12/2026, đơn vị đồng.
 const batteryPrices = {
   'flazz-max': [15300000, 10500000],
   'evo-lite': [17800000, 13200000],
@@ -66,11 +65,12 @@ function roadFields() {
     batteryMarkup +
     number('price', 'Giá phiên bản tham khảo (đồng, có thể chỉnh)', 0) +
     number('paint', 'Phụ phí màu giả định (đồng)', 0) +
-    '<label>Tỉnh/thành đăng ký<select name="province"><option value="">Chọn địa phương</option>' +
+    '<label>Tỉnh/thành đăng ký<select name="province" required><option value="">Chọn địa phương</option>' +
     provinces.map((p) => `<option translate="no">${p}</option>`).join('') +
     '</select></label>' +
     '<label data-zone hidden><input type="checkbox" name="special"> Đăng ký tại đặc khu thuộc tỉnh/thành</label>' +
     '<details class="budget-assumptions" open><summary>Điều chỉnh giả định về phí</summary>' +
+    '<p class="muted">Nhập các khoản phí bắt buộc. Chỉ nhập 0 khi khoản đó bằng 0.</p>' +
     number('registrationRate', 'Tỷ lệ trước bạ giả định (%)', 0, 100) +
     Object.entries(feeLabels)
       .map(([key, label]) => number(key, label + ' (đồng)', 0))
@@ -103,8 +103,6 @@ function energyFields() {
     '</details>'
   );
 }
-
-
 
 function drawComparisonCanvas(canvas, electricTotal, petrolTotal, modelName) {
   const ctx = canvas.getContext('2d');
@@ -170,7 +168,7 @@ export function renderDrivingBudget(main, page) {
     (p) => p.id === new URLSearchParams(location.search).get('model'),
   );
   const explanation = road
-    ? 'Giá cấu hình bằng giá phiên bản cộng phụ phí màu. Tổng cộng thêm trước bạ (giá cấu hình nhân tỷ lệ nhập), biển số và các phí đã nhập. Ước tính biển số lần đầu dùng giá cấu hình làm trị giá giả định; có thể điều chỉnh theo hồ sơ. Phí bằng 0 nếu chưa nhập không có nghĩa là được miễn.'
+    ? 'Giá cấu hình bằng giá phiên bản cộng phụ phí màu. Tổng cộng thêm trước bạ (giá cấu hình nhân tỷ lệ nhập), biển số và các phí đã nhập. Ước tính biển số lần đầu dùng giá cấu hình làm trị giá giả định; có thể điều chỉnh theo hồ sơ.'
     : 'Quãng đường bằng km/tháng × 12 × số năm. Chi phí điện bằng km sạc tại nhà × kWh/100 km ÷ 100 × đơn giá điện, cộng km đổi pin × đồng/km, tiền thuê pin và bảo dưỡng. Xe xăng dùng cùng quãng đường, mức tiêu hao và đơn giá xăng. Ước tính CO₂ giảm phát thải tính theo hệ số tham chiếu 2,31 kg CO₂/lít xăng.';
   main.innerHTML =
     pageHeading(
@@ -196,7 +194,10 @@ export function renderDrivingBudget(main, page) {
   const result = main.querySelector('[data-cost-result]');
   const nextActions = main.querySelector('[data-next-actions]');
   const canvas = main.querySelector('canvas');
-  let product, versions, colors, estimateTotal;
+  let product, versions, colors, estimateTotal, readyPDF;
+  const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (road) f.price.min = 1;
   let lastChartState = null;
 
   function populatePetrolPresets(kind) {
@@ -255,11 +256,11 @@ export function renderDrivingBudget(main, page) {
         'registrationRate',
         'paint',
       ]) {
-        f[name].value = 0;
         f[name].disabled =
           ['road', 'inspection'].includes(name) &&
           vehicleType(product) === 'scooter';
         f[name].closest('label').hidden = f[name].disabled;
+        f[name].value = ['road', 'inspection', 'insurance'].includes(name) && !f[name].disabled ? '' : 0;
       }
       f.registrationRate.value = vehicleType(product) === 'scooter' ? 2 : 0;
     }
@@ -293,14 +294,15 @@ export function renderDrivingBudget(main, page) {
     const zone = ['Hà Nội', 'Hồ Chí Minh'].includes(f.province.value);
     form.querySelector('[data-zone]').hidden = !zone;
     if (!zone) f.special.checked = false;
-    f.plate.value = plateEstimate(
+    f.plate.value = f.province.value ? plateEstimate(
       product,
       Number(f.price.value) + Number(f.paint.value),
       f.province.value,
       f.special.checked,
-    );
+    ) : '';
   }
   function update() {
+    readyPDF = undefined;
     const variant = road && versions[f.variant.value];
     const color = road && colors[f.color.value];
     const image = main.querySelector('[data-preview]');
@@ -330,7 +332,9 @@ export function renderDrivingBudget(main, page) {
     if (road) f.paint.max = Math.min(999999999999, 1e12 - Number(f.price.value));
     if (!form.checkValidity()) {
       result.textContent =
-        road && !f.price.value
+        road && !f.province.value
+          ? 'Chọn tỉnh/thành để ước tính phí biển số.'
+          : road && !f.price.value
           ? 'Chưa có giá phiên bản. Nhập giá giả định để tính dự toán.'
           : 'Kiểm tra các giá trị đã nhập để xem dự toán.';
       if (canvas) canvas.parentElement.hidden = true;
@@ -346,8 +350,8 @@ export function renderDrivingBudget(main, page) {
       const fees = {
         ...values,
         price,
-        road: values.road || 0,
-        inspection: values.inspection || 0,
+        road: f.road.disabled ? 0 : values.road,
+        inspection: f.inspection.disabled ? 0 : values.inspection,
       };
       const { registration, total } = onRoadCost(fees);
       estimateTotal = total;
@@ -364,10 +368,7 @@ export function renderDrivingBudget(main, page) {
           .join('') +
         '</details>' +
         row('Chi phí khác', money(values.other)) +
-        row('Tổng dự toán lăn bánh', money(total)) +
-        (!f.province.value
-          ? '<small>Chọn tỉnh/thành để ước tính phí biển số.</small>'
-          : '');
+        row('Tổng dự toán lăn bánh', money(total));
 
       const installmentParams = new URLSearchParams({
         model: product.id,
@@ -429,6 +430,23 @@ export function renderDrivingBudget(main, page) {
     const button = event.target.closest('[data-print-budget]');
     if (!button) return;
     if (!road) return window.print();
+    if (!form.reportValidity() || !Number.isFinite(estimateTotal)) return;
+    if (readyPDF) {
+      const { file, download, preview } = readyPDF;
+      try {
+        if (!preview && navigator.canShare?.({ files: [file] })) {
+          await navigator.share({ files: [file] });
+          return;
+        }
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+        button.textContent = localizeText('Mở PDF để lưu');
+        readyPDF = { file, download, preview: true };
+        return;
+      }
+      download(file, appleMobile);
+      return;
+    }
     const lang = document.documentElement.lang || 'vi';
     const selected = field => field.selectedOptions[0]?.textContent || '—';
     const preview = main.querySelector('[data-preview]');
@@ -450,8 +468,13 @@ export function renderDrivingBudget(main, page) {
     };
     button.disabled = true;
     try {
-      const { downloadEstimate } = await import('./estimate-pdf.js');
-      await downloadEstimate(data, localURL('assets/fonts/Mulish.ttf'));
+      const { createEstimateFile, downloadEstimateFile } = await import('./estimate-pdf.js');
+      const file = await createEstimateFile(data, localURL('assets/fonts/Mulish.ttf'));
+      if (!button.isConnected) return;
+      if (appleMobile || navigator.canShare?.({ files: [file] }) && matchMedia('(pointer: coarse)').matches) {
+        readyPDF = { file, download: downloadEstimateFile };
+        button.textContent = localizeText(navigator.canShare?.({ files: [file] }) ? 'Chia sẻ hoặc lưu PDF' : 'Mở PDF để lưu');
+      } else downloadEstimateFile(file);
     } catch {
       button.textContent = localizeText('Không thể tạo PDF. Thử lại');
     } finally {

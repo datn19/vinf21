@@ -1,4 +1,4 @@
-/* Additions for the extended pages; shared chrome and existing pages retain their styles. */
+
 .destination-product-hero > img {
   width: 100%;
   height: clamp(240px, 38vw, 520px);
@@ -140,7 +140,6 @@ details[open] > .budget-fee-heading svg { transform: rotate(180deg); }
   @keyframes budget-reveal { from { opacity: .4; } }
 }
 
-/* Connected financial journey & CO2 indicator */
 .budget-next-actions {
   display: flex;
   flex-wrap: wrap;
@@ -179,7 +178,6 @@ html[data-theme='dark'] .budget-co2-pill {
   font-size: 13.5px;
 }
 
-/* Clean A4 print / Save PDF styling */
 @media print {
   #site-header,
   #site-footer,

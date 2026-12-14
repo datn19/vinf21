@@ -168,7 +168,7 @@ const checks = [],
   );
   fs.writeFileSync(
     'tests/support-pages/index.html',
-    /* HTML */ `<!doctype html>
+     `<!doctype html>
       <html lang="vi">
         <meta charset="utf-8" /><meta
           name="viewport"
@@ -209,7 +209,7 @@ const checks = [],
         ${paths
           .map(
             (path, i) =>
-              /* HTML */ `<section>
+               `<section>
                 <h2>${path}</h2>
                 <a href="1440-${i}.png">1440px</a> ·
                 <a href="390-${i}.png">390px</a>

@@ -5,7 +5,7 @@ import { imageGalleryMarkup, specTableMarkup } from './product-markup.js';
 
 const asset = (file) => localURL(`assets/vf7/${file}.webp`);
 const photo = (file, alt) =>
-  /* HTML */ `<img src="${asset(file)}" alt="${alt}" loading="lazy" />`;
+   `<img src="${asset(file)}" alt="${alt}" loading="lazy" />`;
 const versions = [
   {
     id: 'eco',
@@ -27,7 +27,7 @@ const versions = [
 
 export function renderVF7(main) {
   document.title = 'VF 7 — VinFast mô phỏng';
-  main.innerHTML = /* HTML */ ` <section class="verified-car-hero">
+  main.innerHTML =  ` <section class="verified-car-hero">
       <img
         src="${asset('hero')}"
         alt="VF 7 màu đỏ trong không gian đô thị"
@@ -45,13 +45,13 @@ export function renderVF7(main) {
     <section class="container detail-summary" id="vf7-versions">
       <h2>Dấu ấn của thế hệ tiên phong</h2>
       <div class="choice-row version-picker" aria-label="Phiên bản VF 7">
-        ${versions.map((version, i) => /* HTML */ `<button type="button" data-vf7-version="${i}" aria-pressed="${i === 0}">${version.name}</button>`).join('')}
+        ${versions.map((version, i) =>  `<button type="button" data-vf7-version="${i}" aria-pressed="${i === 0}">${version.name}</button>`).join('')}
       </div>
       <div data-vf7-scenes>
         ${versions
           .map(
             (version) =>
-              /* HTML */ `<div class="verified-version-scene">
+               `<div class="verified-version-scene">
                 ${photo(version.id, version.name)}
                 <h3>${version.name}</h3>
                 <dl class="specs">

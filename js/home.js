@@ -28,11 +28,11 @@ function productLink(product) {
 }
 
 function rangeMarkup(product) {
-  return /* HTML */ `<dl class="home-specs">
+  return  `<dl class="home-specs">
     ${product.stats
       .map(
         ([label, value]) =>
-          /* HTML */ `<div>
+           `<div>
             <dd>${value}</dd>
             <dt>${label}</dt>
           </div>`,
@@ -47,14 +47,13 @@ function displayPrice(price) {
     : `${String(price).replace('.', ',')} triệu đồng`;
 }
 
-
 function sceneMarkup(product, isFirst) {
   const link = productLink(product);
   const imgAttrs = isFirst
     ? 'fetchpriority="high" decoding="async"'
     : 'loading="lazy" decoding="async"';
 
-  return /* HTML */ `
+  return  `
     <div class="showcase-scene">
       <div class="showcase-image">
         <img
@@ -90,9 +89,9 @@ function sceneMarkup(product, isFirst) {
 }
 
 function showcase(id, group) {
-  return /* HTML */ `<div class="home-showcase" data-showcase="${id}">
+  return  `<div class="home-showcase" data-showcase="${id}">
     <div class="model-picker" aria-label="Chọn mẫu xe">
-      ${group.items.map((p, i) => /* HTML */ `<button type="button" data-model="${i}" data-i18n-compact aria-pressed="${i === 0}">${p.name}</button>`).join('')}
+      ${group.items.map((p, i) =>  `<button type="button" data-model="${i}" data-i18n-compact aria-pressed="${i === 0}">${p.name}</button>`).join('')}
     </div>
     <div class="showcase-vehicle">
       <button type="button" data-model-prev aria-label="Mẫu xe trước">
@@ -108,7 +107,6 @@ function showcase(id, group) {
     </div>
   </div>`;
 }
-
 
 const supportTools = [
   ['Đăng ký lái thử', shop('dang-ky-lai-thu.html'), 'drive.webp'],
@@ -133,7 +131,7 @@ const accessories = [
 ];
 
 export function renderHome(main) {
-  main.innerHTML = /* HTML */ `<h1 class="visually-hidden">
+  main.innerHTML =  `<h1 class="visually-hidden">
       VinFast Việt Nam — Bản mô phỏng học tập
     </h1>
     <section class="home-hero" aria-label="Video giới thiệu VinFast">
@@ -204,7 +202,7 @@ export function renderHome(main) {
         ]
           .map(
             ([image, title, text]) =>
-              /* HTML */ `<article>
+               `<article>
                 <img
                   src="${assets + image}"
                   alt="${title}"
@@ -270,7 +268,7 @@ export function renderHome(main) {
         ]
           .map(
             ([icon, title, text]) =>
-              /* HTML */ `<article>
+               `<article>
                 <img
                   src="${assets + icon}"
                   alt=""
@@ -312,7 +310,7 @@ export function renderHome(main) {
         ${supportTools
           .map(
             ([title, url, icon]) =>
-              /* HTML */ `<a
+               `<a
                 href="${url}"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -340,7 +338,7 @@ export function renderHome(main) {
         ${accessories
           .map(
             ([name, image, url]) =>
-              /* HTML */ `<article>
+               `<article>
                 <a href="${shop(url)}" target="_blank" rel="noopener noreferrer"
                   ><img
                     src="./assets/accessories/${image}"
@@ -470,7 +468,7 @@ export function renderHome(main) {
       );
     }
     const updateSelection = (index) => {
-      // CSS handles interrupted fades; only the latest selection is interactive.
+
       setSelection(selected, false);
       setSelection(index, true);
       selected = index;
@@ -495,7 +493,7 @@ export function renderHome(main) {
         });
       });
     };
-    // Preserve swiping across both the image and the stationary details.
+
     const carousel = createSwipe(
       viewport,
       scenes,

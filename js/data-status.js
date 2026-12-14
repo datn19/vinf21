@@ -2,7 +2,6 @@ import { vehicleSpecifications } from '../data/vehicle-specifications.js';
 import { products } from '../data/products.js';
 import { pageURL } from './navigation.js';
 
-// Bốn tiêu chí chuẩn mà data/vehicle-specifications.js kiểm tra cho xe đang bán.
 const CHECKS = [  ['Tốc độ tối đa', 'Tốc độ tối đa theo cấu hình hiện tại'],
   ['Gia tốc', 'Gia tốc và điều kiện đo theo cấu hình'],
   ['Treo, phanh, lốp', 'Thông số treo, phanh và lốp chi tiết'],
@@ -65,7 +64,7 @@ function row(v) {
     ...v.checks.filter((c) => !c.done).map((c) => c.label),
     ...v.other,
   ];
-  return /* HTML */ `<details class="ds-row">
+  return  `<details class="ds-row">
     <summary>
       <span class="ds-name">${esc(v.name)}</span>
       <span class="ds-group" data-i18n-compact>${GROUPS[v.group] || ''}</span>
@@ -88,7 +87,7 @@ function row(v) {
 export function renderDataStatus(main) {
   const all = summarize();
   const complete = all.filter((v) => v.complete).length;
-  main.innerHTML = /* HTML */ `<section class="container data-status">
+  main.innerHTML =  `<section class="container data-status">
     <h1>Trạng thái dữ liệu thông số</h1>
     <p class="muted">
       Trang này tóm tắt thông số hiện có và các trường còn thiếu của từng mẫu xe.</p>

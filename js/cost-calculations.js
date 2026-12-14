@@ -1,4 +1,4 @@
-// Pure educational calculations. No tax rates, lender rates or offers are implied.
+
 function amount(value, name, max = 1e12) {
   if (!Number.isFinite(value) || value < 0 || value > max) {
     throw new RangeError(`${name} không hợp lệ.`);

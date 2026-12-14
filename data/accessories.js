@@ -1,4 +1,4 @@
-// Snapshot of linked product pages, 2026-11-08. No inventory or checkout API.
+
 export const accessories = [
   {
     id: 'EEP71061000',

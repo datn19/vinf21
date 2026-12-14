@@ -29,12 +29,12 @@ const features = [
   ['key', 'Chìa khóa cơ', 'Khởi động xe bằng chìa khóa cơ.'],
 ];
 const table = (rows) =>
-  /* HTML */ `<table>
+   `<table>
     <tbody>
       ${rows
         .map(
           ([label, value]) =>
-            /* HTML */ `<tr>
+             `<tr>
               <th scope="row">${label}</th>
               <td>${value}</td>
             </tr>`,
@@ -45,7 +45,7 @@ const table = (rows) =>
 
 export function renderPremia(main) {
   document.title = 'Evo Grand Premia — VinFast mô phỏng';
-  main.innerHTML = /* HTML */ ` <section class="premia-hero">
+  main.innerHTML =  ` <section class="premia-hero">
       <div class="premia-hero-copy">
         <p class="eyebrow">VinFast</p>
         <h1>Evo Grand Premia</h1>
@@ -164,7 +164,7 @@ export function renderPremia(main) {
         ${features
           .map(
             ([file, title, description], i) =>
-              /* HTML */ `<article data-slide ${i ? 'hidden' : ''}>
+               `<article data-slide ${i ? 'hidden' : ''}>
                 <img
                   src="${asset(file)}"
                   alt="${title} Evo Grand Premia"
@@ -183,7 +183,7 @@ export function renderPremia(main) {
           <button type="button" data-prev aria-label="Tiện ích trước">
             ${arrowIcon('previous')}
           </button>
-          ${features.map(([, title], i) => /* HTML */ `<button type="button" data-slide-to="${i}" aria-label="${title}" aria-pressed="${i === 0}">${i + 1}</button>`).join('')}
+          ${features.map(([, title], i) =>  `<button type="button" data-slide-to="${i}" aria-label="${title}" aria-pressed="${i === 0}">${i + 1}</button>`).join('')}
           <button type="button" data-next aria-label="Tiện ích tiếp theo">
             ${arrowIcon('next')}
           </button>

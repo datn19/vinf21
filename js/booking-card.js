@@ -68,6 +68,8 @@ function ask(row, service) {
     ),
     actions,
   );
+  if (['orders', 'test-drives'].includes(service))
+    actions.before(el('p', '', t('Giao dịch sẽ bị xóa vĩnh viễn khỏi hồ sơ.')));
   document.body.append(d);
   const reset = () => d.close();
   window.addEventListener('memberchange', reset, { once: true });
@@ -214,7 +216,7 @@ export function renderBooking(root, row, service, receipt = false) {
     view.setAttribute('aria-expanded', String(!more.hidden));
     view.textContent = t(more.hidden ? 'Chi tiết' : 'Thu gọn');
   };
-  tools.append(view);
+  if (!row.deleted) tools.append(view);
   const canCancel =
     row.status === 'pending' &&
     (!row.scheduledAt || Date.parse(row.scheduledAt) >= Date.now());
@@ -229,13 +231,22 @@ export function renderBooking(root, row, service, receipt = false) {
         const updated = await privateApi(service + '/' + row._id + '/cancel', {
           method: 'POST',
         });
-        renderBooking(root, { ...row, ...updated }, service, receipt);
+        if (updated.deleted && !receipt) root.remove();
+        else renderBooking(root, { ...row, ...updated }, service, receipt);
         window.dispatchEvent(
           new CustomEvent('booking-cancelled', {
-            detail: { id: row._id, mailStatus: updated.mailStatus },
+            detail: { ...updated, id: row._id, service },
           }),
         );
       } catch (error) {
+        if (error.status === 404 && ['orders', 'test-drives'].includes(service)) {
+          if (!receipt) root.remove();
+          else renderBooking(root, { ...row, status: 'cancelled', deleted: true, mailStatus: null }, service, true);
+          window.dispatchEvent(new CustomEvent('booking-cancelled', {
+            detail: { id: row._id, service, deleted: true, alreadyMissing: true },
+          }));
+          return;
+        }
         if (error.status === 409) {
           try {
             const fresh = await privateApi(service + '/' + row._id);

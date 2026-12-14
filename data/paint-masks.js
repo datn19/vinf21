@@ -1,5 +1,5 @@
-// Tọa độ theo ảnh gốc 2400 × 1280; chỉ khoanh phần sơn, bỏ kính, đèn và nẹp.
-// Mỗi ảnh gốc cần mặt nạ riêng. Không dùng mặt nạ này cho mẫu xe khác.
+
+
 export const paintMasks = {
   vf8: {
     image: 'assets/colors/vf8/base.webp',

@@ -22,7 +22,7 @@ export function reject(httpStatus = 400) {
 }
 export function clientQuery(req) {
   const query = { ...req.query };
-  // Vercel includes the catch-all rewrite's path parameter in req.query.
+
   if (process.env.VERCEL === '1') delete query.path;
   return query;
 }

@@ -34,7 +34,7 @@ const assert = require('node:assert/strict');
           (value) => document.querySelector('[name=query]').value === value,
           query,
         );
-        // Chờ callback debounce chạy trước khi đọc danh sách và lớp ghim.
+
         await p.waitForTimeout(180);
       }
       async function assertResults(expected) {

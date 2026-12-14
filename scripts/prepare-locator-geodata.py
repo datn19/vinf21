@@ -21,11 +21,9 @@ baseline_ids = {x["id"] for x in baseline}
 factory = osmium.geom.WKBFactory()
 locations, roads, boundaries = [], [], []
 
-
 def relevant(tags):
     return bool(re.search(r"vin\s*fast|v[ -]?green", " ".join(
         tags.get(k, "") for k in ("name", "name:vi", "name:en", "brand", "operator", "network")), re.I))
-
 
 class Extract(osmium.SimpleHandler):
     def node(self, obj):
@@ -58,7 +56,7 @@ class Extract(osmium.SimpleHandler):
             roads.append((line, {"id": obj.id, "name": tags["name"],
                                  "highway": tags["highway"]}))
         if candidate:
-            # A point inside a mapped footprint is only a map anchor, never an entrance.
+
             point = None
             if coords[0] == coords[-1] and len(coords) >= 4:
                 polygon = Polygon(coords)
@@ -83,10 +81,9 @@ class Extract(osmium.SimpleHandler):
         except Exception:
             return
 
-
 print("Reading licensed extract locally...", flush=True)
 handler = Extract()
-# Native filters skip millions of untagged geometry nodes before entering Python.
+
 processor = (osmium.FileProcessor(pbf).with_locations()
              .with_areas(osmium.filter.TagFilter(("boundary", "administrative")))
              .with_filter(osmium.filter.KeyFilter("name", "name:vi", "name:en", "brand", "operator", "network", "boundary")))
@@ -109,7 +106,7 @@ for key, r in targets.items():
     point = Point(lng, lat)
     areas = [boundaries[int(i)][1] for i in boundary_tree.query(point)
              if boundaries[int(i)][0].covers(point)]
-    # Maximum 150 m; no fabricated house numbers or unrelated business names.
+
     best = None
     cos_lat = math.cos(math.radians(lat))
     for i in road_tree.query(box(lng - .002, lat - .002, lng + .002, lat + .002)):

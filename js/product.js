@@ -10,7 +10,7 @@ export function renderProduct(main) {
     (p) => p.id === new URLSearchParams(location.search).get('id') && p.detail,
   );
   if (!p) {
-    main.innerHTML = /* HTML */ `<section class="container">
+    main.innerHTML =  `<section class="container">
       <p class="eyebrow">404</p>
       <h1>Không tìm thấy trang sản phẩm</h1>
       <p>Trang này chưa tồn tại trong bản mô phỏng.</p>
@@ -21,7 +21,7 @@ export function renderProduct(main) {
   }
   document.title = p.name + ' — Bản mô phỏng VinFast';
   const car = p.id === 'vf6';
-  main.innerHTML = /* HTML */ `<nav
+  main.innerHTML =  `<nav
       class="breadcrumb container"
       aria-label="Đường dẫn"
     >
@@ -33,7 +33,7 @@ export function renderProduct(main) {
     </nav>
     ${
       car
-        ? /* HTML */ `<section class="product-hero">
+        ?  `<section class="product-hero">
             <img
               src="${prefix}assets/vf6-hero.webp"
               alt="VF 6 trên đường đèo"
@@ -45,7 +45,7 @@ export function renderProduct(main) {
               <a class="button" href="#configuration">Khám phá phiên bản</a>
             </div>
           </section>`
-        : /* HTML */ `<section class="kinet-heading container">
+        :  `<section class="kinet-heading container">
             <p class="eyebrow">Xe máy điện đổi pin</p>
             <h1>VinFast Kinet</h1>
             <p>Khám phá thiết kế và màu sắc</p>
@@ -62,7 +62,7 @@ export function renderProduct(main) {
       <div>
         <p class="eyebrow">${car ? 'Chọn phiên bản' : 'Chọn màu xe'}</p>
         <h2>${p.name}</h2>
-        ${car ? /* HTML */ `<div class="choice-row" aria-label="Phiên bản">${p.versions.map((v, i) => /* HTML */ `<button type="button" data-version="${i}" aria-pressed="${i === 0}">${v.name}</button>`).join('')}</div>` : /* HTML */ `<div class="swatches" aria-label="Màu xe">${p.colors.map(([name, hex, file], i) => /* HTML */ `<button type="button" data-color="${i}" aria-label="${name}" aria-pressed="${i === 0}" style="--swatch:${hex}"><span></span></button>`).join('')}</div>`}
+        ${car ?  `<div class="choice-row" aria-label="Phiên bản">${p.versions.map((v, i) =>  `<button type="button" data-version="${i}" aria-pressed="${i === 0}">${v.name}</button>`).join('')}</div>` :  `<div class="swatches" aria-label="Màu xe">${p.colors.map(([name, hex, file], i) =>  `<button type="button" data-color="${i}" aria-label="${name}" aria-pressed="${i === 0}" style="--swatch:${hex}"><span></span></button>`).join('')}</div>`}
         <p id="selection" role="status">${car ? 'VF 6 Eco' : 'Đỏ Đen'}</p>
         <p class="price" id="price">${money(p.price)}</p>
         <dl class="specs">
@@ -92,7 +92,7 @@ export function renderProduct(main) {
       ${tabsMarkup('product-info', [
         {
           title: 'Tổng quan',
-          content: /* HTML */ `<h2>
+          content:  `<h2>
               ${car ? 'VF 6 — B-SUV 5 chỗ' : 'Kinet — Xe máy điện đổi pin'}
             </h2>
             <p>

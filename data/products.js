@@ -3,7 +3,6 @@ import { extendedProducts } from './extended-products.js';
 import { studioCards } from './vehicle-media.js';
 import { carGroups, scooterGroups } from './home-products.js';
 
-// Chỉ dữ liệu tĩnh; không gọi API VinFast. Các số liệu là snapshot khảo sát.
 export const products = [
   ...Object.entries(newCars).map(([id, model]) => ({
     id,
@@ -186,7 +185,7 @@ export const products = [
     price: 22500000,
   },
 ];
-// Reuse existing catalog records; add only models not yet represented.
+
 for (const model of extendedProducts) {
   const existing = products.find((product) => product.id === model.productId);
   if (existing) {
@@ -225,10 +224,6 @@ for (const model of extendedProducts) {
   });
 }
 
-// Điền chỗ trống bằng snapshot trang chủ (data/home-products.js), không ghi đè giá trị đã có.
-// Cùng một xe có thể nằm ở nhiều file với mức đầy đủ khác nhau; gộp ở đây để catalog,
-// bộ lọc và trang so sánh dùng chung một nguồn.
-// Quãng đường xe máy điện 2 pin nằm ở nhãn ("... (2 pin)"), nên giữ lại phần chú thích đó.
 const homeItems = new Map(
   [...carGroups, ...scooterGroups]
     .flatMap((g) => g.items)
@@ -244,7 +239,7 @@ const homeRange = (id) => {
   const note = row[0].match(/\((\d+ pin)\)/i)?.[1];
   return note && !row[1].includes(note) ? `${row[1]} (${note})` : row[1];
 };
-// Xe không có trên trang chủ (EBus) lấy quãng đường từ dữ liệu mở rộng.
+
 const extendedStat = (id, label) =>
   extendedProducts
     .find((m) => m.productId === id)

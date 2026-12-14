@@ -82,7 +82,7 @@ export function mountVehicleFeatures(main, viewer) {
       article.append(body);
       incoming.append(article);
     }
-    // Lớp cũ còn nguyên trong lúc tải; lớp mới phủ lên cùng một ô, không đổi bố cục ảnh.
+
     const outgoing = [...stage.children].filter(
       (panel) => !panel.hidden && panel !== incoming,
     );
@@ -169,7 +169,7 @@ export function mountVehicleFeatures(main, viewer) {
       buttons.push(button);
       panels.push(panel);
     });
-    // Giữ nội dung cũ khi đổi phiên bản, sau đó dọn các panel không còn dùng.
+
     select(
       Math.max(
         0,

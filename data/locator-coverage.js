@@ -1,5 +1,5 @@
-// Các dữ kiện địa điểm được đối chiếu riêng lẻ; không phải bản xuất mạng lưới hiện hành.
-// Địa chỉ hành chính lịch sử giữ nguyên. Không suy ra tọa độ hoặc tình trạng mở cửa.
+
+
 export const coverageCheckedDate = '2026-11-17';
 const official = 'https://vinfastauto.com/vn_vi/';
 export const coverageSources = [
@@ -948,8 +948,6 @@ export const coverageLocations = [
   ),
 ];
 
-// Cùng cơ sở, cùng số nhà và đường trong OSM và bảng hãng: bổ sung bằng chứng,
-// không tạo thêm địa điểm hoặc chuyển pin sang tọa độ suy đoán.
 export const coverageUpdates = {
   'osm-node-11329202535': {
     name: 'Trạm sạc VinFast — GO! / Big C Tân Hiệp',
@@ -972,7 +970,6 @@ export const coverageUpdates = {
   },
 };
 
-// Không nhập các dòng chỉ dự kiến, mâu thuẫn, hoặc chưa phân biệt được cơ sở.
 export const coverageReview = [
   {
     province: 'Cần Thơ',

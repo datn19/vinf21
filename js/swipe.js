@@ -1,7 +1,6 @@
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const wrap = (index, length) => ((index % length) + length) % length;
 
-// Slider dùng chung: chuyển vòng giữa các ảnh, hỗ trợ nút bấm và thao tác vuốt.
 export function createSwipe(
   viewport,
   slides,
@@ -26,7 +25,7 @@ export function createSwipe(
     const items = [...slide.querySelectorAll('img')];
     items.forEach((img) => {
       img.draggable = false;
-      // Park lazy images in inactive slides until the carousel needs them.
+
       if (
         index &&
         img.loading === 'lazy' &&
@@ -83,8 +82,7 @@ export function createSwipe(
   function measure() {
     const nextWidth = viewport.clientWidth;
     if (!nextWidth) return;
-    // Ảnh hoặc phông chữ tải xong không được ngắt thao tác kéo đang diễn ra.
-    // Khi đổi kích thước màn hình, đo lại để vị trí ảnh không bị lệch.
+
     if (nextWidth === width && (drag || animation)) {
       needsMeasure = true;
       return;
@@ -93,7 +91,7 @@ export function createSwipe(
     drag = null;
     gestureTarget.classList.remove('is-dragging');
     width = nextWidth;
-    // Measure every scene in the same grid cell, so changing text never jumps the layout.
+
     slides.forEach((slide) => {
       slide.hidden = false;
     });
@@ -137,7 +135,7 @@ export function createSwipe(
       return;
     }
     paint(offset || -direction * 0.01, incoming);
-    // Flush the start position before enabling the settling transition.
+
     void viewport.offsetWidth;
     const duration = motion.matches ? 0 : 250;
     [slides[from], slides[incoming]].forEach((slide) => {
@@ -211,7 +209,7 @@ export function createSwipe(
         drag = null;
         return;
       }
-      // Wait through ambiguous diagonal movement instead of rejecting it forever.
+
       if (Math.abs(dx) < Math.abs(dy) * 1.2) return;
       drag.axis = 'x';
       gestureTarget.setPointerCapture(event.pointerId);
@@ -267,8 +265,7 @@ export function createSwipe(
     release(event, true),
   );
   gestureTarget.addEventListener('lostpointercapture', (event) => {
-    // Touch starts with implicit capture on the image/link. Transferring that
-    // capture to the gesture target must not be mistaken for cancelling the gesture.
+
     if (
       event.target === gestureTarget &&
       !gestureTarget.hasPointerCapture(event.pointerId)
@@ -286,7 +283,7 @@ export function createSwipe(
     },
     true,
   );
-  // Only consume explicitly horizontal wheel input; vertical scrolling remains native.
+
   gestureTarget.addEventListener(
     'wheel',
     (event) => {
@@ -357,7 +354,6 @@ export function createSwipe(
   };
 }
 
-/** Native touch/trackpad scrolling, plus mouse dragging for overflowing tab rows. */
 export function initHorizontalScroll(root = document) {
   root.querySelectorAll('[role="tablist"], .model-picker').forEach((row) => {
     if (row.dataset.dragScroll) return;

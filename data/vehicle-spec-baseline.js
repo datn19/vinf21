@@ -1,4 +1,4 @@
-// Dữ liệu từ các bảng hiện có, snapshot 10/11/2026; không suy thông số giữa các xe.
+
 export const specificationBaseline = {
   'vf-wild': [
     {

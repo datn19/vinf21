@@ -1,8 +1,6 @@
 import { createSwipe } from './swipe.js';
 import { enter } from './motion.js';
 
-// A variant replaces the buttons inside the same group. Bind the new nodes
-// once, even when the page initializer subsequently scans their ancestor.
 const boundTabs = new WeakSet();
 export function initTabs(root = document, onActivate = (panel) => enter(panel)) {
   const groups = [...root.querySelectorAll('[data-tabs]')];
@@ -87,16 +85,16 @@ export function tabsMarkup(id, items) {
       .replaceAll('&', '&amp;')
       .replaceAll('"', '&quot;')
       .replaceAll('<', '&lt;');
-  return /* HTML */ `<div data-tabs>
+  return  `<div data-tabs>
     <div role="tablist" aria-label="${id}">
-      ${items.map((item, i) => /* HTML */ `<button type="button" role="tab" data-tab-reference="${reference(item.title)}" id="${id}-tab-${i}" aria-controls="${id}-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span data-i18n-compact>${item.title}</span></button>`).join('')}
+      ${items.map((item, i) =>  `<button type="button" role="tab" data-tab-reference="${reference(item.title)}" id="${id}-tab-${i}" aria-controls="${id}-panel-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span data-i18n-compact>${item.title}</span></button>`).join('')}
     </div>
-    ${items.map((item, i) => /* HTML */ `<div role="tabpanel" tabindex="0" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}" ${i ? 'hidden' : ''}>${item.content}</div>`).join('')}
+    ${items.map((item, i) =>  `<div role="tabpanel" tabindex="0" id="${id}-panel-${i}" aria-labelledby="${id}-tab-${i}" ${i ? 'hidden' : ''}>${item.content}</div>`).join('')}
   </div>`;
 }
 
 export function accordionMarkup(id, title, content) {
-  return /* HTML */ `<div class="accordion">
+  return  `<div class="accordion">
     <h3>
       <button
         type="button"

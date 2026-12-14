@@ -51,6 +51,20 @@ export async function accountApi(path, options, user, isCurrent) {
     return request(true);
   }
 }
+
+export async function readLocations(path, signal) {
+  try {
+    return await api(path, { signal });
+  } catch (error) {
+    const transient = error instanceof TypeError || error.name === 'AbortError' ||
+      [502, 503, 504].includes(error.status);
+    if (signal.aborted || !transient) throw error;
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    signal.throwIfAborted();
+    return api(path, { signal });
+  }
+}
+
 export async function allPublic(path, minimum) {
   const first = await api(path + '?limit=100');
   if (first.total < minimum || first.total > 10000) throw Error('Incomplete');

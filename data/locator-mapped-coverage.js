@@ -1,4 +1,4 @@
-// Dữ liệu dẫn xuất OSM/Geofabrik, ODbL 1.0. Điểm khuôn viên không phải lối vào.
+
 export const openChargeMapLocations = [
   {
     id: 'ocm-267276',

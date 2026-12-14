@@ -7,7 +7,7 @@ import { tabsMarkup } from './components.js';
 export function referenceLink(item, compact = false) {
   const url = resolveRoute(item.url),
     external = new URL(url, location.href).origin !== location.origin;
-  return /* HTML */ `<a
+  return  `<a
     href="${url}"
     ${compact ? 'data-i18n-compact' : ''}
     ${external ? 'target="_blank" rel="noopener noreferrer" title="Mở trang chính thức; trang này chưa được dựng cục bộ"' : ''}
@@ -38,7 +38,7 @@ function menuDetails(product) {
   const car = carGroups.some((group) => group.items.includes(product));
   if (!car) {
     const price = product.id === 'drgnfly' ? 18690000 : product.price * 1000000;
-    return /* HTML */ `<span
+    return  `<span
       >Từ ${new Intl.NumberFormat('vi-VN').format(price)} VNĐ</span
     >`;
   }
@@ -46,11 +46,9 @@ function menuDetails(product) {
     product.name === 'VF 9'
       ? '7 chỗ'
       : product.stats.find(([label]) => label === 'Số chỗ ngồi')?.[1] || '';
-  return /* HTML */ `<span>${seats}</span
+  return  `<span>${seats}</span
     ><span data-i18n-compact>${carDescriptions[product.name] || ''}</span>`;
 }
-// Khung sidebar + danh sách sản phẩm dựa trên DOM/header shop chính thức.
-// Chưa đối chiếu được với trang chủ production.
 
 function megaContent(menu, index) {
   const groups = menu.groups.filter(
@@ -64,7 +62,7 @@ function megaContent(menu, index) {
     'mega-' + index,
     groups.map((group) => ({
       title: group.name,
-      content: /* HTML */ `<div class="mega-product-grid">
+      content:  `<div class="mega-product-grid">
         ${group.items
           .map((item) => {
             const name =
@@ -80,21 +78,21 @@ function megaContent(menu, index) {
             const image = p?.image || archive?.cardImage;
             const url = resolveRoute(item.url),
               external = new URL(url, location.href).origin !== location.origin;
-            return /* HTML */ `<a
+            return  `<a
               class="mega-product-card ${image ? '' : 'mega-text-card'}"
               href="${url}"
               ${external ? 'target="_blank" rel="noopener noreferrer" title="Trang chính thức, tab mới"' : ''}
-              >${image ? /* HTML */ `<img src="${localURL(image)}" alt="" width="340" height="180" loading="lazy" />` : ''}<strong data-i18n-compact>${item.name}${external ? ' ↗' : ''}</strong>${p ? menuDetails(p) : ''}</a
+              >${image ?  `<img src="${localURL(image)}" alt="" width="340" height="180" loading="lazy" />` : ''}<strong data-i18n-compact>${item.name}${external ? ' ↗' : ''}</strong>${p ? menuDetails(p) : ''}</a
             >`;
           })
           .join('')}
       </div>`,
     })),
   );
-  return /* HTML */ `<div class="mega-body ${tools ? 'has-tools' : ''}">
+  return  `<div class="mega-body ${tools ? 'has-tools' : ''}">
     ${content}${
       tools
-        ? /* HTML */ `<aside class="mega-tools">
+        ?  `<aside class="mega-tools">
             <h3>Công cụ hỗ trợ khách hàng</h3>
             ${tools.items.map((item) => referenceLink(item, true)).join('')}
           </aside>`
@@ -107,10 +105,10 @@ export function homeMenuMarkup() {
   return homeMenus
     .map((menu, i) =>
       menu.url
-        ? /* HTML */ `<div class="nav-item nav-direct">
+        ?  `<div class="nav-item nav-direct">
             ${referenceLink(menu, true)}
           </div>`
-        : /* HTML */ `<div class="nav-item">
+        :  `<div class="nav-item">
             <button
               type="button"
               class="nav-trigger"
@@ -143,7 +141,7 @@ export function homeMenuMarkup() {
 }
 
 export function homeFooterMarkup() {
-  return /* HTML */ `<div class="footer-grid">
+  return  `<div class="footer-grid">
       <div>
         <a
           href="${localURL('index.html')}"
@@ -167,7 +165,7 @@ export function homeFooterMarkup() {
       ${footerGroups
         .map(
           (group) =>
-            /* HTML */ `<div>
+             `<div>
               <h2>${group.name}</h2>
               ${group.items.map(referenceLink).join('')}
             </div>`,

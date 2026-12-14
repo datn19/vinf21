@@ -1,5 +1,5 @@
 import { showLoadError } from './load-error.js';
-import { api, allPublic } from './api.js';
+import { allPublic, readLocations } from './api.js';
 import { signedRequest } from './saved-tools.js';
 import { typePicker } from './tool-vehicle-picker.js';
 import { renderBooking, serviceLabels } from './booking-card.js';
@@ -21,6 +21,7 @@ export async function renderServiceBooking(main) {
   let rows,
     places = [],
     revision = 0,
+    locationRequest,
     requestId;
   f.date.min = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
   function service() {
@@ -40,6 +41,8 @@ export async function renderServiceBooking(main) {
     service();
   }
   async function loadPlaces() {
+    locationRequest?.abort();
+    locationRequest = new AbortController();
     const current = ++revision;
     places = [];
     options(f.province, []);
@@ -47,8 +50,9 @@ export async function renderServiceBooking(main) {
     status.textContent = t('Đang tải…');
     try {
       const data = f.vehicleId.value
-        ? await api(
+        ? await readLocations(
             'service-locations/' + encodeURIComponent(f.vehicleId.value),
+            locationRequest.signal,
           )
         : [];
       if (current !== revision) return;

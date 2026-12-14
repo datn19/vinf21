@@ -5,7 +5,7 @@ import { tabsMarkup, accordionMarkup } from './components.js';
 import { officialLink } from './destination-shared.js';
 
 const photo = (file, alt) =>
-  /* HTML */ `<img
+   `<img
     class="support-photo"
     src="${localURL('assets/support/' + file)}"
     alt="${alt}"
@@ -14,21 +14,21 @@ const photo = (file, alt) =>
     loading="lazy"
   />`;
 const booking = () =>
-  /* HTML */ `<a class="button" href="${localURL('pages/service-booking.html')}"
+   `<a class="button" href="${localURL('pages/service-booking.html')}"
     >Đặt lịch dịch vụ</a
   >`;
 const support = () =>
-  /* HTML */ `<section id="support-contact">
+   `<section id="support-contact">
     <h2>Thông tin hỗ trợ</h2>
     <p>1900 23 23 89 — Nhánh 1</p>
     <p class="muted">Bản mô phỏng không tiếp nhận yêu cầu dịch vụ thật.</p>
   </section>`;
 
 function heading(title, description = '') {
-  return /* HTML */ `<section class="page-heading">
+  return  `<section class="page-heading">
     <div class="container">
       <h1>${title}</h1>
-      ${description ? /* HTML */ `<p>${description}</p>` : ''}
+      ${description ?  `<p>${description}</p>` : ''}
     </div>
   </section>`;
 }
@@ -36,9 +36,9 @@ function heading(title, description = '') {
 function article(title, items, content) {
   return (
     heading(title) +
-    /* HTML */ `<div class="container support-layout">
+     `<div class="container support-layout">
       <nav aria-label="Mục lục">
-        ${items.map(([id, name]) => /* HTML */ `<a href="#${id}">${name}</a>`).join('')}${booking()}
+        ${items.map(([id, name]) =>  `<a href="#${id}">${name}</a>`).join('')}${booking()}
       </nav>
       <article>${content}${support()}</article>
     </div>`
@@ -54,8 +54,8 @@ const steps = [
 ];
 
 function process(id) {
-  return /* HTML */ `<div class="service-process">
-    ${steps.map(([title, text], i) => accordionMarkup(`${id}-${i}`, `${i + 1}. ${title}`, /* HTML */ `<p>${text}</p>`)).join('')}
+  return  `<div class="service-process">
+    ${steps.map(([title, text], i) => accordionMarkup(`${id}-${i}`, `${i + 1}. ${title}`,  `<p>${text}</p>`)).join('')}
   </div>`;
 }
 
@@ -72,7 +72,7 @@ export function renderAbout(main) {
   ]
     .map(
       ([title, text]) =>
-        /* HTML */ `<article>
+         `<article>
           <h2>${title}</h2>
           <p>${text}</p>
         </article>`,
@@ -122,7 +122,7 @@ export function renderMaintenanceContent(main) {
       ['maintenance-process', 'Quy trình'],
       ['support-contact', 'Thông tin hỗ trợ'],
     ],
-    /* HTML */ `<section id="maintenance-schedule">
+     `<section id="maintenance-schedule">
         <h2>Lịch trình & hạng mục bảo dưỡng</h2>
         <p>
           Chu kỳ được xác định theo thời gian hoặc quãng đường, tùy điều kiện
@@ -183,7 +183,7 @@ export function renderRepair(main) {
       ['repair-parts', 'Phụ tùng'],
       ['support-contact', 'Hỗ trợ'],
     ],
-    /* HTML */ `<section id="repair-process">
+     `<section id="repair-process">
         <h2>Quy trình dịch vụ sửa chữa</h2>
         ${process('repair')}
       </section>
@@ -227,7 +227,7 @@ export function renderScooterBattery(main) {
   document.title = 'Pin xe máy điện — VinFast mô phỏng';
   main.innerHTML =
     heading('Pin và trạm sạc xe máy điện') +
-    /* HTML */ `<section class="container support-pair">
+     `<section class="container support-pair">
         <div>
           <h2>Lợi ích của thuê pin</h2>
           <p>

@@ -2,6 +2,16 @@ node_modules/
 .format-work/
 /dist/
 /.vinf-build-*/
+/coverage/
+/test-results/
+/playwright-report/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.DS_Store
+Thumbs.db
+*.log
 
 # Local 3D research: source photos, manifests, scripts and experimental models.
 /research/vehicle-3d/

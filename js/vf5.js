@@ -1,15 +1,13 @@
 import { tabsMarkup } from './components.js';
 import { localURL } from './routes.js';
 
-// Facts checked against /vn_vi/dat-coc-xe-dien-vf5 on 2026-11-08.
-// Uses the existing permitted VF 5 cutout, not an invented campaign/gallery.
 const rows = (items) =>
-  /* HTML */ `<table>
+   `<table>
     <tbody>
       ${items
         .map(
           ([label, value]) =>
-            /* HTML */ `<tr>
+             `<tr>
               <th scope="row">${label}</th>
               <td>${value}</td>
             </tr>`,
@@ -18,13 +16,13 @@ const rows = (items) =>
     </tbody>
   </table>`;
 const photo = (file, alt) =>
-  /* HTML */ `<img
+   `<img
     src="${localURL('assets/vf5/' + file + '.webp')}"
     alt="${alt}"
     loading="lazy"
   />`;
 const gallery = () =>
-  /* HTML */ `<div
+   `<div
     class="detail-gallery"
     data-slider
     aria-label="Hình ảnh VF 5"
@@ -38,14 +36,14 @@ const gallery = () =>
     ]
       .map(
         ([file, alt], i) =>
-          /* HTML */ `<div data-slide ${i ? 'hidden' : ''}>
+           `<div data-slide ${i ? 'hidden' : ''}>
             ${photo(file, alt)}
           </div>`,
       )
       .join('')}
     <div class="slider-controls">
       <button data-prev aria-label="Ảnh trước">←</button
-      >${[0, 1, 2, 3, 4].map((i) => /* HTML */ `<button data-slide-to="${i}" aria-label="Ảnh ${i + 1}" aria-pressed="${!i}">${i + 1}</button>`).join('')}<button
+      >${[0, 1, 2, 3, 4].map((i) =>  `<button data-slide-to="${i}" aria-label="Ảnh ${i + 1}" aria-pressed="${!i}">${i + 1}</button>`).join('')}<button
         data-next
         aria-label="Ảnh tiếp theo"
       >
@@ -56,7 +54,7 @@ const gallery = () =>
 
 export function renderVF5(main) {
   document.title = 'VF 5 — VinFast mô phỏng';
-  main.innerHTML = /* HTML */ `<section class="vf5-source-hero">
+  main.innerHTML =  `<section class="vf5-source-hero">
       <img
         src="${localURL('assets/vf5/hero.webp')}"
         alt="VF 5 và gia đình cắm trại bên hồ"

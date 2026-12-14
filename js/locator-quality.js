@@ -1,4 +1,4 @@
-// Cùng một quy tắc cho thẻ kết quả, popup và liên kết chỉ đường.
+
 export function hasCoordinates(item) {
   return (
     Number.isFinite(item.lat) &&

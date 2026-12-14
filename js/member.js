@@ -3,7 +3,9 @@ import { loadAuth } from './firebase-auth.js';
 import { localizeText as t } from './language.js';
 let account,
   session,
-  lists = {};
+  lists = {},
+  listRefresh = 0,
+  listRevision = 0;
 export async function privateApi(path, options = {}, uid = account?.uid) {
   const { auth } = await loadAuth();
   const user = auth.currentUser;
@@ -29,6 +31,25 @@ function refresh() {
   window.dispatchEvent(new Event('favoriteschange'));
   window.dispatchEvent(new Event('recentchange'));
 }
+function reloadLists() {
+  const uid = account?.uid;
+  if (!uid) return;
+  const generation = ++listRefresh;
+  const revision = listRevision;
+  for (const key of ['favorites', 'history'])
+    privateApi(key, {}, uid)
+      .then((rows) => {
+        if (generation !== listRefresh || revision !== listRevision || account?.uid !== uid)
+          return;
+        lists[key] = rows;
+        refresh();
+      })
+      .catch(() => {});
+}
+window.addEventListener('online', reloadLists);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) reloadLists();
+});
 export function setMember(user) {
   if (user && account?.uid === user.uid) {
     account = user;
@@ -38,21 +59,11 @@ export function setMember(user) {
   session = new AbortController();
   account = user;
   lists = {};
+  listRefresh++;
   refresh();
   window.dispatchEvent(new Event('memberchange'));
   document.querySelector('#member-panel')?.close();
-  if (user)
-    for (const k of ['favorites', 'history']) {
-      const current = lists;
-      privateApi(k)
-        .then((rows) => {
-          if (current === lists && !lists[k]) {
-            lists[k] = rows;
-            refresh();
-          }
-        })
-        .catch(() => {});
-    }
+  if (user) reloadLists();
 }
 export function ids(k, store) {
   return account ? lists[k] || [] : store.read();
@@ -100,12 +111,14 @@ export function change(k, store, id, forceRemove = false) {
         ? [...(remove ? [] : [id]), ...old.filter((x) => x !== id)]
         : [];
       if (uid) {
+        listRevision++;
         await privateApi(
           k + (id ? '/' + encodeURIComponent(id) : ''),
           { method: !id || remove ? 'DELETE' : 'PUT' },
           uid,
         );
         if (account?.uid !== uid) return;
+        listRevision++;
         lists[k] = next;
       } else store.write(next);
       refresh();

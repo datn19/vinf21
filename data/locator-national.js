@@ -1,4 +1,4 @@
-// Dữ liệu dẫn xuất ODbL 1.0. © OpenStreetMap contributors, BlokVolt. Xem LOCATOR_SOURCES.md.
+
 export const nationalLocations = [
   {
     id: 'osm-node-9025014750',

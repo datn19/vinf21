@@ -1,4 +1,4 @@
-// Nội dung đối chiếu từ trang hãng; CDN từ chối tải ảnh (403), không dùng URL lỗi làm src.
+
 export const vehicleFeatureResearch = [
   {
     model: 'vero-x',

@@ -17,8 +17,7 @@ const element = (tag, text, className) => {
   if (className) node.className = className;
   return node;
 };
-// Filter canonical values before the page translator runs. Labels and units
-// are deliberately excluded, including for zero-valued specifications.
+
 function visibleValue(value) {
   const text = String(value ?? '').trim();
   return (
@@ -120,7 +119,7 @@ export function mountVehicleSpecifications(main, viewer) {
   if (!model) return;
   main.classList.add('vehicle-detail-layout');
   const showroom = main.querySelector('[data-showroom]');
-  // Giữ các gallery/màu xe; chỉ thay khối phiên bản và bảng thông số.
+
   const oldSpecs = [...main.querySelectorAll('section')].find(
     (section) =>
       section.querySelector('table') &&
@@ -174,7 +173,7 @@ export function mountVehicleSpecifications(main, viewer) {
   if (oldSpecs && oldSpecs !== oldVersions && oldSpecs.isConnected)
     oldSpecs.replaceWith(specifications);
   else summary.after(specifications);
-  // Đưa toàn bộ cấu hình lên trước bảng; giữ nguyên node và các listener đang có.
+
   const viewerRoot = main.querySelector('[data-vehicle-viewer]');
   let configurator = viewerRoot;
   while (configurator?.parentElement && configurator.parentElement !== main)
@@ -234,7 +233,7 @@ export function mountVehicleSpecifications(main, viewer) {
       try {
         await image.decode();
       } catch {
-        // A missing variant photo must not prevent access to specifications.
+
         image = null;
       }
     }
@@ -294,7 +293,7 @@ export function mountVehicleSpecifications(main, viewer) {
     if (quick.childElementCount) description.append(quick);
     if (image) next.append(image);
     next.append(description);
-    // Ảnh đã decode mới cập nhật cùng tên, giá và bảng; không xóa khung lúc chờ tải.
+
     content.replaceChildren(next);
     if (!motion.matches)
       next.animate([{ opacity: 0.65 }, { opacity: 1 }], {

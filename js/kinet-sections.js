@@ -1,10 +1,9 @@
 import { localURL } from './routes.js';
-// Product-specific source sections; no substitution with another scooter.
 
 export function extendKinet(main) {
   const heading = main.querySelector('.kinet-heading');
   heading.className = 'kinet-source-hero';
-  heading.innerHTML = /* HTML */ `<img
+  heading.innerHTML =  `<img
       src="${localURL('assets/kinet/hero.webp')}"
       alt="VinFast Kinet"
       width="1200"
@@ -24,7 +23,7 @@ export function extendKinet(main) {
   ];
   main.querySelector('#configuration').insertAdjacentHTML(
     'afterend',
-    /* HTML */ `<section class="container kinet-warranty">
+     `<section class="container kinet-warranty">
         <h2>Thời hạn bảo hành</h2>
         <div class="split">
           <article>
@@ -64,7 +63,7 @@ export function extendKinet(main) {
           ${details
             .map(
               ([file, title, text]) =>
-                /* HTML */ `<article>
+                 `<article>
                   <img
                     src="${localURL('assets/kinet/' + file + '.webp')}"
                     alt="${title} trên Kinet"

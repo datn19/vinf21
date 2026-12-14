@@ -225,7 +225,7 @@ async function check(name, task) {
     console.log(`Checked all ${destinations.length} new pages at ${width}px`);
   }
   await page.setViewportSize({ width: 1440, height: 1000 });
-  // Seed every existing HTML entry, then follow all reachable internal destinations.
+
   for (const file of fs
     .readdirSync('pages')
     .filter(
@@ -617,7 +617,7 @@ async function check(name, task) {
       }
     },
   );
-  // Capture representative final pages for visual inspection, not every permutation.
+
   fs.mkdirSync('tests/destination-visual', { recursive: true });
   for (const [id, width] of [
     ['limo-green', 1440],

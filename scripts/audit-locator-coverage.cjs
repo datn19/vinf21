@@ -1,4 +1,4 @@
-// Kiểm kê trực tiếp dữ liệu website; không truy vấn mạng, không suy ra pin mới.
+
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -23,7 +23,7 @@ async function main() {
   const names = new Map();
   const duplicates = [];
   for (const x of after) {
-    // Địa chỉ đường tham khảo không phải khóa định danh một cơ sở.
+
     const key = [
       normalize(x.name),
       normalize(x.verifiedAddress || x.reportedAddress),

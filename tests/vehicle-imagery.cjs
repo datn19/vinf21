@@ -14,7 +14,7 @@ let checks = 0;
 const errors = [];
 async function images(root) {
   const failures = await root.locator('img').evaluateAll(async (nodes) => {
-    // Include offscreen related cards and hidden color slides in the audit.
+
     nodes.forEach((img) => {
       img.loading = 'eager';
       if (img.dataset.swipeSrc) img.src = img.dataset.swipeSrc;

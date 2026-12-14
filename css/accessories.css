@@ -75,7 +75,7 @@
     padding: 12px;
   }
 }
-/* Three-column desktop composition measured on the official charger page. */
+
 body[data-page='accessory'] .breadcrumb {
   max-width: none;
   background: #f5f7f8;

@@ -1,3 +1,4 @@
+import { accountLimit } from './limits.js';
 import { AccessoryOrder, ServiceBooking } from './simulations.js';
 import { present } from './reference.js';
 import { notify } from './mail.js';
@@ -10,7 +11,7 @@ export const owner = (req) => ({ userUid: req.firebaseUser.uid });
 const validId = (id) => {
   if (!/^[a-f0-9]{24}$/.test(id)) reject();
 };
-export function mountMember(app, auth, db) {
+export function mountMember(app, auth, db, sendCancellation = notify) {
   for (const [name, M] of [
     ['favorites', Favorite],
     ['history', ViewHistory],
@@ -93,23 +94,31 @@ export function mountMember(app, auth, db) {
       if (!item) reject(404);
       res.json(present(item));
     });
-    app.post(path + '/:id/cancel', auth, db, async (req, res) => {
+    app.post(path + '/:id/cancel', auth, db, accountLimit(name + '-cancel', 12, 600000), async (req, res) => {
       validId(req.params.id);
-      const item = await M.findOneAndUpdate(
-        {
-          ...owner(req),
-          _id: req.params.id,
-          status: 'pending',
-          ...([TestDrive, ServiceBooking].includes(M)
-            ? { scheduledAt: { $gte: new Date() } }
-            : {}),
-        },
-        { $set: { status: 'cancelled' } },
-        { returnDocument: 'after' },
-      ).lean();
-      if (!item) reject(409);
-      const mailStatus = await notify(req, name + '-cancel', item);
-      res.json({ status: item.status, mailStatus });
+      const owned = { ...owner(req), _id: req.params.id };
+      const pending = {
+        ...owned,
+        status: 'pending',
+        ...([TestDrive, ServiceBooking].includes(M)
+          ? { scheduledAt: { $gte: new Date() } }
+          : {}),
+      };
+      const deleted = M === Order || M === TestDrive;
+      const item = await (deleted
+        ? M.findOneAndDelete(pending)
+        : M.findOneAndUpdate(
+            pending,
+            { $set: { status: 'cancelled' } },
+            { returnDocument: 'after' },
+          )).lean();
+      if (!item) {
+        if (!(await M.exists(owned))) reject(404);
+        reject(409);
+      }
+      const status = 'cancelled';
+      const mailStatus = await sendCancellation(req, name + '-cancel', { ...item, status });
+      res.json({ status, mailStatus, ...(deleted ? { deleted: true } : {}) });
     });
   }
 }

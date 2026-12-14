@@ -5,7 +5,7 @@ import { tabsMarkup } from './components.js';
 import { imageGalleryMarkup, specTableMarkup } from './product-markup.js';
 
 export function productServicesMarkup(id) {
-  return /* HTML */ `<section class="container product-services">
+  return  `<section class="container product-services">
     <h2>Hệ sinh thái VinFast</h2>
     <img
       src="${localURL('assets/home/hinh-anh-he-sinh-thai-toan-dien-desktop-0210.webp')}"
@@ -30,9 +30,9 @@ export function renderNewCar(main, id) {
   const model = newCars[id];
   const asset = (name) => localURL(`assets/${id}/${name}.webp`);
   const photo = (name, alt) =>
-    /* HTML */ `<img src="${asset(name)}" alt="${alt}" loading="lazy" />`;
+     `<img src="${asset(name)}" alt="${alt}" loading="lazy" />`;
   document.title = `${model.name} — VinFast mô phỏng`;
-  main.innerHTML = /* HTML */ `
+  main.innerHTML =  `
     <section class="verified-car-hero new-car-hero">
       <img src="${asset('hero')}" alt="${model.name}" fetchpriority="high" />
       <div>
@@ -94,7 +94,7 @@ export function renderNewCar(main, id) {
         ${model.features
           .map(
             ([file, title, description]) =>
-              /* HTML */ `<article>
+               `<article>
                 ${photo(file, `${model.name} — ${title}`)}
                 <h3>${title}</h3>
                 <p>${description}</p>

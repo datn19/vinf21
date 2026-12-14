@@ -1,4 +1,4 @@
-// Module này chỉ được nạp bởi các trang chi tiết xe, không nạp ở trang chủ.
+
 import { pageReady } from './app.js';
 import { vehicleViewers } from '../data/vehicle-viewers.js';
 import { colorGalleryMarkup, initColorGallery } from './color-gallery.js';

@@ -1,12 +1,12 @@
 import { arrowIcon } from './color-gallery.js';
 
 export function specTableMarkup(rows) {
-  return /* HTML */ `<table>
+  return  `<table>
     <tbody>
       ${rows
         .map(
           ([label, value]) =>
-            /* HTML */ `<tr>
+             `<tr>
               <th scope="row">${label}</th>
               <td>${value}</td>
             </tr>`,
@@ -17,7 +17,7 @@ export function specTableMarkup(rows) {
 }
 
 export function imageGalleryMarkup(label, items, className = '') {
-  return /* HTML */ `<div
+  return  `<div
     class="detail-gallery ${className}"
     data-slider
     aria-label="${label}"
@@ -25,10 +25,10 @@ export function imageGalleryMarkup(label, items, className = '') {
     ${items
       .map(
         (item, index) =>
-          /* HTML */ `<article data-slide ${index ? 'hidden' : ''}>
+           `<article data-slide ${index ? 'hidden' : ''}>
             <img src="${item.image}" alt="${item.alt}" loading="lazy" />${
               item.title
-                ? /* HTML */ `<h3>${item.title}</h3>
+                ?  `<h3>${item.title}</h3>
                     ${item.description ? `<p>${item.description}</p>` : ''}`
                 : ''
             }
@@ -39,7 +39,7 @@ export function imageGalleryMarkup(label, items, className = '') {
       <button type="button" data-prev aria-label="Ảnh trước">
         ${arrowIcon('previous')}
       </button>
-      ${items.map((item, index) => /* HTML */ `<button type="button" data-slide-to="${index}" aria-label="Ảnh ${index + 1}" aria-pressed="${index === 0}">${index + 1}</button>`).join('')}
+      ${items.map((item, index) =>  `<button type="button" data-slide-to="${index}" aria-label="Ảnh ${index + 1}" aria-pressed="${index === 0}">${index + 1}</button>`).join('')}
       <button type="button" data-next aria-label="Ảnh tiếp theo">
         ${arrowIcon('next')}
       </button>

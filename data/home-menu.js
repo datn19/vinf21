@@ -1,7 +1,5 @@
 import { lineupAdditions } from './lineup-additions.js';
 
-// Các nhóm và đường dẫn được đọc từ menu trang chủ ngày 07/11/2026.
-// Đây là dữ liệu điều hướng; không tạo trang con mới.
 const official = (path) => 'https://vinfastauto.com/vn_vi/' + path;
 const shop = (path) => 'https://shop.vinfastauto.com/vn_vi/' + path;
 const entry = (name, path) => ({ name, url: official(path) });

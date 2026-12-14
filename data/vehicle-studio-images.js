@@ -1,4 +1,4 @@
-// Studio cutouts derived from the existing assets. Original images remain available to other sections.
+
 export const studioImages = {
   "assets/colors/amio/0.webp": "assets/studio/amio/0.webp",
   "assets/colors/amio/1.webp": "assets/studio/amio/1.webp",

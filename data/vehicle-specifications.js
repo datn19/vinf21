@@ -7,7 +7,6 @@ import { vehicleFeatureResearch } from './vehicle-feature-research.js';
 import { specAdditions } from './spec-additions.js';
 import { research } from './spec-research.js';
 
-// Nguồn cũ giữ ngày khảo sát cũ; chỉ đánh dấu đối chiếu mới cho dữ liệu đã đọc lại.
 export const vehicleSpecifications = vehicleViewers.map((viewer) => {
   const product = products.find(
     (item) => (item.detailPath || item.id) === viewer.id,
@@ -234,7 +233,7 @@ get('ebus').missing.push(
   'Số ghế riêng của phiên bản đưa đón học sinh chưa được công bố rõ',
   'Thông số các dòng EBus ngoài cấu hình EB6 hiện có; không dùng số chỗ từ menu',
 );
-// Bổ sung trường còn thiếu từ từng trang hãng đọc ngày 15/11/2026.
+
 const scooterUpdates = {
   kyo: ['160 mm', '16 giây (0–50 km/h, 65 kg)', 'LFP'],
   'feliz-ii': ['134 mm', '15 giây (0–50 km/h, 65 kg)', 'LFP'],
@@ -319,7 +318,7 @@ supplement('vf-wild', [['Lốp', '255/70 R18']]);
 get('vf-wild').missing = [
   'Thông số an toàn chi tiết và pin/sạc trong bảng ảnh chưa đối chiếu đầy đủ',
 ];
-// Tránh bảng tổng hợp Eco/Plus mâu thuẫn với phiên bản đang chọn.
+
 for (const id of ['vf7', 'vf8', 'vf9']) {
   get(id).groups = get(id).groups.map((group) => ({
     ...group,
@@ -368,7 +367,7 @@ for (const model of vehicleSpecifications) {
       ? 'PARTIAL'
       : 'COMPLETE';
 }
-// Bổ sung từ bảng hãng đọc lại 15/11/2026, giữ nguyên phạm vi thị trường Việt Nam.
+
 const researchedRows = {
   vf3: [['Đường kính quay đầu tối thiểu', '9 m']],
   'nerio-green': [
@@ -443,7 +442,7 @@ for (const [id, rows] of Object.entries(researchedRows)) supplement(id, rows);
 get('evo-grand-limited').missing = [
   'Chưa xác minh đầy đủ cấu hình pin và thời gian sạc trong bảng hãng hiện tại',
 ];
-// Hai cấu hình động lực có số liệu riêng; không gán trang bị cao cấp cho bản thấp.
+
 for (const [id, definitions] of Object.entries({
   'lux-a': [
     [
@@ -538,7 +537,7 @@ export function isMissingSpecification(value) {
     )
   );
 }
-// Mỗi phép đo có ID và một nhóm duy nhất; không nhập công suất danh định vào cực đại.
+
 export function specificationField(label, value) {
   const key = normalizeFieldText(label),
     text = normalizeFieldText(label + ' ' + value);
@@ -902,7 +901,7 @@ export function getBaseSpecificationFields(model, variantIndex = 0) {
       )
         continue;
       const alternatives = existing ? [...existing.alternatives] : [];
-      // Phiên bản là thẩm quyền cao nhất; bản tóm tắt không sinh thêm dòng trùng.
+
       if (
         !existing ||
         fillOnly ||
@@ -962,7 +961,6 @@ export function specificationStatus(value) {
   return 'verified';
 }
 
-// Normalize the original rows before filling gaps. Keep source-specific conditions.
 export function canonicalFields(model, index) {
   const fields = getBaseSpecificationFields(model, index);
   const byId = new Map(fields.map((field) => [field.id, field]));
@@ -992,7 +990,7 @@ export function canonicalFields(model, index) {
     move('camera', 'surround_camera', 'Camera 360°', 'Có');
     byId.get('surround_camera').group = 'An toàn';
   }
-  // Keep the existing two-pack lookup shared with EV Advisor.
+
   if (model.variants[index].id === 'dual-battery' && byId.has('range_manufacturer_with_optional_battery'))
     byId.get('range_manufacturer_with_optional_battery').label = 'Quãng đường thử nghiệm (2 pin)';
   if (model.id === 'drgnfly') {
@@ -1063,7 +1061,7 @@ export const specificationGroupOrder = [
   'Tiện nghi',
   'Nhiên liệu và khí thải',
 ];
-// VF 9: brochure CATL Việt Nam, trang 14. Không áp dụng sang VF 8 hay đời pin khác.
+
 const vf9Brochure = get('vf9').additionalSources[0];
 get('vf9').groups.push({
   title: 'Khung gầm',
@@ -1099,7 +1097,6 @@ get('vf9').variants[1].rows.push(
 get('vf9').note +=
   ' Các trường khung gầm bổ sung thuộc brochure CATL; bản Plus đang trình bày cấu hình 7 chỗ.';
 
-// Tách thông tin ghép để hóa học pin, dung lượng, thời gian sạc không xuất hiện hai lần.
 for (const model of vehicleSpecifications) {
   model.reviewedDate = '2026-11-15';
   model.conflicts = [];
@@ -1150,7 +1147,7 @@ for (const model of vehicleSpecifications) {
     ];
   model.status = model.missing.length ? 'PARTIAL' : 'COMPLETE';
 }
-// Các mô tả trang bị đọc lại từ hãng bổ sung cho bảng, không suy số liệu từ hình ảnh.
+
 for (const model of vehicleSpecifications) {
   const rows = vehicleFeatureResearch
     .filter((item) => item.model === model.id)
@@ -1182,7 +1179,7 @@ supplement('viper', [
   ['Tốc độ tối đa', '70 km/h (1 người 65 kg, Sport)'],
   ['Xác thực pin', 'Có'],
 ]);
-// Gắn nguồn brochure cho các trường phiên bản được đối chiếu từ bảng CATL.
+
 for (const version of get('vf9').variants)
   for (const row of version.rows) row[2] = vf9Brochure;
 supplement('kinet', [
@@ -1192,7 +1189,7 @@ supplement('kinet', [
 get('amio-s').conflicts.push(
   'Chú thích nguồn ghi thử quãng đường ở 30 km/h nhưng tốc độ tối đa 25 km/h; chưa xác nhận điều kiện đo.',
 );
-// Bổ sung brochure cùng thị trường; giữ số liệu mới hơn khi brochure còn để trống.
+
 const brochureSupplements = [
   {
     id: 'vf5',
@@ -1277,7 +1274,7 @@ get('ec-van').conflicts.push(
 get('ec-van').missing.push(
   'Trang bị theo bản cơ bản, nâng cao và nâng cao có cửa trượt chưa đối chiếu đầy đủ',
 );
-// Thông số bổ sung có nguồn hãng (data/spec-additions.js), áp dụng trước khi tính trạng thái.
+
 for (const { id, rows, source, date, variant, fillOnly } of specAdditions) {
   const model = get(id);
   if (!model) throw new Error(`spec-additions: không có xe "${id}"`);
@@ -1302,7 +1299,7 @@ for (const { id, rows, source, date, variant, fillOnly } of specAdditions) {
 get('vf8').conflicts.push(
   'Brochure VF 8 tháng 11/2026 ghi 562 km NEDC (Eco) và 457 km WLTP (Plus). Bảng giữ quãng đường NEDC theo trang sản phẩm.',
 );
-// Dữ liệu giữ nguyên chưa đồng nghĩa hồ sơ kỹ thuật toàn diện đã hoàn tất.
+
 for (const model of vehicleSpecifications) {
   const fieldSets = model.variants.map((_, index) =>
     getSpecificationFields(model, index),

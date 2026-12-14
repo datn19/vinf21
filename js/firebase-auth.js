@@ -1,6 +1,6 @@
 import { applyTheme } from './theme.js';
 import { accountApi, api } from './api.js';
-// Public Firebase Web App identifiers. Session storage belongs to Firebase.
+
 const firebaseConfig = {
   apiKey: 'AIzaSyBr1s58TDg2hRtcTI13frfOMqEaltoivkQ',
   authDomain: 'vinf21-9fd1e.firebaseapp.com',
@@ -52,7 +52,7 @@ function syncProfile(user, force = false) {
           'Account sync',
           error.status || error.code || 'unavailable',
         );
-      // A later session restore can retry without blocking Firebase login.
+
       if (profileSync?.controller === controller) profileSync = undefined;
     })
     .finally(() => clearTimeout(timeout));
@@ -78,7 +78,7 @@ async function initialize() {
     syncProfile(user);
     for (const listener of listeners) listener(profile(user));
   });
-  // A verification link can be opened in another tab or on another device.
+
   let checking = false;
   async function checkVerified() {
     const user = auth.currentUser;
@@ -92,7 +92,7 @@ async function initialize() {
       syncProfile(user, true);
       for (const listener of listeners) listener(profile(user));
     } catch {
-      /* Offline. Retry on the next return to the page. */
+
     } finally {
       checking = false;
     }

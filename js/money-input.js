@@ -60,7 +60,6 @@ export function amountWords(value, locale = 'vi') {
   return words[0].toUpperCase() + words.slice(1);
 }
 
-// Keep native number controls for constraint validation, calculator code and FormData.
 export function moneyInputs(form, names) {
   const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
   for (const name of names) {

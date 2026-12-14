@@ -1,6 +1,6 @@
 import { mountSimulations } from './simulations.js';
 import { mountLibrary } from './library.js';
-import { limit } from './limits.js';
+import { accountLimit, limit } from './limits.js';
 import { preferences } from './users.js';
 import { mountBooking } from './booking.js';
 import { mountMember } from './member.js';
@@ -28,9 +28,9 @@ const allowedOrigins = new Set(
 );
 app.use('/api', (_req, res, next) => {
   res.set('Cache-Control', 'no-store');
+  res.set('X-Content-Type-Options', 'nosniff');
   next();
 });
-app.use('/api', limit('api', 240));
 app.use('/api', (req, res, next) => {
   res.vary('Origin');
   const origin = req.get('origin');
@@ -50,8 +50,8 @@ app.use('/api', (req, res, next) => {
     return res.sendStatus(allowedOrigins.has(origin) || same ? 204 : 403);
   next();
 });
+app.use('/api', limit('api', 240));
 
-// Vercel imports the Express app without calling startServer().
 async function requireDatabase(_req, res, next) {
   try {
     await connectDatabase();
@@ -92,7 +92,7 @@ app.get('/api/auth/check', requireFirebaseUser, (req, res) => {
 });
 
 app.get('/api/users/me', requireFirebaseUser, requireDatabase, getProfile);
-app.post('/api/auth/sync', requireFirebaseUser, requireDatabase, syncProfile);
+app.post('/api/auth/sync', requireFirebaseUser, requireDatabase, accountLimit('profile-sync', 20), syncProfile);
 
 app.use((error, _req, res, _next) => {
   if (error.status === 400 || error.status === 413)
@@ -122,7 +122,7 @@ export async function startServer() {
       Promise.resolve()
         .then(connectDatabase)
         .catch((error) => {
-          // Avoid logging error.message, which can contain the connection URI.
+
           process.stderr.write(
             `MongoDB connection unavailable (${error.name || 'Error'}). Health check will report disconnected.\n`,
           );

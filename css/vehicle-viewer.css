@@ -149,7 +149,7 @@ html[data-theme='dark'] [data-vehicle-viewer] {
   grid-template-rows: minmax(0, 1fr);
   overflow-anchor: none;
 }
-/* Compensate for left-weighted compositions across each model's color set. */
+
 [data-vehicle-viewer]:is([data-vehicle-viewer='vero-x'], [data-vehicle-viewer='minio-green']) {
   --studio-offset-x: clamp(5px, 1.15vw, 16px);
 }
@@ -293,8 +293,7 @@ html[data-theme='dark'] [data-vehicle-viewer] {
 .vehicle-showroom-viewer [data-color-name] {
   margin-block: 10px 6px;
 }
-/* Shared 1920 × 1019 coordinates for the six side views. Scale the frame
-   as a unit so even manual zoom uses the same origin for each paint. */
+
 [data-vehicle-viewer='sadie'] .exterior-stage {
   container-type: size;
   place-items: center;
@@ -312,8 +311,7 @@ html[data-theme='dark'] [data-vehicle-viewer] {
   scale: none;
   object-position: center;
 }
-/* The compact renders share wheel edges x=79..525 and baseline y=311.
-   Register them to x=440..1521 and y=815 without resampling the files. */
+
 [data-vehicle-viewer='sadie'] .sadie-frame img.sadie-compact {
   inset: 6.08% auto auto 12.94%;
   width: 74.10%;

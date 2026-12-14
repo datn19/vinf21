@@ -2,7 +2,7 @@ import { localURL } from './routes.js';
 import { tabsMarkup, accordionMarkup } from './components.js';
 
 const image = (file, alt) =>
-  /* HTML */ `<img
+   `<img
     class="support-photo"
     src="${localURL('assets/company/' + file)}"
     alt="${alt}"
@@ -13,7 +13,7 @@ const image = (file, alt) =>
 
 export function renderVingroup(main) {
   document.title = 'Về Vingroup — VinFast mô phỏng';
-  main.innerHTML = /* HTML */ `<section class="page-heading">
+  main.innerHTML =  `<section class="page-heading">
       <div class="container">
         <h1>Giới thiệu chung</h1>
         <p>Vingroup</p>
@@ -38,7 +38,7 @@ export function renderVingroup(main) {
         ]
           .map(
             ([file, title]) =>
-              /* HTML */ `<article>
+               `<article>
                 ${image(file, title)}
                 <h2>${title}</h2>
               </article>`,
@@ -63,7 +63,7 @@ export function renderVingroup(main) {
           ['NHÂN', 'Coi trọng con người và sự hợp tác.'],
         ].map(([title, text]) => ({
           title,
-          content: /* HTML */ `<h3>${title}</h3>
+          content:  `<h3>${title}</h3>
             <p>${text}</p>`,
         })),
       )}
@@ -80,12 +80,12 @@ export function renderScooterWarranty(main) {
     ['exclusions', 'Loại trừ'],
     ['faq', 'Câu hỏi thường gặp'],
   ];
-  main.innerHTML = /* HTML */ `<section class="page-heading">
+  main.innerHTML =  `<section class="page-heading">
       <div class="container"><h1>Chính sách bảo hành xe máy điện</h1></div>
     </section>
     <div class="container support-layout">
       <nav aria-label="Mục lục bảo hành">
-        ${sections.map(([id, name]) => /* HTML */ `<a href="#${id}">${name}</a>`).join('')}
+        ${sections.map(([id, name]) =>  `<a href="#${id}">${name}</a>`).join('')}
       </nav>
       <article>
         <section id="scope">

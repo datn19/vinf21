@@ -2,9 +2,11 @@ import assert from 'node:assert/strict';
 import { apiBase } from '../js/api-origin.js';
 import { notify, template } from '../backend/src/mail.js';
 import { once } from 'node:events';
+import { takeQuota } from '../backend/src/limits.js';
 import { mountMember } from '../backend/src/member.js';
-import { Order, TestDrive } from '../backend/src/models.js';
+import { Order, TestDrive, Vehicle } from '../backend/src/models.js';
 import { AccessoryOrder, ServiceBooking } from '../backend/src/simulations.js';
+import { Comparison, Estimate, mountLibrary } from '../backend/src/library.js';
 const pages = new URL('https://datn19.github.io/vinf21/');
 assert.equal(apiBase(pages, ''), null);
 for (const bad of [
@@ -123,9 +125,10 @@ for (const [path, Model] of [
   const originalFind = Model.find;
   let reads = 0;
   let offset;
+  let uid = 'verified-test-uid';
   Model.find = (filter, projection) => {
     reads++;
-    assert.deepEqual(filter, { userUid: 'verified-test-uid' });
+    assert.deepEqual(filter, { userUid: uid });
     assert.equal(projection, '-userUid -contact');
     const chain = {
       sort(value) {
@@ -148,7 +151,7 @@ for (const [path, Model] of [
   };
   const read = (query) =>
     handler(
-      { query, firebaseUser: { uid: 'verified-test-uid' } },
+      { query, firebaseUser: { uid } },
       { json: (rows) => assert.deepEqual(rows, []) },
     );
   try {
@@ -156,6 +159,9 @@ for (const [path, Model] of [
     assert.equal(offset, 0);
     await read({ page: '2', path });
     assert.equal(offset, 50);
+    uid = 'second-test-uid';
+    await read({ page: '1', path });
+    assert.equal(offset, 0);
     for (const query of [
       { page: ['1', '2'], path },
       { page: '0', path },
@@ -166,13 +172,128 @@ for (const [path, Model] of [
     await read({});
     assert.equal(offset, 0);
     await assert.rejects(read({ page: '1', path }), { httpStatus: 400 });
-    assert.equal(reads, 3);
+    assert.equal(reads, 4);
   } finally {
     process.env.VERCEL = '1';
     Model.find = originalFind;
   }
 }
 console.log('OK: four account lists handle Vercel rewrite metadata and preserve UID scope and pagination');
+
+const routes = new Map();
+const capture = Object.fromEntries(['get', 'post', 'put', 'delete'].map(
+  (method) => [method, (path, ...handlers) => routes.set(method + ' ' + path, handlers.at(-1))],
+));
+mountMember(capture, () => {}, () => {});
+mountLibrary(capture, () => {}, () => {});
+const recordId = 'a'.repeat(24);
+const account = (uid) => ({ firebaseUser: { uid }, params: { id: recordId } });
+const reply = { json: (value) => value };
+async function jsonOf(handler, req) {
+  let result;
+  await handler(req, { json: (value) => { result = value; } });
+  return result;
+}
+for (const [route, Model] of [
+  ['orders', Order],
+  ['test-drives', TestDrive],
+  ['service-bookings', ServiceBooking],
+  ['accessory-orders', AccessoryOrder],
+  ['saved-comparisons', Comparison],
+  ['saved-estimates', Estimate],
+]) {
+  const record = { _id: recordId, userUid: 'owner', status: 'pending', name: 'Original' };
+  const original = Object.fromEntries(['findOne', 'findOneAndUpdate', 'findOneAndDelete', 'exists', 'deleteOne'].map(
+    (method) => [method, Model[method]],
+  ));
+  const originalVehicleFind = Vehicle.find;
+  const matches = ({ _id, userUid }) => _id === record._id && userUid === record.userUid;
+  Model.findOne = (filter) => ({ lean: async () => matches(filter) ? { ...record } : null });
+  Model.exists = async (filter) => matches(filter);
+  Model.findOneAndUpdate = (filter, { $set }) => ({
+    lean: async () => matches(filter) ? { ...Object.assign(record, $set) } : null,
+  });
+  Model.findOneAndDelete = (filter) => ({ lean: async () => matches(filter) ? { ...record } : null });
+  Model.deleteOne = async (filter) => ({ deletedCount: Number(matches(filter)) });
+  try {
+    const path = '/api/' + route + '/:id';
+    const read = routes.get('get ' + path);
+    assert.equal((await jsonOf(read, account('owner')))._id, recordId);
+    await assert.rejects(read(account('other'), reply), { httpStatus: 404 });
+    if (!route.startsWith('saved-')) {
+      await assert.rejects(routes.get('post ' + path + '/cancel')(account('other'), reply), { httpStatus: 404 });
+      assert.equal(record.status, 'pending');
+    } else {
+      const remove = routes.get('delete ' + path);
+      await assert.rejects(remove(account('other'), reply), { httpStatus: 404 });
+      assert.equal((await jsonOf(read, account('owner'))).name, 'Original');
+    }
+    if (route.startsWith('saved-')) {
+      const write = routes.get('put ' + path);
+      Vehicle.find = ({ id }) => ({
+        lean: async () => id.$in.map((id) => ({ id, variants: [{ id: 'test' }] })),
+      });
+      const body = route === 'saved-estimates' ? {
+        name: 'Edited', tool: 'on-road-cost', inputs: {},
+        totals: { registration: 0, total: 1 }, calculatedAt: new Date().toISOString(),
+      } : {
+        name: 'Edited', vehicles: [
+          { modelId: 'vf3', variantId: 'test' },
+          { modelId: 'vf5', variantId: 'test' },
+        ],
+      };
+      await assert.rejects(write({ ...account('other'), body }, reply), { httpStatus: 404 });
+      assert.equal(record.name, 'Original');
+      await assert.rejects(write({ ...account('owner'), body: { ...body, userUid: 'other' } }, reply), { httpStatus: 400 });
+      assert.equal((await write({ ...account('owner'), body }, reply)).name, 'Edited');
+    }
+  } finally {
+    Object.assign(Model, original);
+    Vehicle.find = originalVehicleFind;
+  }
+}
+console.log('OK: two UID fixtures, foreign reads/deletes/cancellations and saved-tool updates rejected');
+
+let deleted = false;
+let mailCalls = 0;
+mountMember(capture, () => {}, () => {}, async (_req, event, item) => {
+  assert.equal(deleted, true);
+  assert.match(event, /^(orders|test-drives)-cancel$/);
+  assert.equal(item.status, 'cancelled');
+  mailCalls++;
+  return 'failed';
+});
+for (const [route, Model] of [['orders', Order], ['test-drives', TestDrive]]) {
+  deleted = false;
+  const findAndDelete = Model.findOneAndDelete;
+  const exists = Model.exists;
+  Model.findOneAndDelete = (query) => ({
+    async lean() {
+      assert.equal(query._id, recordId);
+      assert.equal(query.status, 'pending');
+      if (route === 'test-drives') assert.ok(query.scheduledAt.$gte instanceof Date);
+      if (deleted || query.userUid !== 'owner') return null;
+      deleted = true;
+      return { _id: recordId, status: 'pending' };
+    },
+  });
+  Model.exists = async (query) => !deleted && query.userUid === 'owner';
+  try {
+    const cancel = routes.get('post /api/' + route + '/:id/cancel');
+    await assert.rejects(cancel(account('other'), reply), { httpStatus: 404 });
+    const results = await Promise.allSettled([
+      jsonOf(cancel, account('owner')), jsonOf(cancel, account('owner')),
+    ]);
+    assert.deepEqual(results[0].value, { status: 'cancelled', deleted: true, mailStatus: 'failed' });
+    assert.equal(results[1].reason.httpStatus, 404);
+    assert.equal(deleted, true);
+  } finally {
+    Model.findOneAndDelete = findAndDelete;
+    Model.exists = exists;
+  }
+}
+assert.equal(mailCalls, 2);
+console.log('OK: atomic cancellation, one email attempt on concurrent requests, no restore on mail failure');
 
 for (const language of ['vi', 'en', 'fr', 'de']) {
   const subjects = new Set();
@@ -195,6 +316,7 @@ for (const language of ['vi', 'en', 'fr', 'de']) {
   }
   assert.equal(subjects.size, 9);
 }
+const permitMail = async () => true;
 const sent = [];
 const createTransport = () => ({
   async sendMail(message) {
@@ -207,11 +329,11 @@ const req = {
   firebaseUser: { email: 'unit@example.invalid', uid: 'unit' },
   get: () => 'de',
 };
-assert.equal(await notify(req, 'welcome', undefined, createTransport), 'unverified');
+assert.equal(await notify(req, 'welcome', undefined, createTransport, permitMail), 'unverified');
 assert.equal(sent.length, 0);
 req.firebaseUser.email_verified = true;
 assert.equal(await notify(req, 'welcome', undefined, () => null), 'unconfigured');
-assert.equal(await notify(req, 'welcome', undefined, createTransport), 'accepted');
+assert.equal(await notify(req, 'welcome', undefined, createTransport, permitMail), 'accepted');
 assert.equal(sent.length, 1);
 assert.equal(sent[0].to.address, req.firebaseUser.email);
 assert.equal(sent[0].from.address, 'vinf21.notification@gmail.com');
@@ -226,7 +348,7 @@ for (const language of ['vi', 'en', 'fr', 'de']) {
   ]) {
     const item = event === 'welcome' ? undefined : { _id: 'abc' };
     const request = { ...req, get: () => language };
-    assert.equal(await notify(request, event, item, createTransport), 'accepted');
+    assert.equal(await notify(request, event, item, createTransport, permitMail), 'accepted');
     const message = sent.at(-1);
     assert.equal(message.to.address, req.firebaseUser.email);
     assert.deepEqual(
@@ -243,8 +365,19 @@ assert.equal(await notify(req, 'orders', {}, () => ({
     attempts++;
     throw Object.assign(new Error(), { code: 'ETIMEDOUT' });
   },
-})), 'unknown');
+}), permitMail), 'unknown');
 assert.equal(attempts, 1);
+assert.equal(await notify(req, 'orders', {}, createTransport, async () => false), 'rate-limited');
+const counts = new Map();
+const store = { async findOneAndUpdate({ _id }) {
+  const count = (counts.get(_id) || 0) + 1;
+  counts.set(_id, count);
+  return { count };
+} };
+const quota = (uid, now) => takeQuota('orders', uid, 2, 60_000, now, store);
+assert.deepEqual((await Promise.all([quota('a', 1), quota('a', 1), quota('a', 1)])).map(x => x.allowed), [true, true, false]);
+assert.equal((await quota('b', 1)).allowed, true);
+assert.equal((await quota('a', 60_001)).allowed, true);
 console.log('OK: API routing, CORS, 401, invalid JSON, 36 templates, Gmail recipient and SMTP failure');
 
 globalThis.location = pages;
