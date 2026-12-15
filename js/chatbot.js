@@ -62,10 +62,11 @@ function saveHistory(messages) {
   } catch {}
 }
 
-export function mountChatbot({ pageURL }) {
+export function mountChatbot({ pageURL, prefix = './' }) {
   if (document.getElementById('vf-chatbot')) return;
 
   const advisorHref = `${pageURL('catalog')}#ev-advisor`;
+  const mascotSrc = `${prefix}assets/shared/chatbot-mascot.jpg`;
   const wrapper = document.createElement('div');
   wrapper.id = 'vf-chatbot';
   wrapper.className = 'vf-chatbot';
@@ -92,11 +93,7 @@ export function mountChatbot({ pageURL }) {
             </svg>
           </button>
           <div class="vf-chatbot-avatar" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false">
-              <path d="M12 3a7 7 0 0 0-7 7v3a4 4 0 0 0 4 4h1v3l4-3h1a4 4 0 0 0 4-4v-3a7 7 0 0 0-7-7Z" />
-              <circle cx="9.5" cy="11" r="1.1" fill="currentColor" stroke="none" />
-              <circle cx="14.5" cy="11" r="1.1" fill="currentColor" stroke="none" />
-            </svg>
+            <img src="${mascotSrc}" alt="" width="40" height="40" decoding="async" />
           </div>
           <div class="vf-chatbot-title">
             <strong>Trợ lý VINf21</strong>
@@ -207,9 +204,9 @@ export function mountChatbot({ pageURL }) {
       aria-label="Mở trợ lý ảo VINf21"
     >
       <span class="vf-chatbot-launcher-pulse" aria-hidden="true"></span>
-      <svg class="vf-chatbot-launcher-icon is-chat" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
-      </svg>
+      <span class="vf-chatbot-launcher-avatar is-chat" aria-hidden="true">
+        <img src="${mascotSrc}" alt="" width="42" height="42" decoding="async" />
+      </span>
       <svg class="vf-chatbot-launcher-icon is-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path d="M18 6 6 18M6 6l12 12" />
       </svg>

@@ -945,5 +945,5 @@ export function mountNavigation() {
   );
   window.addEventListener('resize', updateScrollEffects, { passive: true });
   updateScrollEffects();
-  mountChatbot({ pageURL });
+  mountChatbot({ pageURL, prefix });
 }
