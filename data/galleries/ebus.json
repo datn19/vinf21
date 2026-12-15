@@ -5,590 +5,686 @@
     {
       "id": "ebus-01",
       "vehicle": "EBus",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "real_urban",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/ebus/full/01-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/01-exterior-general.webp",
+      "src": "assets/gallery/ebus/full/ebus-01.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-01.webp",
       "width": 799,
       "height": 533,
       "source": "https://vnexpress.net/kham-pha-phu-quoc-theo-hanh-trinh-vinbus-mien-phi-4622749.html",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Bối cảnh di chuyển đô thị",
+        "en": "Urban environment view",
+        "fr": "Environnement urbain",
+        "de": "Im städtischen Umfeld"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Mẫu xe trong không gian phố xá đô thị hằng ngày.",
+        "en": "The vehicle pictured in an everyday city environment.",
+        "fr": "Le véhicule photographié dans un cadre urbain quotidien.",
+        "de": "Das Fahrzeug im alltäglichen Stadtbild."
       }
     },
     {
       "id": "ebus-02",
       "vehicle": "EBus",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "interior_overview",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/02-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/02-exterior-general.webp",
-      "width": 800,
-      "height": 600,
-      "source": "https://vnexpress.net/kham-pha-phu-quoc-theo-hanh-trinh-vinbus-mien-phi-4622749.html",
+      "src": "assets/gallery/ebus/full/ebus-02.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-02.webp",
+      "width": 1200,
+      "height": 583,
+      "source": "https://shop.vinfastauto.com/vn_vi/ebus.html",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
       }
     },
     {
       "id": "ebus-03",
       "vehicle": "EBus",
-      "part": "exterior_general",
+      "part": "rear_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/03-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/03-exterior-general.webp",
-      "width": 800,
-      "height": 509,
-      "source": "https://vnexpress.net/kham-pha-phu-quoc-theo-hanh-trinh-vinbus-mien-phi-4622749.html",
+      "src": "assets/gallery/ebus/full/ebus-03.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-03.webp",
+      "width": 1200,
+      "height": 583,
+      "source": "https://shop.vinfastauto.com/vn_vi/ebus.html",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
       }
     },
     {
       "id": "ebus-04",
       "vehicle": "EBus",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/04-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/04-exterior-general.webp",
-      "width": 799,
-      "height": 533,
-      "source": "https://vnexpress.net/kham-pha-phu-quoc-theo-hanh-trinh-vinbus-mien-phi-4622749.html",
+      "src": "assets/gallery/ebus/full/ebus-04.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-04.webp",
+      "width": 1200,
+      "height": 583,
+      "source": "https://shop.vinfastauto.com/vn_vi/ebus.html",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "ebus-05",
       "vehicle": "EBus",
-      "part": "charging_action",
-      "category": "battery",
+      "part": "rear_view",
+      "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/05-charging-action.webp",
-      "thumb": "assets/gallery/ebus/thumb/05-charging-action.webp",
+      "src": "assets/gallery/ebus/full/ebus-05.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-05.webp",
       "width": 1200,
       "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_Depot_VOP_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_03.jpg",
       "title": {
-        "vi": "Kết nối tại trạm sạc",
-        "en": "Vehicle at charging station",
-        "fr": "Véhicule en charge",
-        "de": "Fahrzeug an der Ladestation"
+        "vi": "Góc nhìn phần đuôi xe",
+        "en": "Rear exterior view",
+        "fr": "Vue arrière",
+        "de": "Heckansicht"
       },
       "description": {
-        "vi": "Hình ảnh phương tiện đang thực hiện kết nối nạp năng lượng tại trụ sạc điện.",
-        "en": "View of the vehicle connected to an electric charging point.",
-        "fr": "Vue du véhicule raccordé à une borne de recharge électrique.",
-        "de": "Ansicht des Fahrzeugs beim Ladevorgang an einer Ladestation."
+        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
+        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
+        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
+        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
       }
     },
     {
       "id": "ebus-06",
       "vehicle": "EBus",
-      "part": "charging_action",
-      "category": "battery",
+      "part": "front_view",
+      "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/06-charging-action.webp",
-      "thumb": "assets/gallery/ebus/thumb/06-charging-action.webp",
+      "src": "assets/gallery/ebus/full/ebus-06.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-06.webp",
       "width": 1200,
       "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_Depot_VOP_04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_09.jpg",
       "title": {
-        "vi": "Kết nối tại trạm sạc",
-        "en": "Vehicle at charging station",
-        "fr": "Véhicule en charge",
-        "de": "Fahrzeug an der Ladestation"
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
       },
       "description": {
-        "vi": "Hình ảnh phương tiện đang thực hiện kết nối nạp năng lượng tại trụ sạc điện.",
-        "en": "View of the vehicle connected to an electric charging point.",
-        "fr": "Vue du véhicule raccordé à une borne de recharge électrique.",
-        "de": "Ansicht des Fahrzeugs beim Ladevorgang an einer Ladestation."
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
       }
     },
     {
       "id": "ebus-07",
       "vehicle": "EBus",
-      "part": "charging_action",
-      "category": "battery",
+      "part": "side_profile",
+      "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/07-charging-action.webp",
-      "thumb": "assets/gallery/ebus/thumb/07-charging-action.webp",
+      "src": "assets/gallery/ebus/full/ebus-07.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-07.webp",
       "width": 1200,
       "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_Depot_VOP_05.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_10.jpg",
       "title": {
-        "vi": "Kết nối tại trạm sạc",
-        "en": "Vehicle at charging station",
-        "fr": "Véhicule en charge",
-        "de": "Fahrzeug an der Ladestation"
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
       },
       "description": {
-        "vi": "Hình ảnh phương tiện đang thực hiện kết nối nạp năng lượng tại trụ sạc điện.",
-        "en": "View of the vehicle connected to an electric charging point.",
-        "fr": "Vue du véhicule raccordé à une borne de recharge électrique.",
-        "de": "Ansicht des Fahrzeugs beim Ladevorgang an einer Ladestation."
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
       }
     },
     {
       "id": "ebus-08",
       "vehicle": "EBus",
-      "part": "charging_action",
-      "category": "battery",
+      "part": "rear_quarter",
+      "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/08-charging-action.webp",
-      "thumb": "assets/gallery/ebus/thumb/08-charging-action.webp",
+      "src": "assets/gallery/ebus/full/ebus-08.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-08.webp",
       "width": 1200,
       "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_Depot_VOP_07.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_11.jpg",
       "title": {
-        "vi": "Kết nối tại trạm sạc",
-        "en": "Vehicle at charging station",
-        "fr": "Véhicule en charge",
-        "de": "Fahrzeug an der Ladestation"
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
       },
       "description": {
-        "vi": "Hình ảnh phương tiện đang thực hiện kết nối nạp năng lượng tại trụ sạc điện.",
-        "en": "View of the vehicle connected to an electric charging point.",
-        "fr": "Vue du véhicule raccordé à une borne de recharge électrique.",
-        "de": "Ansicht des Fahrzeugs beim Ladevorgang an einer Ladestation."
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
       }
     },
     {
       "id": "ebus-09",
       "vehicle": "EBus",
-      "part": "charging_action",
-      "category": "battery",
+      "part": "real_road",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/ebus/full/09-charging-action.webp",
-      "thumb": "assets/gallery/ebus/thumb/09-charging-action.webp",
+      "src": "assets/gallery/ebus/full/ebus-09.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-09.webp",
       "width": 1200,
       "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_Depot_VOP_09.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Xe_bu%C3%BDt_VinBus_v%E1%BB%9Bi_d%C3%B2ng_xe_VinFast_Green_Bus_BNE1ELRVN_(EB10)_ho%E1%BA%A1t_%C4%91%E1%BB%99ng_t%E1%BA%A1i_H%C3%A0_N%E1%BB%99i.jpg",
       "title": {
-        "vi": "Kết nối tại trạm sạc",
-        "en": "Vehicle at charging station",
-        "fr": "Véhicule en charge",
-        "de": "Fahrzeug an der Ladestation"
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
       },
       "description": {
-        "vi": "Hình ảnh phương tiện đang thực hiện kết nối nạp năng lượng tại trụ sạc điện.",
-        "en": "View of the vehicle connected to an electric charging point.",
-        "fr": "Vue du véhicule raccordé à une borne de recharge électrique.",
-        "de": "Ansicht des Fahrzeugs beim Ladevorgang an einer Ladestation."
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
       }
     },
     {
       "id": "ebus-10",
       "vehicle": "EBus",
-      "part": "charging_action",
-      "category": "battery",
+      "part": "real_road",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/ebus/full/10-charging-action.webp",
-      "thumb": "assets/gallery/ebus/thumb/10-charging-action.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_charging_station,_Times_City_001.jpg",
+      "src": "assets/gallery/ebus/full/ebus-10.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-10.webp",
+      "width": 1000,
+      "height": 667,
+      "source": "https://tinxe.vn/tin-xe/kham-pha-noi-that-xe-buyt-dien-vinbus-co-gi-khac-xe-thuong-id20210408163746113",
       "title": {
-        "vi": "Kết nối tại trạm sạc",
-        "en": "Vehicle at charging station",
-        "fr": "Véhicule en charge",
-        "de": "Fahrzeug an der Ladestation"
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
       },
       "description": {
-        "vi": "Hình ảnh phương tiện đang thực hiện kết nối nạp năng lượng tại trụ sạc điện.",
-        "en": "View of the vehicle connected to an electric charging point.",
-        "fr": "Vue du véhicule raccordé à une borne de recharge électrique.",
-        "de": "Ansicht des Fahrzeugs beim Ladevorgang an einer Ladestation."
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
       }
     },
     {
       "id": "ebus-11",
       "vehicle": "EBus",
-      "part": "charging_action",
-      "category": "battery",
+      "part": "cockpit_overview",
+      "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/ebus/full/11-charging-action.webp",
-      "thumb": "assets/gallery/ebus/thumb/11-charging-action.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_charging_station,_Times_City_003.jpg",
+      "src": "assets/gallery/ebus/full/ebus-11.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-11.webp",
+      "width": 1000,
+      "height": 667,
+      "source": "https://tinxe.vn/tin-xe/kham-pha-noi-that-xe-buyt-dien-vinbus-co-gi-khac-xe-thuong-id20210408163746113",
       "title": {
-        "vi": "Kết nối tại trạm sạc",
-        "en": "Vehicle at charging station",
-        "fr": "Véhicule en charge",
-        "de": "Fahrzeug an der Ladestation"
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
       },
       "description": {
-        "vi": "Hình ảnh phương tiện đang thực hiện kết nối nạp năng lượng tại trụ sạc điện.",
-        "en": "View of the vehicle connected to an electric charging point.",
-        "fr": "Vue du véhicule raccordé à une borne de recharge électrique.",
-        "de": "Ansicht des Fahrzeugs beim Ladevorgang an einer Ladestation."
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
       }
     },
     {
       "id": "ebus-12",
       "vehicle": "EBus",
-      "part": "logo_grille",
-      "category": "details",
+      "part": "interior_overview",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/12-logo-grille.webp",
-      "thumb": "assets/gallery/ebus/thumb/12-logo-grille.webp",
-      "width": 1200,
-      "height": 1190,
-      "source": "https://commons.wikimedia.org/wiki/File:VinBus_logo.png",
+      "src": "assets/gallery/ebus/full/ebus-12.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-12.webp",
+      "width": 1000,
+      "height": 667,
+      "source": "https://tinxe.vn/tin-xe/kham-pha-noi-that-xe-buyt-dien-vinbus-co-gi-khac-xe-thuong-id20210408163746113",
       "title": {
-        "vi": "Logo và nhận diện mặt ca-lăng",
-        "en": "Logo and front fascia detail",
-        "fr": "Logo et calandre avant",
-        "de": "Logo und Frontpartie-Detail"
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
       },
       "description": {
-        "vi": "Chi tiết biểu trưng chữ V cùng phần đầu xe tạo nét đặc trưng của thương hiệu.",
-        "en": "Signature V-emblem and front grille area highlighting brand identity.",
-        "fr": "Emblème en V et détails de la face avant soulignant l'identité de la marque.",
-        "de": "Markantes V-Emblem und Gestaltung der Fahrzeugfront."
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
       }
     },
     {
       "id": "ebus-13",
       "vehicle": "EBus",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "audio_usb",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/13-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/13-exterior-general.webp",
-      "width": 1020,
-      "height": 680,
-      "source": "https://vnexpress.net/dung-the-napas-di-xe-buyt-dien-vinbus-4397357.html",
+      "src": "assets/gallery/ebus/full/ebus-13.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-13.webp",
+      "width": 1000,
+      "height": 666,
+      "source": "https://tinxe.vn/tin-xe/kham-pha-noi-that-xe-buyt-dien-vinbus-co-gi-khac-xe-thuong-id20210408163746113",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Loa và cổng kết nối",
+        "en": "Speakers and connectivity ports",
+        "fr": "Haut-parleurs et ports de connexion",
+        "de": "Lautsprecher und Anschlüsse"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Vị trí loa âm thanh và các cổng sạc thiết bị di động trong khoang xe.",
+        "en": "Audio speaker placement and device charging ports inside the cabin.",
+        "fr": "Emplacement des haut-parleurs et des ports de recharge dans l'habitacle.",
+        "de": "Position der Lautsprecher sowie Lade- und Verbindungsanschlüsse im Innenraum."
       }
     },
     {
       "id": "ebus-14",
       "vehicle": "EBus",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "rear_seats",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/14-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/14-exterior-general.webp",
-      "width": 1020,
-      "height": 680,
-      "source": "https://vnexpress.net/dung-the-napas-di-xe-buyt-dien-vinbus-4397357.html",
+      "src": "assets/gallery/ebus/full/ebus-14.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-14.webp",
+      "width": 1000,
+      "height": 666,
+      "source": "https://tinxe.vn/tin-xe/kham-pha-noi-that-xe-buyt-dien-vinbus-co-gi-khac-xe-thuong-id20210408163746113",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Hàng ghế sau và khoảng để chân",
+        "en": "Rear seats and legroom",
+        "fr": "Banquette arrière et espace aux jambes",
+        "de": "Rücksitze und Beinfreiheit"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Không gian hàng ghế phía sau dành cho hành khách cùng khoảng để chân thực tế.",
+        "en": "Rear passenger seating area showing cabin space and legroom.",
+        "fr": "Espace destiné aux passagers arrière mettant en avant le dégagement aux jambes.",
+        "de": "Fondbereich für Passagiere mit Blick auf Sitzgestaltung und Beinfreiheit."
       }
     },
     {
       "id": "ebus-15",
       "vehicle": "EBus",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "ambient_light",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/15-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/15-exterior-general.webp",
-      "width": 1200,
-      "height": 583,
-      "source": "https://shop.vinfastauto.com/vn_vi/ebus.html",
+      "src": "assets/gallery/ebus/full/ebus-15.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-15.webp",
+      "width": 1000,
+      "height": 666,
+      "source": "https://tinxe.vn/tin-xe/kham-pha-noi-that-xe-buyt-dien-vinbus-co-gi-khac-xe-thuong-id20210408163746113",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Đèn chiếu sáng nội thất",
+        "en": "Interior lighting",
+        "fr": "Éclairage intérieur",
+        "de": "Innenraumbeleuchtung"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Hệ thống chiếu sáng bên trong khoang xe hỗ trợ quan sát vào ban đêm.",
+        "en": "Cabin lighting system enhancing visibility and atmosphere in low light.",
+        "fr": "Éclairage de l'habitacle améliorant la visibilité et l'ambiance nocturne.",
+        "de": "Beleuchtung im Fahrgastraum für bessere Orientierung bei Dunkelheit."
       }
     },
     {
       "id": "ebus-16",
       "vehicle": "EBus",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "steering_wheel",
+      "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/ebus/full/16-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/16-exterior-general.webp",
-      "width": 1200,
-      "height": 583,
-      "source": "https://shop.vinfastauto.com/vn_vi/ebus.html",
+      "src": "assets/gallery/ebus/full/ebus-16.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-16.webp",
+      "width": 1000,
+      "height": 666,
+      "source": "https://tinxe.vn/tin-xe/kham-pha-noi-that-xe-buyt-dien-vinbus-co-gi-khac-xe-thuong-id20210408163746113",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Vô lăng và cụm điều khiển",
+        "en": "Steering wheel and controls",
+        "fr": "Volant et commandes",
+        "de": "Lenkrad und Bedienelemente"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Khu vực vô lăng dành cho người lái, tích hợp các phím điều khiển chức năng tùy theo phiên bản trang bị.",
+        "en": "Driver steering wheel area with integrated function controls depending on the vehicle trim.",
+        "fr": "Zone du volant dédiée au conducteur, intégrant des commandes de fonction selon la finition.",
+        "de": "Lenkradbereich für den Fahrer mit integrierten Funktionstasten je nach Ausstattungsvariante."
       }
     },
     {
       "id": "ebus-17",
       "vehicle": "EBus",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "cameras_sensors",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/ebus/full/17-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/17-exterior-general.webp",
-      "width": 1200,
-      "height": 583,
-      "source": "https://shop.vinfastauto.com/vn_vi/ebus.html",
+      "src": "assets/gallery/ebus/full/ebus-17.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-17.webp",
+      "width": 1000,
+      "height": 666,
+      "source": "https://tinxe.vn/tin-xe/kham-pha-noi-that-xe-buyt-dien-vinbus-co-gi-khac-xe-thuong-id20210408163746113",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Camera và cảm biến hỗ trợ",
+        "en": "Cameras and sensors",
+        "fr": "Caméras et capteurs",
+        "de": "Kameras und Sensoren"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Cảm biến hoặc camera bố trí trên thân xe phục vụ hỗ trợ quan sát và đỗ xe tùy phiên bản.",
+        "en": "Exterior camera or sensor unit supporting driver visibility and parking assistance where equipped.",
+        "fr": "Caméra ou capteur extérieur contribuant à l'aide au stationnement selon la version.",
+        "de": "Außenkamera oder Sensorik zur Unterstützung beim Einparken und Rangieren je nach Ausstattung."
       }
     },
     {
       "id": "ebus-18",
       "vehicle": "EBus",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "real_urban",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/ebus/full/18-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/18-exterior-general.webp",
-      "width": 1200,
-      "height": 583,
-      "source": "https://shop.vinfastauto.com/vn_vi/ebus.html",
+      "src": "assets/gallery/ebus/full/ebus-18.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-18.webp",
+      "width": 1024,
+      "height": 682,
+      "source": "https://thanhnien.vn/so-tan-tay-ngoi-tan-ghe-xe-buyt-dien-dau-tien-tai-tp-hcm-1851439062.htm",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Bối cảnh di chuyển đô thị",
+        "en": "Urban environment view",
+        "fr": "Environnement urbain",
+        "de": "Im städtischen Umfeld"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Mẫu xe trong không gian phố xá đô thị hằng ngày.",
+        "en": "The vehicle pictured in an everyday city environment.",
+        "fr": "Le véhicule photographié dans un cadre urbain quotidien.",
+        "de": "Das Fahrzeug im alltäglichen Stadtbild."
       }
     },
     {
       "id": "ebus-19",
       "vehicle": "EBus",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/19-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/19-exterior-general.webp",
+      "src": "assets/gallery/ebus/full/ebus-19.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-19.webp",
       "width": 1200,
-      "height": 583,
-      "source": "https://shop.vinfastauto.com/vn_vi/ebus.html",
+      "height": 900,
+      "source": "https://forum.autodaily.vn/threads/can-canh-mau-xe-buyt-dien-co-nho-moi-cua-vinfast-tai-nha-may.53340/",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "ebus-20",
       "vehicle": "EBus",
-      "part": "exterior_general",
+      "part": "front_view",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/20-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/20-exterior-general.webp",
+      "src": "assets/gallery/ebus/full/ebus-20.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-20.webp",
       "width": 1200,
-      "height": 583,
-      "source": "https://shop.vinfastauto.com/vn_vi/ebus.html",
+      "height": 900,
+      "source": "https://forum.autodaily.vn/threads/can-canh-mau-xe-buyt-dien-co-nho-moi-cua-vinfast-tai-nha-may.53340/",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
       }
     },
     {
       "id": "ebus-21",
       "vehicle": "EBus",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/21-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/21-exterior-general.webp",
-      "width": 1200,
-      "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_03.jpg",
+      "src": "assets/gallery/ebus/full/ebus-21.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-21.webp",
+      "width": 1020,
+      "height": 686,
+      "source": "https://vnexpress.net/9-tuyen-buyt-o-tp-hcm-chuyen-sang-xe-dien-tu-1-3-5044634.html",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "ebus-22",
       "vehicle": "EBus",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "interior_overview",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/22-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/22-exterior-general.webp",
+      "src": "assets/gallery/ebus/full/ebus-22.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-22.webp",
       "width": 1200,
       "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_09.jpg",
+      "source": "https://forum.autodaily.vn/threads/can-canh-mau-xe-buyt-dien-co-nho-moi-cua-vinfast-tai-nha-may.53340/",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
       }
     },
     {
       "id": "ebus-23",
       "vehicle": "EBus",
-      "part": "exterior_general",
+      "part": "side_profile",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/23-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/23-exterior-general.webp",
+      "src": "assets/gallery/ebus/full/ebus-23.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-23.webp",
       "width": 1200,
       "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_10.jpg",
+      "source": "https://forum.autodaily.vn/threads/can-canh-mau-xe-buyt-dien-co-nho-moi-cua-vinfast-tai-nha-may.53340/",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
       }
     },
     {
       "id": "ebus-24",
       "vehicle": "EBus",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "cockpit_overview",
+      "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/ebus/full/24-exterior-general.webp",
-      "thumb": "assets/gallery/ebus/thumb/24-exterior-general.webp",
+      "src": "assets/gallery/ebus/full/ebus-24.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-24.webp",
       "width": 1200,
       "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinBus_11.jpg",
+      "source": "https://forum.autodaily.vn/threads/can-canh-mau-xe-buyt-dien-co-nho-moi-cua-vinfast-tai-nha-may.53340/",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
       }
     },
     {
       "id": "ebus-25",
       "vehicle": "EBus",
-      "part": "real_urban",
-      "category": "exterior",
+      "part": "interior_overview",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/ebus/full/25-real-urban.webp",
-      "thumb": "assets/gallery/ebus/thumb/25-real-urban.webp",
+      "src": "assets/gallery/ebus/full/ebus-25.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-25.webp",
       "width": 1200,
       "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:Xe_bu%C3%BDt_VinBus_v%E1%BB%9Bi_d%C3%B2ng_xe_VinFast_Green_Bus_BNE1ELRVN_(EB10)_ho%E1%BA%A1t_%C4%91%E1%BB%99ng_t%E1%BA%A1i_H%C3%A0_N%E1%BB%99i.jpg",
+      "source": "https://forum.autodaily.vn/threads/can-canh-mau-xe-buyt-dien-co-nho-moi-cua-vinfast-tai-nha-may.53340/",
+      "title": {
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
+      },
+      "description": {
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+      }
+    },
+    {
+      "id": "ebus-26",
+      "vehicle": "EBus",
+      "part": "rear_seats",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/ebus/full/ebus-26.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-26.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://forum.autodaily.vn/threads/can-canh-mau-xe-buyt-dien-co-nho-moi-cua-vinfast-tai-nha-may.53340/",
+      "title": {
+        "vi": "Hàng ghế sau và khoảng để chân",
+        "en": "Rear seats and legroom",
+        "fr": "Banquette arrière et espace aux jambes",
+        "de": "Rücksitze und Beinfreiheit"
+      },
+      "description": {
+        "vi": "Không gian hàng ghế phía sau dành cho hành khách cùng khoảng để chân thực tế.",
+        "en": "Rear passenger seating area showing cabin space and legroom.",
+        "fr": "Espace destiné aux passagers arrière mettant en avant le dégagement aux jambes.",
+        "de": "Fondbereich für Passagiere mit Blick auf Sitzgestaltung und Beinfreiheit."
+      }
+    },
+    {
+      "id": "ebus-27",
+      "vehicle": "EBus",
+      "part": "interior_overview",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/ebus/full/ebus-27.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-27.webp",
+      "width": 1020,
+      "height": 736,
+      "source": "https://vnexpress.net/9-tuyen-buyt-o-tp-hcm-chuyen-sang-xe-dien-tu-1-3-5044634.html",
+      "title": {
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
+      },
+      "description": {
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+      }
+    },
+    {
+      "id": "ebus-28",
+      "vehicle": "EBus",
+      "part": "side_profile",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/ebus/full/ebus-28.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-28.webp",
+      "width": 1020,
+      "height": 689,
+      "source": "https://vnexpress.net/buyt-dien-co-lon-dau-tien-o-tp-hcm-van-hanh-4436126.html",
+      "title": {
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
+      },
+      "description": {
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+      }
+    },
+    {
+      "id": "ebus-29",
+      "vehicle": "EBus",
+      "part": "real_urban",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/ebus/full/ebus-29.webp",
+      "thumb": "assets/gallery/ebus/thumb/ebus-29.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://vnexpress.net/buyt-dien-co-lon-dau-tien-o-tp-hcm-van-hanh-4436126.html",
       "title": {
         "vi": "Bối cảnh di chuyển đô thị",
         "en": "Urban environment view",

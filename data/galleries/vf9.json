@@ -5,611 +5,491 @@
     {
       "id": "vf9-01",
       "vehicle": "VF 9",
-      "part": "interior_overview",
-      "category": "interior",
+      "part": "front_quarter",
+      "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/01-interior-overview.webp",
-      "thumb": "assets/gallery/vf9/thumb/01-interior-overview.webp",
+      "src": "assets/gallery/vf9/full/vf9-01.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-01.webp",
       "width": 1200,
-      "height": 1200,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9",
+      "height": 695,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF9,_front_NYIAS_2022.jpg",
       "title": {
-        "vi": "Toàn cảnh khoang nội thất",
-        "en": "Interior cabin overview",
-        "fr": "Vue d'ensemble de l'habitacle",
-        "de": "Gesamtansicht des Innenraums"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
-        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
-        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
-        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "vf9-02",
       "vehicle": "VF 9",
-      "part": "interior_overview",
+      "part": "rear_seats",
       "category": "interior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/02-interior-overview.webp",
-      "thumb": "assets/gallery/vf9/thumb/02-interior-overview.webp",
+      "src": "assets/gallery/vf9/full/vf9-02.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-02.webp",
       "width": 1200,
-      "height": 676,
+      "height": 1200,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9",
       "title": {
-        "vi": "Toàn cảnh khoang nội thất",
-        "en": "Interior cabin overview",
-        "fr": "Vue d'ensemble de l'habitacle",
-        "de": "Gesamtansicht des Innenraums"
+        "vi": "Hàng ghế sau và khoảng để chân",
+        "en": "Rear seats and legroom",
+        "fr": "Banquette arrière et espace aux jambes",
+        "de": "Rücksitze und Beinfreiheit"
       },
       "description": {
-        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
-        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
-        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
-        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+        "vi": "Không gian hàng ghế phía sau dành cho hành khách cùng khoảng để chân thực tế.",
+        "en": "Rear passenger seating area showing cabin space and legroom.",
+        "fr": "Espace destiné aux passagers arrière mettant en avant le dégagement aux jambes.",
+        "de": "Fondbereich für Passagiere mit Blick auf Sitzgestaltung und Beinfreiheit."
       }
     },
     {
       "id": "vf9-03",
       "vehicle": "VF 9",
-      "part": "interior_overview",
-      "category": "interior",
+      "part": "real_urban",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/vf9/full/03-interior-overview.webp",
-      "thumb": "assets/gallery/vf9/thumb/03-interior-overview.webp",
+      "src": "assets/gallery/vf9/full/vf9-03.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-03.webp",
       "width": 1200,
-      "height": 676,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9",
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF_9_in_Crimson_Red_exterior.jpg",
       "title": {
-        "vi": "Toàn cảnh khoang nội thất",
-        "en": "Interior cabin overview",
-        "fr": "Vue d'ensemble de l'habitacle",
-        "de": "Gesamtansicht des Innenraums"
+        "vi": "Bối cảnh di chuyển đô thị",
+        "en": "Urban environment view",
+        "fr": "Environnement urbain",
+        "de": "Im städtischen Umfeld"
       },
       "description": {
-        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
-        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
-        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
-        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+        "vi": "Mẫu xe trong không gian phố xá đô thị hằng ngày.",
+        "en": "The vehicle pictured in an everyday city environment.",
+        "fr": "Le véhicule photographié dans un cadre urbain quotidien.",
+        "de": "Das Fahrzeug im alltäglichen Stadtbild."
       }
     },
     {
       "id": "vf9-04",
       "vehicle": "VF 9",
-      "part": "interior_overview",
-      "category": "interior",
+      "part": "steering_wheel",
+      "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/vf9/full/04-interior-overview.webp",
-      "thumb": "assets/gallery/vf9/thumb/04-interior-overview.webp",
+      "src": "assets/gallery/vf9/full/vf9-04.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-04.webp",
       "width": 1200,
-      "height": 800,
-      "source": "https://commons.wikimedia.org/wiki/File:MIAS_2025_-_VinFast_VF_9_03.jpg",
+      "height": 676,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9",
       "title": {
-        "vi": "Toàn cảnh khoang nội thất",
-        "en": "Interior cabin overview",
-        "fr": "Vue d'ensemble de l'habitacle",
-        "de": "Gesamtansicht des Innenraums"
+        "vi": "Vô lăng và cụm điều khiển",
+        "en": "Steering wheel and controls",
+        "fr": "Volant et commandes",
+        "de": "Lenkrad und Bedienelemente"
       },
       "description": {
-        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
-        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
-        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
-        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+        "vi": "Khu vực vô lăng dành cho người lái, tích hợp các phím điều khiển chức năng tùy theo phiên bản trang bị.",
+        "en": "Driver steering wheel area with integrated function controls depending on the vehicle trim.",
+        "fr": "Zone du volant dédiée au conducteur, intégrant des commandes de fonction selon la finition.",
+        "de": "Lenkradbereich für den Fahrer mit integrierten Funktionstasten je nach Ausstattungsvariante."
       }
     },
     {
       "id": "vf9-05",
       "vehicle": "VF 9",
-      "part": "trunk_rear",
-      "category": "cargo",
+      "part": "front_seats",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/05-trunk-rear.webp",
-      "thumb": "assets/gallery/vf9/thumb/05-trunk-rear.webp",
+      "src": "assets/gallery/vf9/full/vf9-05.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-05.webp",
       "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinFast_VF_9_front_trunk_01.jpg",
+      "height": 676,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9",
       "title": {
-        "vi": "Khoang hành lý phía sau",
-        "en": "Rear luggage compartment",
-        "fr": "Coffre arrière",
-        "de": "Hinterer Kofferraum"
+        "vi": "Hàng ghế trước",
+        "en": "Front seats",
+        "fr": "Sièges avant",
+        "de": "Vordersitze"
       },
       "description": {
-        "vi": "Không gian chứa hành lý phía sau xe phục vụ nhu cầu di chuyển hằng ngày và các chuyến đi.",
-        "en": "Rear cargo space designed for everyday luggage and travel gear.",
-        "fr": "Espace de chargement arrière adapté aux bagages du quotidien et aux voyages.",
-        "de": "Gepäckraum im Heck für alltägliches Gepäck und Reisen."
+        "vi": "Thiết kế hàng ghế trước hỗ trợ tư thế ngồi thoải mái cho người lái và hành khách phía trước.",
+        "en": "Front seating designed to support driver and front passenger comfort.",
+        "fr": "Sièges avant conçus pour le maintien du conducteur et du passager avant.",
+        "de": "Vordersitze mit ergonomischer Gestaltung für Fahrer und Beifahrer."
       }
     },
     {
       "id": "vf9-06",
       "vehicle": "VF 9",
-      "part": "trunk_rear",
-      "category": "cargo",
+      "part": "cockpit_overview",
+      "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/vf9/full/06-trunk-rear.webp",
-      "thumb": "assets/gallery/vf9/thumb/06-trunk-rear.webp",
+      "src": "assets/gallery/vf9/full/vf9-06.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-06.webp",
       "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinFast_VF_9_front_trunk_02.jpg",
+      "height": 800,
+      "source": "https://commons.wikimedia.org/wiki/File:MIAS_2025_-_VinFast_VF_9_03.jpg",
       "title": {
-        "vi": "Khoang hành lý phía sau",
-        "en": "Rear luggage compartment",
-        "fr": "Coffre arrière",
-        "de": "Hinterer Kofferraum"
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
       },
       "description": {
-        "vi": "Không gian chứa hành lý phía sau xe phục vụ nhu cầu di chuyển hằng ngày và các chuyến đi.",
-        "en": "Rear cargo space designed for everyday luggage and travel gear.",
-        "fr": "Espace de chargement arrière adapté aux bagages du quotidien et aux voyages.",
-        "de": "Gepäckraum im Heck für alltägliches Gepäck und Reisen."
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
       }
     },
     {
       "id": "vf9-07",
       "vehicle": "VF 9",
-      "part": "trunk_rear",
-      "category": "cargo",
+      "part": "rear_seats",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/07-trunk-rear.webp",
-      "thumb": "assets/gallery/vf9/thumb/07-trunk-rear.webp",
+      "src": "assets/gallery/vf9/full/vf9-07.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-07.webp",
       "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinFast_VF_9_front_trunk_03.jpg",
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_Vf9_interior.jpg",
       "title": {
-        "vi": "Khoang hành lý phía sau",
-        "en": "Rear luggage compartment",
-        "fr": "Coffre arrière",
-        "de": "Hinterer Kofferraum"
+        "vi": "Hàng ghế sau và khoảng để chân",
+        "en": "Rear seats and legroom",
+        "fr": "Banquette arrière et espace aux jambes",
+        "de": "Rücksitze und Beinfreiheit"
       },
       "description": {
-        "vi": "Không gian chứa hành lý phía sau xe phục vụ nhu cầu di chuyển hằng ngày và các chuyến đi.",
-        "en": "Rear cargo space designed for everyday luggage and travel gear.",
-        "fr": "Espace de chargement arrière adapté aux bagages du quotidien et aux voyages.",
-        "de": "Gepäckraum im Heck für alltägliches Gepäck und Reisen."
+        "vi": "Không gian hàng ghế phía sau dành cho hành khách cùng khoảng để chân thực tế.",
+        "en": "Rear passenger seating area showing cabin space and legroom.",
+        "fr": "Espace destiné aux passagers arrière mettant en avant le dégagement aux jambes.",
+        "de": "Fondbereich für Passagiere mit Blick auf Sitzgestaltung und Beinfreiheit."
       }
     },
     {
       "id": "vf9-08",
       "vehicle": "VF 9",
-      "part": "instrument_cluster",
-      "category": "cockpit",
+      "part": "side_profile",
+      "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/08-instrument-cluster.webp",
-      "thumb": "assets/gallery/vf9/thumb/08-instrument-cluster.webp",
+      "src": "assets/gallery/vf9/full/vf9-08.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-08.webp",
       "width": 1200,
-      "height": 695,
-      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF9,_front_NYIAS_2022.jpg",
+      "height": 675,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9",
       "title": {
-        "vi": "Bảng đồng hồ người lái",
-        "en": "Driver instrument display",
-        "fr": "Combiné d'instrumentation",
-        "de": "Kombiinstrument"
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
       },
       "description": {
-        "vi": "Cụm hiển thị các thông số vận hành cơ bản ngay trong tầm quan sát của người lái.",
-        "en": "Display cluster presenting essential driving information within the driver's line of sight.",
-        "fr": "Affichage regroupant les informations essentielles de conduite dans le champ de vision du conducteur.",
-        "de": "Anzeigebereich mit den wichtigsten Fahrinformationen direkt im Blickfeld des Fahrers."
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
       }
     },
     {
       "id": "vf9-09",
       "vehicle": "VF 9",
-      "part": "wheels",
-      "category": "details",
+      "part": "front_quarter",
+      "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/09-wheels.webp",
-      "thumb": "assets/gallery/vf9/thumb/09-wheels.webp",
+      "src": "assets/gallery/vf9/full/vf9-09.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-09.webp",
       "width": 1200,
-      "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF_9_in_Crimson_Red_exterior.jpg",
+      "height": 675,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9",
       "title": {
-        "vi": "Mâm xe và bộ lốp",
-        "en": "Wheels and tires",
-        "fr": "Jantes et pneumatiques",
-        "de": "Felgen und Bereifung"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
-        "en": "Close-up of the wheel rim design and tire fitment.",
-        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
-        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "vf9-10",
       "vehicle": "VF 9",
-      "part": "infotainment",
-      "category": "cockpit",
+      "part": "real_road",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/vf9/full/10-infotainment.webp",
-      "thumb": "assets/gallery/vf9/thumb/10-infotainment.webp",
+      "src": "assets/gallery/vf9/full/vf9-10.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-10.webp",
       "width": 1200,
-      "height": 682,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF9_at_NYIAS_2022,_front_right.jpg",
+      "height": 600,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9",
       "title": {
-        "vi": "Màn hình giải trí trung tâm",
-        "en": "Central infotainment display",
-        "fr": "Écran multimédia central",
-        "de": "Zentrales Infotainment-Display"
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
       },
       "description": {
-        "vi": "Màn hình trung tâm phục vụ hiển thị thông tin vận hành, bản đồ và điều khiển tiện ích trên xe.",
-        "en": "Central display used for vehicle information, navigation, and in-cabin controls.",
-        "fr": "Écran central dédié aux informations de conduite, à la navigation et aux commandes de bord.",
-        "de": "Zentraler Bildschirm für Fahrzeuginformationen, Navigation und Komfortfunktionen."
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
       }
     },
     {
       "id": "vf9-11",
       "vehicle": "VF 9",
-      "part": "interior_overview",
-      "category": "interior",
+      "part": "front_quarter",
+      "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/11-interior-overview.webp",
-      "thumb": "assets/gallery/vf9/thumb/11-interior-overview.webp",
+      "src": "assets/gallery/vf9/full/vf9-11.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-11.webp",
       "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_Vf9_interior.jpg",
+      "height": 750,
+      "source": "https://commons.wikimedia.org/wiki/File:2024_VinFast_VF9,_06-14-2024.jpg",
       "title": {
-        "vi": "Toàn cảnh khoang nội thất",
-        "en": "Interior cabin overview",
-        "fr": "Vue d'ensemble de l'habitacle",
-        "de": "Gesamtansicht des Innenraums"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
-        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
-        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
-        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "vf9-12",
       "vehicle": "VF 9",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/12-exterior-general.webp",
-      "thumb": "assets/gallery/vf9/thumb/12-exterior-general.webp",
+      "src": "assets/gallery/vf9/full/vf9-12.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-12.webp",
       "width": 1200,
-      "height": 675,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9",
+      "height": 825,
+      "source": "https://commons.wikimedia.org/wiki/File:2024_VinFast_VF9,_front_left,_06-11-2024.jpg",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "vf9-13",
       "vehicle": "VF 9",
-      "part": "exterior_general",
+      "part": "rear_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/13-exterior-general.webp",
-      "thumb": "assets/gallery/vf9/thumb/13-exterior-general.webp",
+      "src": "assets/gallery/vf9/full/vf9-13.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-13.webp",
       "width": 1200,
-      "height": 675,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9",
+      "height": 825,
+      "source": "https://commons.wikimedia.org/wiki/File:2024_VinFast_VF9,_rear_right,_06-11-2024.jpg",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
       }
     },
     {
       "id": "vf9-14",
       "vehicle": "VF 9",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "showroom_view",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/vf9/full/14-exterior-general.webp",
-      "thumb": "assets/gallery/vf9/thumb/14-exterior-general.webp",
+      "src": "assets/gallery/vf9/full/vf9-14.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-14.webp",
       "width": 1200,
-      "height": 600,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf9",
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:MIAS_2025_-_VinFast_VF_9_01.jpg",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
       }
     },
     {
       "id": "vf9-15",
       "vehicle": "VF 9",
-      "part": "exterior_general",
+      "part": "rear_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/15-exterior-general.webp",
-      "thumb": "assets/gallery/vf9/thumb/15-exterior-general.webp",
+      "src": "assets/gallery/vf9/full/vf9-15.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-15.webp",
       "width": 1200,
-      "height": 750,
-      "source": "https://commons.wikimedia.org/wiki/File:2024_VinFast_VF9,_06-14-2024.jpg",
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:MIAS_2025_-_VinFast_VF_9_02.jpg",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
       }
     },
     {
       "id": "vf9-16",
       "vehicle": "VF 9",
-      "part": "front_view",
+      "part": "rear_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/16-front-view.webp",
-      "thumb": "assets/gallery/vf9/thumb/16-front-view.webp",
+      "src": "assets/gallery/vf9/full/vf9-16.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-16.webp",
       "width": 1200,
-      "height": 825,
-      "source": "https://commons.wikimedia.org/wiki/File:2024_VinFast_VF9,_front_left,_06-11-2024.jpg",
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF9_at_Hillsdale.jpg",
       "title": {
-        "vi": "Góc nhìn chính diện đầu xe",
-        "en": "Front exterior view",
-        "fr": "Vue de face",
-        "de": "Frontansicht"
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
       },
       "description": {
-        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
-        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
-        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
-        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
       }
     },
     {
       "id": "vf9-17",
       "vehicle": "VF 9",
-      "part": "rear_view",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/17-rear-view.webp",
-      "thumb": "assets/gallery/vf9/thumb/17-rear-view.webp",
+      "src": "assets/gallery/vf9/full/vf9-17.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-17.webp",
       "width": 1200,
-      "height": 825,
-      "source": "https://commons.wikimedia.org/wiki/File:2024_VinFast_VF9,_rear_right,_06-11-2024.jpg",
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF9_at_Hillsdale_2.jpg",
       "title": {
-        "vi": "Góc nhìn phần đuôi xe",
-        "en": "Rear exterior view",
-        "fr": "Vue arrière",
-        "de": "Heckansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
-        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
-        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
-        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "vf9-18",
       "vehicle": "VF 9",
-      "part": "exterior_general",
+      "part": "rear_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/18-exterior-general.webp",
-      "thumb": "assets/gallery/vf9/thumb/18-exterior-general.webp",
+      "src": "assets/gallery/vf9/full/vf9-18.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-18.webp",
       "width": 1200,
-      "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:MIAS_2025_-_VinFast_VF_9_01.jpg",
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF9_at_Hillsdale_3.jpg",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
       }
     },
     {
       "id": "vf9-19",
       "vehicle": "VF 9",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/19-exterior-general.webp",
-      "thumb": "assets/gallery/vf9/thumb/19-exterior-general.webp",
+      "src": "assets/gallery/vf9/full/vf9-19.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-19.webp",
       "width": 1200,
       "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:MIAS_2025_-_VinFast_VF_9_02.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF_9,_front_view.jpg",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "vf9-20",
       "vehicle": "VF 9",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/20-exterior-general.webp",
-      "thumb": "assets/gallery/vf9/thumb/20-exterior-general.webp",
+      "src": "assets/gallery/vf9/full/vf9-20.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-20.webp",
       "width": 1200,
       "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_first_blue_VinFast_VF_9_Plus_6_seats_04.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF_9_Plus_Deep_Ocean_Metallic.jpg",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "vf9-21",
       "vehicle": "VF 9",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf9/full/21-exterior-general.webp",
-      "thumb": "assets/gallery/vf9/thumb/21-exterior-general.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF9_at_Hillsdale.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf9-22",
-      "vehicle": "VF 9",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf9/full/22-exterior-general.webp",
-      "thumb": "assets/gallery/vf9/thumb/22-exterior-general.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF9_at_Hillsdale_2.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf9-23",
-      "vehicle": "VF 9",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf9/full/23-exterior-general.webp",
-      "thumb": "assets/gallery/vf9/thumb/23-exterior-general.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF9_at_Hillsdale_3.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf9-24",
-      "vehicle": "VF 9",
       "part": "front_view",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf9/full/24-front-view.webp",
-      "thumb": "assets/gallery/vf9/thumb/24-front-view.webp",
-      "width": 1200,
-      "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF_9,_front_view.jpg",
-      "title": {
-        "vi": "Góc nhìn chính diện đầu xe",
-        "en": "Front exterior view",
-        "fr": "Vue de face",
-        "de": "Frontansicht"
-      },
-      "description": {
-        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
-        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
-        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
-        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
-      }
-    },
-    {
-      "id": "vf9-25",
-      "vehicle": "VF 9",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf9/full/25-exterior-general.webp",
-      "thumb": "assets/gallery/vf9/thumb/25-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF_9_Plus_Deep_Ocean_Metallic.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf9-26",
-      "vehicle": "VF 9",
-      "part": "front_view",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf9/full/26-front-view.webp",
-      "thumb": "assets/gallery/vf9/thumb/26-front-view.webp",
+      "src": "assets/gallery/vf9/full/vf9-21.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-21.webp",
       "width": 1200,
       "height": 900,
       "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF_9_front_view.jpg",
@@ -624,6 +504,366 @@
         "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
         "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
         "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+      }
+    },
+    {
+      "id": "vf9-22",
+      "vehicle": "VF 9",
+      "part": "charging_action",
+      "category": "battery",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-22.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-22.webp",
+      "width": 1200,
+      "height": 712,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Kết nối tại trạm sạc",
+        "en": "Vehicle at charging station",
+        "fr": "Véhicule en charge",
+        "de": "Fahrzeug an der Ladestation"
+      },
+      "description": {
+        "vi": "Hình ảnh phương tiện đang thực hiện kết nối nạp năng lượng tại trụ sạc điện.",
+        "en": "View of the vehicle connected to an electric charging point.",
+        "fr": "Vue du véhicule raccordé à une borne de recharge électrique.",
+        "de": "Ansicht des Fahrzeugs beim Ladevorgang an einer Ladestation."
+      }
+    },
+    {
+      "id": "vf9-23",
+      "vehicle": "VF 9",
+      "part": "front_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-23.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-23.webp",
+      "width": 1200,
+      "height": 499,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "vf9-24",
+      "vehicle": "VF 9",
+      "part": "charging_port",
+      "category": "battery",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-24.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-24.webp",
+      "width": 800,
+      "height": 533,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Cổng sạc điện",
+        "en": "Charging port",
+        "fr": "Prise de recharge",
+        "de": "Ladeanschluss"
+      },
+      "description": {
+        "vi": "Vị trí kết nối phương tiện với thiết bị sạc điện.",
+        "en": "Connection point linking the vehicle to electric charging equipment.",
+        "fr": "Point de connexion permettant de relier le véhicule à un équipement de recharge.",
+        "de": "Anschlusspunkt zur Verbindung des Fahrzeugs mit der Ladeinfrastruktur."
+      }
+    },
+    {
+      "id": "vf9-25",
+      "vehicle": "VF 9",
+      "part": "rear_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-25.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-25.webp",
+      "width": 684,
+      "height": 496,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
+      }
+    },
+    {
+      "id": "vf9-26",
+      "vehicle": "VF 9",
+      "part": "overhead_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-26.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-26.webp",
+      "width": 684,
+      "height": 496,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Góc nhìn từ trên cao",
+        "en": "Overhead exterior view",
+        "fr": "Vue plongeante",
+        "de": "Draufsicht"
+      },
+      "description": {
+        "vi": "Góc quan sát từ phía trên thể hiện tổng thể thiết kế mui xe và đường nét thân vỏ.",
+        "en": "Elevated perspective showing the roof profile and overall body contours.",
+        "fr": "Perspective en plongée dévoilant le pavillon et les contours généraux.",
+        "de": "Erhöhte Perspektive auf Dachlinie und gesamte Karosserieform."
+      }
+    },
+    {
+      "id": "vf9-27",
+      "vehicle": "VF 9",
+      "part": "side_profile",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-27.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-27.webp",
+      "width": 900,
+      "height": 534,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
+      },
+      "description": {
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+      }
+    },
+    {
+      "id": "vf9-28",
+      "vehicle": "VF 9",
+      "part": "interior_overview",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-28.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-28.webp",
+      "width": 1200,
+      "height": 712,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
+      },
+      "description": {
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+      }
+    },
+    {
+      "id": "vf9-29",
+      "vehicle": "VF 9",
+      "part": "cockpit_overview",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-29.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-29.webp",
+      "width": 684,
+      "height": 496,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
+      },
+      "description": {
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
+      }
+    },
+    {
+      "id": "vf9-30",
+      "vehicle": "VF 9",
+      "part": "front_seats",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-30.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-30.webp",
+      "width": 684,
+      "height": 496,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Hàng ghế trước",
+        "en": "Front seats",
+        "fr": "Sièges avant",
+        "de": "Vordersitze"
+      },
+      "description": {
+        "vi": "Thiết kế hàng ghế trước hỗ trợ tư thế ngồi thoải mái cho người lái và hành khách phía trước.",
+        "en": "Front seating designed to support driver and front passenger comfort.",
+        "fr": "Sièges avant conçus pour le maintien du conducteur et du passager avant.",
+        "de": "Vordersitze mit ergonomischer Gestaltung für Fahrer und Beifahrer."
+      }
+    },
+    {
+      "id": "vf9-31",
+      "vehicle": "VF 9",
+      "part": "door_panel",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-31.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-31.webp",
+      "width": 667,
+      "height": 684,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Tấm ốp cửa nội thất",
+        "en": "Interior door panel",
+        "fr": "Panneau de porte intérieur",
+        "de": "Türverkleidung innen"
+      },
+      "description": {
+        "vi": "Cận cảnh tapi cửa với tay nắm đóng mở, phím chỉnh kính và ngăn chứa đồ bên hông.",
+        "en": "Door trim featuring pull handle, window switches, and side storage pocket.",
+        "fr": "Garniture de porte intégrant la poignée, les commandes de vitres et le bac de rangement.",
+        "de": "Innenverkleidung der Tür mit Griff, Fensterhebern und seitlichem Ablagefach."
+      }
+    },
+    {
+      "id": "vf9-32",
+      "vehicle": "VF 9",
+      "part": "rear_seats",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-32.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-32.webp",
+      "width": 684,
+      "height": 496,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Hàng ghế sau và khoảng để chân",
+        "en": "Rear seats and legroom",
+        "fr": "Banquette arrière et espace aux jambes",
+        "de": "Rücksitze und Beinfreiheit"
+      },
+      "description": {
+        "vi": "Không gian hàng ghế phía sau dành cho hành khách cùng khoảng để chân thực tế.",
+        "en": "Rear passenger seating area showing cabin space and legroom.",
+        "fr": "Espace destiné aux passagers arrière mettant en avant le dégagement aux jambes.",
+        "de": "Fondbereich für Passagiere mit Blick auf Sitzgestaltung und Beinfreiheit."
+      }
+    },
+    {
+      "id": "vf9-33",
+      "vehicle": "VF 9",
+      "part": "charging_action",
+      "category": "battery",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-33.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-33.webp",
+      "width": 1200,
+      "height": 936,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Kết nối tại trạm sạc",
+        "en": "Vehicle at charging station",
+        "fr": "Véhicule en charge",
+        "de": "Fahrzeug an der Ladestation"
+      },
+      "description": {
+        "vi": "Hình ảnh phương tiện đang thực hiện kết nối nạp năng lượng tại trụ sạc điện.",
+        "en": "View of the vehicle connected to an electric charging point.",
+        "fr": "Vue du véhicule raccordé à une borne de recharge électrique.",
+        "de": "Ansicht des Fahrzeugs beim Ladevorgang an einer Ladestation."
+      }
+    },
+    {
+      "id": "vf9-34",
+      "vehicle": "VF 9",
+      "part": "ambient_light",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-34.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-34.webp",
+      "width": 800,
+      "height": 496,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Đèn chiếu sáng nội thất",
+        "en": "Interior lighting",
+        "fr": "Éclairage intérieur",
+        "de": "Innenraumbeleuchtung"
+      },
+      "description": {
+        "vi": "Hệ thống chiếu sáng bên trong khoang xe hỗ trợ quan sát vào ban đêm.",
+        "en": "Cabin lighting system enhancing visibility and atmosphere in low light.",
+        "fr": "Éclairage de l'habitacle améliorant la visibilité et l'ambiance nocturne.",
+        "de": "Beleuchtung im Fahrgastraum für bessere Orientierung bei Dunkelheit."
+      }
+    },
+    {
+      "id": "vf9-35",
+      "vehicle": "VF 9",
+      "part": "safety_airbags",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-35.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-35.webp",
+      "width": 744,
+      "height": 496,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Hệ thống túi khí an toàn",
+        "en": "Airbag safety system",
+        "fr": "Système d'airbags de sécurité",
+        "de": "Airbag-Sicherheitssystem"
+      },
+      "description": {
+        "vi": "Minh họa bố trí các túi khí bảo vệ hành khách trong khoang xe.",
+        "en": "Illustration showing airbag deployment zones protecting cabin occupants.",
+        "fr": "Vue illustrant l'implantation des airbags protégeant les occupants de l'habitacle.",
+        "de": "Darstellung der Airbag-Positionen zum Schutz der Insassen im Fahrgastraum."
+      }
+    },
+    {
+      "id": "vf9-36",
+      "vehicle": "VF 9",
+      "part": "charging_port",
+      "category": "battery",
+      "variant": null,
+      "src": "assets/gallery/vf9/full/vf9-36.webp",
+      "thumb": "assets/gallery/vf9/thumb/vf9-36.webp",
+      "width": 1200,
+      "height": 635,
+      "source": "https://vinfastauto.us/vehicles/vf-9",
+      "title": {
+        "vi": "Cổng sạc điện",
+        "en": "Charging port",
+        "fr": "Prise de recharge",
+        "de": "Ladeanschluss"
+      },
+      "description": {
+        "vi": "Vị trí kết nối phương tiện với thiết bị sạc điện.",
+        "en": "Connection point linking the vehicle to electric charging equipment.",
+        "fr": "Point de connexion permettant de relier le véhicule à un équipement de recharge.",
+        "de": "Anschlusspunkt zur Verbindung des Fahrzeugs mit der Ladeinfrastruktur."
       }
     }
   ]

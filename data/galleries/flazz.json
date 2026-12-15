@@ -5,11 +5,59 @@
     {
       "id": "flazz-01",
       "vehicle": "Flazz",
+      "part": "front_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/flazz/full/flazz-01.webp",
+      "thumb": "assets/gallery/flazz/thumb/flazz-01.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-flazz",
+      "title": {
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
+      },
+      "description": {
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+      }
+    },
+    {
+      "id": "flazz-02",
+      "vehicle": "Flazz",
+      "part": "scooter_saddle",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/flazz/full/flazz-02.webp",
+      "thumb": "assets/gallery/flazz/thumb/flazz-02.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-flazz",
+      "title": {
+        "vi": "Thiết kế yên xe",
+        "en": "Saddle and seating",
+        "fr": "Selle biplace",
+        "de": "Sitzbank"
+      },
+      "description": {
+        "vi": "Yên xe bố trí vị trí ngồi cho người lái và người ngồi sau trong các chuyến đi đô thị.",
+        "en": "Contoured saddle designed for rider and passenger comfort in urban commuting.",
+        "fr": "Selle conçue pour le confort du conducteur et du passager en ville.",
+        "de": "Ergonomisch geformte Sitzbank für Fahrer und Mitfahrer im Stadtverkehr."
+      }
+    },
+    {
+      "id": "flazz-03",
+      "vehicle": "Flazz",
       "part": "wheels",
       "category": "details",
       "variant": null,
-      "src": "assets/gallery/flazz/full/01-wheels.webp",
-      "thumb": "assets/gallery/flazz/thumb/01-wheels.webp",
+      "src": "assets/gallery/flazz/full/flazz-03.webp",
+      "thumb": "assets/gallery/flazz/thumb/flazz-03.webp",
       "width": 720,
       "height": 540,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-flazz",
@@ -27,75 +75,51 @@
       }
     },
     {
-      "id": "flazz-02",
-      "vehicle": "Flazz",
-      "part": "headlights",
-      "category": "details",
-      "variant": null,
-      "src": "assets/gallery/flazz/full/02-headlights.webp",
-      "thumb": "assets/gallery/flazz/thumb/02-headlights.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-flazz",
-      "title": {
-        "vi": "Cụm đèn chiếu sáng phía trước",
-        "en": "Front headlight assembly",
-        "fr": "Optiques avant",
-        "de": "Frontscheinwerfer"
-      },
-      "description": {
-        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
-        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
-        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
-        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
-      }
-    },
-    {
-      "id": "flazz-03",
-      "vehicle": "Flazz",
-      "part": "side_profile",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/flazz/full/03-side-profile.webp",
-      "thumb": "assets/gallery/flazz/thumb/03-side-profile.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-flazz",
-      "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
-      },
-      "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
-      }
-    },
-    {
       "id": "flazz-04",
       "vehicle": "Flazz",
-      "part": "front_view",
-      "category": "exterior",
+      "part": "scooter_footboard",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/flazz/full/04-front-view.webp",
-      "thumb": "assets/gallery/flazz/thumb/04-front-view.webp",
+      "src": "assets/gallery/flazz/full/flazz-04.webp",
+      "thumb": "assets/gallery/flazz/thumb/flazz-04.webp",
       "width": 720,
       "height": 540,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-flazz",
       "title": {
-        "vi": "Góc nhìn chính diện đầu xe",
-        "en": "Front exterior view",
-        "fr": "Vue de face",
-        "de": "Frontansicht"
+        "vi": "Sàn để chân",
+        "en": "Footboard area",
+        "fr": "Plancher repose-pieds",
+        "de": "Trittbrett"
       },
       "description": {
-        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
-        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
-        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
-        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+        "vi": "Khu vực sàn để chân bằng phẳng giúp tư thế ngồi thoải mái khi di chuyển.",
+        "en": "Flat floorboard space supporting a relaxed riding posture.",
+        "fr": "Plancher plat offrant une position de conduite détendue.",
+        "de": "Flaches Trittbrett für eine entspannte Sitzhaltung während der Fahrt."
+      }
+    },
+    {
+      "id": "flazz-05",
+      "vehicle": "Flazz",
+      "part": "front_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/flazz/full/flazz-05.webp",
+      "thumb": "assets/gallery/flazz/thumb/flazz-05.webp",
+      "width": 750,
+      "height": 450,
+      "source": "https://vnexpress.net/oto-xe-may/mobility-awards/bike-awards/vinfast-flazz-1063",
+      "title": {
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     }
   ]

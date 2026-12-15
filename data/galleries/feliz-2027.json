@@ -5,121 +5,121 @@
     {
       "id": "feliz-2027-01",
       "vehicle": "Feliz 2027",
-      "part": "battery_pack",
-      "category": "battery",
+      "part": "front_view",
+      "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/feliz-2027/full/01-battery-pack.webp",
-      "thumb": "assets/gallery/feliz-2027/thumb/01-battery-pack.webp",
+      "src": "assets/gallery/feliz-2027/full/feliz-2027-01.webp",
+      "thumb": "assets/gallery/feliz-2027/thumb/feliz-2027-01.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz-the-he-moi",
       "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
       },
       "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
       }
     },
     {
       "id": "feliz-2027-02",
       "vehicle": "Feliz 2027",
-      "part": "infotainment",
+      "part": "scooter_cluster",
       "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/feliz-2027/full/02-infotainment.webp",
-      "thumb": "assets/gallery/feliz-2027/thumb/02-infotainment.webp",
+      "src": "assets/gallery/feliz-2027/full/feliz-2027-02.webp",
+      "thumb": "assets/gallery/feliz-2027/thumb/feliz-2027-02.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz-the-he-moi",
       "title": {
-        "vi": "Màn hình giải trí trung tâm",
-        "en": "Central infotainment display",
-        "fr": "Écran multimédia central",
-        "de": "Zentrales Infotainment-Display"
+        "vi": "Màn hình đồng hồ xe máy điện",
+        "en": "Digital scooter display",
+        "fr": "Écran de tableau de bord",
+        "de": "Digitales Cockpit-Display"
       },
       "description": {
-        "vi": "Màn hình trung tâm phục vụ hiển thị thông tin vận hành, bản đồ và điều khiển tiện ích trên xe.",
-        "en": "Central display used for vehicle information, navigation, and in-cabin controls.",
-        "fr": "Écran central dédié aux informations de conduite, à la navigation et aux commandes de bord.",
-        "de": "Zentraler Bildschirm für Fahrzeuginformationen, Navigation und Komfortfunktionen."
+        "vi": "Màn hình hiển thị tốc độ, trạng thái pin và thông tin vận hành ngay phía trước tay lái.",
+        "en": "Display screen showing speed, battery status, and riding information ahead of the handlebars.",
+        "fr": "Écran affichant la vitesse, le niveau de batterie et les informations de trajet.",
+        "de": "Display zur Anzeige von Geschwindigkeit, Batteriestand und Fahrdaten am Lenker."
       }
     },
     {
       "id": "feliz-2027-03",
       "vehicle": "Feliz 2027",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "suspension",
+      "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/feliz-2027/full/03-exterior-general.webp",
-      "thumb": "assets/gallery/feliz-2027/thumb/03-exterior-general.webp",
+      "src": "assets/gallery/feliz-2027/full/feliz-2027-03.webp",
+      "thumb": "assets/gallery/feliz-2027/thumb/feliz-2027-03.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz-the-he-moi",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Hệ thống giảm xóc và treo",
+        "en": "Suspension system",
+        "fr": "Système de suspension",
+        "de": "Federung und Fahrwerk"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Cụm giảm chấn hỗ trợ hấp thụ dao động mặt đường và giữ ổn định thân xe.",
+        "en": "Shock absorber and suspension components designed to smooth road impacts and maintain stability.",
+        "fr": "Amortisseurs et éléments de suspension absorbant les irrégularités de la route.",
+        "de": "Stoßdämpfer und Fahrwerkskomponenten zur Dämpfung von Fahrbahnunebenheiten."
       }
     },
     {
       "id": "feliz-2027-04",
       "vehicle": "Feliz 2027",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "scooter_footboard",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/feliz-2027/full/04-exterior-general.webp",
-      "thumb": "assets/gallery/feliz-2027/thumb/04-exterior-general.webp",
+      "src": "assets/gallery/feliz-2027/full/feliz-2027-04.webp",
+      "thumb": "assets/gallery/feliz-2027/thumb/feliz-2027-04.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz-the-he-moi",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Sàn để chân",
+        "en": "Footboard area",
+        "fr": "Plancher repose-pieds",
+        "de": "Trittbrett"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Khu vực sàn để chân bằng phẳng giúp tư thế ngồi thoải mái khi di chuyển.",
+        "en": "Flat floorboard space supporting a relaxed riding posture.",
+        "fr": "Plancher plat offrant une position de conduite détendue.",
+        "de": "Flaches Trittbrett für eine entspannte Sitzhaltung während der Fahrt."
       }
     },
     {
       "id": "feliz-2027-05",
       "vehicle": "Feliz 2027",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "scooter_key",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/feliz-2027/full/05-exterior-general.webp",
-      "thumb": "assets/gallery/feliz-2027/thumb/05-exterior-general.webp",
+      "src": "assets/gallery/feliz-2027/full/feliz-2027-05.webp",
+      "thumb": "assets/gallery/feliz-2027/thumb/feliz-2027-05.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz-the-he-moi",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Ổ khóa và tiện ích khởi động",
+        "en": "Ignition lock and key area",
+        "fr": "Contacteur et serrure",
+        "de": "Zündschloss und Verriegelung"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Cụm khóa xe kết hợp thao tác mở khóa nguồn và cốp tiện lợi.",
+        "en": "Lock assembly integrating power activation and compartment access.",
+        "fr": "Ensemble de verrouillage regroupant le démarrage et l'ouverture du coffre.",
+        "de": "Schlossbereich für Fahrzeugstart und praktischen Zugang zum Staufach."
       }
     }
   ]

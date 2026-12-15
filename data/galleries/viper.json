@@ -5,35 +5,59 @@
     {
       "id": "viper-01",
       "vehicle": "Viper",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/viper/full/01-exterior-general.webp",
-      "thumb": "assets/gallery/viper/thumb/01-exterior-general.webp",
+      "src": "assets/gallery/viper/full/viper-01.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-01.webp",
       "width": 1020,
       "height": 573,
       "source": "https://vnexpress.net/xe-may-dien-vinfast-viper-co-gia-tu-39-9-trieu-dong-5043789.html",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "viper-02",
       "vehicle": "Viper",
+      "part": "scooter_saddle",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-02.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-02.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-viper",
+      "title": {
+        "vi": "Thiết kế yên xe",
+        "en": "Saddle and seating",
+        "fr": "Selle biplace",
+        "de": "Sitzbank"
+      },
+      "description": {
+        "vi": "Yên xe bố trí vị trí ngồi cho người lái và người ngồi sau trong các chuyến đi đô thị.",
+        "en": "Contoured saddle designed for rider and passenger comfort in urban commuting.",
+        "fr": "Selle conçue pour le confort du conducteur et du passager en ville.",
+        "de": "Ergonomisch geformte Sitzbank für Fahrer und Mitfahrer im Stadtverkehr."
+      }
+    },
+    {
+      "id": "viper-03",
+      "vehicle": "Viper",
       "part": "suspension",
       "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/viper/full/02-suspension.webp",
-      "thumb": "assets/gallery/viper/thumb/02-suspension.webp",
+      "src": "assets/gallery/viper/full/viper-03.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-03.webp",
       "width": 1020,
       "height": 765,
       "source": "https://vnexpress.net/xe-may-dien-vinfast-viper-lo-anh-thuc-te-5043791.html",
@@ -51,27 +75,483 @@
       }
     },
     {
-      "id": "viper-03",
+      "id": "viper-04",
       "vehicle": "Viper",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/viper/full/03-exterior-general.webp",
-      "thumb": "assets/gallery/viper/thumb/03-exterior-general.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-viper",
+      "src": "assets/gallery/viper/full/viper-04.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-04.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://autopro.com.vn/can-canh-vinfast-viper-ngoai-doi-thuc-thiet-ke-goc-canh-pin-kep-doi-pin-mien-phi-den-giua-nam-2028-chuan-bi-ban-giao-khach-hang-177260318154537364.chn",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "viper-05",
+      "vehicle": "Viper",
+      "part": "rear_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-05.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-05.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://autopro.com.vn/can-canh-vinfast-viper-ngoai-doi-thuc-thiet-ke-goc-canh-pin-kep-doi-pin-mien-phi-den-giua-nam-2028-chuan-bi-ban-giao-khach-hang-177260318154537364.chn",
+      "title": {
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
+      }
+    },
+    {
+      "id": "viper-06",
+      "vehicle": "Viper",
+      "part": "side_profile",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-06.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-06.webp",
+      "width": 1195,
+      "height": 896,
+      "source": "https://autopro.com.vn/can-canh-vinfast-viper-ngoai-doi-thuc-thiet-ke-goc-canh-pin-kep-doi-pin-mien-phi-den-giua-nam-2028-chuan-bi-ban-giao-khach-hang-177260318154537364.chn",
+      "title": {
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
+      },
+      "description": {
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+      }
+    },
+    {
+      "id": "viper-07",
+      "vehicle": "Viper",
+      "part": "front_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-07.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-07.webp",
+      "width": 1170,
+      "height": 612,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-viper",
+      "title": {
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
+      },
+      "description": {
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+      }
+    },
+    {
+      "id": "viper-08",
+      "vehicle": "Viper",
+      "part": "scooter_key",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-08.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-08.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://autopro.com.vn/can-canh-vinfast-viper-ngoai-doi-thuc-thiet-ke-goc-canh-pin-kep-doi-pin-mien-phi-den-giua-nam-2028-chuan-bi-ban-giao-khach-hang-177260318154537364.chn",
+      "title": {
+        "vi": "Ổ khóa và tiện ích khởi động",
+        "en": "Ignition lock and key area",
+        "fr": "Contacteur et serrure",
+        "de": "Zündschloss und Verriegelung"
+      },
+      "description": {
+        "vi": "Cụm khóa xe kết hợp thao tác mở khóa nguồn và cốp tiện lợi.",
+        "en": "Lock assembly integrating power activation and compartment access.",
+        "fr": "Ensemble de verrouillage regroupant le démarrage et l'ouverture du coffre.",
+        "de": "Schlossbereich für Fahrzeugstart und praktischen Zugang zum Staufach."
+      }
+    },
+    {
+      "id": "viper-09",
+      "vehicle": "Viper",
+      "part": "scooter_handlebars",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-09.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-09.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://autopro.com.vn/can-canh-vinfast-viper-ngoai-doi-thuc-thiet-ke-goc-canh-pin-kep-doi-pin-mien-phi-den-giua-nam-2028-chuan-bi-ban-giao-khach-hang-177260318154537364.chn",
+      "title": {
+        "vi": "Cụm tay lái, tay ga và nút điều khiển",
+        "en": "Handlebars, throttle, and switches",
+        "fr": "Guidon, accélérateur et commodos",
+        "de": "Lenker, Gasgriff und Schalter"
+      },
+      "description": {
+        "vi": "Khu vực tay lái tích hợp tay ga, tay phanh và các công tắc điều khiển cơ bản.",
+        "en": "Handlebar area grouping the throttle grip, brake levers, and control switches.",
+        "fr": "Zone du guidon réunissant la poignée d'accélérateur, les leviers de frein et les commandes.",
+        "de": "Lenkerbereich mit Gasgriff, Bremshebeln und zentralen Bedienschaltern."
+      }
+    },
+    {
+      "id": "viper-10",
+      "vehicle": "Viper",
+      "part": "scooter_cluster",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-10.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-10.webp",
+      "width": 842,
+      "height": 561,
+      "source": "https://thethao247.vn/419-anh-thuc-te-vinfast-kinet-xe-may-dien-the-thao-co-the-doi-pin-gia-tu-40-trieu-dong-d429078.html",
+      "title": {
+        "vi": "Màn hình đồng hồ xe máy điện",
+        "en": "Digital scooter display",
+        "fr": "Écran de tableau de bord",
+        "de": "Digitales Cockpit-Display"
+      },
+      "description": {
+        "vi": "Màn hình hiển thị tốc độ, trạng thái pin và thông tin vận hành ngay phía trước tay lái.",
+        "en": "Display screen showing speed, battery status, and riding information ahead of the handlebars.",
+        "fr": "Écran affichant la vitesse, le niveau de batterie et les informations de trajet.",
+        "de": "Display zur Anzeige von Geschwindigkeit, Batteriestand und Fahrdaten am Lenker."
+      }
+    },
+    {
+      "id": "viper-11",
+      "vehicle": "Viper",
+      "part": "front_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-11.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-11.webp",
+      "width": 842,
+      "height": 561,
+      "source": "https://thethao247.vn/419-anh-thuc-te-vinfast-kinet-xe-may-dien-the-thao-co-the-doi-pin-gia-tu-40-trieu-dong-d429078.html",
+      "title": {
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
+      },
+      "description": {
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+      }
+    },
+    {
+      "id": "viper-12",
+      "vehicle": "Viper",
+      "part": "underseat_storage",
+      "category": "cargo",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-12.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-12.webp",
+      "width": 842,
+      "height": 560,
+      "source": "https://thethao247.vn/419-anh-thuc-te-vinfast-kinet-xe-may-dien-the-thao-co-the-doi-pin-gia-tu-40-trieu-dong-d429078.html",
+      "title": {
+        "vi": "Cốp chứa đồ dưới yên",
+        "en": "Under-seat storage compartment",
+        "fr": "Coffre sous la selle",
+        "de": "Staufach unter der Sitzbank"
+      },
+      "description": {
+        "vi": "Khoang chứa đồ bố trí bên dưới yên xe, thuận tiện cất mũ bảo hiểm và vật dụng cá nhân.",
+        "en": "Storage compartment located beneath the saddle for a helmet and personal items.",
+        "fr": "Compartiment situé sous la selle pour ranger un casque et des effets personnels.",
+        "de": "Staufach unter der Sitzbank für Helm und persönliche Gegenstände."
+      }
+    },
+    {
+      "id": "viper-13",
+      "vehicle": "Viper",
+      "part": "side_profile",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-13.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-13.webp",
+      "width": 842,
+      "height": 561,
+      "source": "https://thethao247.vn/419-anh-thuc-te-vinfast-kinet-xe-may-dien-the-thao-co-the-doi-pin-gia-tu-40-trieu-dong-d429078.html",
+      "title": {
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
+      },
+      "description": {
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+      }
+    },
+    {
+      "id": "viper-14",
+      "vehicle": "Viper",
+      "part": "side_profile",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-14.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-14.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://tech.zingnews.vn/can-canh-vinfast-kinet-xe-may-dien-the-thao-canh-tranh-air-blade-post1670893.html",
+      "title": {
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
+      },
+      "description": {
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+      }
+    },
+    {
+      "id": "viper-15",
+      "vehicle": "Viper",
+      "part": "hub_motor",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-15.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-15.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://tech.zingnews.vn/can-canh-vinfast-kinet-xe-may-dien-the-thao-canh-tranh-air-blade-post1670893.html",
+      "title": {
+        "vi": "Động cơ điện bánh sau",
+        "en": "Electric drive motor",
+        "fr": "Moteur électrique",
+        "de": "Elektrischer Antriebsmotor"
+      },
+      "description": {
+        "vi": "Cụm động cơ điện tích hợp truyền động trực tiếp cho bánh xe máy điện.",
+        "en": "Electric motor assembly delivering drive power to the scooter wheel.",
+        "fr": "Ensemble moteur électrique assurant la propulsion du deux-roues.",
+        "de": "Elektromotor zur Kraftübertragung auf das Hinterrad."
+      }
+    },
+    {
+      "id": "viper-16",
+      "vehicle": "Viper",
+      "part": "brakes",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-16.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-16.webp",
+      "width": 1200,
+      "height": 903,
+      "source": "https://tech.zingnews.vn/can-canh-vinfast-kinet-xe-may-dien-the-thao-canh-tranh-air-blade-post1670893.html",
+      "title": {
+        "vi": "Hệ thống phanh",
+        "en": "Braking system",
+        "fr": "Système de freinage",
+        "de": "Bremssystem"
+      },
+      "description": {
+        "vi": "Cận cảnh cụm phanh hỗ trợ kiểm soát tốc độ và dừng xe an toàn.",
+        "en": "Close-up of the brake assembly supporting controlled deceleration and stopping.",
+        "fr": "Gros plan sur l'ensemble de freinage assurant le ralentissement et l'arrêt.",
+        "de": "Nahaufnahme der Bremsanlage für kontrolliertes Verzögern und Anhalten."
+      }
+    },
+    {
+      "id": "viper-17",
+      "vehicle": "Viper",
+      "part": "front_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-17.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-17.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://tech.zingnews.vn/can-canh-vinfast-kinet-xe-may-dien-the-thao-canh-tranh-air-blade-post1670893.html",
+      "title": {
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "viper-18",
+      "vehicle": "Viper",
+      "part": "audio_usb",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-18.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-18.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://tech.zingnews.vn/can-canh-vinfast-kinet-xe-may-dien-the-thao-canh-tranh-air-blade-post1670893.html",
+      "title": {
+        "vi": "Loa và cổng kết nối",
+        "en": "Speakers and connectivity ports",
+        "fr": "Haut-parleurs et ports de connexion",
+        "de": "Lautsprecher und Anschlüsse"
+      },
+      "description": {
+        "vi": "Vị trí loa âm thanh và các cổng sạc thiết bị di động trong khoang xe.",
+        "en": "Audio speaker placement and device charging ports inside the cabin.",
+        "fr": "Emplacement des haut-parleurs et des ports de recharge dans l'habitacle.",
+        "de": "Position der Lautsprecher sowie Lade- und Verbindungsanschlüsse im Innenraum."
+      }
+    },
+    {
+      "id": "viper-19",
+      "vehicle": "Viper",
+      "part": "scooter_cluster",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-19.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-19.webp",
+      "width": 1200,
+      "height": 903,
+      "source": "https://tech.zingnews.vn/can-canh-vinfast-kinet-xe-may-dien-the-thao-canh-tranh-air-blade-post1670893.html",
+      "title": {
+        "vi": "Màn hình đồng hồ xe máy điện",
+        "en": "Digital scooter display",
+        "fr": "Écran de tableau de bord",
+        "de": "Digitales Cockpit-Display"
+      },
+      "description": {
+        "vi": "Màn hình hiển thị tốc độ, trạng thái pin và thông tin vận hành ngay phía trước tay lái.",
+        "en": "Display screen showing speed, battery status, and riding information ahead of the handlebars.",
+        "fr": "Écran affichant la vitesse, le niveau de batterie et les informations de trajet.",
+        "de": "Display zur Anzeige von Geschwindigkeit, Batteriestand und Fahrdaten am Lenker."
+      }
+    },
+    {
+      "id": "viper-20",
+      "vehicle": "Viper",
+      "part": "scooter_footboard",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-20.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-20.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://tech.zingnews.vn/can-canh-vinfast-kinet-xe-may-dien-the-thao-canh-tranh-air-blade-post1670893.html",
+      "title": {
+        "vi": "Sàn để chân",
+        "en": "Footboard area",
+        "fr": "Plancher repose-pieds",
+        "de": "Trittbrett"
+      },
+      "description": {
+        "vi": "Khu vực sàn để chân bằng phẳng giúp tư thế ngồi thoải mái khi di chuyển.",
+        "en": "Flat floorboard space supporting a relaxed riding posture.",
+        "fr": "Plancher plat offrant une position de conduite détendue.",
+        "de": "Flaches Trittbrett für eine entspannte Sitzhaltung während der Fahrt."
+      }
+    },
+    {
+      "id": "viper-21",
+      "vehicle": "Viper",
+      "part": "showroom_view",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-21.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-21.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://tech.zingnews.vn/can-canh-vinfast-kinet-xe-may-dien-the-thao-canh-tranh-air-blade-post1670893.html",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "viper-22",
+      "vehicle": "Viper",
+      "part": "scooter_handlebars",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-22.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-22.webp",
+      "width": 1200,
+      "height": 903,
+      "source": "https://tech.zingnews.vn/can-canh-vinfast-kinet-xe-may-dien-the-thao-canh-tranh-air-blade-post1670893.html",
+      "title": {
+        "vi": "Cụm tay lái, tay ga và nút điều khiển",
+        "en": "Handlebars, throttle, and switches",
+        "fr": "Guidon, accélérateur et commodos",
+        "de": "Lenker, Gasgriff und Schalter"
+      },
+      "description": {
+        "vi": "Khu vực tay lái tích hợp tay ga, tay phanh và các công tắc điều khiển cơ bản.",
+        "en": "Handlebar area grouping the throttle grip, brake levers, and control switches.",
+        "fr": "Zone du guidon réunissant la poignée d'accélérateur, les leviers de frein et les commandes.",
+        "de": "Lenkerbereich mit Gasgriff, Bremshebeln und zentralen Bedienschaltern."
+      }
+    },
+    {
+      "id": "viper-23",
+      "vehicle": "Viper",
+      "part": "battery_pack",
+      "category": "battery",
+      "variant": null,
+      "src": "assets/gallery/viper/full/viper-23.webp",
+      "thumb": "assets/gallery/viper/thumb/viper-23.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://tech.zingnews.vn/can-canh-vinfast-kinet-xe-may-dien-the-thao-canh-tranh-air-blade-post1670893.html",
+      "title": {
+        "vi": "Bộ pin và khoang chứa pin",
+        "en": "Battery pack and compartment",
+        "fr": "Batterie et compartiment batterie",
+        "de": "Batteriepaket und Batteriefach"
+      },
+      "description": {
+        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
+        "en": "Battery module and housing supplying electrical energy for propulsion.",
+        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
+        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
       }
     }
   ]

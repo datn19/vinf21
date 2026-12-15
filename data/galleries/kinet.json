@@ -5,83 +5,59 @@
     {
       "id": "kinet-01",
       "vehicle": "Kinet",
-      "part": "showroom_view",
+      "part": "rear_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/kinet/full/01-showroom-view.webp",
-      "thumb": "assets/gallery/kinet/thumb/01-showroom-view.webp",
+      "src": "assets/gallery/kinet/full/kinet-01.webp",
+      "thumb": "assets/gallery/kinet/thumb/kinet-01.webp",
       "width": 1020,
       "height": 680,
       "source": "https://vnexpress.net/diem-nhan-tren-xe-may-dien-vinfast-kinet-5109151.html",
       "title": {
-        "vi": "Hình ảnh trưng bày thực tế",
-        "en": "Showroom and exhibition view",
-        "fr": "Présentation en showroom",
-        "de": "Ausstellungs- und Showroom-Ansicht"
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
       },
       "description": {
-        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
-        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
-        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
-        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
       }
     },
     {
       "id": "kinet-02",
       "vehicle": "Kinet",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/kinet/full/02-exterior-general.webp",
-      "thumb": "assets/gallery/kinet/thumb/02-exterior-general.webp",
-      "width": 1020,
-      "height": 680,
-      "source": "https://vnexpress.net/diem-nhan-tren-xe-may-dien-vinfast-kinet-5109151.html",
+      "src": "assets/gallery/kinet/full/kinet-02.webp",
+      "thumb": "assets/gallery/kinet/thumb/kinet-02.webp",
+      "width": 1200,
+      "height": 637,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-kinet",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "kinet-03",
       "vehicle": "Kinet",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/kinet/full/03-exterior-general.webp",
-      "thumb": "assets/gallery/kinet/thumb/03-exterior-general.webp",
-      "width": 1200,
-      "height": 637,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-kinet",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "kinet-04",
-      "vehicle": "Kinet",
       "part": "front_view",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/kinet/full/04-front-view.webp",
-      "thumb": "assets/gallery/kinet/thumb/04-front-view.webp",
+      "src": "assets/gallery/kinet/full/kinet-03.webp",
+      "thumb": "assets/gallery/kinet/thumb/kinet-03.webp",
       "width": 1200,
       "height": 720,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-kinet",

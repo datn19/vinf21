@@ -5,275 +5,107 @@
     {
       "id": "fadil-01",
       "vehicle": "VinFast Fadil",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/fadil/full/01-exterior-general.webp",
-      "thumb": "assets/gallery/fadil/thumb/01-exterior-general.webp",
+      "src": "assets/gallery/fadil/full/fadil-01.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-01.webp",
       "width": 1200,
       "height": 699,
       "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-fadil.html",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "fadil-02",
       "vehicle": "VinFast Fadil",
-      "part": "brakes",
-      "category": "powertrain",
+      "part": "front_seats",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/fadil/full/02-brakes.webp",
-      "thumb": "assets/gallery/fadil/thumb/02-brakes.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-fadil.html",
+      "src": "assets/gallery/fadil/full/fadil-02.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-02.webp",
+      "width": 1200,
+      "height": 559,
+      "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf#page=2",
       "title": {
-        "vi": "Hệ thống phanh",
-        "en": "Braking system",
-        "fr": "Système de freinage",
-        "de": "Bremssystem"
+        "vi": "Hàng ghế trước",
+        "en": "Front seats",
+        "fr": "Sièges avant",
+        "de": "Vordersitze"
       },
       "description": {
-        "vi": "Cận cảnh cụm phanh hỗ trợ kiểm soát tốc độ và dừng xe an toàn.",
-        "en": "Close-up of the brake assembly supporting controlled deceleration and stopping.",
-        "fr": "Gros plan sur l'ensemble de freinage assurant le ralentissement et l'arrêt.",
-        "de": "Nahaufnahme der Bremsanlage für kontrolliertes Verzögern und Anhalten."
+        "vi": "Thiết kế hàng ghế trước hỗ trợ tư thế ngồi thoải mái cho người lái và hành khách phía trước.",
+        "en": "Front seating designed to support driver and front passenger comfort.",
+        "fr": "Sièges avant conçus pour le maintien du conducteur et du passager avant.",
+        "de": "Vordersitze mit ergonomischer Gestaltung für Fahrer und Beifahrer."
       }
     },
     {
       "id": "fadil-03",
       "vehicle": "VinFast Fadil",
-      "part": "cameras_sensors",
-      "category": "details",
+      "part": "trunk_rear",
+      "category": "cargo",
       "variant": null,
-      "src": "assets/gallery/fadil/full/03-cameras-sensors.webp",
-      "thumb": "assets/gallery/fadil/thumb/03-cameras-sensors.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-fadil.html",
+      "src": "assets/gallery/fadil/full/fadil-03.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-03.webp",
+      "width": 1200,
+      "height": 901,
+      "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf#page=2",
       "title": {
-        "vi": "Camera và cảm biến hỗ trợ",
-        "en": "Cameras and sensors",
-        "fr": "Caméras et capteurs",
-        "de": "Kameras und Sensoren"
+        "vi": "Khoang hành lý phía sau",
+        "en": "Rear luggage compartment",
+        "fr": "Coffre arrière",
+        "de": "Hinterer Kofferraum"
       },
       "description": {
-        "vi": "Cảm biến hoặc camera bố trí trên thân xe phục vụ hỗ trợ quan sát và đỗ xe tùy phiên bản.",
-        "en": "Exterior camera or sensor unit supporting driver visibility and parking assistance where equipped.",
-        "fr": "Caméra ou capteur extérieur contribuant à l'aide au stationnement selon la version.",
-        "de": "Außenkamera oder Sensorik zur Unterstützung beim Einparken und Rangieren je nach Ausstattung."
+        "vi": "Không gian chứa hành lý phía sau xe phục vụ nhu cầu di chuyển hằng ngày và các chuyến đi.",
+        "en": "Rear cargo space designed for everyday luggage and travel gear.",
+        "fr": "Espace de chargement arrière adapté aux bagages du quotidien et aux voyages.",
+        "de": "Gepäckraum im Heck für alltägliches Gepäck und Reisen."
       }
     },
     {
       "id": "fadil-04",
       "vehicle": "VinFast Fadil",
-      "part": "exterior_general",
+      "part": "front_view",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/fadil/full/04-exterior-general.webp",
-      "thumb": "assets/gallery/fadil/thumb/04-exterior-general.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-fadil.html",
+      "src": "assets/gallery/fadil/full/fadil-04.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-04.webp",
+      "width": 1200,
+      "height": 686,
+      "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf#page=1",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
       }
     },
     {
       "id": "fadil-05",
       "vehicle": "VinFast Fadil",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/fadil/full/05-exterior-general.webp",
-      "thumb": "assets/gallery/fadil/thumb/05-exterior-general.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-fadil.html",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "fadil-06",
-      "vehicle": "VinFast Fadil",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/fadil/full/06-exterior-general.webp",
-      "thumb": "assets/gallery/fadil/thumb/06-exterior-general.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-fadil.html",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "fadil-07",
-      "vehicle": "VinFast Fadil",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/fadil/full/07-exterior-general.webp",
-      "thumb": "assets/gallery/fadil/thumb/07-exterior-general.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-fadil.html",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "fadil-08",
-      "vehicle": "VinFast Fadil",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/fadil/full/08-exterior-general.webp",
-      "thumb": "assets/gallery/fadil/thumb/08-exterior-general.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-fadil.html",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "fadil-09",
-      "vehicle": "VinFast Fadil",
-      "part": "interior_overview",
-      "category": "interior",
-      "variant": null,
-      "src": "assets/gallery/fadil/full/09-interior-overview.webp",
-      "thumb": "assets/gallery/fadil/thumb/09-interior-overview.webp",
-      "width": 1200,
-      "height": 686,
-      "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf#page=1",
-      "title": {
-        "vi": "Toàn cảnh khoang nội thất",
-        "en": "Interior cabin overview",
-        "fr": "Vue d'ensemble de l'habitacle",
-        "de": "Gesamtansicht des Innenraums"
-      },
-      "description": {
-        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
-        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
-        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
-        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
-      }
-    },
-    {
-      "id": "fadil-10",
-      "vehicle": "VinFast Fadil",
       "part": "infotainment",
       "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/fadil/full/10-infotainment.webp",
-      "thumb": "assets/gallery/fadil/thumb/10-infotainment.webp",
-      "width": 1200,
-      "height": 559,
-      "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf#page=2",
-      "title": {
-        "vi": "Màn hình giải trí trung tâm",
-        "en": "Central infotainment display",
-        "fr": "Écran multimédia central",
-        "de": "Zentrales Infotainment-Display"
-      },
-      "description": {
-        "vi": "Màn hình trung tâm phục vụ hiển thị thông tin vận hành, bản đồ và điều khiển tiện ích trên xe.",
-        "en": "Central display used for vehicle information, navigation, and in-cabin controls.",
-        "fr": "Écran central dédié aux informations de conduite, à la navigation et aux commandes de bord.",
-        "de": "Zentraler Bildschirm für Fahrzeuginformationen, Navigation und Komfortfunktionen."
-      }
-    },
-    {
-      "id": "fadil-11",
-      "vehicle": "VinFast Fadil",
-      "part": "infotainment",
-      "category": "cockpit",
-      "variant": null,
-      "src": "assets/gallery/fadil/full/11-infotainment.webp",
-      "thumb": "assets/gallery/fadil/thumb/11-infotainment.webp",
-      "width": 1200,
-      "height": 901,
-      "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf#page=2",
-      "title": {
-        "vi": "Màn hình giải trí trung tâm",
-        "en": "Central infotainment display",
-        "fr": "Écran multimédia central",
-        "de": "Zentrales Infotainment-Display"
-      },
-      "description": {
-        "vi": "Màn hình trung tâm phục vụ hiển thị thông tin vận hành, bản đồ và điều khiển tiện ích trên xe.",
-        "en": "Central display used for vehicle information, navigation, and in-cabin controls.",
-        "fr": "Écran central dédié aux informations de conduite, à la navigation et aux commandes de bord.",
-        "de": "Zentraler Bildschirm für Fahrzeuginformationen, Navigation und Komfortfunktionen."
-      }
-    },
-    {
-      "id": "fadil-12",
-      "vehicle": "VinFast Fadil",
-      "part": "infotainment",
-      "category": "cockpit",
-      "variant": null,
-      "src": "assets/gallery/fadil/full/12-infotainment.webp",
-      "thumb": "assets/gallery/fadil/thumb/12-infotainment.webp",
+      "src": "assets/gallery/fadil/full/fadil-05.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-05.webp",
       "width": 1200,
       "height": 548,
       "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf#page=2",
@@ -291,64 +123,304 @@
       }
     },
     {
-      "id": "fadil-13",
+      "id": "fadil-06",
       "vehicle": "VinFast Fadil",
-      "part": "infotainment",
-      "category": "cockpit",
+      "part": "wheels",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/fadil/full/13-infotainment.webp",
-      "thumb": "assets/gallery/fadil/thumb/13-infotainment.webp",
-      "width": 1200,
-      "height": 544,
+      "src": "assets/gallery/fadil/full/fadil-06.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-06.webp",
+      "width": 888,
+      "height": 410,
       "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf#page=2",
       "title": {
-        "vi": "Màn hình giải trí trung tâm",
-        "en": "Central infotainment display",
-        "fr": "Écran multimédia central",
-        "de": "Zentrales Infotainment-Display"
+        "vi": "Mâm xe và bộ lốp",
+        "en": "Wheels and tires",
+        "fr": "Jantes et pneumatiques",
+        "de": "Felgen und Bereifung"
       },
       "description": {
-        "vi": "Màn hình trung tâm phục vụ hiển thị thông tin vận hành, bản đồ và điều khiển tiện ích trên xe.",
-        "en": "Central display used for vehicle information, navigation, and in-cabin controls.",
-        "fr": "Écran central dédié aux informations de conduite, à la navigation et aux commandes de bord.",
-        "de": "Zentraler Bildschirm für Fahrzeuginformationen, Navigation und Komfortfunktionen."
+        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
+        "en": "Close-up of the wheel rim design and tire fitment.",
+        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
+        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
+      }
+    },
+    {
+      "id": "fadil-07",
+      "vehicle": "VinFast Fadil",
+      "part": "logo_grille",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-07.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-07.webp",
+      "width": 1039,
+      "height": 471,
+      "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf#page=2",
+      "title": {
+        "vi": "Logo và nhận diện mặt ca-lăng",
+        "en": "Logo and front fascia detail",
+        "fr": "Logo et calandre avant",
+        "de": "Logo und Frontpartie-Detail"
+      },
+      "description": {
+        "vi": "Chi tiết biểu trưng chữ V cùng phần đầu xe tạo nét đặc trưng của thương hiệu.",
+        "en": "Signature V-emblem and front grille area highlighting brand identity.",
+        "fr": "Emblème en V et détails de la face avant soulignant l'identité de la marque.",
+        "de": "Markantes V-Emblem und Gestaltung der Fahrzeugfront."
+      }
+    },
+    {
+      "id": "fadil-08",
+      "vehicle": "VinFast Fadil",
+      "part": "front_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-08.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-08.webp",
+      "width": 1200,
+      "height": 902,
+      "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf#page=2",
+      "title": {
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "fadil-09",
+      "vehicle": "VinFast Fadil",
+      "part": "front_seats",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-09.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-09.webp",
+      "width": 960,
+      "height": 720,
+      "source": "https://thanhnien.vn/can-canh-vinfast-fadil-truoc-ngay-tung-ra-thi-truong-viet-nam-1851268918.htm",
+      "title": {
+        "vi": "Hàng ghế trước",
+        "en": "Front seats",
+        "fr": "Sièges avant",
+        "de": "Vordersitze"
+      },
+      "description": {
+        "vi": "Thiết kế hàng ghế trước hỗ trợ tư thế ngồi thoải mái cho người lái và hành khách phía trước.",
+        "en": "Front seating designed to support driver and front passenger comfort.",
+        "fr": "Sièges avant conçus pour le maintien du conducteur et du passager avant.",
+        "de": "Vordersitze mit ergonomischer Gestaltung für Fahrer und Beifahrer."
+      }
+    },
+    {
+      "id": "fadil-10",
+      "vehicle": "VinFast Fadil",
+      "part": "center_console",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-10.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-10.webp",
+      "width": 960,
+      "height": 720,
+      "source": "https://thanhnien.vn/can-canh-vinfast-fadil-truoc-ngay-tung-ra-thi-truong-viet-nam-1851268918.htm",
+      "title": {
+        "vi": "Bảng điều khiển trung tâm",
+        "en": "Center console",
+        "fr": "Console centrale",
+        "de": "Mittelkonsole"
+      },
+      "description": {
+        "vi": "Khu vực yên ngựa trung tâm bố trí các phím chức năng, hộc để đồ và tiện ích thao tác nhanh.",
+        "en": "Central console housing primary controls, storage compartments, and everyday convenience features.",
+        "fr": "Console centrale regroupant les commandes principales, les rangements et les équipements pratiques.",
+        "de": "Mittelkonsole mit zentralen Bedienelementen, Ablagefächern und alltäglichen Komfortfunktionen."
+      }
+    },
+    {
+      "id": "fadil-11",
+      "vehicle": "VinFast Fadil",
+      "part": "rear_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-11.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-11.webp",
+      "width": 856,
+      "height": 642,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
+      "title": {
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
+      }
+    },
+    {
+      "id": "fadil-12",
+      "vehicle": "VinFast Fadil",
+      "part": "front_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-12.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-12.webp",
+      "width": 960,
+      "height": 720,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
+      "title": {
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
+      },
+      "description": {
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+      }
+    },
+    {
+      "id": "fadil-13",
+      "vehicle": "VinFast Fadil",
+      "part": "headlights",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-13.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-13.webp",
+      "width": 960,
+      "height": 720,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
+      "title": {
+        "vi": "Cụm đèn chiếu sáng phía trước",
+        "en": "Front headlight assembly",
+        "fr": "Optiques avant",
+        "de": "Frontscheinwerfer"
+      },
+      "description": {
+        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
+        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
+        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
+        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
       }
     },
     {
       "id": "fadil-14",
       "vehicle": "VinFast Fadil",
-      "part": "infotainment",
-      "category": "cockpit",
+      "part": "side_profile",
+      "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/fadil/full/14-infotainment.webp",
-      "thumb": "assets/gallery/fadil/thumb/14-infotainment.webp",
-      "width": 888,
-      "height": 410,
-      "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf#page=2",
+      "src": "assets/gallery/fadil/full/fadil-14.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-14.webp",
+      "width": 960,
+      "height": 720,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
       "title": {
-        "vi": "Màn hình giải trí trung tâm",
-        "en": "Central infotainment display",
-        "fr": "Écran multimédia central",
-        "de": "Zentrales Infotainment-Display"
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
       },
       "description": {
-        "vi": "Màn hình trung tâm phục vụ hiển thị thông tin vận hành, bản đồ và điều khiển tiện ích trên xe.",
-        "en": "Central display used for vehicle information, navigation, and in-cabin controls.",
-        "fr": "Écran central dédié aux informations de conduite, à la navigation et aux commandes de bord.",
-        "de": "Zentraler Bildschirm für Fahrzeuginformationen, Navigation und Komfortfunktionen."
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
       }
     },
     {
       "id": "fadil-15",
       "vehicle": "VinFast Fadil",
+      "part": "front_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-15.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-15.webp",
+      "width": 960,
+      "height": 720,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
+      "title": {
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "fadil-16",
+      "vehicle": "VinFast Fadil",
+      "part": "wheels",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-16.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-16.webp",
+      "width": 960,
+      "height": 720,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
+      "title": {
+        "vi": "Mâm xe và bộ lốp",
+        "en": "Wheels and tires",
+        "fr": "Jantes et pneumatiques",
+        "de": "Felgen und Bereifung"
+      },
+      "description": {
+        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
+        "en": "Close-up of the wheel rim design and tire fitment.",
+        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
+        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
+      }
+    },
+    {
+      "id": "fadil-17",
+      "vehicle": "VinFast Fadil",
+      "part": "cockpit_overview",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-17.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-17.webp",
+      "width": 960,
+      "height": 720,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
+      "title": {
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
+      },
+      "description": {
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
+      }
+    },
+    {
+      "id": "fadil-18",
+      "vehicle": "VinFast Fadil",
       "part": "infotainment",
       "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/fadil/full/15-infotainment.webp",
-      "thumb": "assets/gallery/fadil/thumb/15-infotainment.webp",
-      "width": 1039,
-      "height": 471,
-      "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf#page=2",
+      "src": "assets/gallery/fadil/full/fadil-18.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-18.webp",
+      "width": 960,
+      "height": 720,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
       "title": {
         "vi": "Màn hình giải trí trung tâm",
         "en": "Central infotainment display",
@@ -363,27 +435,171 @@
       }
     },
     {
-      "id": "fadil-16",
+      "id": "fadil-19",
       "vehicle": "VinFast Fadil",
-      "part": "infotainment",
+      "part": "instrument_cluster",
       "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/fadil/full/16-infotainment.webp",
-      "thumb": "assets/gallery/fadil/thumb/16-infotainment.webp",
-      "width": 1200,
-      "height": 902,
-      "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/vi_VN/dw87203d68/Document/Brochure_Fadil_VI_22.10.21_Final.pdf#page=2",
+      "src": "assets/gallery/fadil/full/fadil-19.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-19.webp",
+      "width": 960,
+      "height": 720,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
       "title": {
-        "vi": "Màn hình giải trí trung tâm",
-        "en": "Central infotainment display",
-        "fr": "Écran multimédia central",
-        "de": "Zentrales Infotainment-Display"
+        "vi": "Bảng đồng hồ người lái",
+        "en": "Driver instrument display",
+        "fr": "Combiné d'instrumentation",
+        "de": "Kombiinstrument"
       },
       "description": {
-        "vi": "Màn hình trung tâm phục vụ hiển thị thông tin vận hành, bản đồ và điều khiển tiện ích trên xe.",
-        "en": "Central display used for vehicle information, navigation, and in-cabin controls.",
-        "fr": "Écran central dédié aux informations de conduite, à la navigation et aux commandes de bord.",
-        "de": "Zentraler Bildschirm für Fahrzeuginformationen, Navigation und Komfortfunktionen."
+        "vi": "Cụm hiển thị các thông số vận hành cơ bản ngay trong tầm quan sát của người lái.",
+        "en": "Display cluster presenting essential driving information within the driver's line of sight.",
+        "fr": "Affichage regroupant les informations essentielles de conduite dans le champ de vision du conducteur.",
+        "de": "Anzeigebereich mit den wichtigsten Fahrinformationen direkt im Blickfeld des Fahrers."
+      }
+    },
+    {
+      "id": "fadil-20",
+      "vehicle": "VinFast Fadil",
+      "part": "gear_selector",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-20.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-20.webp",
+      "width": 720,
+      "height": 720,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
+      "title": {
+        "vi": "Cần số và nút chuyển số",
+        "en": "Gear selector",
+        "fr": "Sélecteur de vitesses",
+        "de": "Gangwahlhebel und Fahrstufenwahl"
+      },
+      "description": {
+        "vi": "Bộ phận chuyển đổi chế độ di chuyển được bố trí thuận tiện trong tầm tay người lái.",
+        "en": "Drive mode and gear selection interface positioned within convenient reach of the driver.",
+        "fr": "Commande de sélection des rapports placée à portée de main du conducteur.",
+        "de": "Bedienelement zur Wahl der Fahrstufen in bequemer Reichweite des Fahrers."
+      }
+    },
+    {
+      "id": "fadil-21",
+      "vehicle": "VinFast Fadil",
+      "part": "door_panel",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-21.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-21.webp",
+      "width": 960,
+      "height": 720,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
+      "title": {
+        "vi": "Tấm ốp cửa nội thất",
+        "en": "Interior door panel",
+        "fr": "Panneau de porte intérieur",
+        "de": "Türverkleidung innen"
+      },
+      "description": {
+        "vi": "Cận cảnh tapi cửa với tay nắm đóng mở, phím chỉnh kính và ngăn chứa đồ bên hông.",
+        "en": "Door trim featuring pull handle, window switches, and side storage pocket.",
+        "fr": "Garniture de porte intégrant la poignée, les commandes de vitres et le bac de rangement.",
+        "de": "Innenverkleidung der Tür mit Griff, Fensterhebern und seitlichem Ablagefach."
+      }
+    },
+    {
+      "id": "fadil-22",
+      "vehicle": "VinFast Fadil",
+      "part": "cockpit_overview",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-22.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-22.webp",
+      "width": 720,
+      "height": 720,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
+      "title": {
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
+      },
+      "description": {
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
+      }
+    },
+    {
+      "id": "fadil-23",
+      "vehicle": "VinFast Fadil",
+      "part": "door_panel",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-23.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-23.webp",
+      "width": 960,
+      "height": 720,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
+      "title": {
+        "vi": "Tấm ốp cửa nội thất",
+        "en": "Interior door panel",
+        "fr": "Panneau de porte intérieur",
+        "de": "Türverkleidung innen"
+      },
+      "description": {
+        "vi": "Cận cảnh tapi cửa với tay nắm đóng mở, phím chỉnh kính và ngăn chứa đồ bên hông.",
+        "en": "Door trim featuring pull handle, window switches, and side storage pocket.",
+        "fr": "Garniture de porte intégrant la poignée, les commandes de vitres et le bac de rangement.",
+        "de": "Innenverkleidung der Tür mit Griff, Fensterhebern und seitlichem Ablagefach."
+      }
+    },
+    {
+      "id": "fadil-24",
+      "vehicle": "VinFast Fadil",
+      "part": "smart_key",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-24.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-24.webp",
+      "width": 720,
+      "height": 720,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
+      "title": {
+        "vi": "Chìa khóa điều khiển xe",
+        "en": "Vehicle key fob",
+        "fr": "Clé télécommande du véhicule",
+        "de": "Fahrzeugschlüssel"
+      },
+      "description": {
+        "vi": "Cận cảnh bộ chìa khóa tích hợp nút khóa mở cửa tiện lợi cho người sử dụng.",
+        "en": "Close-up of the vehicle key fob with integrated remote lock and unlock controls.",
+        "fr": "Gros plan sur la clé intégrant les commandes de verrouillage et déverrouillage à distance.",
+        "de": "Nahaufnahme des Fahrzeugschlüssels mit integrierten Tasten zur Fernverriegelung."
+      }
+    },
+    {
+      "id": "fadil-25",
+      "vehicle": "VinFast Fadil",
+      "part": "trunk_rear",
+      "category": "cargo",
+      "variant": null,
+      "src": "assets/gallery/fadil/full/fadil-25.webp",
+      "thumb": "assets/gallery/fadil/thumb/fadil-25.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://autopro.com.vn/lo-chi-tiet-vinfast-fadil-ban-thuong-mai-dau-tien-thoi-gian-giao-xe-can-ke-20190530061955111.chn",
+      "title": {
+        "vi": "Khoang hành lý phía sau",
+        "en": "Rear luggage compartment",
+        "fr": "Coffre arrière",
+        "de": "Hinterer Kofferraum"
+      },
+      "description": {
+        "vi": "Không gian chứa hành lý phía sau xe phục vụ nhu cầu di chuyển hằng ngày và các chuyến đi.",
+        "en": "Rear cargo space designed for everyday luggage and travel gear.",
+        "fr": "Espace de chargement arrière adapté aux bagages du quotidien et aux voyages.",
+        "de": "Gepäckraum im Heck für alltägliches Gepäck und Reisen."
       }
     }
   ]

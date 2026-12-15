@@ -5,97 +5,97 @@
     {
       "id": "evo-grand-lite-01",
       "vehicle": "Evo Grand Lite",
-      "part": "exterior_general",
+      "part": "side_profile",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/evo-grand-lite/full/01-exterior-general.webp",
-      "thumb": "assets/gallery/evo-grand-lite/thumb/01-exterior-general.webp",
+      "src": "assets/gallery/evo-grand-lite/full/evo-grand-lite-01.webp",
+      "thumb": "assets/gallery/evo-grand-lite/thumb/evo-grand-lite-01.webp",
       "width": 1200,
       "height": 637,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-lite",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
       }
     },
     {
       "id": "evo-grand-lite-02",
       "vehicle": "Evo Grand Lite",
-      "part": "battery_pack",
-      "category": "battery",
+      "part": "scooter_saddle",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/evo-grand-lite/full/02-battery-pack.webp",
-      "thumb": "assets/gallery/evo-grand-lite/thumb/02-battery-pack.webp",
+      "src": "assets/gallery/evo-grand-lite/full/evo-grand-lite-02.webp",
+      "thumb": "assets/gallery/evo-grand-lite/thumb/evo-grand-lite-02.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-lite",
       "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
+        "vi": "Thiết kế yên xe",
+        "en": "Saddle and seating",
+        "fr": "Selle biplace",
+        "de": "Sitzbank"
       },
       "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
+        "vi": "Yên xe bố trí vị trí ngồi cho người lái và người ngồi sau trong các chuyến đi đô thị.",
+        "en": "Contoured saddle designed for rider and passenger comfort in urban commuting.",
+        "fr": "Selle conçue pour le confort du conducteur et du passager en ville.",
+        "de": "Ergonomisch geformte Sitzbank für Fahrer und Mitfahrer im Stadtverkehr."
       }
     },
     {
       "id": "evo-grand-lite-03",
       "vehicle": "Evo Grand Lite",
-      "part": "brakes",
+      "part": "hub_motor",
       "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/evo-grand-lite/full/03-brakes.webp",
-      "thumb": "assets/gallery/evo-grand-lite/thumb/03-brakes.webp",
+      "src": "assets/gallery/evo-grand-lite/full/evo-grand-lite-03.webp",
+      "thumb": "assets/gallery/evo-grand-lite/thumb/evo-grand-lite-03.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-lite",
       "title": {
-        "vi": "Hệ thống phanh",
-        "en": "Braking system",
-        "fr": "Système de freinage",
-        "de": "Bremssystem"
+        "vi": "Động cơ điện bánh sau",
+        "en": "Electric drive motor",
+        "fr": "Moteur électrique",
+        "de": "Elektrischer Antriebsmotor"
       },
       "description": {
-        "vi": "Cận cảnh cụm phanh hỗ trợ kiểm soát tốc độ và dừng xe an toàn.",
-        "en": "Close-up of the brake assembly supporting controlled deceleration and stopping.",
-        "fr": "Gros plan sur l'ensemble de freinage assurant le ralentissement et l'arrêt.",
-        "de": "Nahaufnahme der Bremsanlage für kontrolliertes Verzögern und Anhalten."
+        "vi": "Cụm động cơ điện tích hợp truyền động trực tiếp cho bánh xe máy điện.",
+        "en": "Electric motor assembly delivering drive power to the scooter wheel.",
+        "fr": "Ensemble moteur électrique assurant la propulsion du deux-roues.",
+        "de": "Elektromotor zur Kraftübertragung auf das Hinterrad."
       }
     },
     {
       "id": "evo-grand-lite-04",
       "vehicle": "Evo Grand Lite",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "scooter_footboard",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/evo-grand-lite/full/04-exterior-general.webp",
-      "thumb": "assets/gallery/evo-grand-lite/thumb/04-exterior-general.webp",
+      "src": "assets/gallery/evo-grand-lite/full/evo-grand-lite-04.webp",
+      "thumb": "assets/gallery/evo-grand-lite/thumb/evo-grand-lite-04.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-lite",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Sàn để chân",
+        "en": "Footboard area",
+        "fr": "Plancher repose-pieds",
+        "de": "Trittbrett"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Khu vực sàn để chân bằng phẳng giúp tư thế ngồi thoải mái khi di chuyển.",
+        "en": "Flat floorboard space supporting a relaxed riding posture.",
+        "fr": "Plancher plat offrant une position de conduite détendue.",
+        "de": "Flaches Trittbrett für eine entspannte Sitzhaltung während der Fahrt."
       }
     }
   ]

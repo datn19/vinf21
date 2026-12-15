@@ -5,86 +5,14 @@
     {
       "id": "vero-x-01",
       "vehicle": "Vero X",
-      "part": "cockpit_overview",
-      "category": "cockpit",
-      "variant": null,
-      "src": "assets/gallery/vero-x/full/01-cockpit-overview.webp",
-      "thumb": "assets/gallery/vero-x/thumb/01-cockpit-overview.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-verox",
-      "title": {
-        "vi": "Khoang lái và táp-lô",
-        "en": "Cockpit and dashboard",
-        "fr": "Poste de conduite et planche de bord",
-        "de": "Cockpit und Armaturenbrett"
-      },
-      "description": {
-        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
-        "en": "Overview of the dashboard architecture and driver seating area.",
-        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
-        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
-      }
-    },
-    {
-      "id": "vero-x-02",
-      "vehicle": "Vero X",
-      "part": "wheels",
-      "category": "details",
-      "variant": null,
-      "src": "assets/gallery/vero-x/full/02-wheels.webp",
-      "thumb": "assets/gallery/vero-x/thumb/02-wheels.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-verox",
-      "title": {
-        "vi": "Mâm xe và bộ lốp",
-        "en": "Wheels and tires",
-        "fr": "Jantes et pneumatiques",
-        "de": "Felgen und Bereifung"
-      },
-      "description": {
-        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
-        "en": "Close-up of the wheel rim design and tire fitment.",
-        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
-        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
-      }
-    },
-    {
-      "id": "vero-x-03",
-      "vehicle": "Vero X",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vero-x/full/03-exterior-general.webp",
-      "thumb": "assets/gallery/vero-x/thumb/03-exterior-general.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-verox",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vero-x-04",
-      "vehicle": "Vero X",
       "part": "side_profile",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vero-x/full/04-side-profile.webp",
-      "thumb": "assets/gallery/vero-x/thumb/04-side-profile.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-verox",
+      "src": "assets/gallery/vero-x/full/vero-x-01.webp",
+      "thumb": "assets/gallery/vero-x/thumb/vero-x-01.webp",
+      "width": 1200,
+      "height": 812,
+      "source": "https://cafef.vn/dai-ly-bao-vinfast-vero-x-moi-tinh-da-ve-man-hinh-tft-moi-cop-sieu-lon-gia-thuc-te-chi-hon-30-trieu-18825100915280677.chn",
       "title": {
         "vi": "Góc nhìn ngang thân xe",
         "en": "Side profile view",
@@ -99,27 +27,219 @@
       }
     },
     {
-      "id": "vero-x-05",
+      "id": "vero-x-02",
       "vehicle": "Vero X",
-      "part": "rear_view",
-      "category": "exterior",
+      "part": "scooter_cluster",
+      "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/vero-x/full/05-rear-view.webp",
-      "thumb": "assets/gallery/vero-x/thumb/05-rear-view.webp",
+      "src": "assets/gallery/vero-x/full/vero-x-02.webp",
+      "thumb": "assets/gallery/vero-x/thumb/vero-x-02.webp",
       "width": 720,
       "height": 540,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-verox",
       "title": {
-        "vi": "Góc nhìn phần đuôi xe",
-        "en": "Rear exterior view",
-        "fr": "Vue arrière",
-        "de": "Heckansicht"
+        "vi": "Màn hình đồng hồ xe máy điện",
+        "en": "Digital scooter display",
+        "fr": "Écran de tableau de bord",
+        "de": "Digitales Cockpit-Display"
       },
       "description": {
-        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
-        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
-        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
-        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
+        "vi": "Màn hình hiển thị tốc độ, trạng thái pin và thông tin vận hành ngay phía trước tay lái.",
+        "en": "Display screen showing speed, battery status, and riding information ahead of the handlebars.",
+        "fr": "Écran affichant la vitesse, le niveau de batterie et les informations de trajet.",
+        "de": "Display zur Anzeige von Geschwindigkeit, Batteriestand und Fahrdaten am Lenker."
+      }
+    },
+    {
+      "id": "vero-x-03",
+      "vehicle": "Vero X",
+      "part": "brakes",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/vero-x/full/vero-x-03.webp",
+      "thumb": "assets/gallery/vero-x/thumb/vero-x-03.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-verox",
+      "title": {
+        "vi": "Hệ thống phanh",
+        "en": "Braking system",
+        "fr": "Système de freinage",
+        "de": "Bremssystem"
+      },
+      "description": {
+        "vi": "Cận cảnh cụm phanh hỗ trợ kiểm soát tốc độ và dừng xe an toàn.",
+        "en": "Close-up of the brake assembly supporting controlled deceleration and stopping.",
+        "fr": "Gros plan sur l'ensemble de freinage assurant le ralentissement et l'arrêt.",
+        "de": "Nahaufnahme der Bremsanlage für kontrolliertes Verzögern und Anhalten."
+      }
+    },
+    {
+      "id": "vero-x-04",
+      "vehicle": "Vero X",
+      "part": "scooter_footboard",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/vero-x/full/vero-x-04.webp",
+      "thumb": "assets/gallery/vero-x/thumb/vero-x-04.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-verox",
+      "title": {
+        "vi": "Sàn để chân",
+        "en": "Footboard area",
+        "fr": "Plancher repose-pieds",
+        "de": "Trittbrett"
+      },
+      "description": {
+        "vi": "Khu vực sàn để chân bằng phẳng giúp tư thế ngồi thoải mái khi di chuyển.",
+        "en": "Flat floorboard space supporting a relaxed riding posture.",
+        "fr": "Plancher plat offrant une position de conduite détendue.",
+        "de": "Flaches Trittbrett für eine entspannte Sitzhaltung während der Fahrt."
+      }
+    },
+    {
+      "id": "vero-x-05",
+      "vehicle": "Vero X",
+      "part": "scooter_saddle",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vero-x/full/vero-x-05.webp",
+      "thumb": "assets/gallery/vero-x/thumb/vero-x-05.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-verox",
+      "title": {
+        "vi": "Thiết kế yên xe",
+        "en": "Saddle and seating",
+        "fr": "Selle biplace",
+        "de": "Sitzbank"
+      },
+      "description": {
+        "vi": "Yên xe bố trí vị trí ngồi cho người lái và người ngồi sau trong các chuyến đi đô thị.",
+        "en": "Contoured saddle designed for rider and passenger comfort in urban commuting.",
+        "fr": "Selle conçue pour le confort du conducteur et du passager en ville.",
+        "de": "Ergonomisch geformte Sitzbank für Fahrer und Mitfahrer im Stadtverkehr."
+      }
+    },
+    {
+      "id": "vero-x-06",
+      "vehicle": "Vero X",
+      "part": "hub_motor",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/vero-x/full/vero-x-06.webp",
+      "thumb": "assets/gallery/vero-x/thumb/vero-x-06.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-verox",
+      "title": {
+        "vi": "Động cơ điện bánh sau",
+        "en": "Electric drive motor",
+        "fr": "Moteur électrique",
+        "de": "Elektrischer Antriebsmotor"
+      },
+      "description": {
+        "vi": "Cụm động cơ điện tích hợp truyền động trực tiếp cho bánh xe máy điện.",
+        "en": "Electric motor assembly delivering drive power to the scooter wheel.",
+        "fr": "Ensemble moteur électrique assurant la propulsion du deux-roues.",
+        "de": "Elektromotor zur Kraftübertragung auf das Hinterrad."
+      }
+    },
+    {
+      "id": "vero-x-07",
+      "vehicle": "Vero X",
+      "part": "headlights",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/vero-x/full/vero-x-07.webp",
+      "thumb": "assets/gallery/vero-x/thumb/vero-x-07.webp",
+      "width": 679,
+      "height": 425,
+      "source": "https://tuoitre.vn/lo-anh-thuc-te-vinfast-vero-x-gia-gan-35-trieu-dong-pin-thao-roi-262km-sac-20250925153303473.htm",
+      "title": {
+        "vi": "Cụm đèn chiếu sáng phía trước",
+        "en": "Front headlight assembly",
+        "fr": "Optiques avant",
+        "de": "Frontscheinwerfer"
+      },
+      "description": {
+        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
+        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
+        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
+        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
+      }
+    },
+    {
+      "id": "vero-x-08",
+      "vehicle": "Vero X",
+      "part": "front_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vero-x/full/vero-x-08.webp",
+      "thumb": "assets/gallery/vero-x/thumb/vero-x-08.webp",
+      "width": 1200,
+      "height": 1346,
+      "source": "https://tuoitre.vn/lo-anh-thuc-te-vinfast-vero-x-gia-gan-35-trieu-dong-pin-thao-roi-262km-sac-20250925153303473.htm",
+      "title": {
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "vero-x-09",
+      "vehicle": "Vero X",
+      "part": "side_profile",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vero-x/full/vero-x-09.webp",
+      "thumb": "assets/gallery/vero-x/thumb/vero-x-09.webp",
+      "width": 1200,
+      "height": 862,
+      "source": "https://tuoitre.vn/lo-anh-thuc-te-vinfast-vero-x-gia-gan-35-trieu-dong-pin-thao-roi-262km-sac-20250925153303473.htm",
+      "title": {
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
+      },
+      "description": {
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+      }
+    },
+    {
+      "id": "vero-x-10",
+      "vehicle": "Vero X",
+      "part": "front_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vero-x/full/vero-x-10.webp",
+      "thumb": "assets/gallery/vero-x/thumb/vero-x-10.webp",
+      "width": 1200,
+      "height": 750,
+      "source": "https://markettimes.vn/dai-ly-bao-vinfast-vero-x-moi-tinh-da-ve-man-hinh-tft-moi-cop-sieu-lon-gia-thuc-te-chi-hon-30-trieu-93455.html",
+      "title": {
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
+      },
+      "description": {
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
       }
     }
   ]

@@ -5,241 +5,241 @@
     {
       "id": "president-01",
       "vehicle": "VinFast President",
-      "part": "side_profile",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/president/full/01-side-profile.webp",
-      "thumb": "assets/gallery/president/thumb/01-side-profile.webp",
+      "src": "assets/gallery/president/full/president-01.webp",
+      "thumb": "assets/gallery/president/thumb/president-01.webp",
       "width": 1200,
       "height": 699,
       "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
       "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "president-02",
       "vehicle": "VinFast President",
-      "part": "suspension",
-      "category": "powertrain",
+      "part": "front_seats",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/president/full/02-suspension.webp",
-      "thumb": "assets/gallery/president/thumb/02-suspension.webp",
-      "width": 973,
+      "src": "assets/gallery/president/full/president-02.webp",
+      "thumb": "assets/gallery/president/thumb/president-02.webp",
+      "width": 1200,
       "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
+      "source": "https://thanhnien.vn/vinfast-president-xe-chu-tich-ve-dai-ly-san-sang-ban-ra-1851272031.htm",
       "title": {
-        "vi": "Hệ thống giảm xóc và treo",
-        "en": "Suspension system",
-        "fr": "Système de suspension",
-        "de": "Federung und Fahrwerk"
+        "vi": "Hàng ghế trước",
+        "en": "Front seats",
+        "fr": "Sièges avant",
+        "de": "Vordersitze"
       },
       "description": {
-        "vi": "Cụm giảm chấn hỗ trợ hấp thụ dao động mặt đường và giữ ổn định thân xe.",
-        "en": "Shock absorber and suspension components designed to smooth road impacts and maintain stability.",
-        "fr": "Amortisseurs et éléments de suspension absorbant les irrégularités de la route.",
-        "de": "Stoßdämpfer und Fahrwerkskomponenten zur Dämpfung von Fahrbahnunebenheiten."
+        "vi": "Thiết kế hàng ghế trước hỗ trợ tư thế ngồi thoải mái cho người lái và hành khách phía trước.",
+        "en": "Front seating designed to support driver and front passenger comfort.",
+        "fr": "Sièges avant conçus pour le maintien du conducteur et du passager avant.",
+        "de": "Vordersitze mit ergonomischer Gestaltung für Fahrer und Beifahrer."
       }
     },
     {
       "id": "president-03",
       "vehicle": "VinFast President",
-      "part": "brakes",
+      "part": "chassis",
       "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/president/full/03-brakes.webp",
-      "thumb": "assets/gallery/president/thumb/03-brakes.webp",
+      "src": "assets/gallery/president/full/president-03.webp",
+      "thumb": "assets/gallery/president/thumb/president-03.webp",
       "width": 973,
       "height": 900,
       "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
       "title": {
-        "vi": "Hệ thống phanh",
-        "en": "Braking system",
-        "fr": "Système de freinage",
-        "de": "Bremssystem"
+        "vi": "Kết cấu khung gầm",
+        "en": "Chassis and underbody structure",
+        "fr": "Châssis et soubassement",
+        "de": "Fahrgestell und Unterboden"
       },
       "description": {
-        "vi": "Cận cảnh cụm phanh hỗ trợ kiểm soát tốc độ và dừng xe an toàn.",
-        "en": "Close-up of the brake assembly supporting controlled deceleration and stopping.",
-        "fr": "Gros plan sur l'ensemble de freinage assurant le ralentissement et l'arrêt.",
-        "de": "Nahaufnahme der Bremsanlage für kontrolliertes Verzögern und Anhalten."
+        "vi": "Cấu trúc khung gầm và bố trí hệ thống kỹ thuật bên dưới thân xe.",
+        "en": "Underlying chassis architecture and mechanical layout beneath the body.",
+        "fr": "Structure du châssis et implantation technique sous la carrosserie.",
+        "de": "Tragende Fahrgestellstruktur und technische Anordnung unter der Karosserie."
       }
     },
     {
       "id": "president-04",
       "vehicle": "VinFast President",
-      "part": "cameras_sensors",
-      "category": "details",
+      "part": "powertrain_motor",
+      "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/president/full/04-cameras-sensors.webp",
-      "thumb": "assets/gallery/president/thumb/04-cameras-sensors.webp",
+      "src": "assets/gallery/president/full/president-04.webp",
+      "thumb": "assets/gallery/president/thumb/president-04.webp",
       "width": 973,
       "height": 900,
       "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
       "title": {
-        "vi": "Camera và cảm biến hỗ trợ",
-        "en": "Cameras and sensors",
-        "fr": "Caméras et capteurs",
-        "de": "Kameras und Sensoren"
+        "vi": "Khoang động cơ và hệ thống truyền động",
+        "en": "Motor and powertrain assembly",
+        "fr": "Moteur et groupe motopropulseur",
+        "de": "Motor und Antriebseinheit"
       },
       "description": {
-        "vi": "Cảm biến hoặc camera bố trí trên thân xe phục vụ hỗ trợ quan sát và đỗ xe tùy phiên bản.",
-        "en": "Exterior camera or sensor unit supporting driver visibility and parking assistance where equipped.",
-        "fr": "Caméra ou capteur extérieur contribuant à l'aide au stationnement selon la version.",
-        "de": "Außenkamera oder Sensorik zur Unterstützung beim Einparken und Rangieren je nach Ausstattung."
+        "vi": "Khu vực bố trí động cơ và các cụm kỹ thuật truyền động của xe.",
+        "en": "Compartment housing the drive motor and core powertrain components.",
+        "fr": "Zone abritant le moteur et les organes principaux de transmission.",
+        "de": "Bereich für den Antriebsmotor und die zentralen Antriebskomponenten."
       }
     },
     {
       "id": "president-05",
       "vehicle": "VinFast President",
-      "part": "side_profile",
-      "category": "exterior",
+      "part": "chassis",
+      "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/president/full/05-side-profile.webp",
-      "thumb": "assets/gallery/president/thumb/05-side-profile.webp",
+      "src": "assets/gallery/president/full/president-05.webp",
+      "thumb": "assets/gallery/president/thumb/president-05.webp",
       "width": 973,
       "height": 900,
       "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
       "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
+        "vi": "Kết cấu khung gầm",
+        "en": "Chassis and underbody structure",
+        "fr": "Châssis et soubassement",
+        "de": "Fahrgestell und Unterboden"
       },
       "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+        "vi": "Cấu trúc khung gầm và bố trí hệ thống kỹ thuật bên dưới thân xe.",
+        "en": "Underlying chassis architecture and mechanical layout beneath the body.",
+        "fr": "Structure du châssis et implantation technique sous la carrosserie.",
+        "de": "Tragende Fahrgestellstruktur und technische Anordnung unter der Karosserie."
       }
     },
     {
       "id": "president-06",
       "vehicle": "VinFast President",
-      "part": "side_profile",
-      "category": "exterior",
+      "part": "chassis",
+      "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/president/full/06-side-profile.webp",
-      "thumb": "assets/gallery/president/thumb/06-side-profile.webp",
+      "src": "assets/gallery/president/full/president-06.webp",
+      "thumb": "assets/gallery/president/thumb/president-06.webp",
       "width": 973,
       "height": 900,
       "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
       "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
+        "vi": "Kết cấu khung gầm",
+        "en": "Chassis and underbody structure",
+        "fr": "Châssis et soubassement",
+        "de": "Fahrgestell und Unterboden"
       },
       "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+        "vi": "Cấu trúc khung gầm và bố trí hệ thống kỹ thuật bên dưới thân xe.",
+        "en": "Underlying chassis architecture and mechanical layout beneath the body.",
+        "fr": "Structure du châssis et implantation technique sous la carrosserie.",
+        "de": "Tragende Fahrgestellstruktur und technische Anordnung unter der Karosserie."
       }
     },
     {
       "id": "president-07",
       "vehicle": "VinFast President",
-      "part": "side_profile",
-      "category": "exterior",
+      "part": "showroom_view",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/president/full/07-side-profile.webp",
-      "thumb": "assets/gallery/president/thumb/07-side-profile.webp",
-      "width": 973,
+      "src": "assets/gallery/president/full/president-07.webp",
+      "thumb": "assets/gallery/president/thumb/president-07.webp",
+      "width": 1200,
       "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
+      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_Black_VinFast_President_13.jpg",
       "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
       },
       "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
       }
     },
     {
       "id": "president-08",
       "vehicle": "VinFast President",
-      "part": "side_profile",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/president/full/08-side-profile.webp",
-      "thumb": "assets/gallery/president/thumb/08-side-profile.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
+      "src": "assets/gallery/president/full/president-08.webp",
+      "thumb": "assets/gallery/president/thumb/president-08.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://thanhnien.vn/vinfast-president-xe-chu-tich-ve-dai-ly-san-sang-ban-ra-1851272031.htm",
       "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "president-09",
       "vehicle": "VinFast President",
-      "part": "side_profile",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/president/full/09-side-profile.webp",
-      "thumb": "assets/gallery/president/thumb/09-side-profile.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
+      "src": "assets/gallery/president/full/president-09.webp",
+      "thumb": "assets/gallery/president/thumb/president-09.webp",
+      "width": 1200,
+      "height": 799,
+      "source": "https://tech.zingnews.vn/chi-tiet-vinfast-president-co-gia-4-6-ty-dong-post1174439.html",
       "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "president-10",
       "vehicle": "VinFast President",
-      "part": "side_profile",
+      "part": "rear_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/president/full/10-side-profile.webp",
-      "thumb": "assets/gallery/president/thumb/10-side-profile.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
+      "src": "assets/gallery/president/full/president-10.webp",
+      "thumb": "assets/gallery/president/thumb/president-10.webp",
+      "width": 1200,
+      "height": 799,
+      "source": "https://tech.zingnews.vn/chi-tiet-vinfast-president-co-gia-4-6-ty-dong-post1174439.html",
       "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
       },
       "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
       }
     },
     {
@@ -248,11 +248,11 @@
       "part": "side_profile",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/president/full/11-side-profile.webp",
-      "thumb": "assets/gallery/president/thumb/11-side-profile.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
+      "src": "assets/gallery/president/full/president-11.webp",
+      "thumb": "assets/gallery/president/thumb/president-11.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://tech.zingnews.vn/chi-tiet-vinfast-president-co-gia-4-6-ty-dong-post1174439.html",
       "title": {
         "vi": "Góc nhìn ngang thân xe",
         "en": "Side profile view",
@@ -269,134 +269,302 @@
     {
       "id": "president-12",
       "vehicle": "VinFast President",
-      "part": "side_profile",
+      "part": "front_view",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/president/full/12-side-profile.webp",
-      "thumb": "assets/gallery/president/thumb/12-side-profile.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
+      "src": "assets/gallery/president/full/president-12.webp",
+      "thumb": "assets/gallery/president/thumb/president-12.webp",
+      "width": 1200,
+      "height": 799,
+      "source": "https://tech.zingnews.vn/chi-tiet-vinfast-president-co-gia-4-6-ty-dong-post1174439.html",
       "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
       },
       "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
       }
     },
     {
       "id": "president-13",
       "vehicle": "VinFast President",
-      "part": "side_profile",
-      "category": "exterior",
+      "part": "interior_overview",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/president/full/13-side-profile.webp",
-      "thumb": "assets/gallery/president/thumb/13-side-profile.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
+      "src": "assets/gallery/president/full/president-13.webp",
+      "thumb": "assets/gallery/president/thumb/president-13.webp",
+      "width": 1200,
+      "height": 799,
+      "source": "https://tech.zingnews.vn/chi-tiet-vinfast-president-co-gia-4-6-ty-dong-post1174439.html",
       "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
       },
       "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
       }
     },
     {
       "id": "president-14",
       "vehicle": "VinFast President",
-      "part": "side_profile",
-      "category": "exterior",
+      "part": "steering_wheel",
+      "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/president/full/14-side-profile.webp",
-      "thumb": "assets/gallery/president/thumb/14-side-profile.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
+      "src": "assets/gallery/president/full/president-14.webp",
+      "thumb": "assets/gallery/president/thumb/president-14.webp",
+      "width": 1200,
+      "height": 799,
+      "source": "https://tech.zingnews.vn/chi-tiet-vinfast-president-co-gia-4-6-ty-dong-post1174439.html",
       "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
+        "vi": "Vô lăng và cụm điều khiển",
+        "en": "Steering wheel and controls",
+        "fr": "Volant et commandes",
+        "de": "Lenkrad und Bedienelemente"
       },
       "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+        "vi": "Khu vực vô lăng dành cho người lái, tích hợp các phím điều khiển chức năng tùy theo phiên bản trang bị.",
+        "en": "Driver steering wheel area with integrated function controls depending on the vehicle trim.",
+        "fr": "Zone du volant dédiée au conducteur, intégrant des commandes de fonction selon la finition.",
+        "de": "Lenkradbereich für den Fahrer mit integrierten Funktionstasten je nach Ausstattungsvariante."
       }
     },
     {
       "id": "president-15",
       "vehicle": "VinFast President",
-      "part": "side_profile",
-      "category": "exterior",
+      "part": "rear_seats",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/president/full/15-side-profile.webp",
-      "thumb": "assets/gallery/president/thumb/15-side-profile.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
+      "src": "assets/gallery/president/full/president-15.webp",
+      "thumb": "assets/gallery/president/thumb/president-15.webp",
+      "width": 1200,
+      "height": 799,
+      "source": "https://tech.zingnews.vn/chi-tiet-vinfast-president-co-gia-4-6-ty-dong-post1174439.html",
       "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
+        "vi": "Hàng ghế sau và khoảng để chân",
+        "en": "Rear seats and legroom",
+        "fr": "Banquette arrière et espace aux jambes",
+        "de": "Rücksitze und Beinfreiheit"
       },
       "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+        "vi": "Không gian hàng ghế phía sau dành cho hành khách cùng khoảng để chân thực tế.",
+        "en": "Rear passenger seating area showing cabin space and legroom.",
+        "fr": "Espace destiné aux passagers arrière mettant en avant le dégagement aux jambes.",
+        "de": "Fondbereich für Passagiere mit Blick auf Sitzgestaltung und Beinfreiheit."
       }
     },
     {
       "id": "president-16",
       "vehicle": "VinFast President",
-      "part": "side_profile",
-      "category": "exterior",
+      "part": "sunroof",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/president/full/16-side-profile.webp",
-      "thumb": "assets/gallery/president/thumb/16-side-profile.webp",
-      "width": 973,
-      "height": 900,
-      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-president.html",
+      "src": "assets/gallery/president/full/president-16.webp",
+      "thumb": "assets/gallery/president/thumb/president-16.webp",
+      "width": 1200,
+      "height": 799,
+      "source": "https://tech.zingnews.vn/chi-tiet-vinfast-president-co-gia-4-6-ty-dong-post1174439.html",
       "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
+        "vi": "Trần xe và cửa sổ trời",
+        "en": "Roof lining and sunroof",
+        "fr": "Pavillon et toit vitré",
+        "de": "Dachhimmel und Glasdach"
       },
       "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+        "vi": "Khu vực trần xe giúp tăng cảm giác thoáng sáng cho khoang hành khách trên các phiên bản được trang bị.",
+        "en": "Upper cabin roof area enhancing natural light on equipped trims.",
+        "fr": "Partie supérieure de l'habitacle apportant davantage de luminosité sur les versions équipées.",
+        "de": "Dachbereich im Innenraum für mehr Lichteinfall bei entsprechend ausgestatteten Varianten."
       }
     },
     {
       "id": "president-17",
       "vehicle": "VinFast President",
+      "part": "climate_vents",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/president/full/president-17.webp",
+      "thumb": "assets/gallery/president/thumb/president-17.webp",
+      "width": 1200,
+      "height": 799,
+      "source": "https://tech.zingnews.vn/chi-tiet-vinfast-president-co-gia-4-6-ty-dong-post1174439.html",
+      "title": {
+        "vi": "Hệ thống điều hòa và cửa gió",
+        "en": "Climate control and air vents",
+        "fr": "Climatisation et aérateurs",
+        "de": "Klimatisierung und Lüftungsdüsen"
+      },
+      "description": {
+        "vi": "Cửa gió điều hòa phân phối luồng không khí cho khoang hành khách.",
+        "en": "Ventilation outlets distributing airflow throughout the cabin.",
+        "fr": "Bouches de ventilation assurant la diffusion de l'air dans l'habitacle.",
+        "de": "Lüftungsauslässe zur Luftverteilung im Fahrgastraum."
+      }
+    },
+    {
+      "id": "president-18",
+      "vehicle": "VinFast President",
+      "part": "gear_selector",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/president/full/president-18.webp",
+      "thumb": "assets/gallery/president/thumb/president-18.webp",
+      "width": 1200,
+      "height": 799,
+      "source": "https://tech.zingnews.vn/chi-tiet-vinfast-president-co-gia-4-6-ty-dong-post1174439.html",
+      "title": {
+        "vi": "Cần số và nút chuyển số",
+        "en": "Gear selector",
+        "fr": "Sélecteur de vitesses",
+        "de": "Gangwahlhebel und Fahrstufenwahl"
+      },
+      "description": {
+        "vi": "Bộ phận chuyển đổi chế độ di chuyển được bố trí thuận tiện trong tầm tay người lái.",
+        "en": "Drive mode and gear selection interface positioned within convenient reach of the driver.",
+        "fr": "Commande de sélection des rapports placée à portée de main du conducteur.",
+        "de": "Bedienelement zur Wahl der Fahrstufen in bequemer Reichweite des Fahrers."
+      }
+    },
+    {
+      "id": "president-19",
+      "vehicle": "VinFast President",
+      "part": "bumper_detail",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/president/full/president-19.webp",
+      "thumb": "assets/gallery/president/thumb/president-19.webp",
+      "width": 1200,
+      "height": 799,
+      "source": "https://tech.zingnews.vn/chi-tiet-vinfast-president-co-gia-4-6-ty-dong-post1174439.html",
+      "title": {
+        "vi": "Thiết kế cản xe",
+        "en": "Bumper design detail",
+        "fr": "Détail du bouclier",
+        "de": "Stoßfänger-Detail"
+      },
+      "description": {
+        "vi": "Chi tiết phần cản giúp bảo vệ thân vỏ và hoàn thiện diện mạo ngoại thất.",
+        "en": "Close-up of the bumper contour completing the lower exterior styling.",
+        "fr": "Gros plan sur le dessin du bouclier venant achever le style extérieur.",
+        "de": "Detailansicht des Stoßfängers im unteren Karosseriebereich."
+      }
+    },
+    {
+      "id": "president-20",
+      "vehicle": "VinFast President",
+      "part": "center_console",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/president/full/president-20.webp",
+      "thumb": "assets/gallery/president/thumb/president-20.webp",
+      "width": 1200,
+      "height": 799,
+      "source": "https://tech.zingnews.vn/chi-tiet-vinfast-president-co-gia-4-6-ty-dong-post1174439.html",
+      "title": {
+        "vi": "Bảng điều khiển trung tâm",
+        "en": "Center console",
+        "fr": "Console centrale",
+        "de": "Mittelkonsole"
+      },
+      "description": {
+        "vi": "Khu vực yên ngựa trung tâm bố trí các phím chức năng, hộc để đồ và tiện ích thao tác nhanh.",
+        "en": "Central console housing primary controls, storage compartments, and everyday convenience features.",
+        "fr": "Console centrale regroupant les commandes principales, les rangements et les équipements pratiques.",
+        "de": "Mittelkonsole mit zentralen Bedienelementen, Ablagefächern und alltäglichen Komfortfunktionen."
+      }
+    },
+    {
+      "id": "president-21",
+      "vehicle": "VinFast President",
+      "part": "real_urban",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/president/full/president-21.webp",
+      "thumb": "assets/gallery/president/thumb/president-21.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://tech.zingnews.vn/chi-tiet-vinfast-president-co-gia-4-6-ty-dong-post1174439.html",
+      "title": {
+        "vi": "Bối cảnh di chuyển đô thị",
+        "en": "Urban environment view",
+        "fr": "Environnement urbain",
+        "de": "Im städtischen Umfeld"
+      },
+      "description": {
+        "vi": "Mẫu xe trong không gian phố xá đô thị hằng ngày.",
+        "en": "The vehicle pictured in an everyday city environment.",
+        "fr": "Le véhicule photographié dans un cadre urbain quotidien.",
+        "de": "Das Fahrzeug im alltäglichen Stadtbild."
+      }
+    },
+    {
+      "id": "president-22",
+      "vehicle": "VinFast President",
+      "part": "showroom_view",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/president/full/president-22.webp",
+      "thumb": "assets/gallery/president/thumb/president-22.webp",
+      "width": 1200,
+      "height": 799,
+      "source": "https://tech.zingnews.vn/chi-tiet-vinfast-president-co-gia-4-6-ty-dong-post1174439.html",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "president-23",
+      "vehicle": "VinFast President",
+      "part": "real_urban",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/president/full/president-23.webp",
+      "thumb": "assets/gallery/president/thumb/president-23.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_President_at_%22VinFast_-_For_a_Green_Future%22_exhibition.jpg",
+      "title": {
+        "vi": "Bối cảnh di chuyển đô thị",
+        "en": "Urban environment view",
+        "fr": "Environnement urbain",
+        "de": "Im städtischen Umfeld"
+      },
+      "description": {
+        "vi": "Mẫu xe trong không gian phố xá đô thị hằng ngày.",
+        "en": "The vehicle pictured in an everyday city environment.",
+        "fr": "Le véhicule photographié dans un cadre urbain quotidien.",
+        "de": "Das Fahrzeug im alltäglichen Stadtbild."
+      }
+    },
+    {
+      "id": "president-24",
+      "vehicle": "VinFast President",
       "part": "side_profile",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/president/full/17-side-profile.webp",
-      "thumb": "assets/gallery/president/thumb/17-side-profile.webp",
+      "src": "assets/gallery/president/full/president-24.webp",
+      "thumb": "assets/gallery/president/thumb/president-24.webp",
       "width": 1200,
-      "height": 900,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_Black_VinFast_President_13.jpg",
+      "height": 675,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_President_right_side.jpg",
       "title": {
         "vi": "Góc nhìn ngang thân xe",
         "en": "Side profile view",

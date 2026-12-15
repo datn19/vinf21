@@ -5,121 +5,97 @@
     {
       "id": "zgoo-01",
       "vehicle": "ZGoo",
-      "part": "front_view",
-      "category": "exterior",
+      "part": "scooter_saddle",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/zgoo/full/01-front-view.webp",
-      "thumb": "assets/gallery/zgoo/thumb/01-front-view.webp",
-      "width": 1170,
-      "height": 612,
+      "src": "assets/gallery/zgoo/full/zgoo-01.webp",
+      "thumb": "assets/gallery/zgoo/thumb/zgoo-01.webp",
+      "width": 1200,
+      "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-zgoo",
       "title": {
-        "vi": "Góc nhìn chính diện đầu xe",
-        "en": "Front exterior view",
-        "fr": "Vue de face",
-        "de": "Frontansicht"
+        "vi": "Thiết kế yên xe",
+        "en": "Saddle and seating",
+        "fr": "Selle biplace",
+        "de": "Sitzbank"
       },
       "description": {
-        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
-        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
-        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
-        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+        "vi": "Yên xe bố trí vị trí ngồi cho người lái và người ngồi sau trong các chuyến đi đô thị.",
+        "en": "Contoured saddle designed for rider and passenger comfort in urban commuting.",
+        "fr": "Selle conçue pour le confort du conducteur et du passager en ville.",
+        "de": "Ergonomisch geformte Sitzbank für Fahrer und Mitfahrer im Stadtverkehr."
       }
     },
     {
       "id": "zgoo-02",
       "vehicle": "ZGoo",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "headlights",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/zgoo/full/02-exterior-general.webp",
-      "thumb": "assets/gallery/zgoo/thumb/02-exterior-general.webp",
+      "src": "assets/gallery/zgoo/full/zgoo-02.webp",
+      "thumb": "assets/gallery/zgoo/thumb/zgoo-02.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-zgoo",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Cụm đèn chiếu sáng phía trước",
+        "en": "Front headlight assembly",
+        "fr": "Optiques avant",
+        "de": "Frontscheinwerfer"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
+        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
+        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
+        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
       }
     },
     {
       "id": "zgoo-03",
       "vehicle": "ZGoo",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "scooter_footboard",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/zgoo/full/03-exterior-general.webp",
-      "thumb": "assets/gallery/zgoo/thumb/03-exterior-general.webp",
+      "src": "assets/gallery/zgoo/full/zgoo-03.webp",
+      "thumb": "assets/gallery/zgoo/thumb/zgoo-03.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-zgoo",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Sàn để chân",
+        "en": "Footboard area",
+        "fr": "Plancher repose-pieds",
+        "de": "Trittbrett"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Khu vực sàn để chân bằng phẳng giúp tư thế ngồi thoải mái khi di chuyển.",
+        "en": "Flat floorboard space supporting a relaxed riding posture.",
+        "fr": "Plancher plat offrant une position de conduite détendue.",
+        "de": "Flaches Trittbrett für eine entspannte Sitzhaltung während der Fahrt."
       }
     },
     {
       "id": "zgoo-04",
       "vehicle": "ZGoo",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "wheels",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/zgoo/full/04-exterior-general.webp",
-      "thumb": "assets/gallery/zgoo/thumb/04-exterior-general.webp",
+      "src": "assets/gallery/zgoo/full/zgoo-04.webp",
+      "thumb": "assets/gallery/zgoo/thumb/zgoo-04.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-zgoo",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Mâm xe và bộ lốp",
+        "en": "Wheels and tires",
+        "fr": "Jantes et pneumatiques",
+        "de": "Felgen und Bereifung"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "zgoo-05",
-      "vehicle": "ZGoo",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/zgoo/full/05-exterior-general.webp",
-      "thumb": "assets/gallery/zgoo/thumb/05-exterior-general.webp",
-      "width": 1200,
-      "height": 900,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-zgoo",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
+        "en": "Close-up of the wheel rim design and tire fitment.",
+        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
+        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
       }
     }
   ]

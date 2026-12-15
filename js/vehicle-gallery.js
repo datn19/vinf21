@@ -25,6 +25,7 @@ const UI = {
       powertrain: 'Động cơ',
       battery: 'Pin và sạc',
       details: 'Chi tiết trang bị',
+      real: 'Ảnh thực tế',
     },
   },
   en: {
@@ -51,6 +52,7 @@ const UI = {
       powertrain: 'Powertrain',
       battery: 'Battery & Charging',
       details: 'Equipment Details',
+      real: 'Real-world',
     },
   },
   fr: {
@@ -77,6 +79,7 @@ const UI = {
       powertrain: 'Motorisation',
       battery: 'Batterie et recharge',
       details: "Détails d'équipement",
+      real: 'En situation réelle',
     },
   },
   de: {
@@ -103,6 +106,7 @@ const UI = {
       powertrain: 'Antrieb',
       battery: 'Batterie & Laden',
       details: 'Ausstattungsdetails',
+      real: 'Praxisansichten',
     },
   },
 };
@@ -115,6 +119,7 @@ const CATEGORY_ORDER = [
   'powertrain',
   'battery',
   'details',
+  'real',
 ];
 
 const getLang = () => {

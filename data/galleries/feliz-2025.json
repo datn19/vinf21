@@ -5,86 +5,158 @@
     {
       "id": "feliz-2025-01",
       "vehicle": "Feliz 2025",
-      "part": "brakes",
-      "category": "powertrain",
+      "part": "front_quarter",
+      "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/feliz-2025/full/01-brakes.webp",
-      "thumb": "assets/gallery/feliz-2025/thumb/01-brakes.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz",
+      "src": "assets/gallery/feliz-2025/full/feliz-2025-01.webp",
+      "thumb": "assets/gallery/feliz-2025/thumb/feliz-2025-01.webp",
+      "width": 1024,
+      "height": 681,
+      "source": "https://thanhnien.vn/vinfast-tung-them-3-mau-xe-may-dien-co-pin-sac-roi-gia-tu-259-trieu-dong-185250910145347069.htm",
       "title": {
-        "vi": "Hệ thống phanh",
-        "en": "Braking system",
-        "fr": "Système de freinage",
-        "de": "Bremssystem"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Cận cảnh cụm phanh hỗ trợ kiểm soát tốc độ và dừng xe an toàn.",
-        "en": "Close-up of the brake assembly supporting controlled deceleration and stopping.",
-        "fr": "Gros plan sur l'ensemble de freinage assurant le ralentissement et l'arrêt.",
-        "de": "Nahaufnahme der Bremsanlage für kontrolliertes Verzögern und Anhalten."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "feliz-2025-02",
       "vehicle": "Feliz 2025",
-      "part": "wheels",
-      "category": "details",
+      "part": "scooter_saddle",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/feliz-2025/full/02-wheels.webp",
-      "thumb": "assets/gallery/feliz-2025/thumb/02-wheels.webp",
+      "src": "assets/gallery/feliz-2025/full/feliz-2025-02.webp",
+      "thumb": "assets/gallery/feliz-2025/thumb/feliz-2025-02.webp",
       "width": 720,
       "height": 540,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz",
       "title": {
-        "vi": "Mâm xe và bộ lốp",
-        "en": "Wheels and tires",
-        "fr": "Jantes et pneumatiques",
-        "de": "Felgen und Bereifung"
+        "vi": "Thiết kế yên xe",
+        "en": "Saddle and seating",
+        "fr": "Selle biplace",
+        "de": "Sitzbank"
       },
       "description": {
-        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
-        "en": "Close-up of the wheel rim design and tire fitment.",
-        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
-        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
+        "vi": "Yên xe bố trí vị trí ngồi cho người lái và người ngồi sau trong các chuyến đi đô thị.",
+        "en": "Contoured saddle designed for rider and passenger comfort in urban commuting.",
+        "fr": "Selle conçue pour le confort du conducteur et du passager en ville.",
+        "de": "Ergonomisch geformte Sitzbank für Fahrer und Mitfahrer im Stadtverkehr."
       }
     },
     {
       "id": "feliz-2025-03",
       "vehicle": "Feliz 2025",
-      "part": "powertrain_motor",
+      "part": "hub_motor",
       "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/feliz-2025/full/03-powertrain-motor.webp",
-      "thumb": "assets/gallery/feliz-2025/thumb/03-powertrain-motor.webp",
+      "src": "assets/gallery/feliz-2025/full/feliz-2025-03.webp",
+      "thumb": "assets/gallery/feliz-2025/thumb/feliz-2025-03.webp",
       "width": 720,
       "height": 540,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz",
       "title": {
-        "vi": "Khoang động cơ và hệ thống truyền động",
-        "en": "Motor and powertrain assembly",
-        "fr": "Moteur et groupe motopropulseur",
-        "de": "Motor und Antriebseinheit"
+        "vi": "Động cơ điện bánh sau",
+        "en": "Electric drive motor",
+        "fr": "Moteur électrique",
+        "de": "Elektrischer Antriebsmotor"
       },
       "description": {
-        "vi": "Khu vực bố trí động cơ và các cụm kỹ thuật truyền động của xe.",
-        "en": "Compartment housing the drive motor and core powertrain components.",
-        "fr": "Zone abritant le moteur et les organes principaux de transmission.",
-        "de": "Bereich für den Antriebsmotor und die zentralen Antriebskomponenten."
+        "vi": "Cụm động cơ điện tích hợp truyền động trực tiếp cho bánh xe máy điện.",
+        "en": "Electric motor assembly delivering drive power to the scooter wheel.",
+        "fr": "Ensemble moteur électrique assurant la propulsion du deux-roues.",
+        "de": "Elektromotor zur Kraftübertragung auf das Hinterrad."
       }
     },
     {
       "id": "feliz-2025-04",
       "vehicle": "Feliz 2025",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "suspension",
+      "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/feliz-2025/full/04-exterior-general.webp",
-      "thumb": "assets/gallery/feliz-2025/thumb/04-exterior-general.webp",
+      "src": "assets/gallery/feliz-2025/full/feliz-2025-04.webp",
+      "thumb": "assets/gallery/feliz-2025/thumb/feliz-2025-04.webp",
       "width": 720,
       "height": 540,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz",
+      "title": {
+        "vi": "Hệ thống giảm xóc và treo",
+        "en": "Suspension system",
+        "fr": "Système de suspension",
+        "de": "Federung und Fahrwerk"
+      },
+      "description": {
+        "vi": "Cụm giảm chấn hỗ trợ hấp thụ dao động mặt đường và giữ ổn định thân xe.",
+        "en": "Shock absorber and suspension components designed to smooth road impacts and maintain stability.",
+        "fr": "Amortisseurs et éléments de suspension absorbant les irrégularités de la route.",
+        "de": "Stoßdämpfer und Fahrwerkskomponenten zur Dämpfung von Fahrbahnunebenheiten."
+      }
+    },
+    {
+      "id": "feliz-2025-05",
+      "vehicle": "Feliz 2025",
+      "part": "headlights",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/feliz-2025/full/feliz-2025-05.webp",
+      "thumb": "assets/gallery/feliz-2025/thumb/feliz-2025-05.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz",
+      "title": {
+        "vi": "Cụm đèn chiếu sáng phía trước",
+        "en": "Front headlight assembly",
+        "fr": "Optiques avant",
+        "de": "Frontscheinwerfer"
+      },
+      "description": {
+        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
+        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
+        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
+        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
+      }
+    },
+    {
+      "id": "feliz-2025-06",
+      "vehicle": "Feliz 2025",
+      "part": "underseat_storage",
+      "category": "cargo",
+      "variant": null,
+      "src": "assets/gallery/feliz-2025/full/feliz-2025-06.webp",
+      "thumb": "assets/gallery/feliz-2025/thumb/feliz-2025-06.webp",
+      "width": 1200,
+      "height": 799,
+      "source": "https://thanhnien.vn/vinfast-tung-them-3-mau-xe-may-dien-co-pin-sac-roi-gia-tu-259-trieu-dong-185250910145347069.htm",
+      "title": {
+        "vi": "Cốp chứa đồ dưới yên",
+        "en": "Under-seat storage compartment",
+        "fr": "Coffre sous la selle",
+        "de": "Staufach unter der Sitzbank"
+      },
+      "description": {
+        "vi": "Khoang chứa đồ bố trí bên dưới yên xe, thuận tiện cất mũ bảo hiểm và vật dụng cá nhân.",
+        "en": "Storage compartment located beneath the saddle for a helmet and personal items.",
+        "fr": "Compartiment situé sous la selle pour ranger un casque et des effets personnels.",
+        "de": "Staufach unter der Sitzbank für Helm und persönliche Gegenstände."
+      }
+    },
+    {
+      "id": "feliz-2025-07",
+      "vehicle": "Feliz 2025",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/feliz-2025/full/feliz-2025-07.webp",
+      "thumb": "assets/gallery/feliz-2025/thumb/feliz-2025-07.webp",
+      "width": 1024,
+      "height": 678,
+      "source": "https://thanhnien.vn/vinfast-tung-them-3-mau-xe-may-dien-co-pin-sac-roi-gia-tu-259-trieu-dong-185250910145347069.htm",
       "title": {
         "vi": "Góc nhìn ngoại thất",
         "en": "Exterior perspective",
@@ -96,6 +168,30 @@
         "en": "Real-world view highlighting the exterior styling and proportions of the model.",
         "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
         "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "feliz-2025-08",
+      "vehicle": "Feliz 2025",
+      "part": "rear_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/feliz-2025/full/feliz-2025-08.webp",
+      "thumb": "assets/gallery/feliz-2025/thumb/feliz-2025-08.webp",
+      "width": 1024,
+      "height": 644,
+      "source": "https://thanhnien.vn/vinfast-tung-them-3-mau-xe-may-dien-co-pin-sac-roi-gia-tu-259-trieu-dong-185250910145347069.htm",
+      "title": {
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
       }
     }
   ]

@@ -5,241 +5,217 @@
     {
       "id": "vf5-green-01",
       "vehicle": "VF 5 Green",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "real_urban",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/vf5-green/full/01-exterior-general.webp",
-      "thumb": "assets/gallery/vf5-green/thumb/01-exterior-general.webp",
+      "src": "assets/gallery/vf5-green/full/vf5-green-01.webp",
+      "thumb": "assets/gallery/vf5-green/thumb/vf5-green-01.webp",
       "width": 1200,
       "height": 500,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Bối cảnh di chuyển đô thị",
+        "en": "Urban environment view",
+        "fr": "Environnement urbain",
+        "de": "Im städtischen Umfeld"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Mẫu xe trong không gian phố xá đô thị hằng ngày.",
+        "en": "The vehicle pictured in an everyday city environment.",
+        "fr": "Le véhicule photographié dans un cadre urbain quotidien.",
+        "de": "Das Fahrzeug im alltäglichen Stadtbild."
       }
     },
     {
       "id": "vf5-green-02",
       "vehicle": "VF 5 Green",
-      "part": "exterior_general",
+      "part": "side_profile",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf5-green/full/02-exterior-general.webp",
-      "thumb": "assets/gallery/vf5-green/thumb/02-exterior-general.webp",
+      "src": "assets/gallery/vf5-green/full/vf5-green-02.webp",
+      "thumb": "assets/gallery/vf5-green/thumb/vf5-green-02.webp",
       "width": 1200,
       "height": 636,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
       }
     },
     {
       "id": "vf5-green-03",
       "vehicle": "VF 5 Green",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "real_urban",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/vf5-green/full/03-exterior-general.webp",
-      "thumb": "assets/gallery/vf5-green/thumb/03-exterior-general.webp",
+      "src": "assets/gallery/vf5-green/full/vf5-green-03.webp",
+      "thumb": "assets/gallery/vf5-green/thumb/vf5-green-03.webp",
       "width": 1200,
-      "height": 636,
+      "height": 675,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Bối cảnh di chuyển đô thị",
+        "en": "Urban environment view",
+        "fr": "Environnement urbain",
+        "de": "Im städtischen Umfeld"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Mẫu xe trong không gian phố xá đô thị hằng ngày.",
+        "en": "The vehicle pictured in an everyday city environment.",
+        "fr": "Le véhicule photographié dans un cadre urbain quotidien.",
+        "de": "Das Fahrzeug im alltäglichen Stadtbild."
       }
     },
     {
       "id": "vf5-green-04",
       "vehicle": "VF 5 Green",
-      "part": "exterior_general",
+      "part": "side_profile",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf5-green/full/04-exterior-general.webp",
-      "thumb": "assets/gallery/vf5-green/thumb/04-exterior-general.webp",
+      "src": "assets/gallery/vf5-green/full/vf5-green-04.webp",
+      "thumb": "assets/gallery/vf5-green/thumb/vf5-green-04.webp",
       "width": 1200,
-      "height": 675,
+      "height": 636,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
       }
     },
     {
       "id": "vf5-green-05",
       "vehicle": "VF 5 Green",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf5-green/full/05-exterior-general.webp",
-      "thumb": "assets/gallery/vf5-green/thumb/05-exterior-general.webp",
+      "src": "assets/gallery/vf5-green/full/vf5-green-05.webp",
+      "thumb": "assets/gallery/vf5-green/thumb/vf5-green-05.webp",
       "width": 1200,
       "height": 675,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "vf5-green-06",
       "vehicle": "VF 5 Green",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "real_urban",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/vf5-green/full/06-exterior-general.webp",
-      "thumb": "assets/gallery/vf5-green/thumb/06-exterior-general.webp",
+      "src": "assets/gallery/vf5-green/full/vf5-green-06.webp",
+      "thumb": "assets/gallery/vf5-green/thumb/vf5-green-06.webp",
       "width": 1200,
       "height": 675,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Bối cảnh di chuyển đô thị",
+        "en": "Urban environment view",
+        "fr": "Environnement urbain",
+        "de": "Im städtischen Umfeld"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Mẫu xe trong không gian phố xá đô thị hằng ngày.",
+        "en": "The vehicle pictured in an everyday city environment.",
+        "fr": "Le véhicule photographié dans un cadre urbain quotidien.",
+        "de": "Das Fahrzeug im alltäglichen Stadtbild."
       }
     },
     {
       "id": "vf5-green-07",
       "vehicle": "VF 5 Green",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "real_urban",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/vf5-green/full/07-exterior-general.webp",
-      "thumb": "assets/gallery/vf5-green/thumb/07-exterior-general.webp",
+      "src": "assets/gallery/vf5-green/full/vf5-green-07.webp",
+      "thumb": "assets/gallery/vf5-green/thumb/vf5-green-07.webp",
       "width": 1200,
       "height": 675,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Bối cảnh di chuyển đô thị",
+        "en": "Urban environment view",
+        "fr": "Environnement urbain",
+        "de": "Im städtischen Umfeld"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Mẫu xe trong không gian phố xá đô thị hằng ngày.",
+        "en": "The vehicle pictured in an everyday city environment.",
+        "fr": "Le véhicule photographié dans un cadre urbain quotidien.",
+        "de": "Das Fahrzeug im alltäglichen Stadtbild."
       }
     },
     {
       "id": "vf5-green-08",
       "vehicle": "VF 5 Green",
-      "part": "exterior_general",
+      "part": "front_view",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf5-green/full/08-exterior-general.webp",
-      "thumb": "assets/gallery/vf5-green/thumb/08-exterior-general.webp",
+      "src": "assets/gallery/vf5-green/full/vf5-green-08.webp",
+      "thumb": "assets/gallery/vf5-green/thumb/vf5-green-08.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
       }
     },
     {
       "id": "vf5-green-09",
       "vehicle": "VF 5 Green",
-      "part": "exterior_general",
+      "part": "rear_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf5-green/full/09-exterior-general.webp",
-      "thumb": "assets/gallery/vf5-green/thumb/09-exterior-general.webp",
+      "src": "assets/gallery/vf5-green/full/vf5-green-09.webp",
+      "thumb": "assets/gallery/vf5-green/thumb/vf5-green-09.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf5-green-10",
-      "vehicle": "VF 5 Green",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf5-green/full/10-exterior-general.webp",
-      "thumb": "assets/gallery/vf5-green/thumb/10-exterior-general.webp",
-      "width": 1200,
-      "height": 900,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf5-green",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
       }
     }
   ]

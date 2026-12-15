@@ -5,83 +5,11 @@
     {
       "id": "flazz-max-01",
       "vehicle": "Flazz Max",
-      "part": "cockpit_overview",
-      "category": "cockpit",
-      "variant": null,
-      "src": "assets/gallery/flazz-max/full/01-cockpit-overview.webp",
-      "thumb": "assets/gallery/flazz-max/thumb/01-cockpit-overview.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-flazz-max",
-      "title": {
-        "vi": "Khoang lái và táp-lô",
-        "en": "Cockpit and dashboard",
-        "fr": "Poste de conduite et planche de bord",
-        "de": "Cockpit und Armaturenbrett"
-      },
-      "description": {
-        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
-        "en": "Overview of the dashboard architecture and driver seating area.",
-        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
-        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
-      }
-    },
-    {
-      "id": "flazz-max-02",
-      "vehicle": "Flazz Max",
-      "part": "headlights",
-      "category": "details",
-      "variant": null,
-      "src": "assets/gallery/flazz-max/full/02-headlights.webp",
-      "thumb": "assets/gallery/flazz-max/thumb/02-headlights.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-flazz-max",
-      "title": {
-        "vi": "Cụm đèn chiếu sáng phía trước",
-        "en": "Front headlight assembly",
-        "fr": "Optiques avant",
-        "de": "Frontscheinwerfer"
-      },
-      "description": {
-        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
-        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
-        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
-        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
-      }
-    },
-    {
-      "id": "flazz-max-03",
-      "vehicle": "Flazz Max",
-      "part": "wheels",
-      "category": "details",
-      "variant": null,
-      "src": "assets/gallery/flazz-max/full/03-wheels.webp",
-      "thumb": "assets/gallery/flazz-max/thumb/03-wheels.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-flazz-max",
-      "title": {
-        "vi": "Mâm xe và bộ lốp",
-        "en": "Wheels and tires",
-        "fr": "Jantes et pneumatiques",
-        "de": "Felgen und Bereifung"
-      },
-      "description": {
-        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
-        "en": "Close-up of the wheel rim design and tire fitment.",
-        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
-        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
-      }
-    },
-    {
-      "id": "flazz-max-04",
-      "vehicle": "Flazz Max",
       "part": "front_view",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/flazz-max/full/04-front-view.webp",
-      "thumb": "assets/gallery/flazz-max/thumb/04-front-view.webp",
+      "src": "assets/gallery/flazz-max/full/flazz-max-01.webp",
+      "thumb": "assets/gallery/flazz-max/thumb/flazz-max-01.webp",
       "width": 720,
       "height": 540,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-flazz-max",
@@ -99,27 +27,99 @@
       }
     },
     {
-      "id": "flazz-max-05",
+      "id": "flazz-max-02",
       "vehicle": "Flazz Max",
-      "part": "side_profile",
-      "category": "exterior",
+      "part": "scooter_cluster",
+      "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/flazz-max/full/05-side-profile.webp",
-      "thumb": "assets/gallery/flazz-max/thumb/05-side-profile.webp",
+      "src": "assets/gallery/flazz-max/full/flazz-max-02.webp",
+      "thumb": "assets/gallery/flazz-max/thumb/flazz-max-02.webp",
       "width": 720,
       "height": 540,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-flazz-max",
       "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
+        "vi": "Màn hình đồng hồ xe máy điện",
+        "en": "Digital scooter display",
+        "fr": "Écran de tableau de bord",
+        "de": "Digitales Cockpit-Display"
       },
       "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+        "vi": "Màn hình hiển thị tốc độ, trạng thái pin và thông tin vận hành ngay phía trước tay lái.",
+        "en": "Display screen showing speed, battery status, and riding information ahead of the handlebars.",
+        "fr": "Écran affichant la vitesse, le niveau de batterie et les informations de trajet.",
+        "de": "Display zur Anzeige von Geschwindigkeit, Batteriestand und Fahrdaten am Lenker."
+      }
+    },
+    {
+      "id": "flazz-max-03",
+      "vehicle": "Flazz Max",
+      "part": "scooter_footboard",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/flazz-max/full/flazz-max-03.webp",
+      "thumb": "assets/gallery/flazz-max/thumb/flazz-max-03.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-flazz-max",
+      "title": {
+        "vi": "Sàn để chân",
+        "en": "Footboard area",
+        "fr": "Plancher repose-pieds",
+        "de": "Trittbrett"
+      },
+      "description": {
+        "vi": "Khu vực sàn để chân bằng phẳng giúp tư thế ngồi thoải mái khi di chuyển.",
+        "en": "Flat floorboard space supporting a relaxed riding posture.",
+        "fr": "Plancher plat offrant une position de conduite détendue.",
+        "de": "Flaches Trittbrett für eine entspannte Sitzhaltung während der Fahrt."
+      }
+    },
+    {
+      "id": "flazz-max-04",
+      "vehicle": "Flazz Max",
+      "part": "wheels",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/flazz-max/full/flazz-max-04.webp",
+      "thumb": "assets/gallery/flazz-max/thumb/flazz-max-04.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-flazz-max",
+      "title": {
+        "vi": "Mâm xe và bộ lốp",
+        "en": "Wheels and tires",
+        "fr": "Jantes et pneumatiques",
+        "de": "Felgen und Bereifung"
+      },
+      "description": {
+        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
+        "en": "Close-up of the wheel rim design and tire fitment.",
+        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
+        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
+      }
+    },
+    {
+      "id": "flazz-max-05",
+      "vehicle": "Flazz Max",
+      "part": "scooter_saddle",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/flazz-max/full/flazz-max-05.webp",
+      "thumb": "assets/gallery/flazz-max/thumb/flazz-max-05.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-flazz-max",
+      "title": {
+        "vi": "Thiết kế yên xe",
+        "en": "Saddle and seating",
+        "fr": "Selle biplace",
+        "de": "Sitzbank"
+      },
+      "description": {
+        "vi": "Yên xe bố trí vị trí ngồi cho người lái và người ngồi sau trong các chuyến đi đô thị.",
+        "en": "Contoured saddle designed for rider and passenger comfort in urban commuting.",
+        "fr": "Selle conçue pour le confort du conducteur et du passager en ville.",
+        "de": "Ergonomisch geformte Sitzbank für Fahrer und Mitfahrer im Stadtverkehr."
       }
     }
   ]

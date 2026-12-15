@@ -5,131 +5,59 @@
     {
       "id": "vf-wild-01",
       "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "real_road",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/vf-wild/full/01-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/01-exterior-general.webp",
+      "src": "assets/gallery/vf-wild/full/vf-wild-01.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-01.webp",
       "width": 1200,
       "height": 675,
       "source": "https://vnexpress.net/vinfast-vf-wild-nhan-hang-tram-luot-lai-thu-tai-trien-lam-5150968.html",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
       }
     },
     {
       "id": "vf-wild-02",
       "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "front_seats",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/vf-wild/full/02-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/02-exterior-general.webp",
+      "src": "assets/gallery/vf-wild/full/vf-wild-02.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-02.webp",
       "width": 1020,
-      "height": 574,
-      "source": "https://vnexpress.net/vinfast-vf-wild-nhan-hang-tram-luot-lai-thu-tai-trien-lam-5150968.html",
+      "height": 680,
+      "source": "https://vnexpress.net/vinfast-vf-wild-mau-erev-tam-diem-tai-vietnam-mobility-show-5150961.html",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Hàng ghế trước",
+        "en": "Front seats",
+        "fr": "Sièges avant",
+        "de": "Vordersitze"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Thiết kế hàng ghế trước hỗ trợ tư thế ngồi thoải mái cho người lái và hành khách phía trước.",
+        "en": "Front seating designed to support driver and front passenger comfort.",
+        "fr": "Sièges avant conçus pour le maintien du conducteur et du passager avant.",
+        "de": "Vordersitze mit ergonomischer Gestaltung für Fahrer und Beifahrer."
       }
     },
     {
       "id": "vf-wild-03",
       "vehicle": "VF Wild",
-      "part": "showroom_view",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/03-showroom-view.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/03-showroom-view.webp",
-      "width": 1020,
-      "height": 765,
-      "source": "https://vnexpress.net/vinfast-vf-wild-mau-erev-tam-diem-tai-vietnam-mobility-show-5150961.html",
-      "title": {
-        "vi": "Hình ảnh trưng bày thực tế",
-        "en": "Showroom and exhibition view",
-        "fr": "Présentation en showroom",
-        "de": "Ausstellungs- und Showroom-Ansicht"
-      },
-      "description": {
-        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
-        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
-        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
-        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
-      }
-    },
-    {
-      "id": "vf-wild-04",
-      "vehicle": "VF Wild",
-      "part": "showroom_view",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/04-showroom-view.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/04-showroom-view.webp",
-      "width": 1020,
-      "height": 680,
-      "source": "https://vnexpress.net/vinfast-vf-wild-mau-erev-tam-diem-tai-vietnam-mobility-show-5150961.html",
-      "title": {
-        "vi": "Hình ảnh trưng bày thực tế",
-        "en": "Showroom and exhibition view",
-        "fr": "Présentation en showroom",
-        "de": "Ausstellungs- und Showroom-Ansicht"
-      },
-      "description": {
-        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
-        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
-        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
-        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
-      }
-    },
-    {
-      "id": "vf-wild-05",
-      "vehicle": "VF Wild",
-      "part": "powertrain_motor",
-      "category": "powertrain",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/05-powertrain-motor.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/05-powertrain-motor.webp",
-      "width": 1200,
-      "height": 815,
-      "source": "https://vnexpress.net/vinfast-vf-wild-ban-tai-mang-combo-doc-nhat-the-gioi-5123206.html",
-      "title": {
-        "vi": "Khoang động cơ và hệ thống truyền động",
-        "en": "Motor and powertrain assembly",
-        "fr": "Moteur et groupe motopropulseur",
-        "de": "Motor und Antriebseinheit"
-      },
-      "description": {
-        "vi": "Khu vực bố trí động cơ và các cụm kỹ thuật truyền động của xe.",
-        "en": "Compartment housing the drive motor and core powertrain components.",
-        "fr": "Zone abritant le moteur et les organes principaux de transmission.",
-        "de": "Bereich für den Antriebsmotor und die zentralen Antriebskomponenten."
-      }
-    },
-    {
-      "id": "vf-wild-06",
-      "vehicle": "VF Wild",
       "part": "trunk_rear",
       "category": "cargo",
       "variant": null,
-      "src": "assets/gallery/vf-wild/full/06-trunk-rear.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/06-trunk-rear.webp",
+      "src": "assets/gallery/vf-wild/full/vf-wild-03.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-03.webp",
       "width": 1200,
       "height": 720,
       "source": "https://vnexpress.net/vinfast-vf-wild-ban-tai-mang-combo-doc-nhat-the-gioi-5123206.html",
@@ -147,37 +75,37 @@
       }
     },
     {
-      "id": "vf-wild-07",
+      "id": "vf-wild-04",
       "vehicle": "VF Wild",
-      "part": "powertrain_motor",
-      "category": "powertrain",
+      "part": "wheels",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/vf-wild/full/07-powertrain-motor.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/07-powertrain-motor.webp",
+      "src": "assets/gallery/vf-wild/full/vf-wild-04.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-04.webp",
       "width": 1200,
       "height": 720,
       "source": "https://vnexpress.net/vinfast-vf-wild-ban-tai-mang-combo-doc-nhat-the-gioi-5123206.html",
       "title": {
-        "vi": "Khoang động cơ và hệ thống truyền động",
-        "en": "Motor and powertrain assembly",
-        "fr": "Moteur et groupe motopropulseur",
-        "de": "Motor und Antriebseinheit"
+        "vi": "Mâm xe và bộ lốp",
+        "en": "Wheels and tires",
+        "fr": "Jantes et pneumatiques",
+        "de": "Felgen und Bereifung"
       },
       "description": {
-        "vi": "Khu vực bố trí động cơ và các cụm kỹ thuật truyền động của xe.",
-        "en": "Compartment housing the drive motor and core powertrain components.",
-        "fr": "Zone abritant le moteur et les organes principaux de transmission.",
-        "de": "Bereich für den Antriebsmotor und die zentralen Antriebskomponenten."
+        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
+        "en": "Close-up of the wheel rim design and tire fitment.",
+        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
+        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
       }
     },
     {
-      "id": "vf-wild-08",
+      "id": "vf-wild-05",
       "vehicle": "VF Wild",
       "part": "headlights",
       "category": "details",
       "variant": null,
-      "src": "assets/gallery/vf-wild/full/08-headlights.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/08-headlights.webp",
+      "src": "assets/gallery/vf-wild/full/vf-wild-05.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-05.webp",
       "width": 1200,
       "height": 720,
       "source": "https://vnexpress.net/ban-tai-dien-vinfast-vf-wild-lan-dau-chao-khach-viet-4744627.html",
@@ -195,13 +123,13 @@
       }
     },
     {
-      "id": "vf-wild-09",
+      "id": "vf-wild-06",
       "vehicle": "VF Wild",
       "part": "gear_selector",
       "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/vf-wild/full/09-gear-selector.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/09-gear-selector.webp",
+      "src": "assets/gallery/vf-wild/full/vf-wild-06.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-06.webp",
       "width": 1200,
       "height": 720,
       "source": "https://vnexpress.net/ban-tai-dien-vinfast-vf-wild-lan-dau-chao-khach-viet-4744627.html",
@@ -219,136 +147,232 @@
       }
     },
     {
-      "id": "vf-wild-10",
+      "id": "vf-wild-07",
       "vehicle": "VF Wild",
-      "part": "rear_seats",
+      "part": "climate_vents",
       "category": "interior",
       "variant": null,
-      "src": "assets/gallery/vf-wild/full/10-rear-seats.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/10-rear-seats.webp",
+      "src": "assets/gallery/vf-wild/full/vf-wild-07.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-07.webp",
       "width": 1200,
       "height": 720,
       "source": "https://vnexpress.net/ban-tai-dien-vinfast-vf-wild-lan-dau-chao-khach-viet-4744627.html",
       "title": {
-        "vi": "Hàng ghế sau và khoảng để chân",
-        "en": "Rear seats and legroom",
-        "fr": "Banquette arrière et espace aux jambes",
-        "de": "Rücksitze und Beinfreiheit"
+        "vi": "Hệ thống điều hòa và cửa gió",
+        "en": "Climate control and air vents",
+        "fr": "Climatisation et aérateurs",
+        "de": "Klimatisierung und Lüftungsdüsen"
       },
       "description": {
-        "vi": "Không gian hàng ghế phía sau dành cho hành khách cùng khoảng để chân thực tế.",
-        "en": "Rear passenger seating area showing cabin space and legroom.",
-        "fr": "Espace destiné aux passagers arrière mettant en avant le dégagement aux jambes.",
-        "de": "Fondbereich für Passagiere mit Blick auf Sitzgestaltung und Beinfreiheit."
+        "vi": "Cửa gió điều hòa phân phối luồng không khí cho khoang hành khách.",
+        "en": "Ventilation outlets distributing airflow throughout the cabin.",
+        "fr": "Bouches de ventilation assurant la diffusion de l'air dans l'habitacle.",
+        "de": "Lüftungsauslässe zur Luftverteilung im Fahrgastraum."
+      }
+    },
+    {
+      "id": "vf-wild-08",
+      "vehicle": "VF Wild",
+      "part": "cockpit_overview",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf-wild/full/vf-wild-08.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-08.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild",
+      "title": {
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
+      },
+      "description": {
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
+      }
+    },
+    {
+      "id": "vf-wild-09",
+      "vehicle": "VF Wild",
+      "part": "showroom_view",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/vf-wild/full/vf-wild-09.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-09.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-vf-wild-ban-tai-mang-combo-doc-nhat-the-gioi-5123206.html",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "vf-wild-10",
+      "vehicle": "VF Wild",
+      "part": "rear_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf-wild/full/vf-wild-10.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-10.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-vf-wild-ban-tai-mang-combo-doc-nhat-the-gioi-5123206.html",
+      "title": {
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
       }
     },
     {
       "id": "vf-wild-11",
       "vehicle": "VF Wild",
-      "part": "interior_overview",
-      "category": "interior",
+      "part": "front_quarter",
+      "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf-wild/full/11-interior-overview.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/11-interior-overview.webp",
+      "src": "assets/gallery/vf-wild/full/vf-wild-11.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-11.webp",
       "width": 1200,
-      "height": 675,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild",
+      "height": 720,
+      "source": "https://vnexpress.net/ban-tai-dien-vinfast-vf-wild-lan-dau-chao-khach-viet-4744627.html",
       "title": {
-        "vi": "Toàn cảnh khoang nội thất",
-        "en": "Interior cabin overview",
-        "fr": "Vue d'ensemble de l'habitacle",
-        "de": "Gesamtansicht des Innenraums"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
-        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
-        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
-        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "vf-wild-12",
       "vehicle": "VF Wild",
-      "part": "showroom_view",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf-wild/full/12-showroom-view.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/12-showroom-view.webp",
-      "width": 1020,
-      "height": 680,
-      "source": "https://vnexpress.net/diem-nhan-hut-khach-viet-tren-vinfast-vf-wild-5125075.html",
+      "src": "assets/gallery/vf-wild/full/vf-wild-12.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-12.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/ban-tai-dien-vinfast-vf-wild-lan-dau-chao-khach-viet-4744627.html",
       "title": {
-        "vi": "Hình ảnh trưng bày thực tế",
-        "en": "Showroom and exhibition view",
-        "fr": "Présentation en showroom",
-        "de": "Ausstellungs- und Showroom-Ansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
-        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
-        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
-        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "vf-wild-13",
       "vehicle": "VF Wild",
-      "part": "showroom_view",
-      "category": "exterior",
+      "part": "real_road",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/vf-wild/full/13-showroom-view.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/13-showroom-view.webp",
+      "src": "assets/gallery/vf-wild/full/vf-wild-13.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-13.webp",
       "width": 1200,
-      "height": 720,
-      "source": "https://vnexpress.net/vinfast-vf-wild-ban-tai-mang-combo-doc-nhat-the-gioi-5123206.html",
+      "height": 675,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild",
       "title": {
-        "vi": "Hình ảnh trưng bày thực tế",
-        "en": "Showroom and exhibition view",
-        "fr": "Présentation en showroom",
-        "de": "Ausstellungs- und Showroom-Ansicht"
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
       },
       "description": {
-        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
-        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
-        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
-        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
       }
     },
     {
       "id": "vf-wild-14",
       "vehicle": "VF Wild",
-      "part": "exterior_general",
+      "part": "rear_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf-wild/full/14-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/14-exterior-general.webp",
-      "width": 1200,
-      "height": 720,
-      "source": "https://vnexpress.net/vinfast-vf-wild-ban-tai-mang-combo-doc-nhat-the-gioi-5123206.html",
+      "src": "assets/gallery/vf-wild/full/vf-wild-14.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-14.webp",
+      "width": 1170,
+      "height": 878,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
       }
     },
     {
       "id": "vf-wild-15",
       "vehicle": "VF Wild",
-      "part": "showroom_view",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf-wild/full/15-showroom-view.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/15-showroom-view.webp",
+      "src": "assets/gallery/vf-wild/full/vf-wild-15.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-15.webp",
       "width": 1200,
-      "height": 720,
-      "source": "https://vnexpress.net/ban-tai-dien-vinfast-vf-wild-lan-dau-chao-khach-viet-4744627.html",
+      "height": 683,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild",
+      "title": {
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "vf-wild-16",
+      "vehicle": "VF Wild",
+      "part": "showroom_view",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/vf-wild/full/vf-wild-16.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-16.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://www.motor1.com/news/703858/vinfast-wild-electric-pickup-ces-debut/",
       "title": {
         "vi": "Hình ảnh trưng bày thực tế",
         "en": "Showroom and exhibition view",
@@ -363,64 +387,16 @@
       }
     },
     {
-      "id": "vf-wild-16",
-      "vehicle": "VF Wild",
-      "part": "rear_view",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/16-rear-view.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/16-rear-view.webp",
-      "width": 1200,
-      "height": 720,
-      "source": "https://vnexpress.net/ban-tai-dien-vinfast-vf-wild-lan-dau-chao-khach-viet-4744627.html",
-      "title": {
-        "vi": "Góc nhìn phần đuôi xe",
-        "en": "Rear exterior view",
-        "fr": "Vue arrière",
-        "de": "Heckansicht"
-      },
-      "description": {
-        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
-        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
-        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
-        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
-      }
-    },
-    {
       "id": "vf-wild-17",
       "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/17-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/17-exterior-general.webp",
-      "width": 1200,
-      "height": 625,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-18",
-      "vehicle": "VF Wild",
       "part": "real_road",
-      "category": "exterior",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/vf-wild/full/18-real-road.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/18-real-road.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild",
+      "src": "assets/gallery/vf-wild/full/vf-wild-17.webp",
+      "thumb": "assets/gallery/vf-wild/thumb/vf-wild-17.webp",
+      "width": 889,
+      "height": 500,
+      "source": "https://it.motor1.com/photos/932602/vinfast-vf-wild/",
       "title": {
         "vi": "Vận hành thực tế trên đường",
         "en": "Real-world road view",
@@ -432,414 +408,6 @@
         "en": "View of the vehicle operating in real-world driving conditions.",
         "fr": "Vue du véhicule en circulation dans des conditions réelles.",
         "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
-      }
-    },
-    {
-      "id": "vf-wild-19",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/19-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/19-exterior-general.webp",
-      "width": 1170,
-      "height": 878,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-20",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/20-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/20-exterior-general.webp",
-      "width": 1200,
-      "height": 671,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-21",
-      "vehicle": "VF Wild",
-      "part": "real_road",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/21-real-road.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/21-real-road.webp",
-      "width": 1200,
-      "height": 683,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-wild",
-      "title": {
-        "vi": "Vận hành thực tế trên đường",
-        "en": "Real-world road view",
-        "fr": "Mise en situation sur route",
-        "de": "Praxisansicht auf der Straße"
-      },
-      "description": {
-        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
-        "en": "View of the vehicle operating in real-world driving conditions.",
-        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
-        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
-      }
-    },
-    {
-      "id": "vf-wild-22",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/22-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/22-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:NewOne-White_VinFast_VF_Wild_at_Vietnam_Mobility_Show_2026_01.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-23",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/23-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/23-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:NewOne-White_VinFast_VF_Wild_at_Vietnam_Mobility_Show_2026_02.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-24",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/24-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/24-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:NewOne-White_VinFast_VF_Wild_at_Vietnam_Mobility_Show_2026_03.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-25",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/25-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/25-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:NewOne-White_VinFast_VF_Wild_at_Vietnam_Mobility_Show_2026_04.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-26",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/26-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/26-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:NewOne-White_VinFast_VF_Wild_at_Vietnam_Mobility_Show_2026_05.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-27",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/27-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/27-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:NewOne-White_VinFast_VF_Wild_at_Vietnam_Mobility_Show_2026_06.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-28",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/28-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/28-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:NewOne-White_VinFast_VF_Wild_at_Vietnam_Mobility_Show_2026_07.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-29",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/29-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/29-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:NewOne-White_VinFast_VF_Wild_at_Vietnam_Mobility_Show_2026_08.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-30",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/30-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/30-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:NewOne-White_VinFast_VF_Wild_at_Vietnam_Mobility_Show_2026_09.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-31",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/31-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/31-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:NewOne-White_VinFast_VF_Wild_at_Vietnam_Mobility_Show_2026_10.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-32",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/32-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/32-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:NewOne-White_VinFast_VF_Wild_at_Vietnam_Mobility_Show_2026_11.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-33",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/33-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/33-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:NewOne-White_VinFast_VF_Wild_at_Vietnam_Mobility_Show_2026_12.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-34",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/34-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/34-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:NewOne-White_VinFast_VF_Wild_at_Vietnam_Mobility_Show_2026_13.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf-wild-35",
-      "vehicle": "VF Wild",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf-wild/full/35-exterior-general.webp",
-      "thumb": "assets/gallery/vf-wild/thumb/35-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:NewOne-White_VinFast_VF_Wild_at_Vietnam_Mobility_Show_2026_14.jpg",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
       }
     }
   ]

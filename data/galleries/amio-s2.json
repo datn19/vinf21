@@ -5,59 +5,11 @@
     {
       "id": "amio-s2-01",
       "vehicle": "Amio S2",
-      "part": "showroom_view",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/amio-s2/full/01-showroom-view.webp",
-      "thumb": "assets/gallery/amio-s2/thumb/01-showroom-view.webp",
-      "width": 1200,
-      "height": 720,
-      "source": "https://vnexpress.net/vinfast-amio-s2-lua-chon-xe-may-dien-gia-mem-cho-hoc-sinh-5100643.html",
-      "title": {
-        "vi": "Hình ảnh trưng bày thực tế",
-        "en": "Showroom and exhibition view",
-        "fr": "Présentation en showroom",
-        "de": "Ausstellungs- und Showroom-Ansicht"
-      },
-      "description": {
-        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
-        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
-        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
-        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
-      }
-    },
-    {
-      "id": "amio-s2-02",
-      "vehicle": "Amio S2",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/amio-s2/full/02-exterior-general.webp",
-      "thumb": "assets/gallery/amio-s2/thumb/02-exterior-general.webp",
-      "width": 1200,
-      "height": 720,
-      "source": "https://vnexpress.net/vinfast-amio-s2-lua-chon-xe-may-dien-gia-mem-cho-hoc-sinh-5100643.html",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "amio-s2-03",
-      "vehicle": "Amio S2",
       "part": "front_view",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/amio-s2/full/03-front-view.webp",
-      "thumb": "assets/gallery/amio-s2/thumb/03-front-view.webp",
+      "src": "assets/gallery/amio-s2/full/amio-s2-01.webp",
+      "thumb": "assets/gallery/amio-s2/thumb/amio-s2-01.webp",
       "width": 1020,
       "height": 721,
       "source": "https://vnexpress.net/vinfast-amio-s2-xe-may-dien-hoc-sinh-gia-12-trieu-dong-5075202.html",
@@ -75,13 +27,37 @@
       }
     },
     {
-      "id": "amio-s2-04",
+      "id": "amio-s2-02",
+      "vehicle": "Amio S2",
+      "part": "scooter_cluster",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/amio-s2/full/amio-s2-02.webp",
+      "thumb": "assets/gallery/amio-s2/thumb/amio-s2-02.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-amio-s2-lua-chon-xe-may-dien-gia-mem-cho-hoc-sinh-5100643.html",
+      "title": {
+        "vi": "Màn hình đồng hồ xe máy điện",
+        "en": "Digital scooter display",
+        "fr": "Écran de tableau de bord",
+        "de": "Digitales Cockpit-Display"
+      },
+      "description": {
+        "vi": "Màn hình hiển thị tốc độ, trạng thái pin và thông tin vận hành ngay phía trước tay lái.",
+        "en": "Display screen showing speed, battery status, and riding information ahead of the handlebars.",
+        "fr": "Écran affichant la vitesse, le niveau de batterie et les informations de trajet.",
+        "de": "Display zur Anzeige von Geschwindigkeit, Batteriestand und Fahrdaten am Lenker."
+      }
+    },
+    {
+      "id": "amio-s2-03",
       "vehicle": "Amio S2",
       "part": "suspension",
       "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/amio-s2/full/04-suspension.webp",
-      "thumb": "assets/gallery/amio-s2/thumb/04-suspension.webp",
+      "src": "assets/gallery/amio-s2/full/amio-s2-03.webp",
+      "thumb": "assets/gallery/amio-s2/thumb/amio-s2-03.webp",
       "width": 1200,
       "height": 720,
       "source": "https://vnexpress.net/vinfast-amio-s2-lua-chon-xe-may-dien-gia-mem-cho-hoc-sinh-5100643.html",
@@ -99,13 +75,61 @@
       }
     },
     {
+      "id": "amio-s2-04",
+      "vehicle": "Amio S2",
+      "part": "showroom_view",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/amio-s2/full/amio-s2-04.webp",
+      "thumb": "assets/gallery/amio-s2/thumb/amio-s2-04.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-amio-s2-lua-chon-xe-may-dien-gia-mem-cho-hoc-sinh-5100643.html",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
       "id": "amio-s2-05",
+      "vehicle": "Amio S2",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/amio-s2/full/amio-s2-05.webp",
+      "thumb": "assets/gallery/amio-s2/thumb/amio-s2-05.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-amio-s2-lua-chon-xe-may-dien-gia-mem-cho-hoc-sinh-5100643.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "amio-s2-06",
       "vehicle": "Amio S2",
       "part": "headlights",
       "category": "details",
       "variant": null,
-      "src": "assets/gallery/amio-s2/full/05-headlights.webp",
-      "thumb": "assets/gallery/amio-s2/thumb/05-headlights.webp",
+      "src": "assets/gallery/amio-s2/full/amio-s2-06.webp",
+      "thumb": "assets/gallery/amio-s2/thumb/amio-s2-06.webp",
       "width": 1200,
       "height": 720,
       "source": "https://vnexpress.net/vinfast-amio-s2-lua-chon-xe-may-dien-gia-mem-cho-hoc-sinh-5100643.html",
@@ -123,13 +147,13 @@
       }
     },
     {
-      "id": "amio-s2-06",
+      "id": "amio-s2-07",
       "vehicle": "Amio S2",
       "part": "battery_pack",
       "category": "battery",
       "variant": null,
-      "src": "assets/gallery/amio-s2/full/06-battery-pack.webp",
-      "thumb": "assets/gallery/amio-s2/thumb/06-battery-pack.webp",
+      "src": "assets/gallery/amio-s2/full/amio-s2-07.webp",
+      "thumb": "assets/gallery/amio-s2/thumb/amio-s2-07.webp",
       "width": 1200,
       "height": 720,
       "source": "https://vnexpress.net/vinfast-amio-s2-lua-chon-xe-may-dien-gia-mem-cho-hoc-sinh-5100643.html",
@@ -147,13 +171,13 @@
       }
     },
     {
-      "id": "amio-s2-07",
+      "id": "amio-s2-08",
       "vehicle": "Amio S2",
       "part": "scooter_key",
       "category": "details",
       "variant": null,
-      "src": "assets/gallery/amio-s2/full/07-scooter-key.webp",
-      "thumb": "assets/gallery/amio-s2/thumb/07-scooter-key.webp",
+      "src": "assets/gallery/amio-s2/full/amio-s2-08.webp",
+      "thumb": "assets/gallery/amio-s2/thumb/amio-s2-08.webp",
       "width": 1200,
       "height": 720,
       "source": "https://vnexpress.net/vinfast-amio-s2-lua-chon-xe-may-dien-gia-mem-cho-hoc-sinh-5100643.html",
@@ -171,37 +195,37 @@
       }
     },
     {
-      "id": "amio-s2-08",
+      "id": "amio-s2-09",
       "vehicle": "Amio S2",
-      "part": "armrest_storage",
-      "category": "interior",
+      "part": "underseat_storage",
+      "category": "cargo",
       "variant": null,
-      "src": "assets/gallery/amio-s2/full/08-armrest-storage.webp",
-      "thumb": "assets/gallery/amio-s2/thumb/08-armrest-storage.webp",
+      "src": "assets/gallery/amio-s2/full/amio-s2-09.webp",
+      "thumb": "assets/gallery/amio-s2/thumb/amio-s2-09.webp",
       "width": 1200,
       "height": 800,
       "source": "https://vnexpress.net/vinfast-amio-s2-lua-chon-xe-may-dien-gia-mem-cho-hoc-sinh-5100643.html",
       "title": {
-        "vi": "Bệ tỳ tay và hộc chứa đồ",
-        "en": "Armrest and storage compartments",
-        "fr": "Accoudoir et rangements",
-        "de": "Armlehne und Ablagefächer"
+        "vi": "Cốp chứa đồ dưới yên",
+        "en": "Under-seat storage compartment",
+        "fr": "Coffre sous la selle",
+        "de": "Staufach unter der Sitzbank"
       },
       "description": {
-        "vi": "Khu vực bệ tỳ tay, khay đựng cốc và ngăn chứa vật dụng cá nhân tiện lợi.",
-        "en": "Armrest, cupholders, and compartments for everyday personal items.",
-        "fr": "Accoudoir, porte-gobelets et espaces de rangement pour les effets personnels.",
-        "de": "Armlehne, Getränkehalter und Staufächer für alltägliche Gegenstände."
+        "vi": "Khoang chứa đồ bố trí bên dưới yên xe, thuận tiện cất mũ bảo hiểm và vật dụng cá nhân.",
+        "en": "Storage compartment located beneath the saddle for a helmet and personal items.",
+        "fr": "Compartiment situé sous la selle pour ranger un casque et des effets personnels.",
+        "de": "Staufach unter der Sitzbank für Helm und persönliche Gegenstände."
       }
     },
     {
-      "id": "amio-s2-09",
+      "id": "amio-s2-10",
       "vehicle": "Amio S2",
       "part": "wheels",
       "category": "details",
       "variant": null,
-      "src": "assets/gallery/amio-s2/full/09-wheels.webp",
-      "thumb": "assets/gallery/amio-s2/thumb/09-wheels.webp",
+      "src": "assets/gallery/amio-s2/full/amio-s2-10.webp",
+      "thumb": "assets/gallery/amio-s2/thumb/amio-s2-10.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio-S2",
@@ -219,13 +243,13 @@
       }
     },
     {
-      "id": "amio-s2-10",
+      "id": "amio-s2-11",
       "vehicle": "Amio S2",
       "part": "exterior_general",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/amio-s2/full/10-exterior-general.webp",
-      "thumb": "assets/gallery/amio-s2/thumb/10-exterior-general.webp",
+      "src": "assets/gallery/amio-s2/full/amio-s2-11.webp",
+      "thumb": "assets/gallery/amio-s2/thumb/amio-s2-11.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio-S2",
@@ -240,6 +264,78 @@
         "en": "Real-world view highlighting the exterior styling and proportions of the model.",
         "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
         "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "amio-s2-12",
+      "vehicle": "Amio S2",
+      "part": "side_profile",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/amio-s2/full/amio-s2-12.webp",
+      "thumb": "assets/gallery/amio-s2/thumb/amio-s2-12.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-amio-s2-lua-chon-xe-may-dien-gia-mem-cho-hoc-sinh-5100643.html",
+      "title": {
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
+      },
+      "description": {
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+      }
+    },
+    {
+      "id": "amio-s2-13",
+      "vehicle": "Amio S2",
+      "part": "rear_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/amio-s2/full/amio-s2-13.webp",
+      "thumb": "assets/gallery/amio-s2/thumb/amio-s2-13.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-amio-s2-lua-chon-xe-may-dien-gia-mem-cho-hoc-sinh-5100643.html",
+      "title": {
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
+      }
+    },
+    {
+      "id": "amio-s2-14",
+      "vehicle": "Amio S2",
+      "part": "hub_motor",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/amio-s2/full/amio-s2-14.webp",
+      "thumb": "assets/gallery/amio-s2/thumb/amio-s2-14.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-amio-s2-lua-chon-xe-may-dien-gia-mem-cho-hoc-sinh-5100643.html",
+      "title": {
+        "vi": "Động cơ điện bánh sau",
+        "en": "Electric drive motor",
+        "fr": "Moteur électrique",
+        "de": "Elektrischer Antriebsmotor"
+      },
+      "description": {
+        "vi": "Cụm động cơ điện tích hợp truyền động trực tiếp cho bánh xe máy điện.",
+        "en": "Electric motor assembly delivering drive power to the scooter wheel.",
+        "fr": "Ensemble moteur électrique assurant la propulsion du deux-roues.",
+        "de": "Elektromotor zur Kraftübertragung auf das Hinterrad."
       }
     }
   ]

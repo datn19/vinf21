@@ -5,37 +5,61 @@
     {
       "id": "ec-van-01",
       "vehicle": "EC Van",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/ec-van/full/01-exterior-general.webp",
-      "thumb": "assets/gallery/ec-van/thumb/01-exterior-general.webp",
+      "src": "assets/gallery/ec-van/full/ec-van-01.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-01.webp",
       "width": 1200,
       "height": 500,
       "source": "https://vinfastauto.com/vn_vi/vinfast-ecvan",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "ec-van-02",
       "vehicle": "EC Van",
-      "part": "real_urban",
-      "category": "exterior",
+      "part": "cockpit_overview",
+      "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/ec-van/full/02-real-urban.webp",
-      "thumb": "assets/gallery/ec-van/thumb/02-real-urban.webp",
+      "src": "assets/gallery/ec-van/full/ec-van-02.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-02.webp",
+      "width": 1014,
+      "height": 763,
+      "source": "https://forum.autodaily.vn/threads/vinfast-ec-van-lo-anh-noi-that-thuc-te-voi-nhieu-chi-tiet-cai-tien.55504/",
+      "title": {
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
+      },
+      "description": {
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
+      }
+    },
+    {
+      "id": "ec-van-03",
+      "vehicle": "EC Van",
+      "part": "real_urban",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/ec-van/full/ec-van-03.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-03.webp",
       "width": 1200,
-      "height": 637,
+      "height": 675,
       "source": "https://vinfastauto.com/vn_vi/vinfast-ecvan",
       "title": {
         "vi": "Bối cảnh di chuyển đô thị",
@@ -51,85 +75,85 @@
       }
     },
     {
-      "id": "ec-van-03",
-      "vehicle": "EC Van",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/ec-van/full/03-exterior-general.webp",
-      "thumb": "assets/gallery/ec-van/thumb/03-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://vinfastauto.com/vn_vi/vinfast-ecvan",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
       "id": "ec-van-04",
       "vehicle": "EC Van",
-      "part": "exterior_general",
+      "part": "side_profile",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/ec-van/full/04-exterior-general.webp",
-      "thumb": "assets/gallery/ec-van/thumb/04-exterior-general.webp",
+      "src": "assets/gallery/ec-van/full/ec-van-04.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-04.webp",
       "width": 1200,
-      "height": 675,
+      "height": 637,
       "source": "https://vinfastauto.com/vn_vi/vinfast-ecvan",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
       }
     },
     {
       "id": "ec-van-05",
       "vehicle": "EC Van",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "real_road",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/ec-van/full/05-exterior-general.webp",
-      "thumb": "assets/gallery/ec-van/thumb/05-exterior-general.webp",
+      "src": "assets/gallery/ec-van/full/ec-van-05.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-05.webp",
       "width": 1200,
       "height": 675,
       "source": "https://vinfastauto.com/vn_vi/vinfast-ecvan",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
       }
     },
     {
       "id": "ec-van-06",
       "vehicle": "EC Van",
+      "part": "real_urban",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/ec-van/full/ec-van-06.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-06.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://vinfastauto.com/vn_vi/vinfast-ecvan",
+      "title": {
+        "vi": "Bối cảnh di chuyển đô thị",
+        "en": "Urban environment view",
+        "fr": "Environnement urbain",
+        "de": "Im städtischen Umfeld"
+      },
+      "description": {
+        "vi": "Mẫu xe trong không gian phố xá đô thị hằng ngày.",
+        "en": "The vehicle pictured in an everyday city environment.",
+        "fr": "Le véhicule photographié dans un cadre urbain quotidien.",
+        "de": "Das Fahrzeug im alltäglichen Stadtbild."
+      }
+    },
+    {
+      "id": "ec-van-07",
+      "vehicle": "EC Van",
       "part": "front_view",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/ec-van/full/06-front-view.webp",
-      "thumb": "assets/gallery/ec-van/thumb/06-front-view.webp",
+      "src": "assets/gallery/ec-van/full/ec-van-07.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-07.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/vinfast-ecvan",
@@ -147,64 +171,184 @@
       }
     },
     {
-      "id": "ec-van-07",
-      "vehicle": "EC Van",
-      "part": "side_profile",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/ec-van/full/07-side-profile.webp",
-      "thumb": "assets/gallery/ec-van/thumb/07-side-profile.webp",
-      "width": 1200,
-      "height": 900,
-      "source": "https://vinfastauto.com/vn_vi/vinfast-ecvan",
-      "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
-      },
-      "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
-      }
-    },
-    {
       "id": "ec-van-08",
       "vehicle": "EC Van",
-      "part": "rear_view",
-      "category": "exterior",
+      "part": "real_road",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/ec-van/full/08-rear-view.webp",
-      "thumb": "assets/gallery/ec-van/thumb/08-rear-view.webp",
+      "src": "assets/gallery/ec-van/full/ec-van-08.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-08.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/vinfast-ecvan",
       "title": {
-        "vi": "Góc nhìn phần đuôi xe",
-        "en": "Rear exterior view",
-        "fr": "Vue arrière",
-        "de": "Heckansicht"
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
       },
       "description": {
-        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
-        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
-        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
-        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
       }
     },
     {
       "id": "ec-van-09",
       "vehicle": "EC Van",
-      "part": "exterior_general",
+      "part": "rear_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/ec-van/full/09-exterior-general.webp",
-      "thumb": "assets/gallery/ec-van/thumb/09-exterior-general.webp",
+      "src": "assets/gallery/ec-van/full/ec-van-09.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-09.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/vinfast-ecvan",
+      "title": {
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
+      }
+    },
+    {
+      "id": "ec-van-10",
+      "vehicle": "EC Van",
+      "part": "real_road",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/ec-van/full/ec-van-10.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-10.webp",
       "width": 1200,
       "height": 600,
       "source": "https://vinfastauto.com/vn_vi/vinfast-ecvan",
+      "title": {
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
+      },
+      "description": {
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
+      }
+    },
+    {
+      "id": "ec-van-11",
+      "vehicle": "EC Van",
+      "part": "center_console",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/ec-van/full/ec-van-11.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-11.webp",
+      "width": 1011,
+      "height": 673,
+      "source": "https://forum.autodaily.vn/threads/vinfast-ec-van-lo-anh-noi-that-thuc-te-voi-nhieu-chi-tiet-cai-tien.55504/",
+      "title": {
+        "vi": "Bảng điều khiển trung tâm",
+        "en": "Center console",
+        "fr": "Console centrale",
+        "de": "Mittelkonsole"
+      },
+      "description": {
+        "vi": "Khu vực yên ngựa trung tâm bố trí các phím chức năng, hộc để đồ và tiện ích thao tác nhanh.",
+        "en": "Central console housing primary controls, storage compartments, and everyday convenience features.",
+        "fr": "Console centrale regroupant les commandes principales, les rangements et les équipements pratiques.",
+        "de": "Mittelkonsole mit zentralen Bedienelementen, Ablagefächern und alltäglichen Komfortfunktionen."
+      }
+    },
+    {
+      "id": "ec-van-12",
+      "vehicle": "EC Van",
+      "part": "steering_wheel",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/ec-van/full/ec-van-12.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-12.webp",
+      "width": 1008,
+      "height": 672,
+      "source": "https://forum.autodaily.vn/threads/vinfast-ec-van-lo-anh-noi-that-thuc-te-voi-nhieu-chi-tiet-cai-tien.55504/",
+      "title": {
+        "vi": "Vô lăng và cụm điều khiển",
+        "en": "Steering wheel and controls",
+        "fr": "Volant et commandes",
+        "de": "Lenkrad und Bedienelemente"
+      },
+      "description": {
+        "vi": "Khu vực vô lăng dành cho người lái, tích hợp các phím điều khiển chức năng tùy theo phiên bản trang bị.",
+        "en": "Driver steering wheel area with integrated function controls depending on the vehicle trim.",
+        "fr": "Zone du volant dédiée au conducteur, intégrant des commandes de fonction selon la finition.",
+        "de": "Lenkradbereich für den Fahrer mit integrierten Funktionstasten je nach Ausstattungsvariante."
+      }
+    },
+    {
+      "id": "ec-van-13",
+      "vehicle": "EC Van",
+      "part": "front_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/ec-van/full/ec-van-13.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-13.webp",
+      "width": 1079,
+      "height": 1096,
+      "source": "https://forum.autodaily.vn/threads/vinfast-ec-van-lo-anh-noi-that-thuc-te-voi-nhieu-chi-tiet-cai-tien.55504/",
+      "title": {
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "ec-van-14",
+      "vehicle": "EC Van",
+      "part": "rear_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/ec-van/full/ec-van-14.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-14.webp",
+      "width": 863,
+      "height": 862,
+      "source": "https://forum.autodaily.vn/threads/vinfast-ec-van-lo-anh-noi-that-thuc-te-voi-nhieu-chi-tiet-cai-tien.55504/",
+      "title": {
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
+      }
+    },
+    {
+      "id": "ec-van-15",
+      "vehicle": "EC Van",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/ec-van/full/ec-van-15.webp",
+      "thumb": "assets/gallery/ec-van/thumb/ec-van-15.webp",
+      "width": 1083,
+      "height": 723,
+      "source": "https://autopro.com.vn/vinfast-ec-van-lan-dau-co-anh-noi-that-co-diem-giong-vf-3-2-man-hinh-kinh-quay-tay-177250527073326784.chn",
       "title": {
         "vi": "Góc nhìn ngoại thất",
         "en": "Exterior perspective",

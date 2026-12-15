@@ -5,251 +5,35 @@
     {
       "id": "sadie-01",
       "vehicle": "Sadie",
-      "part": "rear_view",
+      "part": "side_profile",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/sadie/full/01-rear-view.webp",
-      "thumb": "assets/gallery/sadie/thumb/01-rear-view.webp",
+      "src": "assets/gallery/sadie/full/sadie-01.webp",
+      "thumb": "assets/gallery/sadie/thumb/sadie-01.webp",
       "width": 1200,
       "height": 675,
       "source": "https://vnexpress.net/vinfast-sadie-xe-may-dien-cao-cap-cho-nu-co-gi-5146812.html",
       "title": {
-        "vi": "Góc nhìn phần đuôi xe",
-        "en": "Rear exterior view",
-        "fr": "Vue arrière",
-        "de": "Heckansicht"
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
       },
       "description": {
-        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
-        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
-        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
-        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
       }
     },
     {
       "id": "sadie-02",
       "vehicle": "Sadie",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/02-exterior-general.webp",
-      "thumb": "assets/gallery/sadie/thumb/02-exterior-general.webp",
-      "width": 1200,
-      "height": 625,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "sadie-03",
-      "vehicle": "Sadie",
-      "part": "headlights",
-      "category": "details",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/03-headlights.webp",
-      "thumb": "assets/gallery/sadie/thumb/03-headlights.webp",
-      "width": 1200,
-      "height": 720,
-      "source": "https://vnexpress.net/vinfast-sadie-xe-may-dien-cao-cap-cho-nu-co-gi-5146812.html",
-      "title": {
-        "vi": "Cụm đèn chiếu sáng phía trước",
-        "en": "Front headlight assembly",
-        "fr": "Optiques avant",
-        "de": "Frontscheinwerfer"
-      },
-      "description": {
-        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
-        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
-        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
-        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
-      }
-    },
-    {
-      "id": "sadie-04",
-      "vehicle": "Sadie",
-      "part": "suspension",
-      "category": "powertrain",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/04-suspension.webp",
-      "thumb": "assets/gallery/sadie/thumb/04-suspension.webp",
-      "width": 1200,
-      "height": 720,
-      "source": "https://vnexpress.net/vinfast-sadie-xe-may-dien-cao-cap-cho-nu-co-gi-5146812.html",
-      "title": {
-        "vi": "Hệ thống giảm xóc và treo",
-        "en": "Suspension system",
-        "fr": "Système de suspension",
-        "de": "Federung und Fahrwerk"
-      },
-      "description": {
-        "vi": "Cụm giảm chấn hỗ trợ hấp thụ dao động mặt đường và giữ ổn định thân xe.",
-        "en": "Shock absorber and suspension components designed to smooth road impacts and maintain stability.",
-        "fr": "Amortisseurs et éléments de suspension absorbant les irrégularités de la route.",
-        "de": "Stoßdämpfer und Fahrwerkskomponenten zur Dämpfung von Fahrbahnunebenheiten."
-      }
-    },
-    {
-      "id": "sadie-05",
-      "vehicle": "Sadie",
-      "part": "armrest_storage",
-      "category": "interior",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/05-armrest-storage.webp",
-      "thumb": "assets/gallery/sadie/thumb/05-armrest-storage.webp",
-      "width": 1200,
-      "height": 720,
-      "source": "https://vnexpress.net/vinfast-sadie-xe-may-dien-cao-cap-cho-nu-co-gi-5146812.html",
-      "title": {
-        "vi": "Bệ tỳ tay và hộc chứa đồ",
-        "en": "Armrest and storage compartments",
-        "fr": "Accoudoir et rangements",
-        "de": "Armlehne und Ablagefächer"
-      },
-      "description": {
-        "vi": "Khu vực bệ tỳ tay, khay đựng cốc và ngăn chứa vật dụng cá nhân tiện lợi.",
-        "en": "Armrest, cupholders, and compartments for everyday personal items.",
-        "fr": "Accoudoir, porte-gobelets et espaces de rangement pour les effets personnels.",
-        "de": "Armlehne, Getränkehalter und Staufächer für alltägliche Gegenstände."
-      }
-    },
-    {
-      "id": "sadie-06",
-      "vehicle": "Sadie",
-      "part": "audio_usb",
-      "category": "interior",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/06-audio-usb.webp",
-      "thumb": "assets/gallery/sadie/thumb/06-audio-usb.webp",
-      "width": 1200,
-      "height": 720,
-      "source": "https://vnexpress.net/vinfast-sadie-xe-may-dien-cao-cap-cho-nu-co-gi-5146812.html",
-      "title": {
-        "vi": "Loa và cổng kết nối",
-        "en": "Speakers and connectivity ports",
-        "fr": "Haut-parleurs et ports de connexion",
-        "de": "Lautsprecher und Anschlüsse"
-      },
-      "description": {
-        "vi": "Vị trí loa âm thanh và các cổng sạc thiết bị di động trong khoang xe.",
-        "en": "Audio speaker placement and device charging ports inside the cabin.",
-        "fr": "Emplacement des haut-parleurs et des ports de recharge dans l'habitacle.",
-        "de": "Position der Lautsprecher sowie Lade- und Verbindungsanschlüsse im Innenraum."
-      }
-    },
-    {
-      "id": "sadie-07",
-      "vehicle": "Sadie",
-      "part": "taillights",
-      "category": "details",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/07-taillights.webp",
-      "thumb": "assets/gallery/sadie/thumb/07-taillights.webp",
-      "width": 1200,
-      "height": 720,
-      "source": "https://vnexpress.net/vinfast-sadie-xe-may-dien-cao-cap-cho-nu-co-gi-5146812.html",
-      "title": {
-        "vi": "Cụm đèn hậu phía sau",
-        "en": "Rear taillight assembly",
-        "fr": "Feux arrière",
-        "de": "Rückleuchten"
-      },
-      "description": {
-        "vi": "Thiết kế đèn hậu tạo điểm nhấn nhận diện ở phần đuôi xe.",
-        "en": "Rear lighting design providing clear signaling and brand recognition.",
-        "fr": "Ensemble de feux arrière assurant la signalisation et la signature visuelle.",
-        "de": "Heckleuchten-Design für klare Signalwirkung und markante Optik."
-      }
-    },
-    {
-      "id": "sadie-08",
-      "vehicle": "Sadie",
-      "part": "suspension",
-      "category": "powertrain",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/08-suspension.webp",
-      "thumb": "assets/gallery/sadie/thumb/08-suspension.webp",
-      "width": 1200,
-      "height": 720,
-      "source": "https://vnexpress.net/vinfast-sadie-xe-may-dien-cao-cap-cho-nu-co-gi-5146812.html",
-      "title": {
-        "vi": "Hệ thống giảm xóc và treo",
-        "en": "Suspension system",
-        "fr": "Système de suspension",
-        "de": "Federung und Fahrwerk"
-      },
-      "description": {
-        "vi": "Cụm giảm chấn hỗ trợ hấp thụ dao động mặt đường và giữ ổn định thân xe.",
-        "en": "Shock absorber and suspension components designed to smooth road impacts and maintain stability.",
-        "fr": "Amortisseurs et éléments de suspension absorbant les irrégularités de la route.",
-        "de": "Stoßdämpfer und Fahrwerkskomponenten zur Dämpfung von Fahrbahnunebenheiten."
-      }
-    },
-    {
-      "id": "sadie-09",
-      "vehicle": "Sadie",
-      "part": "headlights",
-      "category": "details",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/09-headlights.webp",
-      "thumb": "assets/gallery/sadie/thumb/09-headlights.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
-      "title": {
-        "vi": "Cụm đèn chiếu sáng phía trước",
-        "en": "Front headlight assembly",
-        "fr": "Optiques avant",
-        "de": "Frontscheinwerfer"
-      },
-      "description": {
-        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
-        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
-        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
-        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
-      }
-    },
-    {
-      "id": "sadie-10",
-      "vehicle": "Sadie",
-      "part": "brakes",
-      "category": "powertrain",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/10-brakes.webp",
-      "thumb": "assets/gallery/sadie/thumb/10-brakes.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
-      "title": {
-        "vi": "Hệ thống phanh",
-        "en": "Braking system",
-        "fr": "Système de freinage",
-        "de": "Bremssystem"
-      },
-      "description": {
-        "vi": "Cận cảnh cụm phanh hỗ trợ kiểm soát tốc độ và dừng xe an toàn.",
-        "en": "Close-up of the brake assembly supporting controlled deceleration and stopping.",
-        "fr": "Gros plan sur l'ensemble de freinage assurant le ralentissement et l'arrêt.",
-        "de": "Nahaufnahme der Bremsanlage für kontrolliertes Verzögern und Anhalten."
-      }
-    },
-    {
-      "id": "sadie-11",
-      "vehicle": "Sadie",
       "part": "scooter_saddle",
       "category": "interior",
       "variant": null,
-      "src": "assets/gallery/sadie/full/11-scooter-saddle.webp",
-      "thumb": "assets/gallery/sadie/thumb/11-scooter-saddle.webp",
+      "src": "assets/gallery/sadie/full/sadie-02.webp",
+      "thumb": "assets/gallery/sadie/thumb/sadie-02.webp",
       "width": 720,
       "height": 540,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
@@ -267,219 +51,291 @@
       }
     },
     {
-      "id": "sadie-12",
+      "id": "sadie-03",
       "vehicle": "Sadie",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "brakes",
+      "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/sadie/full/12-exterior-general.webp",
-      "thumb": "assets/gallery/sadie/thumb/12-exterior-general.webp",
+      "src": "assets/gallery/sadie/full/sadie-03.webp",
+      "thumb": "assets/gallery/sadie/thumb/sadie-03.webp",
       "width": 1200,
-      "height": 878,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-sadie-xe-may-dien-cao-cap-cho-nu-co-gi-5146812.html",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Hệ thống phanh",
+        "en": "Braking system",
+        "fr": "Système de freinage",
+        "de": "Bremssystem"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Cận cảnh cụm phanh hỗ trợ kiểm soát tốc độ và dừng xe an toàn.",
+        "en": "Close-up of the brake assembly supporting controlled deceleration and stopping.",
+        "fr": "Gros plan sur l'ensemble de freinage assurant le ralentissement et l'arrêt.",
+        "de": "Nahaufnahme der Bremsanlage für kontrolliertes Verzögern und Anhalten."
+      }
+    },
+    {
+      "id": "sadie-04",
+      "vehicle": "Sadie",
+      "part": "side_profile",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/sadie/full/sadie-04.webp",
+      "thumb": "assets/gallery/sadie/thumb/sadie-04.webp",
+      "width": 1200,
+      "height": 625,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
+      "title": {
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
+      },
+      "description": {
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+      }
+    },
+    {
+      "id": "sadie-05",
+      "vehicle": "Sadie",
+      "part": "headlights",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/sadie/full/sadie-05.webp",
+      "thumb": "assets/gallery/sadie/thumb/sadie-05.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-sadie-xe-may-dien-cao-cap-cho-nu-co-gi-5146812.html",
+      "title": {
+        "vi": "Cụm đèn chiếu sáng phía trước",
+        "en": "Front headlight assembly",
+        "fr": "Optiques avant",
+        "de": "Frontscheinwerfer"
+      },
+      "description": {
+        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
+        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
+        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
+        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
+      }
+    },
+    {
+      "id": "sadie-06",
+      "vehicle": "Sadie",
+      "part": "underseat_storage",
+      "category": "cargo",
+      "variant": null,
+      "src": "assets/gallery/sadie/full/sadie-06.webp",
+      "thumb": "assets/gallery/sadie/thumb/sadie-06.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-sadie-xe-may-dien-cao-cap-cho-nu-co-gi-5146812.html",
+      "title": {
+        "vi": "Cốp chứa đồ dưới yên",
+        "en": "Under-seat storage compartment",
+        "fr": "Coffre sous la selle",
+        "de": "Staufach unter der Sitzbank"
+      },
+      "description": {
+        "vi": "Khoang chứa đồ bố trí bên dưới yên xe, thuận tiện cất mũ bảo hiểm và vật dụng cá nhân.",
+        "en": "Storage compartment located beneath the saddle for a helmet and personal items.",
+        "fr": "Compartiment situé sous la selle pour ranger un casque et des effets personnels.",
+        "de": "Staufach unter der Sitzbank für Helm und persönliche Gegenstände."
+      }
+    },
+    {
+      "id": "sadie-07",
+      "vehicle": "Sadie",
+      "part": "charging_port",
+      "category": "battery",
+      "variant": null,
+      "src": "assets/gallery/sadie/full/sadie-07.webp",
+      "thumb": "assets/gallery/sadie/thumb/sadie-07.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-sadie-xe-may-dien-cao-cap-cho-nu-co-gi-5146812.html",
+      "title": {
+        "vi": "Cổng sạc điện",
+        "en": "Charging port",
+        "fr": "Prise de recharge",
+        "de": "Ladeanschluss"
+      },
+      "description": {
+        "vi": "Vị trí kết nối phương tiện với thiết bị sạc điện.",
+        "en": "Connection point linking the vehicle to electric charging equipment.",
+        "fr": "Point de connexion permettant de relier le véhicule à un équipement de recharge.",
+        "de": "Anschlusspunkt zur Verbindung des Fahrzeugs mit der Ladeinfrastruktur."
+      }
+    },
+    {
+      "id": "sadie-08",
+      "vehicle": "Sadie",
+      "part": "taillights",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/sadie/full/sadie-08.webp",
+      "thumb": "assets/gallery/sadie/thumb/sadie-08.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-sadie-xe-may-dien-cao-cap-cho-nu-co-gi-5146812.html",
+      "title": {
+        "vi": "Cụm đèn hậu phía sau",
+        "en": "Rear taillight assembly",
+        "fr": "Feux arrière",
+        "de": "Rückleuchten"
+      },
+      "description": {
+        "vi": "Thiết kế đèn hậu tạo điểm nhấn nhận diện ở phần đuôi xe.",
+        "en": "Rear lighting design providing clear signaling and brand recognition.",
+        "fr": "Ensemble de feux arrière assurant la signalisation et la signature visuelle.",
+        "de": "Heckleuchten-Design für klare Signalwirkung und markante Optik."
+      }
+    },
+    {
+      "id": "sadie-09",
+      "vehicle": "Sadie",
+      "part": "suspension",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/sadie/full/sadie-09.webp",
+      "thumb": "assets/gallery/sadie/thumb/sadie-09.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-sadie-xe-may-dien-cao-cap-cho-nu-co-gi-5146812.html",
+      "title": {
+        "vi": "Hệ thống giảm xóc và treo",
+        "en": "Suspension system",
+        "fr": "Système de suspension",
+        "de": "Federung und Fahrwerk"
+      },
+      "description": {
+        "vi": "Cụm giảm chấn hỗ trợ hấp thụ dao động mặt đường và giữ ổn định thân xe.",
+        "en": "Shock absorber and suspension components designed to smooth road impacts and maintain stability.",
+        "fr": "Amortisseurs et éléments de suspension absorbant les irrégularités de la route.",
+        "de": "Stoßdämpfer und Fahrwerkskomponenten zur Dämpfung von Fahrbahnunebenheiten."
+      }
+    },
+    {
+      "id": "sadie-10",
+      "vehicle": "Sadie",
+      "part": "headlights",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/sadie/full/sadie-10.webp",
+      "thumb": "assets/gallery/sadie/thumb/sadie-10.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
+      "title": {
+        "vi": "Cụm đèn chiếu sáng phía trước",
+        "en": "Front headlight assembly",
+        "fr": "Optiques avant",
+        "de": "Frontscheinwerfer"
+      },
+      "description": {
+        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
+        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
+        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
+        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
+      }
+    },
+    {
+      "id": "sadie-11",
+      "vehicle": "Sadie",
+      "part": "front_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/sadie/full/sadie-11.webp",
+      "thumb": "assets/gallery/sadie/thumb/sadie-11.webp",
+      "width": 620,
+      "height": 641,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
+      "title": {
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "sadie-12",
+      "vehicle": "Sadie",
+      "part": "scooter_cluster",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/sadie/full/sadie-12.webp",
+      "thumb": "assets/gallery/sadie/thumb/sadie-12.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
+      "title": {
+        "vi": "Màn hình đồng hồ xe máy điện",
+        "en": "Digital scooter display",
+        "fr": "Écran de tableau de bord",
+        "de": "Digitales Cockpit-Display"
+      },
+      "description": {
+        "vi": "Màn hình hiển thị tốc độ, trạng thái pin và thông tin vận hành ngay phía trước tay lái.",
+        "en": "Display screen showing speed, battery status, and riding information ahead of the handlebars.",
+        "fr": "Écran affichant la vitesse, le niveau de batterie et les informations de trajet.",
+        "de": "Display zur Anzeige von Geschwindigkeit, Batteriestand und Fahrdaten am Lenker."
       }
     },
     {
       "id": "sadie-13",
       "vehicle": "Sadie",
-      "part": "front_view",
-      "category": "exterior",
+      "part": "hub_motor",
+      "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/sadie/full/13-front-view.webp",
-      "thumb": "assets/gallery/sadie/thumb/13-front-view.webp",
-      "width": 1200,
-      "height": 800,
+      "src": "assets/gallery/sadie/full/sadie-13.webp",
+      "thumb": "assets/gallery/sadie/thumb/sadie-13.webp",
+      "width": 720,
+      "height": 540,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
       "title": {
-        "vi": "Góc nhìn chính diện đầu xe",
-        "en": "Front exterior view",
-        "fr": "Vue de face",
-        "de": "Frontansicht"
+        "vi": "Động cơ điện bánh sau",
+        "en": "Electric drive motor",
+        "fr": "Moteur électrique",
+        "de": "Elektrischer Antriebsmotor"
       },
       "description": {
-        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
-        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
-        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
-        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+        "vi": "Cụm động cơ điện tích hợp truyền động trực tiếp cho bánh xe máy điện.",
+        "en": "Electric motor assembly delivering drive power to the scooter wheel.",
+        "fr": "Ensemble moteur électrique assurant la propulsion du deux-roues.",
+        "de": "Elektromotor zur Kraftübertragung auf das Hinterrad."
       }
     },
     {
       "id": "sadie-14",
       "vehicle": "Sadie",
-      "part": "rear_view",
-      "category": "exterior",
+      "part": "showroom_view",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/sadie/full/14-rear-view.webp",
-      "thumb": "assets/gallery/sadie/thumb/14-rear-view.webp",
-      "width": 696,
-      "height": 464,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
-      "title": {
-        "vi": "Góc nhìn phần đuôi xe",
-        "en": "Rear exterior view",
-        "fr": "Vue arrière",
-        "de": "Heckansicht"
-      },
-      "description": {
-        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
-        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
-        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
-        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
-      }
-    },
-    {
-      "id": "sadie-15",
-      "vehicle": "Sadie",
-      "part": "front_view",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/15-front-view.webp",
-      "thumb": "assets/gallery/sadie/thumb/15-front-view.webp",
-      "width": 620,
-      "height": 641,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
-      "title": {
-        "vi": "Góc nhìn chính diện đầu xe",
-        "en": "Front exterior view",
-        "fr": "Vue de face",
-        "de": "Frontansicht"
-      },
-      "description": {
-        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
-        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
-        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
-        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
-      }
-    },
-    {
-      "id": "sadie-16",
-      "vehicle": "Sadie",
-      "part": "rear_view",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/16-rear-view.webp",
-      "thumb": "assets/gallery/sadie/thumb/16-rear-view.webp",
-      "width": 640,
-      "height": 550,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
-      "title": {
-        "vi": "Góc nhìn phần đuôi xe",
-        "en": "Rear exterior view",
-        "fr": "Vue arrière",
-        "de": "Heckansicht"
-      },
-      "description": {
-        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
-        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
-        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
-        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
-      }
-    },
-    {
-      "id": "sadie-17",
-      "vehicle": "Sadie",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/17-exterior-general.webp",
-      "thumb": "assets/gallery/sadie/thumb/17-exterior-general.webp",
-      "width": 1200,
-      "height": 644,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "sadie-18",
-      "vehicle": "Sadie",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/18-exterior-general.webp",
-      "thumb": "assets/gallery/sadie/thumb/18-exterior-general.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "sadie-19",
-      "vehicle": "Sadie",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/19-exterior-general.webp",
-      "thumb": "assets/gallery/sadie/thumb/19-exterior-general.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "sadie-20",
-      "vehicle": "Sadie",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/sadie/full/20-exterior-general.webp",
-      "thumb": "assets/gallery/sadie/thumb/20-exterior-general.webp",
+      "src": "assets/gallery/sadie/full/sadie-14.webp",
+      "thumb": "assets/gallery/sadie/thumb/sadie-14.webp",
       "width": 1200,
       "height": 675,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-sadie",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
       }
     }
   ]

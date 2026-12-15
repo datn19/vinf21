@@ -5,59 +5,83 @@
     {
       "id": "amio-01",
       "vehicle": "Amio",
-      "part": "exterior_general",
+      "part": "side_profile",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/amio/full/01-exterior-general.webp",
-      "thumb": "assets/gallery/amio/thumb/01-exterior-general.webp",
+      "src": "assets/gallery/amio/full/amio-01.webp",
+      "thumb": "assets/gallery/amio/thumb/amio-01.webp",
       "width": 1200,
       "height": 637,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
       }
     },
     {
       "id": "amio-02",
       "vehicle": "Amio",
-      "part": "cockpit_overview",
+      "part": "scooter_cluster",
       "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/amio/full/02-cockpit-overview.webp",
-      "thumb": "assets/gallery/amio/thumb/02-cockpit-overview.webp",
+      "src": "assets/gallery/amio/full/amio-02.webp",
+      "thumb": "assets/gallery/amio/thumb/amio-02.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
       "title": {
-        "vi": "Khoang lái và táp-lô",
-        "en": "Cockpit and dashboard",
-        "fr": "Poste de conduite et planche de bord",
-        "de": "Cockpit und Armaturenbrett"
+        "vi": "Màn hình đồng hồ xe máy điện",
+        "en": "Digital scooter display",
+        "fr": "Écran de tableau de bord",
+        "de": "Digitales Cockpit-Display"
       },
       "description": {
-        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
-        "en": "Overview of the dashboard architecture and driver seating area.",
-        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
-        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
+        "vi": "Màn hình hiển thị tốc độ, trạng thái pin và thông tin vận hành ngay phía trước tay lái.",
+        "en": "Display screen showing speed, battery status, and riding information ahead of the handlebars.",
+        "fr": "Écran affichant la vitesse, le niveau de batterie et les informations de trajet.",
+        "de": "Display zur Anzeige von Geschwindigkeit, Batteriestand und Fahrdaten am Lenker."
       }
     },
     {
       "id": "amio-03",
       "vehicle": "Amio",
+      "part": "hub_motor",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/amio/full/amio-03.webp",
+      "thumb": "assets/gallery/amio/thumb/amio-03.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
+      "title": {
+        "vi": "Động cơ điện bánh sau",
+        "en": "Electric drive motor",
+        "fr": "Moteur électrique",
+        "de": "Elektrischer Antriebsmotor"
+      },
+      "description": {
+        "vi": "Cụm động cơ điện tích hợp truyền động trực tiếp cho bánh xe máy điện.",
+        "en": "Electric motor assembly delivering drive power to the scooter wheel.",
+        "fr": "Ensemble moteur électrique assurant la propulsion du deux-roues.",
+        "de": "Elektromotor zur Kraftübertragung auf das Hinterrad."
+      }
+    },
+    {
+      "id": "amio-04",
+      "vehicle": "Amio",
       "part": "wheels",
       "category": "details",
       "variant": null,
-      "src": "assets/gallery/amio/full/03-wheels.webp",
-      "thumb": "assets/gallery/amio/thumb/03-wheels.webp",
+      "src": "assets/gallery/amio/full/amio-04.webp",
+      "thumb": "assets/gallery/amio/thumb/amio-04.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
@@ -75,99 +99,75 @@
       }
     },
     {
-      "id": "amio-04",
-      "vehicle": "Amio",
-      "part": "brakes",
-      "category": "powertrain",
-      "variant": null,
-      "src": "assets/gallery/amio/full/04-brakes.webp",
-      "thumb": "assets/gallery/amio/thumb/04-brakes.webp",
-      "width": 1200,
-      "height": 900,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
-      "title": {
-        "vi": "Hệ thống phanh",
-        "en": "Braking system",
-        "fr": "Système de freinage",
-        "de": "Bremssystem"
-      },
-      "description": {
-        "vi": "Cận cảnh cụm phanh hỗ trợ kiểm soát tốc độ và dừng xe an toàn.",
-        "en": "Close-up of the brake assembly supporting controlled deceleration and stopping.",
-        "fr": "Gros plan sur l'ensemble de freinage assurant le ralentissement et l'arrêt.",
-        "de": "Nahaufnahme der Bremsanlage für kontrolliertes Verzögern und Anhalten."
-      }
-    },
-    {
       "id": "amio-05",
       "vehicle": "Amio",
-      "part": "front_view",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/amio/full/05-front-view.webp",
-      "thumb": "assets/gallery/amio/thumb/05-front-view.webp",
+      "src": "assets/gallery/amio/full/amio-05.webp",
+      "thumb": "assets/gallery/amio/thumb/amio-05.webp",
       "width": 1200,
       "height": 636,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
       "title": {
-        "vi": "Góc nhìn chính diện đầu xe",
-        "en": "Front exterior view",
-        "fr": "Vue de face",
-        "de": "Frontansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
-        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
-        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
-        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "amio-06",
       "vehicle": "Amio",
-      "part": "side_profile",
-      "category": "exterior",
+      "part": "scooter_saddle",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/amio/full/06-side-profile.webp",
-      "thumb": "assets/gallery/amio/thumb/06-side-profile.webp",
+      "src": "assets/gallery/amio/full/amio-06.webp",
+      "thumb": "assets/gallery/amio/thumb/amio-06.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
       "title": {
-        "vi": "Góc nhìn ngang thân xe",
-        "en": "Side profile view",
-        "fr": "Vue de profil",
-        "de": "Seitenansicht"
+        "vi": "Thiết kế yên xe",
+        "en": "Saddle and seating",
+        "fr": "Selle biplace",
+        "de": "Sitzbank"
       },
       "description": {
-        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
-        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
-        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
-        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+        "vi": "Yên xe bố trí vị trí ngồi cho người lái và người ngồi sau trong các chuyến đi đô thị.",
+        "en": "Contoured saddle designed for rider and passenger comfort in urban commuting.",
+        "fr": "Selle conçue pour le confort du conducteur et du passager en ville.",
+        "de": "Ergonomisch geformte Sitzbank für Fahrer und Mitfahrer im Stadtverkehr."
       }
     },
     {
       "id": "amio-07",
       "vehicle": "Amio",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "scooter_footboard",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/amio/full/07-exterior-general.webp",
-      "thumb": "assets/gallery/amio/thumb/07-exterior-general.webp",
+      "src": "assets/gallery/amio/full/amio-07.webp",
+      "thumb": "assets/gallery/amio/thumb/amio-07.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Sàn để chân",
+        "en": "Footboard area",
+        "fr": "Plancher repose-pieds",
+        "de": "Trittbrett"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Khu vực sàn để chân bằng phẳng giúp tư thế ngồi thoải mái khi di chuyển.",
+        "en": "Flat floorboard space supporting a relaxed riding posture.",
+        "fr": "Plancher plat offrant une position de conduite détendue.",
+        "de": "Flaches Trittbrett für eine entspannte Sitzhaltung während der Fahrt."
       }
     }
   ]

@@ -5,25 +5,25 @@
     {
       "id": "vf8-01",
       "vehicle": "VF 8",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf8/full/01-exterior-general.webp",
-      "thumb": "assets/gallery/vf8/thumb/01-exterior-general.webp",
-      "width": 1170,
-      "height": 602,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
+      "src": "assets/gallery/vf8/full/vf8-01.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-01.webp",
+      "width": 1200,
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale.jpg",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
@@ -32,8 +32,8 @@
       "part": "interior_overview",
       "category": "interior",
       "variant": null,
-      "src": "assets/gallery/vf8/full/02-interior-overview.webp",
-      "thumb": "assets/gallery/vf8/thumb/02-interior-overview.webp",
+      "src": "assets/gallery/vf8/full/vf8-02.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-02.webp",
       "width": 1200,
       "height": 1200,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
@@ -53,542 +53,158 @@
     {
       "id": "vf8-03",
       "vehicle": "VF 8",
-      "part": "interior_overview",
-      "category": "interior",
+      "part": "frunk",
+      "category": "cargo",
       "variant": null,
-      "src": "assets/gallery/vf8/full/03-interior-overview.webp",
-      "thumb": "assets/gallery/vf8/thumb/03-interior-overview.webp",
+      "src": "assets/gallery/vf8/full/vf8-03.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-03.webp",
       "width": 1200,
-      "height": 676,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF8_at_Hillsdale_Shopping_Center.jpg",
       "title": {
-        "vi": "Toàn cảnh khoang nội thất",
-        "en": "Interior cabin overview",
-        "fr": "Vue d'ensemble de l'habitacle",
-        "de": "Gesamtansicht des Innenraums"
+        "vi": "Cốp chứa đồ phía trước",
+        "en": "Front storage compartment",
+        "fr": "Coffre avant",
+        "de": "Vorderer Stauraum (Frunk)"
       },
       "description": {
-        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
-        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
-        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
-        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+        "vi": "Ngăn chứa đồ bổ sung phía trước dành cho các vật dụng gọn nhẹ hoặc bộ sạc di động.",
+        "en": "Additional front compartment suitable for compact items or portable charging cables.",
+        "fr": "Compartiment avant supplémentaire pour les petits objets ou câbles de recharge.",
+        "de": "Zusätzliches Staufach vorn für kompakte Gegenstände oder Ladekabel."
       }
     },
     {
       "id": "vf8-04",
       "vehicle": "VF 8",
-      "part": "interior_overview",
+      "part": "rear_seats",
       "category": "interior",
       "variant": null,
-      "src": "assets/gallery/vf8/full/04-interior-overview.webp",
-      "thumb": "assets/gallery/vf8/thumb/04-interior-overview.webp",
+      "src": "assets/gallery/vf8/full/vf8-04.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-04.webp",
       "width": 1200,
       "height": 676,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
       "title": {
-        "vi": "Toàn cảnh khoang nội thất",
-        "en": "Interior cabin overview",
-        "fr": "Vue d'ensemble de l'habitacle",
-        "de": "Gesamtansicht des Innenraums"
+        "vi": "Hàng ghế sau và khoảng để chân",
+        "en": "Rear seats and legroom",
+        "fr": "Banquette arrière et espace aux jambes",
+        "de": "Rücksitze und Beinfreiheit"
       },
       "description": {
-        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
-        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
-        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
-        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+        "vi": "Không gian hàng ghế phía sau dành cho hành khách cùng khoảng để chân thực tế.",
+        "en": "Rear passenger seating area showing cabin space and legroom.",
+        "fr": "Espace destiné aux passagers arrière mettant en avant le dégagement aux jambes.",
+        "de": "Fondbereich für Passagiere mit Blick auf Sitzgestaltung und Beinfreiheit."
       }
     },
     {
       "id": "vf8-05",
       "vehicle": "VF 8",
-      "part": "infotainment",
+      "part": "cockpit_overview",
       "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/vf8/full/05-infotainment.webp",
-      "thumb": "assets/gallery/vf8/thumb/05-infotainment.webp",
+      "src": "assets/gallery/vf8/full/vf8-05.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-05.webp",
       "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF8_at_Hillsdale_Shopping_Center.jpg",
+      "height": 676,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
       "title": {
-        "vi": "Màn hình giải trí trung tâm",
-        "en": "Central infotainment display",
-        "fr": "Écran multimédia central",
-        "de": "Zentrales Infotainment-Display"
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
       },
       "description": {
-        "vi": "Màn hình trung tâm phục vụ hiển thị thông tin vận hành, bản đồ và điều khiển tiện ích trên xe.",
-        "en": "Central display used for vehicle information, navigation, and in-cabin controls.",
-        "fr": "Écran central dédié aux informations de conduite, à la navigation et aux commandes de bord.",
-        "de": "Zentraler Bildschirm für Fahrzeuginformationen, Navigation und Komfortfunktionen."
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
       }
     },
     {
       "id": "vf8-06",
       "vehicle": "VF 8",
-      "part": "battery_pack",
-      "category": "battery",
+      "part": "headlights",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/vf8/full/06-battery-pack.webp",
-      "thumb": "assets/gallery/vf8/thumb/06-battery-pack.webp",
+      "src": "assets/gallery/vf8/full/vf8-06.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-06.webp",
       "width": 1200,
       "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_10.jpg",
       "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
+        "vi": "Cụm đèn chiếu sáng phía trước",
+        "en": "Front headlight assembly",
+        "fr": "Optiques avant",
+        "de": "Frontscheinwerfer"
       },
       "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
+        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
+        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
+        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
+        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
       }
     },
     {
       "id": "vf8-07",
       "vehicle": "VF 8",
-      "part": "battery_pack",
-      "category": "battery",
+      "part": "wheels",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/vf8/full/07-battery-pack.webp",
-      "thumb": "assets/gallery/vf8/thumb/07-battery-pack.webp",
+      "src": "assets/gallery/vf8/full/vf8-07.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-07.webp",
       "width": 1200,
       "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_10.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_12.jpg",
       "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
+        "vi": "Mâm xe và bộ lốp",
+        "en": "Wheels and tires",
+        "fr": "Jantes et pneumatiques",
+        "de": "Felgen und Bereifung"
       },
       "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
+        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
+        "en": "Close-up of the wheel rim design and tire fitment.",
+        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
+        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
       }
     },
     {
       "id": "vf8-08",
       "vehicle": "VF 8",
-      "part": "battery_pack",
-      "category": "battery",
+      "part": "logo_grille",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/vf8/full/08-battery-pack.webp",
-      "thumb": "assets/gallery/vf8/thumb/08-battery-pack.webp",
+      "src": "assets/gallery/vf8/full/vf8-08.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-08.webp",
       "width": 1200,
       "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_11.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_13.jpg",
       "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
+        "vi": "Logo và nhận diện mặt ca-lăng",
+        "en": "Logo and front fascia detail",
+        "fr": "Logo et calandre avant",
+        "de": "Logo und Frontpartie-Detail"
       },
       "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
+        "vi": "Chi tiết biểu trưng chữ V cùng phần đầu xe tạo nét đặc trưng của thương hiệu.",
+        "en": "Signature V-emblem and front grille area highlighting brand identity.",
+        "fr": "Emblème en V et détails de la face avant soulignant l'identité de la marque.",
+        "de": "Markantes V-Emblem und Gestaltung der Fahrzeugfront."
       }
     },
     {
       "id": "vf8-09",
       "vehicle": "VF 8",
-      "part": "battery_pack",
-      "category": "battery",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/09-battery-pack.webp",
-      "thumb": "assets/gallery/vf8/thumb/09-battery-pack.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_12.jpg",
-      "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
-      },
-      "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
-      }
-    },
-    {
-      "id": "vf8-10",
-      "vehicle": "VF 8",
-      "part": "battery_pack",
-      "category": "battery",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/10-battery-pack.webp",
-      "thumb": "assets/gallery/vf8/thumb/10-battery-pack.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_13.jpg",
-      "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
-      },
-      "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
-      }
-    },
-    {
-      "id": "vf8-11",
-      "vehicle": "VF 8",
-      "part": "battery_pack",
-      "category": "battery",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/11-battery-pack.webp",
-      "thumb": "assets/gallery/vf8/thumb/11-battery-pack.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_2.jpg",
-      "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
-      },
-      "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
-      }
-    },
-    {
-      "id": "vf8-12",
-      "vehicle": "VF 8",
-      "part": "battery_pack",
-      "category": "battery",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/12-battery-pack.webp",
-      "thumb": "assets/gallery/vf8/thumb/12-battery-pack.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_3.jpg",
-      "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
-      },
-      "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
-      }
-    },
-    {
-      "id": "vf8-13",
-      "vehicle": "VF 8",
-      "part": "battery_pack",
-      "category": "battery",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/13-battery-pack.webp",
-      "thumb": "assets/gallery/vf8/thumb/13-battery-pack.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_4.jpg",
-      "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
-      },
-      "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
-      }
-    },
-    {
-      "id": "vf8-14",
-      "vehicle": "VF 8",
-      "part": "battery_pack",
-      "category": "battery",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/14-battery-pack.webp",
-      "thumb": "assets/gallery/vf8/thumb/14-battery-pack.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_5.jpg",
-      "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
-      },
-      "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
-      }
-    },
-    {
-      "id": "vf8-15",
-      "vehicle": "VF 8",
-      "part": "battery_pack",
-      "category": "battery",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/15-battery-pack.webp",
-      "thumb": "assets/gallery/vf8/thumb/15-battery-pack.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_6.jpg",
-      "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
-      },
-      "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
-      }
-    },
-    {
-      "id": "vf8-16",
-      "vehicle": "VF 8",
-      "part": "battery_pack",
-      "category": "battery",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/16-battery-pack.webp",
-      "thumb": "assets/gallery/vf8/thumb/16-battery-pack.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_7.jpg",
-      "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
-      },
-      "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
-      }
-    },
-    {
-      "id": "vf8-17",
-      "vehicle": "VF 8",
-      "part": "battery_pack",
-      "category": "battery",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/17-battery-pack.webp",
-      "thumb": "assets/gallery/vf8/thumb/17-battery-pack.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_8.jpg",
-      "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
-      },
-      "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
-      }
-    },
-    {
-      "id": "vf8-18",
-      "vehicle": "VF 8",
-      "part": "battery_pack",
-      "category": "battery",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/18-battery-pack.webp",
-      "thumb": "assets/gallery/vf8/thumb/18-battery-pack.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_9.jpg",
-      "title": {
-        "vi": "Bộ pin và khoang chứa pin",
-        "en": "Battery pack and compartment",
-        "fr": "Batterie et compartiment batterie",
-        "de": "Batteriepaket und Batteriefach"
-      },
-      "description": {
-        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
-        "en": "Battery module and housing supplying electrical energy for propulsion.",
-        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
-        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
-      }
-    },
-    {
-      "id": "vf8-19",
-      "vehicle": "VF 8",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/19-exterior-general.webp",
-      "thumb": "assets/gallery/vf8/thumb/19-exterior-general.webp",
-      "width": 1200,
-      "height": 636,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf8-20",
-      "vehicle": "VF 8",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/20-exterior-general.webp",
-      "thumb": "assets/gallery/vf8/thumb/20-exterior-general.webp",
-      "width": 724,
-      "height": 384,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf8-21",
-      "vehicle": "VF 8",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/21-exterior-general.webp",
-      "thumb": "assets/gallery/vf8/thumb/21-exterior-general.webp",
-      "width": 1074,
-      "height": 1074,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf8-22",
-      "vehicle": "VF 8",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/22-exterior-general.webp",
-      "thumb": "assets/gallery/vf8/thumb/22-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf8-23",
-      "vehicle": "VF 8",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/23-exterior-general.webp",
-      "thumb": "assets/gallery/vf8/thumb/23-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf8-24",
-      "vehicle": "VF 8",
-      "part": "exterior_general",
-      "category": "exterior",
-      "variant": null,
-      "src": "assets/gallery/vf8/full/24-exterior-general.webp",
-      "thumb": "assets/gallery/vf8/thumb/24-exterior-general.webp",
-      "width": 1200,
-      "height": 600,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
-      "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
-      },
-      "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
-      }
-    },
-    {
-      "id": "vf8-25",
-      "vehicle": "VF 8",
       "part": "front_view",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf8/full/25-front-view.webp",
-      "thumb": "assets/gallery/vf8/thumb/25-front-view.webp",
-      "width": 800,
-      "height": 533,
-      "source": "https://commons.wikimedia.org/wiki/File:2022_Vinfast_VF8_front_view.jpg",
+      "src": "assets/gallery/vf8/full/vf8-09.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-09.webp",
+      "width": 1200,
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_3.jpg",
       "title": {
         "vi": "Góc nhìn chính diện đầu xe",
         "en": "Front exterior view",
@@ -603,171 +219,819 @@
       }
     },
     {
-      "id": "vf8-26",
+      "id": "vf8-10",
       "vehicle": "VF 8",
-      "part": "real_urban",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf8/full/26-real-urban.webp",
-      "thumb": "assets/gallery/vf8/thumb/26-real-urban.webp",
+      "src": "assets/gallery/vf8/full/vf8-10.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-10.webp",
       "width": 1200,
-      "height": 675,
-      "source": "https://commons.wikimedia.org/wiki/File:Newone-White_electric_SUV_VinFast_VF_8_Plus_04.jpg",
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_4.jpg",
       "title": {
-        "vi": "Bối cảnh di chuyển đô thị",
-        "en": "Urban environment view",
-        "fr": "Environnement urbain",
-        "de": "Im städtischen Umfeld"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Mẫu xe trong không gian phố xá đô thị hằng ngày.",
-        "en": "The vehicle pictured in an everyday city environment.",
-        "fr": "Le véhicule photographié dans un cadre urbain quotidien.",
-        "de": "Das Fahrzeug im alltäglichen Stadtbild."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "vf8-11",
+      "vehicle": "VF 8",
+      "part": "rear_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-11.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-11.webp",
+      "width": 1200,
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_5.jpg",
+      "title": {
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
+      }
+    },
+    {
+      "id": "vf8-12",
+      "vehicle": "VF 8",
+      "part": "rear_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-12.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-12.webp",
+      "width": 1200,
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_6.jpg",
+      "title": {
+        "vi": "Góc nhìn phần đuôi xe",
+        "en": "Rear exterior view",
+        "fr": "Vue arrière",
+        "de": "Heckansicht"
+      },
+      "description": {
+        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
+        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
+        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
+        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
+      }
+    },
+    {
+      "id": "vf8-13",
+      "vehicle": "VF 8",
+      "part": "rear_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-13.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-13.webp",
+      "width": 1200,
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_7.jpg",
+      "title": {
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
+      }
+    },
+    {
+      "id": "vf8-14",
+      "vehicle": "VF 8",
+      "part": "taillights",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-14.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-14.webp",
+      "width": 1200,
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_at_Hillsdale_8.jpg",
+      "title": {
+        "vi": "Cụm đèn hậu phía sau",
+        "en": "Rear taillight assembly",
+        "fr": "Feux arrière",
+        "de": "Rückleuchten"
+      },
+      "description": {
+        "vi": "Thiết kế đèn hậu tạo điểm nhấn nhận diện ở phần đuôi xe.",
+        "en": "Rear lighting design providing clear signaling and brand recognition.",
+        "fr": "Ensemble de feux arrière assurant la signalisation et la signature visuelle.",
+        "de": "Heckleuchten-Design für klare Signalwirkung und markante Optik."
+      }
+    },
+    {
+      "id": "vf8-15",
+      "vehicle": "VF 8",
+      "part": "front_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-15.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-15.webp",
+      "width": 1200,
+      "height": 636,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
+      "title": {
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "vf8-16",
+      "vehicle": "VF 8",
+      "part": "front_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-16.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-16.webp",
+      "width": 724,
+      "height": 384,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
+      "title": {
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "vf8-17",
+      "vehicle": "VF 8",
+      "part": "real_road",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-17.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-17.webp",
+      "width": 1074,
+      "height": 1074,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
+      "title": {
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
+      },
+      "description": {
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
+      }
+    },
+    {
+      "id": "vf8-18",
+      "vehicle": "VF 8",
+      "part": "overhead_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-18.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-18.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8",
+      "title": {
+        "vi": "Góc nhìn từ trên cao",
+        "en": "Overhead exterior view",
+        "fr": "Vue plongeante",
+        "de": "Draufsicht"
+      },
+      "description": {
+        "vi": "Góc quan sát từ phía trên thể hiện tổng thể thiết kế mui xe và đường nét thân vỏ.",
+        "en": "Elevated perspective showing the roof profile and overall body contours.",
+        "fr": "Perspective en plongée dévoilant le pavillon et les contours généraux.",
+        "de": "Erhöhte Perspektive auf Dachlinie und gesamte Karosserieform."
+      }
+    },
+    {
+      "id": "vf8-19",
+      "vehicle": "VF 8",
+      "part": "front_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-19.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-19.webp",
+      "width": 800,
+      "height": 533,
+      "source": "https://commons.wikimedia.org/wiki/File:2022_Vinfast_VF8_front_view.jpg",
+      "title": {
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "vf8-20",
+      "vehicle": "VF 8",
+      "part": "rear_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-20.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-20.webp",
+      "width": 1200,
+      "height": 960,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF_8_Greater_Toronto_Area,_Canada_(1).jpg",
+      "title": {
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
+      }
+    },
+    {
+      "id": "vf8-21",
+      "vehicle": "VF 8",
+      "part": "rear_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-21.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-21.webp",
+      "width": 1200,
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8.jpg",
+      "title": {
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
+      }
+    },
+    {
+      "id": "vf8-22",
+      "vehicle": "VF 8",
+      "part": "rear_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-22.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-22.webp",
+      "width": 1200,
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_2.jpg",
+      "title": {
+        "vi": "Góc nhìn phần đuôi xe",
+        "en": "Rear exterior view",
+        "fr": "Vue arrière",
+        "de": "Heckansicht"
+      },
+      "description": {
+        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
+        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
+        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
+        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
+      }
+    },
+    {
+      "id": "vf8-23",
+      "vehicle": "VF 8",
+      "part": "showroom_view",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-23.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-23.webp",
+      "width": 1200,
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_3.jpg",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "vf8-24",
+      "vehicle": "VF 8",
+      "part": "showroom_view",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-24.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-24.webp",
+      "width": 1200,
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_4.jpg",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "vf8-25",
+      "vehicle": "VF 8",
+      "part": "frunk",
+      "category": "cargo",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-25.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-25.webp",
+      "width": 1200,
+      "height": 904,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_5.jpg",
+      "title": {
+        "vi": "Cốp chứa đồ phía trước",
+        "en": "Front storage compartment",
+        "fr": "Coffre avant",
+        "de": "Vorderer Stauraum (Frunk)"
+      },
+      "description": {
+        "vi": "Ngăn chứa đồ bổ sung phía trước dành cho các vật dụng gọn nhẹ hoặc bộ sạc di động.",
+        "en": "Additional front compartment suitable for compact items or portable charging cables.",
+        "fr": "Compartiment avant supplémentaire pour les petits objets ou câbles de recharge.",
+        "de": "Zusätzliches Staufach vorn für kompakte Gegenstände oder Ladekabel."
+      }
+    },
+    {
+      "id": "vf8-26",
+      "vehicle": "VF 8",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-26.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-26.webp",
+      "width": 664,
+      "height": 374,
+      "source": "https://vinfastauto.us/vehicles/vf-8",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
       }
     },
     {
       "id": "vf8-27",
       "vehicle": "VF 8",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf8/full/27-exterior-general.webp",
-      "thumb": "assets/gallery/vf8/thumb/27-exterior-general.webp",
+      "src": "assets/gallery/vf8/full/vf8-27.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-27.webp",
       "width": 1200,
-      "height": 960,
-      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF_8_Greater_Toronto_Area,_Canada_(1).jpg",
+      "height": 499,
+      "source": "https://vinfastauto.us/vehicles/vf-8",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "vf8-28",
       "vehicle": "VF 8",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "headlights",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/vf8/full/28-exterior-general.webp",
-      "thumb": "assets/gallery/vf8/thumb/28-exterior-general.webp",
+      "src": "assets/gallery/vf8/full/vf8-28.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-28.webp",
       "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8.jpg",
+      "height": 870,
+      "source": "https://vinfastauto.us/vehicles/vf-8",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Cụm đèn chiếu sáng phía trước",
+        "en": "Front headlight assembly",
+        "fr": "Optiques avant",
+        "de": "Frontscheinwerfer"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
+        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
+        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
+        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
       }
     },
     {
       "id": "vf8-29",
       "vehicle": "VF 8",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "sunroof",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/vf8/full/29-exterior-general.webp",
-      "thumb": "assets/gallery/vf8/thumb/29-exterior-general.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_2.jpg",
+      "src": "assets/gallery/vf8/full/vf8-29.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-29.webp",
+      "width": 684,
+      "height": 496,
+      "source": "https://vinfastauto.us/vehicles/vf-8",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Trần xe và cửa sổ trời",
+        "en": "Roof lining and sunroof",
+        "fr": "Pavillon et toit vitré",
+        "de": "Dachhimmel und Glasdach"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Khu vực trần xe giúp tăng cảm giác thoáng sáng cho khoang hành khách trên các phiên bản được trang bị.",
+        "en": "Upper cabin roof area enhancing natural light on equipped trims.",
+        "fr": "Partie supérieure de l'habitacle apportant davantage de luminosité sur les versions équipées.",
+        "de": "Dachbereich im Innenraum für mehr Lichteinfall bei entsprechend ausgestatteten Varianten."
       }
     },
     {
       "id": "vf8-30",
       "vehicle": "VF 8",
-      "part": "exterior_general",
+      "part": "rear_view",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf8/full/30-exterior-general.webp",
-      "thumb": "assets/gallery/vf8/thumb/30-exterior-general.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_3.jpg",
+      "src": "assets/gallery/vf8/full/vf8-30.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-30.webp",
+      "width": 684,
+      "height": 496,
+      "source": "https://vinfastauto.us/vehicles/vf-8",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nhìn phần đuôi xe",
+        "en": "Rear exterior view",
+        "fr": "Vue arrière",
+        "de": "Heckansicht"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
+        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
+        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
+        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
       }
     },
     {
       "id": "vf8-31",
       "vehicle": "VF 8",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "steering_wheel",
+      "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/vf8/full/31-exterior-general.webp",
-      "thumb": "assets/gallery/vf8/thumb/31-exterior-general.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_4.jpg",
+      "src": "assets/gallery/vf8/full/vf8-31.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-31.webp",
+      "width": 684,
+      "height": 496,
+      "source": "https://vinfastauto.us/vehicles/vf-8",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Vô lăng và cụm điều khiển",
+        "en": "Steering wheel and controls",
+        "fr": "Volant et commandes",
+        "de": "Lenkrad und Bedienelemente"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Khu vực vô lăng dành cho người lái, tích hợp các phím điều khiển chức năng tùy theo phiên bản trang bị.",
+        "en": "Driver steering wheel area with integrated function controls depending on the vehicle trim.",
+        "fr": "Zone du volant dédiée au conducteur, intégrant des commandes de fonction selon la finition.",
+        "de": "Lenkradbereich für den Fahrer mit integrierten Funktionstasten je nach Ausstattungsvariante."
       }
     },
     {
       "id": "vf8-32",
       "vehicle": "VF 8",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "rear_seats",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/vf8/full/32-exterior-general.webp",
-      "thumb": "assets/gallery/vf8/thumb/32-exterior-general.webp",
-      "width": 1200,
-      "height": 904,
-      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF8_5.jpg",
+      "src": "assets/gallery/vf8/full/vf8-32.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-32.webp",
+      "width": 684,
+      "height": 496,
+      "source": "https://vinfastauto.us/vehicles/vf-8",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Hàng ghế sau và khoảng để chân",
+        "en": "Rear seats and legroom",
+        "fr": "Banquette arrière et espace aux jambes",
+        "de": "Rücksitze und Beinfreiheit"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Không gian hàng ghế phía sau dành cho hành khách cùng khoảng để chân thực tế.",
+        "en": "Rear passenger seating area showing cabin space and legroom.",
+        "fr": "Espace destiné aux passagers arrière mettant en avant le dégagement aux jambes.",
+        "de": "Fondbereich für Passagiere mit Blick auf Sitzgestaltung und Beinfreiheit."
+      }
+    },
+    {
+      "id": "vf8-33",
+      "vehicle": "VF 8",
+      "part": "door_panel",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-33.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-33.webp",
+      "width": 684,
+      "height": 496,
+      "source": "https://vinfastauto.us/vehicles/vf-8",
+      "title": {
+        "vi": "Tấm ốp cửa nội thất",
+        "en": "Interior door panel",
+        "fr": "Panneau de porte intérieur",
+        "de": "Türverkleidung innen"
+      },
+      "description": {
+        "vi": "Cận cảnh tapi cửa với tay nắm đóng mở, phím chỉnh kính và ngăn chứa đồ bên hông.",
+        "en": "Door trim featuring pull handle, window switches, and side storage pocket.",
+        "fr": "Garniture de porte intégrant la poignée, les commandes de vitres et le bac de rangement.",
+        "de": "Innenverkleidung der Tür mit Griff, Fensterhebern und seitlichem Ablagefach."
+      }
+    },
+    {
+      "id": "vf8-34",
+      "vehicle": "VF 8",
+      "part": "steering_wheel",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-34.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-34.webp",
+      "width": 684,
+      "height": 496,
+      "source": "https://vinfastauto.us/vehicles/vf-8",
+      "title": {
+        "vi": "Vô lăng và cụm điều khiển",
+        "en": "Steering wheel and controls",
+        "fr": "Volant et commandes",
+        "de": "Lenkrad und Bedienelemente"
+      },
+      "description": {
+        "vi": "Khu vực vô lăng dành cho người lái, tích hợp các phím điều khiển chức năng tùy theo phiên bản trang bị.",
+        "en": "Driver steering wheel area with integrated function controls depending on the vehicle trim.",
+        "fr": "Zone du volant dédiée au conducteur, intégrant des commandes de fonction selon la finition.",
+        "de": "Lenkradbereich für den Fahrer mit integrierten Funktionstasten je nach Ausstattungsvariante."
+      }
+    },
+    {
+      "id": "vf8-35",
+      "vehicle": "VF 8",
+      "part": "cockpit_overview",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-35.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-35.webp",
+      "width": 1200,
+      "height": 532,
+      "source": "https://vinfastauto.us/vehicles/vf-8",
+      "title": {
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
+      },
+      "description": {
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
+      }
+    },
+    {
+      "id": "vf8-36",
+      "vehicle": "VF 8",
+      "part": "infotainment",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-36.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-36.webp",
+      "width": 1200,
+      "height": 531,
+      "source": "https://vinfastauto.us/vehicles/vf-8",
+      "title": {
+        "vi": "Màn hình giải trí trung tâm",
+        "en": "Central infotainment display",
+        "fr": "Écran multimédia central",
+        "de": "Zentrales Infotainment-Display"
+      },
+      "description": {
+        "vi": "Màn hình trung tâm phục vụ hiển thị thông tin vận hành, bản đồ và điều khiển tiện ích trên xe.",
+        "en": "Central display used for vehicle information, navigation, and in-cabin controls.",
+        "fr": "Écran central dédié aux informations de conduite, à la navigation et aux commandes de bord.",
+        "de": "Zentraler Bildschirm für Fahrzeuginformationen, Navigation und Komfortfunktionen."
+      }
+    },
+    {
+      "id": "vf8-37",
+      "vehicle": "VF 8",
+      "part": "real_road",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-37.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-37.webp",
+      "width": 1200,
+      "height": 951,
+      "source": "https://vinfastauto.us/vehicles/vf-8",
+      "title": {
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
+      },
+      "description": {
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
+      }
+    },
+    {
+      "id": "vf8-38",
+      "vehicle": "VF 8",
+      "part": "charging_action",
+      "category": "battery",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-38.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-38.webp",
+      "width": 1200,
+      "height": 637,
+      "source": "https://vinfastauto.us/vehicles/vf-8",
+      "title": {
+        "vi": "Kết nối tại trạm sạc",
+        "en": "Vehicle at charging station",
+        "fr": "Véhicule en charge",
+        "de": "Fahrzeug an der Ladestation"
+      },
+      "description": {
+        "vi": "Hình ảnh phương tiện đang thực hiện kết nối nạp năng lượng tại trụ sạc điện.",
+        "en": "View of the vehicle connected to an electric charging point.",
+        "fr": "Vue du véhicule raccordé à une borne de recharge électrique.",
+        "de": "Ansicht des Fahrzeugs beim Ladevorgang an einer Ladestation."
+      }
+    },
+    {
+      "id": "vf8-39",
+      "vehicle": "VF 8",
+      "part": "real_road",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-39.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-39.webp",
+      "width": 1200,
+      "height": 636,
+      "source": "https://vinfastauto.us/vehicles/vf-8",
+      "title": {
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
+      },
+      "description": {
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
+      }
+    },
+    {
+      "id": "vf8-40",
+      "vehicle": "VF 8",
+      "part": "showroom_view",
+      "category": "real",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-40.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-40.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:Horizontal_shot_of_VinFast_VF8_car_(open_of).jpg",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "vf8-41",
+      "vehicle": "VF 8",
+      "part": "cockpit_overview",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-41.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-41.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:Interior_of_VinFast_VF8_car.jpg",
+      "title": {
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
+      },
+      "description": {
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
+      }
+    },
+    {
+      "id": "vf8-42",
+      "vehicle": "VF 8",
+      "part": "cockpit_overview",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-42.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-42.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:Steering_wheel_and_smart_board_of_VinFast_VF8.jpg",
+      "title": {
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
+      },
+      "description": {
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
+      }
+    },
+    {
+      "id": "vf8-43",
+      "vehicle": "VF 8",
+      "part": "logo_grille",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/vf8/full/vf8-43.webp",
+      "thumb": "assets/gallery/vf8/thumb/vf8-43.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:VF8_front_plate.jpg",
+      "title": {
+        "vi": "Logo và nhận diện mặt ca-lăng",
+        "en": "Logo and front fascia detail",
+        "fr": "Logo et calandre avant",
+        "de": "Logo und Frontpartie-Detail"
+      },
+      "description": {
+        "vi": "Chi tiết biểu trưng chữ V cùng phần đầu xe tạo nét đặc trưng của thương hiệu.",
+        "en": "Signature V-emblem and front grille area highlighting brand identity.",
+        "fr": "Emblème en V et détails de la face avant soulignant l'identité de la marque.",
+        "de": "Markantes V-Emblem und Gestaltung der Fahrzeugfront."
       }
     }
   ]

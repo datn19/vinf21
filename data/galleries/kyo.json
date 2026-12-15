@@ -5,83 +5,107 @@
     {
       "id": "kyo-01",
       "vehicle": "Kyo",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/kyo/full/01-exterior-general.webp",
-      "thumb": "assets/gallery/kyo/thumb/01-exterior-general.webp",
+      "src": "assets/gallery/kyo/full/kyo-01.webp",
+      "thumb": "assets/gallery/kyo/thumb/kyo-01.webp",
       "width": 1200,
       "height": 720,
       "source": "https://vnexpress.net/vinfast-kyo-doi-trong-moi-cua-honda-vision-5100295.html",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "kyo-02",
       "vehicle": "Kyo",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "scooter_cluster",
+      "category": "cockpit",
       "variant": null,
-      "src": "assets/gallery/kyo/full/02-exterior-general.webp",
-      "thumb": "assets/gallery/kyo/thumb/02-exterior-general.webp",
-      "width": 1200,
-      "height": 720,
-      "source": "https://vnexpress.net/vinfast-kyo-doi-trong-moi-cua-honda-vision-5100295.html",
+      "src": "assets/gallery/kyo/full/kyo-02.webp",
+      "thumb": "assets/gallery/kyo/thumb/kyo-02.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-kyo",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Màn hình đồng hồ xe máy điện",
+        "en": "Digital scooter display",
+        "fr": "Écran de tableau de bord",
+        "de": "Digitales Cockpit-Display"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Màn hình hiển thị tốc độ, trạng thái pin và thông tin vận hành ngay phía trước tay lái.",
+        "en": "Display screen showing speed, battery status, and riding information ahead of the handlebars.",
+        "fr": "Écran affichant la vitesse, le niveau de batterie et les informations de trajet.",
+        "de": "Display zur Anzeige von Geschwindigkeit, Batteriestand und Fahrdaten am Lenker."
       }
     },
     {
       "id": "kyo-03",
       "vehicle": "Kyo",
-      "part": "headlights",
-      "category": "details",
+      "part": "rear_quarter",
+      "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/kyo/full/03-headlights.webp",
-      "thumb": "assets/gallery/kyo/thumb/03-headlights.webp",
+      "src": "assets/gallery/kyo/full/kyo-03.webp",
+      "thumb": "assets/gallery/kyo/thumb/kyo-03.webp",
       "width": 1200,
       "height": 720,
       "source": "https://vnexpress.net/vinfast-kyo-doi-trong-moi-cua-honda-vision-5100295.html",
       "title": {
-        "vi": "Cụm đèn chiếu sáng phía trước",
-        "en": "Front headlight assembly",
-        "fr": "Optiques avant",
-        "de": "Frontscheinwerfer"
+        "vi": "Góc nghiêng đuôi xe",
+        "en": "Rear three-quarter view",
+        "fr": "Vue trois-quarts arrière",
+        "de": "Dreiviertelansicht hinten"
       },
       "description": {
-        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
-        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
-        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
-        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
+        "vi": "Góc nhìn ba phần tư phía sau làm nổi bật thiết kế cột sau và cụm đèn hậu.",
+        "en": "Three-quarter rear angle highlighting the rear pillars and taillight styling.",
+        "fr": "Angle trois-quarts arrière mettant en relief les montants et les feux.",
+        "de": "Dreiviertelansicht hinten mit Fokus auf Heckpartie und Schulterlinie."
       }
     },
     {
       "id": "kyo-04",
       "vehicle": "Kyo",
+      "part": "front_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/kyo/full/kyo-04.webp",
+      "thumb": "assets/gallery/kyo/thumb/kyo-04.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-kyo-doi-trong-moi-cua-honda-vision-5100295.html",
+      "title": {
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
+      },
+      "description": {
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+      }
+    },
+    {
+      "id": "kyo-05",
+      "vehicle": "Kyo",
       "part": "brakes",
       "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/kyo/full/04-brakes.webp",
-      "thumb": "assets/gallery/kyo/thumb/04-brakes.webp",
+      "src": "assets/gallery/kyo/full/kyo-05.webp",
+      "thumb": "assets/gallery/kyo/thumb/kyo-05.webp",
       "width": 1200,
       "height": 720,
       "source": "https://vnexpress.net/vinfast-kyo-doi-trong-moi-cua-honda-vision-5100295.html",
@@ -99,147 +123,123 @@
       }
     },
     {
-      "id": "kyo-05",
-      "vehicle": "Kyo",
-      "part": "rear_seats",
-      "category": "interior",
-      "variant": null,
-      "src": "assets/gallery/kyo/full/05-rear-seats.webp",
-      "thumb": "assets/gallery/kyo/thumb/05-rear-seats.webp",
-      "width": 1200,
-      "height": 720,
-      "source": "https://vnexpress.net/vinfast-kyo-doi-trong-moi-cua-honda-vision-5100295.html",
-      "title": {
-        "vi": "Hàng ghế sau và khoảng để chân",
-        "en": "Rear seats and legroom",
-        "fr": "Banquette arrière et espace aux jambes",
-        "de": "Rücksitze und Beinfreiheit"
-      },
-      "description": {
-        "vi": "Không gian hàng ghế phía sau dành cho hành khách cùng khoảng để chân thực tế.",
-        "en": "Rear passenger seating area showing cabin space and legroom.",
-        "fr": "Espace destiné aux passagers arrière mettant en avant le dégagement aux jambes.",
-        "de": "Fondbereich für Passagiere mit Blick auf Sitzgestaltung und Beinfreiheit."
-      }
-    },
-    {
       "id": "kyo-06",
       "vehicle": "Kyo",
-      "part": "headlights",
+      "part": "scooter_footboard",
       "category": "details",
       "variant": null,
-      "src": "assets/gallery/kyo/full/06-headlights.webp",
-      "thumb": "assets/gallery/kyo/thumb/06-headlights.webp",
+      "src": "assets/gallery/kyo/full/kyo-06.webp",
+      "thumb": "assets/gallery/kyo/thumb/kyo-06.webp",
       "width": 1200,
       "height": 720,
       "source": "https://vnexpress.net/vinfast-kyo-doi-trong-moi-cua-honda-vision-5100295.html",
       "title": {
-        "vi": "Cụm đèn chiếu sáng phía trước",
-        "en": "Front headlight assembly",
-        "fr": "Optiques avant",
-        "de": "Frontscheinwerfer"
+        "vi": "Sàn để chân",
+        "en": "Footboard area",
+        "fr": "Plancher repose-pieds",
+        "de": "Trittbrett"
       },
       "description": {
-        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
-        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
-        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
-        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
+        "vi": "Khu vực sàn để chân bằng phẳng giúp tư thế ngồi thoải mái khi di chuyển.",
+        "en": "Flat floorboard space supporting a relaxed riding posture.",
+        "fr": "Plancher plat offrant une position de conduite détendue.",
+        "de": "Flaches Trittbrett für eine entspannte Sitzhaltung während der Fahrt."
       }
     },
     {
       "id": "kyo-07",
       "vehicle": "Kyo",
-      "part": "suspension",
-      "category": "powertrain",
+      "part": "taillights",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/kyo/full/07-suspension.webp",
-      "thumb": "assets/gallery/kyo/thumb/07-suspension.webp",
-      "width": 720,
-      "height": 540,
-      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-kyo",
+      "src": "assets/gallery/kyo/full/kyo-07.webp",
+      "thumb": "assets/gallery/kyo/thumb/kyo-07.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-kyo-doi-trong-moi-cua-honda-vision-5100295.html",
       "title": {
-        "vi": "Hệ thống giảm xóc và treo",
-        "en": "Suspension system",
-        "fr": "Système de suspension",
-        "de": "Federung und Fahrwerk"
+        "vi": "Cụm đèn hậu phía sau",
+        "en": "Rear taillight assembly",
+        "fr": "Feux arrière",
+        "de": "Rückleuchten"
       },
       "description": {
-        "vi": "Cụm giảm chấn hỗ trợ hấp thụ dao động mặt đường và giữ ổn định thân xe.",
-        "en": "Shock absorber and suspension components designed to smooth road impacts and maintain stability.",
-        "fr": "Amortisseurs et éléments de suspension absorbant les irrégularités de la route.",
-        "de": "Stoßdämpfer und Fahrwerkskomponenten zur Dämpfung von Fahrbahnunebenheiten."
+        "vi": "Thiết kế đèn hậu tạo điểm nhấn nhận diện ở phần đuôi xe.",
+        "en": "Rear lighting design providing clear signaling and brand recognition.",
+        "fr": "Ensemble de feux arrière assurant la signalisation et la signature visuelle.",
+        "de": "Heckleuchten-Design für klare Signalwirkung und markante Optik."
       }
     },
     {
       "id": "kyo-08",
       "vehicle": "Kyo",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "brakes",
+      "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/kyo/full/08-exterior-general.webp",
-      "thumb": "assets/gallery/kyo/thumb/08-exterior-general.webp",
+      "src": "assets/gallery/kyo/full/kyo-08.webp",
+      "thumb": "assets/gallery/kyo/thumb/kyo-08.webp",
       "width": 720,
       "height": 540,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-kyo",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Hệ thống phanh",
+        "en": "Braking system",
+        "fr": "Système de freinage",
+        "de": "Bremssystem"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Cận cảnh cụm phanh hỗ trợ kiểm soát tốc độ và dừng xe an toàn.",
+        "en": "Close-up of the brake assembly supporting controlled deceleration and stopping.",
+        "fr": "Gros plan sur l'ensemble de freinage assurant le ralentissement et l'arrêt.",
+        "de": "Nahaufnahme der Bremsanlage für kontrolliertes Verzögern und Anhalten."
       }
     },
     {
       "id": "kyo-09",
       "vehicle": "Kyo",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "scooter_saddle",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/kyo/full/09-exterior-general.webp",
-      "thumb": "assets/gallery/kyo/thumb/09-exterior-general.webp",
+      "src": "assets/gallery/kyo/full/kyo-09.webp",
+      "thumb": "assets/gallery/kyo/thumb/kyo-09.webp",
       "width": 720,
       "height": 540,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-kyo",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Thiết kế yên xe",
+        "en": "Saddle and seating",
+        "fr": "Selle biplace",
+        "de": "Sitzbank"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Yên xe bố trí vị trí ngồi cho người lái và người ngồi sau trong các chuyến đi đô thị.",
+        "en": "Contoured saddle designed for rider and passenger comfort in urban commuting.",
+        "fr": "Selle conçue pour le confort du conducteur et du passager en ville.",
+        "de": "Ergonomisch geformte Sitzbank für Fahrer und Mitfahrer im Stadtverkehr."
       }
     },
     {
       "id": "kyo-10",
       "vehicle": "Kyo",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "scooter_footboard",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/kyo/full/10-exterior-general.webp",
-      "thumb": "assets/gallery/kyo/thumb/10-exterior-general.webp",
+      "src": "assets/gallery/kyo/full/kyo-10.webp",
+      "thumb": "assets/gallery/kyo/thumb/kyo-10.webp",
       "width": 720,
       "height": 540,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-kyo",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Sàn để chân",
+        "en": "Footboard area",
+        "fr": "Plancher repose-pieds",
+        "de": "Trittbrett"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Khu vực sàn để chân bằng phẳng giúp tư thế ngồi thoải mái khi di chuyển.",
+        "en": "Flat floorboard space supporting a relaxed riding posture.",
+        "fr": "Plancher plat offrant une position de conduite détendue.",
+        "de": "Flaches Trittbrett für eine entspannte Sitzhaltung während der Fahrt."
       }
     }
   ]

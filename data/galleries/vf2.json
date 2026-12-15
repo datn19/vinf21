@@ -5,145 +5,265 @@
     {
       "id": "vf2-01",
       "vehicle": "VF 2",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "real_urban",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/vf2/full/01-exterior-general.webp",
-      "thumb": "assets/gallery/vf2/thumb/01-exterior-general.webp",
+      "src": "assets/gallery/vf2/full/vf2-01.webp",
+      "thumb": "assets/gallery/vf2/thumb/vf2-01.webp",
       "width": 1020,
       "height": 612,
       "source": "https://vnexpress.net/truyen-thong-my-va-chau-au-danh-gia-vinfast-vf-2-5118175.html",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Bối cảnh di chuyển đô thị",
+        "en": "Urban environment view",
+        "fr": "Environnement urbain",
+        "de": "Im städtischen Umfeld"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Mẫu xe trong không gian phố xá đô thị hằng ngày.",
+        "en": "The vehicle pictured in an everyday city environment.",
+        "fr": "Le véhicule photographié dans un cadre urbain quotidien.",
+        "de": "Das Fahrzeug im alltäglichen Stadtbild."
       }
     },
     {
       "id": "vf2-02",
       "vehicle": "VF 2",
-      "part": "front_view",
-      "category": "exterior",
+      "part": "rear_seats",
+      "category": "interior",
       "variant": null,
-      "src": "assets/gallery/vf2/full/02-front-view.webp",
-      "thumb": "assets/gallery/vf2/thumb/02-front-view.webp",
-      "width": 679,
-      "height": 360,
-      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf2",
+      "src": "assets/gallery/vf2/full/vf2-02.webp",
+      "thumb": "assets/gallery/vf2/thumb/vf2-02.webp",
+      "width": 1020,
+      "height": 776,
+      "source": "https://vnexpress.net/vinfast-ra-mat-vf-2-gia-188-trieu-dong-5093714.html",
       "title": {
-        "vi": "Góc nhìn chính diện đầu xe",
-        "en": "Front exterior view",
-        "fr": "Vue de face",
-        "de": "Frontansicht"
+        "vi": "Hàng ghế sau và khoảng để chân",
+        "en": "Rear seats and legroom",
+        "fr": "Banquette arrière et espace aux jambes",
+        "de": "Rücksitze und Beinfreiheit"
       },
       "description": {
-        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
-        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
-        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
-        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+        "vi": "Không gian hàng ghế phía sau dành cho hành khách cùng khoảng để chân thực tế.",
+        "en": "Rear passenger seating area showing cabin space and legroom.",
+        "fr": "Espace destiné aux passagers arrière mettant en avant le dégagement aux jambes.",
+        "de": "Fondbereich für Passagiere mit Blick auf Sitzgestaltung und Beinfreiheit."
       }
     },
     {
       "id": "vf2-03",
       "vehicle": "VF 2",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "real_road",
+      "category": "real",
       "variant": null,
-      "src": "assets/gallery/vf2/full/03-exterior-general.webp",
-      "thumb": "assets/gallery/vf2/thumb/03-exterior-general.webp",
+      "src": "assets/gallery/vf2/full/vf2-03.webp",
+      "thumb": "assets/gallery/vf2/thumb/vf2-03.webp",
       "width": 1200,
       "height": 675,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf2",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
       }
     },
     {
       "id": "vf2-04",
       "vehicle": "VF 2",
-      "part": "exterior_general",
+      "part": "front_quarter",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf2/full/04-exterior-general.webp",
-      "thumb": "assets/gallery/vf2/thumb/04-exterior-general.webp",
-      "width": 1200,
-      "height": 675,
+      "src": "assets/gallery/vf2/full/vf2-04.webp",
+      "thumb": "assets/gallery/vf2/thumb/vf2-04.webp",
+      "width": 679,
+      "height": 360,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf2",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
       }
     },
     {
       "id": "vf2-05",
       "vehicle": "VF 2",
-      "part": "exterior_general",
+      "part": "side_profile",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf2/full/05-exterior-general.webp",
-      "thumb": "assets/gallery/vf2/thumb/05-exterior-general.webp",
+      "src": "assets/gallery/vf2/full/vf2-05.webp",
+      "thumb": "assets/gallery/vf2/thumb/vf2-05.webp",
       "width": 1200,
-      "height": 1200,
+      "height": 675,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf2",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
       }
     },
     {
       "id": "vf2-06",
       "vehicle": "VF 2",
-      "part": "exterior_general",
+      "part": "side_profile",
       "category": "exterior",
       "variant": null,
-      "src": "assets/gallery/vf2/full/06-exterior-general.webp",
-      "thumb": "assets/gallery/vf2/thumb/06-exterior-general.webp",
+      "src": "assets/gallery/vf2/full/vf2-06.webp",
+      "thumb": "assets/gallery/vf2/thumb/vf2-06.webp",
       "width": 1200,
       "height": 600,
       "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf2",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+      }
+    },
+    {
+      "id": "vf2-07",
+      "vehicle": "VF 2",
+      "part": "front_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf2/full/vf2-07.webp",
+      "thumb": "assets/gallery/vf2/thumb/vf2-07.webp",
+      "width": 1020,
+      "height": 571,
+      "source": "https://vnexpress.net/vinfast-ra-mat-vf-2-gia-188-trieu-dong-5093714.html",
+      "title": {
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "vf2-08",
+      "vehicle": "VF 2",
+      "part": "front_quarter",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf2/full/vf2-08.webp",
+      "thumb": "assets/gallery/vf2/thumb/vf2-08.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://autopro.com.vn/can-canh-vinfast-vf-2-vua-ve-dai-ly-de-phan-biet-voi-minio-green-giao-xe-sau-le-2-9-177260830100853668.chn",
+      "title": {
+        "vi": "Góc nghiêng đầu xe",
+        "en": "Front three-quarter view",
+        "fr": "Vue trois-quarts avant",
+        "de": "Dreiviertelansicht vorn"
+      },
+      "description": {
+        "vi": "Góc nhìn ba phần tư phía trước thể hiện rõ diện mạo đầu xe và hông xe.",
+        "en": "Three-quarter front angle capturing both the front fascia and side bodywork.",
+        "fr": "Angle trois-quarts avant réunissant le style de la proue et du flanc.",
+        "de": "Dreiviertelansicht vorn mit Blick auf Frontdesign und Seitenlinie."
+      }
+    },
+    {
+      "id": "vf2-09",
+      "vehicle": "VF 2",
+      "part": "headlights",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/vf2/full/vf2-09.webp",
+      "thumb": "assets/gallery/vf2/thumb/vf2-09.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://autopro.com.vn/can-canh-vinfast-vf-2-vua-ve-dai-ly-de-phan-biet-voi-minio-green-giao-xe-sau-le-2-9-177260830100853668.chn",
+      "title": {
+        "vi": "Cụm đèn chiếu sáng phía trước",
+        "en": "Front headlight assembly",
+        "fr": "Optiques avant",
+        "de": "Frontscheinwerfer"
+      },
+      "description": {
+        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
+        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
+        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
+        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
+      }
+    },
+    {
+      "id": "vf2-10",
+      "vehicle": "VF 2",
+      "part": "side_profile",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf2/full/vf2-10.webp",
+      "thumb": "assets/gallery/vf2/thumb/vf2-10.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://autopro.com.vn/can-canh-vinfast-vf-2-vua-ve-dai-ly-de-phan-biet-voi-minio-green-giao-xe-sau-le-2-9-177260830100853668.chn",
+      "title": {
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
+      },
+      "description": {
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+      }
+    },
+    {
+      "id": "vf2-11",
+      "vehicle": "VF 2",
+      "part": "cockpit_overview",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf2/full/vf2-11.webp",
+      "thumb": "assets/gallery/vf2/thumb/vf2-11.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://autopro.com.vn/can-canh-vinfast-vf-2-vua-ve-dai-ly-de-phan-biet-voi-minio-green-giao-xe-sau-le-2-9-177260830100853668.chn",
+      "title": {
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
+      },
+      "description": {
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
       }
     }
   ]

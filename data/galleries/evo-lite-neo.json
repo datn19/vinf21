@@ -8,8 +8,8 @@
       "part": "brakes",
       "category": "powertrain",
       "variant": null,
-      "src": "assets/gallery/evo-lite-neo/full/01-brakes.webp",
-      "thumb": "assets/gallery/evo-lite-neo/thumb/01-brakes.webp",
+      "src": "assets/gallery/evo-lite-neo/full/evo-lite-neo-01.webp",
+      "thumb": "assets/gallery/evo-lite-neo/thumb/evo-lite-neo-01.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-lite-neo",
@@ -29,49 +29,49 @@
     {
       "id": "evo-lite-neo-02",
       "vehicle": "Evo Lite Neo",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "underseat_storage",
+      "category": "cargo",
       "variant": null,
-      "src": "assets/gallery/evo-lite-neo/full/02-exterior-general.webp",
-      "thumb": "assets/gallery/evo-lite-neo/thumb/02-exterior-general.webp",
+      "src": "assets/gallery/evo-lite-neo/full/evo-lite-neo-02.webp",
+      "thumb": "assets/gallery/evo-lite-neo/thumb/evo-lite-neo-02.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-lite-neo",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Cốp chứa đồ dưới yên",
+        "en": "Under-seat storage compartment",
+        "fr": "Coffre sous la selle",
+        "de": "Staufach unter der Sitzbank"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Khoang chứa đồ bố trí bên dưới yên xe, thuận tiện cất mũ bảo hiểm và vật dụng cá nhân.",
+        "en": "Storage compartment located beneath the saddle for a helmet and personal items.",
+        "fr": "Compartiment situé sous la selle pour ranger un casque et des effets personnels.",
+        "de": "Staufach unter der Sitzbank für Helm und persönliche Gegenstände."
       }
     },
     {
       "id": "evo-lite-neo-03",
       "vehicle": "Evo Lite Neo",
-      "part": "exterior_general",
-      "category": "exterior",
+      "part": "scooter_footboard",
+      "category": "details",
       "variant": null,
-      "src": "assets/gallery/evo-lite-neo/full/03-exterior-general.webp",
-      "thumb": "assets/gallery/evo-lite-neo/thumb/03-exterior-general.webp",
+      "src": "assets/gallery/evo-lite-neo/full/evo-lite-neo-03.webp",
+      "thumb": "assets/gallery/evo-lite-neo/thumb/evo-lite-neo-03.webp",
       "width": 1200,
       "height": 900,
       "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-lite-neo",
       "title": {
-        "vi": "Góc nhìn ngoại thất",
-        "en": "Exterior perspective",
-        "fr": "Vue extérieure",
-        "de": "Außenansicht"
+        "vi": "Sàn để chân",
+        "en": "Footboard area",
+        "fr": "Plancher repose-pieds",
+        "de": "Trittbrett"
       },
       "description": {
-        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
-        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
-        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
-        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+        "vi": "Khu vực sàn để chân bằng phẳng giúp tư thế ngồi thoải mái khi di chuyển.",
+        "en": "Flat floorboard space supporting a relaxed riding posture.",
+        "fr": "Plancher plat offrant une position de conduite détendue.",
+        "de": "Flaches Trittbrett für eine entspannte Sitzhaltung während der Fahrt."
       }
     }
   ]
