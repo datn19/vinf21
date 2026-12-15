@@ -21,6 +21,7 @@ import {
 } from './theme.js';
 import { languageMarkup, mountLanguageSelector } from './language-selector.js';
 import { localizeText } from './language.js';
+import { mountChatbot } from './chatbot.js';
 
 export const prefix = location.pathname.includes('/pages/') ? '../' : './';
 export const pageURL = (page, query = '') =>
@@ -944,4 +945,5 @@ export function mountNavigation() {
   );
   window.addEventListener('resize', updateScrollEffects, { passive: true });
   updateScrollEffects();
+  mountChatbot({ pageURL });
 }

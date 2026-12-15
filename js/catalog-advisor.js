@@ -307,4 +307,15 @@ export function mountAdvisor(root) {
       <div class="ev-advisor-cards">${ranked.map((item, index) => resultCard(item, index, kind.value)).join('')}</div>`;
   });
   configure(['family']);
+
+  const openFromHash = () => {
+    if (location.hash === '#ev-advisor') {
+      root.open = true;
+      requestAnimationFrame(() => {
+        root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
 }

@@ -5,6 +5,7 @@ import { preferences } from './users.js';
 import { mountBooking } from './booking.js';
 import { mountMember } from './member.js';
 import { mountCatalog } from './catalog.js';
+import { mountChatbotApi } from './chatbot.js';
 import './env.js';
 import express from 'express';
 import mongoose from 'mongoose';
@@ -73,6 +74,7 @@ mountMember(app, requireFirebaseUser, requireDatabase);
 mountBooking(app, requireFirebaseUser, requireDatabase);
 mountLibrary(app, requireFirebaseUser, requireDatabase);
 mountSimulations(app, requireFirebaseUser, requireDatabase);
+mountChatbotApi(app);
 app.get('/api/health', requireDatabase, async (_req, res) => {
   const database =
     mongoose.connection.readyState === 1 &&

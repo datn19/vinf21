@@ -1,0 +1,558 @@
+{
+  "version": 1,
+  "description": "Training corpus for VINf21 domain-specific customer support chatbot (Vietnamese & English).",
+  "synonyms": {
+    "oto": "o to",
+    "xe hoi": "o to",
+    "car": "o to",
+    "cars": "o to",
+    "vehicle": "xe",
+    "vehicles": "xe",
+    "xemay": "xe may",
+    "scooter": "xe may",
+    "scooters": "xe may",
+    "xedap": "xe dap",
+    "bicycle": "xe dap",
+    "ebike": "xe dap",
+    "khuyen nghi": "goi y chon xe",
+    "tu van": "goi y chon xe",
+    "de xuat": "goi y chon xe",
+    "recommend": "goi y chon xe",
+    "recommendation": "goi y chon xe",
+    "advisor": "goi y chon xe",
+    "choose": "chon xe",
+    "gia ca": "gia ban",
+    "bao nhieu tien": "gia ban",
+    "price": "gia ban",
+    "cost": "chi phi",
+    "range": "quang duong",
+    "di duoc bao nhieu km": "quang duong",
+    "chay duoc bao nhieu km": "quang duong",
+    "sac pin": "tram sac",
+    "charging": "tram sac",
+    "charger": "sac",
+    "station": "tram sac",
+    "battery": "pin",
+    "policy": "chinh sach",
+    "warranty": "bao hanh",
+    "maintenance": "bao duong",
+    "schedule": "lich bao duong",
+    "repair": "sua chua",
+    "rescue": "cuu ho",
+    "roadside": "cuu ho",
+    "assistance": "cuu ho",
+    "test drive": "lai thu",
+    "installment": "tra gop",
+    "loan": "tra gop",
+    "payment": "tra gop",
+    "on road": "lan banh",
+    "operating": "chi phi su dung",
+    "compare": "so sanh",
+    "showroom": "dai ly",
+    "accessories": "phu kien",
+    "deposit": "dat coc",
+    "buy": "mua xe",
+    "login": "dang nhap",
+    "account": "tai khoan",
+    "favorites": "yeu thich",
+    "favorite": "yeu thich",
+    "language": "ngon ngu",
+    "manuals": "tai lieu",
+    "documents": "tai lieu",
+    "news": "tin tuc",
+    "about": "gioi thieu",
+    "project": "do an",
+    "hello": "xin chao",
+    "hi": "xin chao",
+    "hey": "xin chao",
+    "thanks": "cam on",
+    "thank": "cam on",
+    "bye": "tam biet"
+  },
+  "intents": [
+    {
+      "id": "greeting",
+      "category": "general",
+      "utterances": [
+        "xin chao",
+        "chao ban",
+        "chao shop",
+        "hello",
+        "hi",
+        "hey",
+        "chao chatbot",
+        "co ai o day khong",
+        "bat dau",
+        "ban la ai",
+        "ban giup duoc gi",
+        "ho tro toi voi",
+        "toi can ho tro",
+        "chao buoi sang",
+        "chao buoi toi"
+      ],
+      "answer": "Xin chào! Tôi là trợ lý ảo của VINf21. Tôi có thể giúp bạn tra cứu giá bán, thông số kỹ thuật, so sánh các dòng ô tô điện & xe máy điện VinFast, tư vấn chọn xe theo ngân sách, cũng như giải đáp về pin, trạm sạc, bảo hành, trả góp và lái thử.",
+      "links": [
+        { "label": "Trang khuyến nghị chọn xe", "page": "catalog", "hash": "#ev-advisor" },
+        { "label": "So sánh xe", "page": "compare" }
+      ],
+      "suggestions": [
+        "Giá xe VF 3 và VF 5",
+        "So sánh VF 6 và VF 7",
+        "Chính sách pin và trạm sạc",
+        "Xe ô tô điện dưới 500 triệu"
+      ]
+    },
+    {
+      "id": "thanks",
+      "category": "general",
+      "utterances": [
+        "cam on",
+        "cam on ban",
+        "cam on nhieu",
+        "thank you",
+        "thanks",
+        "ok cam on",
+        "tot qua",
+        "tuyet voi",
+        "tam biet",
+        "bye",
+        "hen gap lai"
+      ],
+      "answer": "Rất vui được hỗ trợ bạn! Nếu bạn cần tra cứu thêm mẫu xe, so sánh thông số hoặc mở Trợ lý chọn xe, cứ nhắn cho tôi bất cứ lúc nào nhé.",
+      "links": [
+        { "label": "Mở Trợ lý chọn xe", "page": "catalog", "hash": "#ev-advisor" }
+      ],
+      "suggestions": [
+        "Đăng ký lái thử",
+        "Tính chi phí lăn bánh",
+        "Tìm showroom & trạm sạc"
+      ]
+    },
+    {
+      "id": "recommendation",
+      "category": "advisor",
+      "utterances": [
+        "tu van chon xe",
+        "khuyen nghi xe phu hop",
+        "nen mua xe nao",
+        "goi y xe cho toi",
+        "trang khuyen nghi o dau",
+        "tro ly chon xe",
+        "chon xe theo nhu cau",
+        "chon xe theo ngan sach",
+        "xe nao phu hop voi gia dinh",
+        "xe nao phu hop di lam hang ngay",
+        "recommend a car",
+        "help me choose a vehicle",
+        "mua xe gi bay gio"
+      ],
+      "answer": "Bạn có thể dùng ngay **Trợ lý chọn xe (Trang khuyến nghị)** trên VINf21: chỉ cần chọn loại phương tiện (ô tô điện, xe máy điện, xe đạp điện, xe thương mại), quãng đường đi mỗi ngày, nhu cầu sử dụng và khoảng ngân sách — hệ thống sẽ chấm điểm và gợi ý Top 3 mẫu xe phù hợp nhất kèm nút so sánh nhanh. Hoặc bạn có thể hỏi trực tiếp ở đây ví dụ: \"ô tô dưới 600 triệu\" hoặc \"xe máy điện dưới 30 triệu\".",
+      "links": [
+        { "label": "Mở trang khuyến nghị chọn xe", "page": "catalog", "hash": "#ev-advisor" }
+      ],
+      "suggestions": [
+        "Ô tô điện dưới 500 triệu",
+        "Xe máy điện dưới 30 triệu",
+        "Xe gia đình 7 chỗ"
+      ]
+    },
+    {
+      "id": "catalog_overview",
+      "category": "catalog",
+      "utterances": [
+        "co nhung dong xe nao",
+        "danh sach xe vinfast",
+        "cac mau xe dien hien co",
+        "vinfast ban xe gi",
+        "xem tat ca san pham",
+        "danh muc xe",
+        "co bao nhieu mau xe",
+        "o to dien vinfast gom nhung xe nao",
+        "xe may dien vinfast co nhung mau nao",
+        "list of vinfast vehicles"
+      ],
+      "answer": "Danh mục VINf21 hiện có đầy đủ các nhóm sản phẩm: **Ô tô điện cá nhân** (VF 2, VF 3, VF 5, VF 6, VF 7, VF 8, VF 8 mới, VF 9, VF MPV7, VF Wild), **Ô tô dịch vụ Green & thương mại** (Minio Green, Herio Green, Nerio Green, Limo Green, EC Van, EBus), **Xe máy điện & xe đạp điện** (Evo Grand, Evo Grand Premia, Evo, Feliz, Viper, Kinet, Vero X, Kyo, Amio, Flazz, ZGoo, VF DrgnFly), cùng hồ sơ lịch sử xe xăng (Fadil, Lux A2.0, Lux SA2.0, President).",
+      "links": [
+        { "label": "Xem toàn bộ danh mục xe", "page": "catalog" },
+        { "label": "Trang khuyến nghị chọn xe", "page": "catalog", "hash": "#ev-advisor" }
+      ],
+      "suggestions": [
+        "Ô tô điện giá rẻ nhất",
+        "Xe máy điện chạy xa nhất",
+        "So sánh VF 3 và VF 5"
+      ]
+    },
+    {
+      "id": "compare_general",
+      "category": "tools",
+      "utterances": [
+        "so sanh xe",
+        "cach so sanh hai mau xe",
+        "so sanh thong so ky thuat",
+        "muon so sanh cac dong xe",
+        "so sanh o to dien",
+        "so sanh xe may dien",
+        "compare vehicles",
+        "bang so sanh o dau"
+      ],
+      "answer": "Bạn có thể so sánh trực tiếp thông số, giá bán, kích thước, pin và trang bị của nhiều mẫu xe tại trang **So sánh xe**, hoặc hỏi ngay tại đây theo cú pháp như: \"So sánh VF 6 và VF 7\" hay \"So sánh VF 3 với VF 5\".",
+      "links": [
+        { "label": "Mở bảng so sánh xe", "page": "compare" }
+      ],
+      "suggestions": [
+        "So sánh VF 3 và VF 5",
+        "So sánh VF 6 và VF 7",
+        "So sánh VF 8 và VF 9"
+      ]
+    },
+    {
+      "id": "on_road_cost",
+      "category": "tools",
+      "utterances": [
+        "tinh gia lan banh",
+        "chi phi lan banh la bao nhieu",
+        "du toan lan banh",
+        "le phi truoc ba xe dien",
+        "phi dang ky bien so",
+        "tong chi phi mua xe",
+        "gia lan banh o to dien",
+        "on road cost calculator"
+      ],
+      "answer": "VINf21 có công cụ **Dự toán chi phí lăn bánh** cho phép bạn chọn mẫu xe, phiên bản và khu vực đăng ký để tính tổng chi phí dự kiến (giá xe, lệ phí trước bạ, phí biển số, đăng kiểm, bảo hiểm bắt buộc...) và xuất file PDF tham khảo.",
+      "links": [
+        { "label": "Tính chi phí lăn bánh", "page": "on-road-cost" },
+        { "label": "Dự toán trả góp", "page": "installment" }
+      ],
+      "suggestions": [
+        "Tính trả góp mua xe",
+        "Chi phí sử dụng xe điện",
+        "Giá xe VF 5"
+      ]
+    },
+    {
+      "id": "installment",
+      "category": "tools",
+      "utterances": [
+        "mua xe tra gop",
+        "tinh tien tra gop hang thang",
+        "lai suat vay mua xe",
+        "tra truoc bao nhieu phan tram",
+        "du toan tra gop",
+        "vay ngan hang mua xe vinfast",
+        "ho tro tra gop",
+        "installment calculator",
+        "loan payment"
+      ],
+      "answer": "Bạn có thể dùng công cụ **Dự toán trả góp** trên VINf21 để chọn mẫu xe, tỷ lệ trả trước, thời hạn vay và lãi suất ước tính. Hệ thống sẽ hiển thị số tiền trả hàng tháng, biểu đồ gốc/lãi và bảng lịch trả nợ chi tiết.",
+      "links": [
+        { "label": "Mở công cụ tính trả góp", "page": "installment" },
+        { "label": "Dự toán chi phí lăn bánh", "page": "on-road-cost" }
+      ],
+      "suggestions": [
+        "Tính chi phí lăn bánh",
+        "Chi phí sử dụng xe điện",
+        "Đặt cọc mua ô tô"
+      ]
+    },
+    {
+      "id": "operating_cost",
+      "category": "tools",
+      "utterances": [
+        "chi phi su dung xe dien",
+        "chi phi nuoi xe dien",
+        "tien dien sac xe moi thang",
+        "xe dien co tiet kiem hon xe xang khong",
+        "so sanh chi phi xe dien va xe xang",
+        "chi phi van hanh",
+        "operating cost"
+      ],
+      "answer": "Công cụ **Dự toán chi phí sử dụng** giúp bạn ước tính tiền sạc điện, bảo dưỡng định kỳ và so sánh trực quan chi phí vận hành giữa xe điện và xe xăng theo số km di chuyển hằng tháng.",
+      "links": [
+        { "label": "Tính chi phí sử dụng", "page": "operating-cost" },
+        { "label": "Thông tin bảo dưỡng", "page": "maintenance" }
+      ],
+      "suggestions": [
+        "Chính sách pin và trạm sạc",
+        "Lịch bảo dưỡng ô tô",
+        "Tính chi phí lăn bánh"
+      ]
+    },
+    {
+      "id": "battery_charging",
+      "category": "service",
+      "utterances": [
+        "chinh sach pin o to dien",
+        "con thue pin khong",
+        "thue pin vinfast",
+        "tram sac cong cong",
+        "cong suat tru sac vinfast",
+        "sac nhanh dc bao nhieu kw",
+        "sac tai nha nhu the nao",
+        "sac xe dien o dau",
+        "pin xe may dien",
+        "charging station power",
+        "battery policy"
+      ],
+      "answer": "**Chính sách pin & sạc trên VINf21:**\n• Dịch vụ thuê pin ô tô ngừng cung cấp mới từ **01/03/2025**; chương trình chuyển thuê sang mua ngừng hỗ trợ từ **01/05/2026** (hợp đồng hiện hữu áp dụng điều kiện riêng).\n• Hệ thống trạm sạc công cộng gồm trụ **AC 11 kW** và trụ sạc nhanh **DC 20 / 30 / 60 / 80 / 120 / 150 / 250 kW**.\n• Ngoài ra có giải pháp sạc di động / **Sạc tại nhà 3 kW** (giá tham khảo 8.836.365 ₫ cho VF 3, VF 2, Minio Green, EC Van).",
+      "links": [
+        { "label": "Pin & sạc ô tô điện", "page": "battery" },
+        { "label": "Pin xe máy điện", "page": "scooter-battery" },
+        { "label": "Tìm trạm sạc gần bạn", "page": "locations" }
+      ],
+      "suggestions": [
+        "Tìm trạm sạc & showroom",
+        "Phụ kiện sạc tại nhà 3 kW",
+        "Chính sách bảo hành ô tô"
+      ]
+    },
+    {
+      "id": "locations",
+      "category": "service",
+      "utterances": [
+        "tim showroom gan day",
+        "dia chi dai ly vinfast",
+        "tim tram sac gan nhat",
+        "xuong dich vu o dau",
+        "ban do tram sac",
+        "showroom vinfast ha noi tp hcm",
+        "tra cuu dia diem",
+        "find showroom charging station"
+      ],
+      "answer": "Bạn có thể mở **Bản đồ tương tác (Tìm showroom, xưởng dịch vụ & trạm sạc)** trên VINf21 để định vị vị trí hiện tại, lọc theo ô tô / xe máy điện / trạm sạc và xem địa chỉ chi tiết trên toàn quốc.",
+      "links": [
+        { "label": "Mở bản đồ Showroom & Trạm sạc", "page": "locations" }
+      ],
+      "suggestions": [
+        "Đặt lịch bảo dưỡng",
+        "Đăng ký lái thử",
+        "Chính sách pin và trạm sạc"
+      ]
+    },
+    {
+      "id": "warranty",
+      "category": "service",
+      "utterances": [
+        "chinh sach bao hanh",
+        "bao hanh bao lau",
+        "bao hanh o to dien",
+        "bao hanh pin bao nhieu nam",
+        "bao hanh xe may dien",
+        "bao hanh ebus",
+        "so bao hanh dien tu",
+        "dieu kien bao hanh",
+        "warranty policy"
+      ],
+      "answer": "**Thông tin bảo hành tham khảo trên VINf21:**\n• **Ô tô điện:** Áp dụng sổ bảo hành điện tử; phạm vi bao gồm lỗi phần mềm, linh kiện và lắp ráp theo điều kiện sử dụng chuẩn (ví dụ VF 6 tiêu chuẩn **7 năm hoặc 160.000 km**, tùy điều kiện nào đến trước; thời hạn cụ thể tùy dòng xe và mục đích sử dụng).\n• **EBus:** Xe **5 năm không giới hạn km**, pin cao áp theo xe **8 năm không giới hạn km**.\n• **Xe máy điện:** Áp dụng theo chính sách riêng của từng dòng xe và cấu hình pin.",
+      "links": [
+        { "label": "Bảo hành ô tô điện", "page": "warranty" },
+        { "label": "Bảo hành xe máy điện", "page": "scooter-warranty" },
+        { "label": "Bảo hành EBus", "page": "ebus-warranty" }
+      ],
+      "suggestions": [
+        "Lịch bảo dưỡng xe",
+        "Đặt lịch bảo dưỡng",
+        "Cứu hộ 24/7"
+      ]
+    },
+    {
+      "id": "maintenance_repair",
+      "category": "service",
+      "utterances": [
+        "bao duong dinh ky",
+        "lich bao duong o to",
+        "lich bao duong xe may dien",
+        "dat lich bao duong",
+        "sua chua xe vinfast",
+        "dat lich dich vu",
+        "kiem tra xe o dau",
+        "service booking",
+        "maintenance schedule"
+      ],
+      "answer": "VINf21 cung cấp đầy đủ hướng dẫn **Bảo dưỡng định kỳ** và **Sửa chữa chính hãng** cho cả ô tô điện, xe máy điện và EBus (EBus bảo dưỡng theo mốc 5.000 km hoặc 1 tháng). Bạn cũng có thể mô phỏng **Đặt lịch bảo dưỡng** trực tuyến ngay trên website.",
+      "links": [
+        { "label": "Đặt lịch bảo dưỡng", "page": "service-booking" },
+        { "label": "Dịch vụ bảo dưỡng ô tô", "page": "maintenance" },
+        { "label": "Dịch vụ sửa chữa ô tô", "page": "repair" }
+      ],
+      "suggestions": [
+        "Cứu hộ 24/7",
+        "Chính sách bảo hành",
+        "Tìm xưởng dịch vụ"
+      ]
+    },
+    {
+      "id": "rescue",
+      "category": "service",
+      "utterances": [
+        "cuu ho 24 7",
+        "xe het pin giua duong",
+        "xe hong giua duong",
+        "so hotline cuu ho",
+        "tong dai vinfast",
+        "so dien thoai ho tro khan cap",
+        "goi cuu ho",
+        "roadside assistance"
+      ],
+      "answer": "Dịch vụ **Cứu hộ 24/7** hỗ trợ vận chuyển xe tới cơ sở dịch vụ ủy quyền gần nhất theo phạm vi chính sách. Hotline chính thức được công bố là **1900 23 23 89**. Khi gọi cứu hộ, hãy chuẩn bị vị trí hiện tại, tình trạng xe và thông tin liên hệ.",
+      "links": [
+        { "label": "Thông tin cứu hộ ô tô", "page": "rescue" },
+        { "label": "Thông tin cứu hộ EBus", "page": "ebus-rescue" }
+      ],
+      "suggestions": [
+        "Đặt lịch bảo dưỡng",
+        "Tìm xưởng dịch vụ",
+        "Chính sách bảo hành"
+      ]
+    },
+    {
+      "id": "test_drive",
+      "category": "sales",
+      "utterances": [
+        "dang ky lai thu",
+        "lai thu xe vinfast",
+        "muon chay thu xe",
+        "dat lich lai thu o dau",
+        "lai thu co mat phi khong",
+        "trai nghiem lai thu",
+        "book a test drive"
+      ],
+      "answer": "Bạn có thể đăng ký trải nghiệm xe trực tiếp tại trang **Đăng ký lái thử** trên VINf21: chọn mẫu xe quan tâm, khu vực/showroom, thời gian mong muốn và điền thông tin liên hệ. Hệ thống còn hỗ trợ lưu lịch hẹn và gửi email xác nhận mô phỏng.",
+      "links": [
+        { "label": "Đăng ký lái thử ngay", "page": "test-drive" },
+        { "label": "Tìm showroom gần bạn", "page": "locations" }
+      ],
+      "suggestions": [
+        "Đặt cọc mua ô tô",
+        "Tính chi phí lăn bánh",
+        "Trang khuyến nghị chọn xe"
+      ]
+    },
+    {
+      "id": "buying_deposit",
+      "category": "sales",
+      "utterances": [
+        "dat coc mua xe",
+        "cach mua o to vinfast",
+        "mua xe may dien online",
+        "dieu khoan dat coc",
+        "quy trinh dat hang",
+        "chinh sach giao hang van chuyen",
+        "doi tra hoan coc",
+        "hop dong mua ban",
+        "buy car scooter deposit"
+      ],
+      "answer": "Trên VINf21 bạn có thể mô phỏng **Đặt cọc ô tô**, **Mua xe máy điện** trực tuyến, chọn phiên bản, màu sắc và xem ước tính giá. Lưu ý đây là đồ án học tập nên mọi giao dịch đặt cọc trên trang đều là mô phỏng, không phát sinh thanh toán thực tế.",
+      "links": [
+        { "label": "Đặt mua ô tô", "page": "buy-car" },
+        { "label": "Đặt mua xe máy điện", "page": "buy-scooter" },
+        { "label": "Điều khoản đặt cọc", "page": "deposit-terms" }
+      ],
+      "suggestions": [
+        "Tính chi phí lăn bánh",
+        "Dự toán trả góp",
+        "Đăng ký lái thử"
+      ]
+    },
+    {
+      "id": "accessories",
+      "category": "sales",
+      "utterances": [
+        "phu kien vinfast",
+        "mua phu kien xe dien",
+        "sac tai nha 3 kw",
+        "tam che pin vf7",
+        "o gap tu dong",
+        "bo xep hinh robot vf9",
+        "gio hang phu kien",
+        "estore",
+        "vinfast accessories"
+      ],
+      "answer": "Danh mục **Phụ kiện** trên VINf21 hiện có:\n• **Sạc tại nhà 3 kW** (8.836.365 ₫) — tương thích VF 3, VF 2, Minio Green, EC Van.\n• **Tấm che pin cao áp VF 7** (6.881.001 ₫) — dành cho VF 7S pin LFP Gotion.\n• **Ô cao cấp gập tự động màu đen** (313.000 ₫).\n• **Bộ xếp hình Robot VinFast VF 9** (mã ACS10000246).",
+      "links": [
+        { "label": "Xem tất cả phụ kiện", "page": "accessories" },
+        { "label": "Cửa hàng trực tuyến (E-Store)", "page": "estore" }
+      ],
+      "suggestions": [
+        "Chính sách pin và trạm sạc",
+        "Giá xe VF 3",
+        "Giá xe VF 7"
+      ]
+    },
+    {
+      "id": "account_features",
+      "category": "platform",
+      "utterances": [
+        "dang ky tai khoan",
+        "dang nhap google",
+        "danh sach yeu thich",
+        "lich su xem xe",
+        "doi ngon ngu website",
+        "che do toi dark mode",
+        "dong bo du lieu",
+        "xem mo hinh 3d",
+        "account favorites language dark mode"
+      ],
+      "answer": "Website **VINf21** hỗ trợ:\n• **Tài khoản & Đồng bộ:** Đăng nhập bằng Email hoặc Google (Firebase Auth), đồng bộ xe yêu thích, lịch sử xem và các bản dự toán qua MongoDB Atlas.\n• **Đa ngôn ngữ:** Chuyển đổi 4 ngôn ngữ (Tiếng Việt, English, Français, Deutsch) ngay trên thanh điều hướng.\n• **Giao diện:** Hỗ trợ Light / Dark Mode và xem mô hình xe 2D / 3D tương tác.",
+      "links": [
+        { "label": "Về đồ án VINf21", "page": "about" },
+        { "label": "Trạng thái dữ liệu", "page": "data-status" }
+      ],
+      "suggestions": [
+        "Giới thiệu về đồ án VINf21",
+        "Trang khuyến nghị chọn xe",
+        "Danh sách các dòng xe"
+      ]
+    },
+    {
+      "id": "about_project",
+      "category": "platform",
+      "utterances": [
+        "vinf21 la gi",
+        "gioi thieu ve do an",
+        "nhom thuc hien la ai",
+        "day co phai website chinh thuc cua vinfast khong",
+        "ve chung toi",
+        "ve vingroup",
+        "tuyen bo mien tru trach nhiem",
+        "bao mat thong tin",
+        "about vinf21 project"
+      ],
+      "answer": "**VINf21** là đồ án môn học *IE104 – Internet và Công nghệ Web* (Nhóm 21, Trường ĐH Công nghệ Thông tin – ĐHQG-HCM / UIT), mô phỏng hệ sinh thái sản phẩm và dịch vụ VinFast. Đây là sản phẩm phục vụ mục đích học tập, không phải website chính thức của VinFast và không phát sinh giao dịch thương mại thực tế.",
+      "links": [
+        { "label": "Về chúng tôi", "page": "about" },
+        { "label": "Tuyên bố miễn trừ", "page": "disclaimer" },
+        { "label": "Về Vingroup", "page": "vingroup" }
+      ],
+      "suggestions": [
+        "Các tính năng của website",
+        "Trang khuyến nghị chọn xe",
+        "Danh sách xe VinFast"
+      ]
+    },
+    {
+      "id": "documents_news",
+      "category": "service",
+      "utterances": [
+        "tai lieu huong dan su dung",
+        "so bao hanh o dau",
+        "tin tuc o to",
+        "tin tuc xe may dien",
+        "tin tuc cong ty",
+        "khieu nai gop y",
+        "vinfast energy",
+        "manuals documents news"
+      ],
+      "answer": "Bạn có thể tra cứu tài liệu hướng dẫn, sổ bảo hành điện tử theo từng loại phương tiện (Ô tô, Xe máy điện, EBus) cũng như đọc tin tức sản phẩm và doanh nghiệp ngay trong mục Tài liệu & Tin tức của VINf21.",
+      "links": [
+        { "label": "Tài liệu & sổ bảo hành ô tô", "page": "car-documents" },
+        { "label": "Tài liệu xe máy điện", "page": "scooter-documents" },
+        { "label": "Tin tức ô tô", "page": "car-news" }
+      ],
+      "suggestions": [
+        "Chính sách bảo hành",
+        "Lịch bảo dưỡng",
+        "Cứu hộ 24/7"
+      ]
+    }
+  ]
+}

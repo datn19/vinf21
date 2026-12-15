@@ -4,6 +4,7 @@
   "scripts": {
     "preview": "node backend/scripts/preview.js",
     "build": "node scripts/build.cjs",
+    "chatbot:train": "node scripts/train-chatbot.mjs",
     "i18n:audit": "node scripts/audit-i18n.cjs",
     "locator:export": "node scripts/export-locator-public.cjs",
     "locator:check": "node scripts/export-locator-public.cjs --check",
