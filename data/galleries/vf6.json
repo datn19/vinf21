@@ -1,0 +1,582 @@
+{
+  "vehicleId": "vf6",
+  "vehicleName": "VF 6",
+  "items": [
+    {
+      "id": "vf6-01",
+      "vehicle": "VF 6",
+      "part": "showroom_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/01-showroom-view.webp",
+      "thumb": "assets/gallery/vf6/thumb/01-showroom-view.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-vf-6-crossover-co-b-canh-tranh-xe-xang-4626507.html",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "vf6-02",
+      "vehicle": "VF 6",
+      "part": "real_urban",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/02-real-urban.webp",
+      "thumb": "assets/gallery/vf6/thumb/02-real-urban.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-vf-6-crossover-co-b-canh-tranh-xe-xang-4626507.html",
+      "title": {
+        "vi": "Bối cảnh di chuyển đô thị",
+        "en": "Urban environment view",
+        "fr": "Environnement urbain",
+        "de": "Im städtischen Umfeld"
+      },
+      "description": {
+        "vi": "Mẫu xe trong không gian phố xá đô thị hằng ngày.",
+        "en": "The vehicle pictured in an everyday city environment.",
+        "fr": "Le véhicule photographié dans un cadre urbain quotidien.",
+        "de": "Das Fahrzeug im alltäglichen Stadtbild."
+      }
+    },
+    {
+      "id": "vf6-03",
+      "vehicle": "VF 6",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/03-exterior-general.webp",
+      "thumb": "assets/gallery/vf6/thumb/03-exterior-general.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-vf-6-crossover-co-b-canh-tranh-xe-xang-4626507.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf6-04",
+      "vehicle": "VF 6",
+      "part": "showroom_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/04-showroom-view.webp",
+      "thumb": "assets/gallery/vf6/thumb/04-showroom-view.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-vf-6-suv-dien-co-b-moi-4412759.html",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "vf6-05",
+      "vehicle": "VF 6",
+      "part": "headlights",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/05-headlights.webp",
+      "thumb": "assets/gallery/vf6/thumb/05-headlights.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://vnexpress.net/vinfast-vf-6-crossover-co-b-canh-tranh-xe-xang-4626507.html",
+      "title": {
+        "vi": "Cụm đèn chiếu sáng phía trước",
+        "en": "Front headlight assembly",
+        "fr": "Optiques avant",
+        "de": "Frontscheinwerfer"
+      },
+      "description": {
+        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
+        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
+        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
+        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
+      }
+    },
+    {
+      "id": "vf6-06",
+      "vehicle": "VF 6",
+      "part": "steering_wheel",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/06-steering-wheel.webp",
+      "thumb": "assets/gallery/vf6/thumb/06-steering-wheel.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-vf-6-crossover-co-b-canh-tranh-xe-xang-4626507.html",
+      "title": {
+        "vi": "Vô lăng và cụm điều khiển",
+        "en": "Steering wheel and controls",
+        "fr": "Volant et commandes",
+        "de": "Lenkrad und Bedienelemente"
+      },
+      "description": {
+        "vi": "Khu vực vô lăng dành cho người lái, tích hợp các phím điều khiển chức năng tùy theo phiên bản trang bị.",
+        "en": "Driver steering wheel area with integrated function controls depending on the vehicle trim.",
+        "fr": "Zone du volant dédiée au conducteur, intégrant des commandes de fonction selon la finition.",
+        "de": "Lenkradbereich für den Fahrer mit integrierten Funktionstasten je nach Ausstattungsvariante."
+      }
+    },
+    {
+      "id": "vf6-07",
+      "vehicle": "VF 6",
+      "part": "infotainment",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/07-infotainment.webp",
+      "thumb": "assets/gallery/vf6/thumb/07-infotainment.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-vf-6-crossover-co-b-canh-tranh-xe-xang-4626507.html",
+      "title": {
+        "vi": "Màn hình giải trí trung tâm",
+        "en": "Central infotainment display",
+        "fr": "Écran multimédia central",
+        "de": "Zentrales Infotainment-Display"
+      },
+      "description": {
+        "vi": "Màn hình trung tâm phục vụ hiển thị thông tin vận hành, bản đồ và điều khiển tiện ích trên xe.",
+        "en": "Central display used for vehicle information, navigation, and in-cabin controls.",
+        "fr": "Écran central dédié aux informations de conduite, à la navigation et aux commandes de bord.",
+        "de": "Zentraler Bildschirm für Fahrzeuginformationen, Navigation und Komfortfunktionen."
+      }
+    },
+    {
+      "id": "vf6-08",
+      "vehicle": "VF 6",
+      "part": "steering_wheel",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/08-steering-wheel.webp",
+      "thumb": "assets/gallery/vf6/thumb/08-steering-wheel.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://vnexpress.net/vinfast-vf-6-suv-dien-co-b-moi-4412759.html",
+      "title": {
+        "vi": "Vô lăng và cụm điều khiển",
+        "en": "Steering wheel and controls",
+        "fr": "Volant et commandes",
+        "de": "Lenkrad und Bedienelemente"
+      },
+      "description": {
+        "vi": "Khu vực vô lăng dành cho người lái, tích hợp các phím điều khiển chức năng tùy theo phiên bản trang bị.",
+        "en": "Driver steering wheel area with integrated function controls depending on the vehicle trim.",
+        "fr": "Zone du volant dédiée au conducteur, intégrant des commandes de fonction selon la finition.",
+        "de": "Lenkradbereich für den Fahrer mit integrierten Funktionstasten je nach Ausstattungsvariante."
+      }
+    },
+    {
+      "id": "vf6-09",
+      "vehicle": "VF 6",
+      "part": "interior_overview",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/09-interior-overview.webp",
+      "thumb": "assets/gallery/vf6/thumb/09-interior-overview.webp",
+      "width": 1200,
+      "height": 1200,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6",
+      "title": {
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
+      },
+      "description": {
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+      }
+    },
+    {
+      "id": "vf6-10",
+      "vehicle": "VF 6",
+      "part": "interior_overview",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/10-interior-overview.webp",
+      "thumb": "assets/gallery/vf6/thumb/10-interior-overview.webp",
+      "width": 1200,
+      "height": 676,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6",
+      "title": {
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
+      },
+      "description": {
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+      }
+    },
+    {
+      "id": "vf6-11",
+      "vehicle": "VF 6",
+      "part": "interior_overview",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/11-interior-overview.webp",
+      "thumb": "assets/gallery/vf6/thumb/11-interior-overview.webp",
+      "width": 1200,
+      "height": 676,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6",
+      "title": {
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
+      },
+      "description": {
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+      }
+    },
+    {
+      "id": "vf6-12",
+      "vehicle": "VF 6",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/12-exterior-general.webp",
+      "thumb": "assets/gallery/vf6/thumb/12-exterior-general.webp",
+      "width": 1200,
+      "height": 767,
+      "source": "https://vnexpress.net/vinfast-vf-6-suv-dien-co-b-moi-4412759.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf6-13",
+      "vehicle": "VF 6",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/13-exterior-general.webp",
+      "thumb": "assets/gallery/vf6/thumb/13-exterior-general.webp",
+      "width": 1200,
+      "height": 676,
+      "source": "https://dantri.com.vn/o-to-xe-may/nhung-nang-cap-dang-chu-y-tren-vinfast-vf-6-moi-20261112111133162.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf6-14",
+      "vehicle": "VF 6",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/14-exterior-general.webp",
+      "thumb": "assets/gallery/vf6/thumb/14-exterior-general.webp",
+      "width": 1200,
+      "height": 808,
+      "source": "https://dantri.com.vn/o-to-xe-may/nhung-nang-cap-dang-chu-y-tren-vinfast-vf-6-moi-20261112111133162.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf6-15",
+      "vehicle": "VF 6",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/15-exterior-general.webp",
+      "thumb": "assets/gallery/vf6/thumb/15-exterior-general.webp",
+      "width": 1200,
+      "height": 680,
+      "source": "https://dantri.com.vn/o-to-xe-may/nhung-nang-cap-dang-chu-y-tren-vinfast-vf-6-moi-20261112111133162.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf6-16",
+      "vehicle": "VF 6",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/16-exterior-general.webp",
+      "thumb": "assets/gallery/vf6/thumb/16-exterior-general.webp",
+      "width": 1200,
+      "height": 714,
+      "source": "https://dantri.com.vn/o-to-xe-may/nhung-nang-cap-dang-chu-y-tren-vinfast-vf-6-moi-20261112111133162.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf6-17",
+      "vehicle": "VF 6",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/17-exterior-general.webp",
+      "thumb": "assets/gallery/vf6/thumb/17-exterior-general.webp",
+      "width": 1200,
+      "height": 704,
+      "source": "https://dantri.com.vn/o-to-xe-may/nhung-nang-cap-dang-chu-y-tren-vinfast-vf-6-moi-20261112111133162.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf6-18",
+      "vehicle": "VF 6",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/18-exterior-general.webp",
+      "thumb": "assets/gallery/vf6/thumb/18-exterior-general.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://dantri.com.vn/o-to-xe-may/nhung-nang-cap-dang-chu-y-tren-vinfast-vf-6-moi-20261112111133162.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf6-19",
+      "vehicle": "VF 6",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/19-exterior-general.webp",
+      "thumb": "assets/gallery/vf6/thumb/19-exterior-general.webp",
+      "width": 724,
+      "height": 384,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf6-20",
+      "vehicle": "VF 6",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/20-exterior-general.webp",
+      "thumb": "assets/gallery/vf6/thumb/20-exterior-general.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf6-21",
+      "vehicle": "VF 6",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/21-exterior-general.webp",
+      "thumb": "assets/gallery/vf6/thumb/21-exterior-general.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf6-22",
+      "vehicle": "VF 6",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/22-exterior-general.webp",
+      "thumb": "assets/gallery/vf6/thumb/22-exterior-general.webp",
+      "width": 1200,
+      "height": 600,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf6",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf6-23",
+      "vehicle": "VF 6",
+      "part": "infotainment",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/23-infotainment.webp",
+      "thumb": "assets/gallery/vf6/thumb/23-infotainment.webp",
+      "width": 976,
+      "height": 650,
+      "source": "https://vnexpress.net/nguoi-dung-noi-gi-ve-van-hanh-cong-nghe-tren-vinfast-vf-6-5154278.html",
+      "title": {
+        "vi": "Màn hình giải trí trung tâm",
+        "en": "Central infotainment display",
+        "fr": "Écran multimédia central",
+        "de": "Zentrales Infotainment-Display"
+      },
+      "description": {
+        "vi": "Màn hình trung tâm phục vụ hiển thị thông tin vận hành, bản đồ và điều khiển tiện ích trên xe.",
+        "en": "Central display used for vehicle information, navigation, and in-cabin controls.",
+        "fr": "Écran central dédié aux informations de conduite, à la navigation et aux commandes de bord.",
+        "de": "Zentraler Bildschirm für Fahrzeuginformationen, Navigation und Komfortfunktionen."
+      }
+    },
+    {
+      "id": "vf6-24",
+      "vehicle": "VF 6",
+      "part": "real_road",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf6/full/24-real-road.webp",
+      "thumb": "assets/gallery/vf6/thumb/24-real-road.webp",
+      "width": 976,
+      "height": 650,
+      "source": "https://vnexpress.net/nguoi-dung-noi-gi-ve-van-hanh-cong-nghe-tren-vinfast-vf-6-5154278.html",
+      "title": {
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
+      },
+      "description": {
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
+      }
+    }
+  ]
+}

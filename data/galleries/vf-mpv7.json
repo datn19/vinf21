@@ -1,0 +1,222 @@
+{
+  "vehicleId": "vf-mpv7",
+  "vehicleName": "VF MPV 7",
+  "items": [
+    {
+      "id": "vf-mpv7-01",
+      "vehicle": "VF MPV 7",
+      "part": "showroom_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf-mpv7/full/01-showroom-view.webp",
+      "thumb": "assets/gallery/vf-mpv7/thumb/01-showroom-view.webp",
+      "width": 1020,
+      "height": 612,
+      "source": "https://vnexpress.net/vinfast-vf-mpv-7-co-gia-819-trieu-dong-5007800.html",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "vf-mpv7-02",
+      "vehicle": "VF MPV 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf-mpv7/full/02-exterior-general.webp",
+      "thumb": "assets/gallery/vf-mpv7/thumb/02-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-vf-mpv-7-ba-hang-ghe-rong-rai-em-ai-cho-ca-nha-20261029094325827.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf-mpv7-03",
+      "vehicle": "VF MPV 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf-mpv7/full/03-exterior-general.webp",
+      "thumb": "assets/gallery/vf-mpv7/thumb/03-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-vf-mpv-7-ba-hang-ghe-rong-rai-em-ai-cho-ca-nha-20261029094325827.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf-mpv7-04",
+      "vehicle": "VF MPV 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf-mpv7/full/04-exterior-general.webp",
+      "thumb": "assets/gallery/vf-mpv7/thumb/04-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-vf-mpv-7-ba-hang-ghe-rong-rai-em-ai-cho-ca-nha-20261029094325827.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf-mpv7-05",
+      "vehicle": "VF MPV 7",
+      "part": "interior_overview",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf-mpv7/full/05-interior-overview.webp",
+      "thumb": "assets/gallery/vf-mpv7/thumb/05-interior-overview.webp",
+      "width": 976,
+      "height": 650,
+      "source": "https://vnexpress.net/vinfast-vf-mpv-7-xe-cho-gia-dinh-dip-trung-thu-5123822.html",
+      "title": {
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
+      },
+      "description": {
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+      }
+    },
+    {
+      "id": "vf-mpv7-06",
+      "vehicle": "VF MPV 7",
+      "part": "interior_overview",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf-mpv7/full/06-interior-overview.webp",
+      "thumb": "assets/gallery/vf-mpv7/thumb/06-interior-overview.webp",
+      "width": 1020,
+      "height": 612,
+      "source": "https://vnexpress.net/vinfast-vf-mpv-7-co-gia-819-trieu-dong-5007800.html",
+      "title": {
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
+      },
+      "description": {
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+      }
+    },
+    {
+      "id": "vf-mpv7-07",
+      "vehicle": "VF MPV 7",
+      "part": "real_road",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf-mpv7/full/07-real-road.webp",
+      "thumb": "assets/gallery/vf-mpv7/thumb/07-real-road.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf-mpv7",
+      "title": {
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
+      },
+      "description": {
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
+      }
+    },
+    {
+      "id": "vf-mpv7-08",
+      "vehicle": "VF MPV 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf-mpv7/full/08-exterior-general.webp",
+      "thumb": "assets/gallery/vf-mpv7/thumb/08-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vietnamnet.vn/vinfast-vf-mpv-7-tang-uu-the-trong-phan-khuc-xe-7-cho-gia-dinh-2557924.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf-mpv7-09",
+      "vehicle": "VF MPV 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf-mpv7/full/09-exterior-general.webp",
+      "thumb": "assets/gallery/vf-mpv7/thumb/09-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vietnamnet.vn/vinfast-vf-mpv-7-ho-tro-gia-dinh-viet-giai-bai-toan-chi-phi-2556443.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    }
+  ]
+}

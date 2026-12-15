@@ -1,0 +1,126 @@
+{
+  "vehicleId": "drgnfly",
+  "vehicleName": "VF DrgnFly",
+  "items": [
+    {
+      "id": "drgnfly-01",
+      "vehicle": "VF DrgnFly",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/drgnfly/full/01-exterior-general.webp",
+      "thumb": "assets/gallery/drgnfly/thumb/01-exterior-general.webp",
+      "width": 1200,
+      "height": 637,
+      "source": "https://vinfastauto.com/vn_vi/xe-dap-dien-drgnfly",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "drgnfly-02",
+      "vehicle": "VF DrgnFly",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/drgnfly/full/02-exterior-general.webp",
+      "thumb": "assets/gallery/drgnfly/thumb/02-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-dap-dien-drgnfly",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "drgnfly-03",
+      "vehicle": "VF DrgnFly",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/drgnfly/full/03-exterior-general.webp",
+      "thumb": "assets/gallery/drgnfly/thumb/03-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-dap-dien-drgnfly",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "drgnfly-04",
+      "vehicle": "VF DrgnFly",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/drgnfly/full/04-exterior-general.webp",
+      "thumb": "assets/gallery/drgnfly/thumb/04-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-dap-dien-drgnfly",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "drgnfly-05",
+      "vehicle": "VF DrgnFly",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/drgnfly/full/05-exterior-general.webp",
+      "thumb": "assets/gallery/drgnfly/thumb/05-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-dap-dien-drgnfly",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    }
+  ]
+}

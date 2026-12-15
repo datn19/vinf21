@@ -1,0 +1,774 @@
+{
+  "vehicleId": "vf7",
+  "vehicleName": "VF 7",
+  "items": [
+    {
+      "id": "vf7-01",
+      "vehicle": "VF 7",
+      "part": "showroom_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/01-showroom-view.webp",
+      "thumb": "assets/gallery/vf7/thumb/01-showroom-view.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-vf-7-xe-dien-co-c-chao-thi-truong-viet-nam-4626490.html",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "vf7-02",
+      "vehicle": "VF 7",
+      "part": "showroom_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/02-showroom-view.webp",
+      "thumb": "assets/gallery/vf7/thumb/02-showroom-view.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-vf-7-xe-dien-co-c-chao-thi-truong-viet-nam-4626490.html",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "vf7-03",
+      "vehicle": "VF 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/03-exterior-general.webp",
+      "thumb": "assets/gallery/vf7/thumb/03-exterior-general.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vnexpress.net/vinfast-vf-7-xe-dien-co-c-chao-thi-truong-viet-nam-4626490.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf7-04",
+      "vehicle": "VF 7",
+      "part": "taillights",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/04-taillights.webp",
+      "thumb": "assets/gallery/vf7/thumb/04-taillights.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://vnexpress.net/vinfast-vf-7-xe-dien-co-c-chao-thi-truong-viet-nam-4626490.html",
+      "title": {
+        "vi": "Cụm đèn hậu phía sau",
+        "en": "Rear taillight assembly",
+        "fr": "Feux arrière",
+        "de": "Rückleuchten"
+      },
+      "description": {
+        "vi": "Thiết kế đèn hậu tạo điểm nhấn nhận diện ở phần đuôi xe.",
+        "en": "Rear lighting design providing clear signaling and brand recognition.",
+        "fr": "Ensemble de feux arrière assurant la signalisation et la signature visuelle.",
+        "de": "Heckleuchten-Design für klare Signalwirkung und markante Optik."
+      }
+    },
+    {
+      "id": "vf7-05",
+      "vehicle": "VF 7",
+      "part": "wheels",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/05-wheels.webp",
+      "thumb": "assets/gallery/vf7/thumb/05-wheels.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://vnexpress.net/vinfast-vf-7-xe-dien-co-c-chao-thi-truong-viet-nam-4626490.html",
+      "title": {
+        "vi": "Mâm xe và bộ lốp",
+        "en": "Wheels and tires",
+        "fr": "Jantes et pneumatiques",
+        "de": "Felgen und Bereifung"
+      },
+      "description": {
+        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
+        "en": "Close-up of the wheel rim design and tire fitment.",
+        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
+        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
+      }
+    },
+    {
+      "id": "vf7-06",
+      "vehicle": "VF 7",
+      "part": "steering_wheel",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/06-steering-wheel.webp",
+      "thumb": "assets/gallery/vf7/thumb/06-steering-wheel.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://vnexpress.net/vinfast-vf-7-xe-dien-co-c-chao-thi-truong-viet-nam-4626490.html",
+      "title": {
+        "vi": "Vô lăng và cụm điều khiển",
+        "en": "Steering wheel and controls",
+        "fr": "Volant et commandes",
+        "de": "Lenkrad und Bedienelemente"
+      },
+      "description": {
+        "vi": "Khu vực vô lăng dành cho người lái, tích hợp các phím điều khiển chức năng tùy theo phiên bản trang bị.",
+        "en": "Driver steering wheel area with integrated function controls depending on the vehicle trim.",
+        "fr": "Zone du volant dédiée au conducteur, intégrant des commandes de fonction selon la finition.",
+        "de": "Lenkradbereich für den Fahrer mit integrierten Funktionstasten je nach Ausstattungsvariante."
+      }
+    },
+    {
+      "id": "vf7-07",
+      "vehicle": "VF 7",
+      "part": "headlights",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/07-headlights.webp",
+      "thumb": "assets/gallery/vf7/thumb/07-headlights.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://vnexpress.net/vinfast-vf-7-xe-dien-co-c-chao-thi-truong-viet-nam-4626490.html",
+      "title": {
+        "vi": "Cụm đèn chiếu sáng phía trước",
+        "en": "Front headlight assembly",
+        "fr": "Optiques avant",
+        "de": "Frontscheinwerfer"
+      },
+      "description": {
+        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
+        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
+        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
+        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
+      }
+    },
+    {
+      "id": "vf7-08",
+      "vehicle": "VF 7",
+      "part": "door_handle",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/08-door-handle.webp",
+      "thumb": "assets/gallery/vf7/thumb/08-door-handle.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://vnexpress.net/vinfast-vf-7-nguoi-anh-em-cua-vf-e34-lo-dien-4412798.html",
+      "title": {
+        "vi": "Tay nắm cửa ngoại thất",
+        "en": "Exterior door handle",
+        "fr": "Poignée de porte extérieure",
+        "de": "Türgriff außen"
+      },
+      "description": {
+        "vi": "Chi tiết tay nắm cửa được hoàn thiện đồng bộ với đường nét thân xe.",
+        "en": "Door handle detail integrated cleanly with the body lines.",
+        "fr": "Détail de la poignée de porte intégrée aux lignes de la carrosserie.",
+        "de": "Detailansicht des harmonisch in die Karosserielinie integrierten Türgriffs."
+      }
+    },
+    {
+      "id": "vf7-09",
+      "vehicle": "VF 7",
+      "part": "interior_overview",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/09-interior-overview.webp",
+      "thumb": "assets/gallery/vf7/thumb/09-interior-overview.webp",
+      "width": 1200,
+      "height": 676,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7",
+      "title": {
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
+      },
+      "description": {
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+      }
+    },
+    {
+      "id": "vf7-10",
+      "vehicle": "VF 7",
+      "part": "interior_overview",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/10-interior-overview.webp",
+      "thumb": "assets/gallery/vf7/thumb/10-interior-overview.webp",
+      "width": 1200,
+      "height": 676,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7",
+      "title": {
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
+      },
+      "description": {
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+      }
+    },
+    {
+      "id": "vf7-11",
+      "vehicle": "VF 7",
+      "part": "infotainment",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/11-infotainment.webp",
+      "thumb": "assets/gallery/vf7/thumb/11-infotainment.webp",
+      "width": 1200,
+      "height": 772,
+      "source": "https://commons.wikimedia.org/wiki/File:2025_VinFast_VF_7_in_Vinfast_Blue,_front_right.jpg",
+      "title": {
+        "vi": "Màn hình giải trí trung tâm",
+        "en": "Central infotainment display",
+        "fr": "Écran multimédia central",
+        "de": "Zentrales Infotainment-Display"
+      },
+      "description": {
+        "vi": "Màn hình trung tâm phục vụ hiển thị thông tin vận hành, bản đồ và điều khiển tiện ích trên xe.",
+        "en": "Central display used for vehicle information, navigation, and in-cabin controls.",
+        "fr": "Écran central dédié aux informations de conduite, à la navigation et aux commandes de bord.",
+        "de": "Zentraler Bildschirm für Fahrzeuginformationen, Navigation und Komfortfunktionen."
+      }
+    },
+    {
+      "id": "vf7-12",
+      "vehicle": "VF 7",
+      "part": "interior_overview",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/12-interior-overview.webp",
+      "thumb": "assets/gallery/vf7/thumb/12-interior-overview.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://commons.wikimedia.org/wiki/File:MIAS_2025_-_VinFast_VF_7_02.jpg",
+      "title": {
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
+      },
+      "description": {
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+      }
+    },
+    {
+      "id": "vf7-13",
+      "vehicle": "VF 7",
+      "part": "instrument_cluster",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/13-instrument-cluster.webp",
+      "thumb": "assets/gallery/vf7/thumb/13-instrument-cluster.webp",
+      "width": 1200,
+      "height": 770,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF7,_front_NYIAS_2022.jpg",
+      "title": {
+        "vi": "Bảng đồng hồ người lái",
+        "en": "Driver instrument display",
+        "fr": "Combiné d'instrumentation",
+        "de": "Kombiinstrument"
+      },
+      "description": {
+        "vi": "Cụm hiển thị các thông số vận hành cơ bản ngay trong tầm quan sát của người lái.",
+        "en": "Display cluster presenting essential driving information within the driver's line of sight.",
+        "fr": "Affichage regroupant les informations essentielles de conduite dans le champ de vision du conducteur.",
+        "de": "Anzeigebereich mit den wichtigsten Fahrinformationen direkt im Blickfeld des Fahrers."
+      }
+    },
+    {
+      "id": "vf7-14",
+      "vehicle": "VF 7",
+      "part": "interior_overview",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/14-interior-overview.webp",
+      "thumb": "assets/gallery/vf7/thumb/14-interior-overview.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF7_Interior.jpg",
+      "title": {
+        "vi": "Toàn cảnh khoang nội thất",
+        "en": "Interior cabin overview",
+        "fr": "Vue d'ensemble de l'habitacle",
+        "de": "Gesamtansicht des Innenraums"
+      },
+      "description": {
+        "vi": "Bố cục tổng thể không gian khoang hành khách với cách sắp xếp ghế ngồi và vật liệu hoàn thiện.",
+        "en": "Overall cabin layout showing seating arrangement and interior trim finishes.",
+        "fr": "Agencement général de l'habitacle présentant la disposition des sièges et les finitions.",
+        "de": "Überblick über die Innenraumgestaltung mit Sitzanordnung und Oberflächen."
+      }
+    },
+    {
+      "id": "vf7-15",
+      "vehicle": "VF 7",
+      "part": "wheels",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/15-wheels.webp",
+      "thumb": "assets/gallery/vf7/thumb/15-wheels.webp",
+      "width": 1200,
+      "height": 772,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF_7_Eco_Crimson_Red.jpg",
+      "title": {
+        "vi": "Mâm xe và bộ lốp",
+        "en": "Wheels and tires",
+        "fr": "Jantes et pneumatiques",
+        "de": "Felgen und Bereifung"
+      },
+      "description": {
+        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
+        "en": "Close-up of the wheel rim design and tire fitment.",
+        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
+        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
+      }
+    },
+    {
+      "id": "vf7-16",
+      "vehicle": "VF 7",
+      "part": "infotainment",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/16-infotainment.webp",
+      "thumb": "assets/gallery/vf7/thumb/16-infotainment.webp",
+      "width": 1200,
+      "height": 805,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_VF7_at_NYIAS_2022,_front_right.jpg",
+      "title": {
+        "vi": "Màn hình giải trí trung tâm",
+        "en": "Central infotainment display",
+        "fr": "Écran multimédia central",
+        "de": "Zentrales Infotainment-Display"
+      },
+      "description": {
+        "vi": "Màn hình trung tâm phục vụ hiển thị thông tin vận hành, bản đồ và điều khiển tiện ích trên xe.",
+        "en": "Central display used for vehicle information, navigation, and in-cabin controls.",
+        "fr": "Écran central dédié aux informations de conduite, à la navigation et aux commandes de bord.",
+        "de": "Zentraler Bildschirm für Fahrzeuginformationen, Navigation und Komfortfunktionen."
+      }
+    },
+    {
+      "id": "vf7-17",
+      "vehicle": "VF 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/17-exterior-general.webp",
+      "thumb": "assets/gallery/vf7/thumb/17-exterior-general.webp",
+      "width": 1200,
+      "height": 636,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf7-18",
+      "vehicle": "VF 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/18-exterior-general.webp",
+      "thumb": "assets/gallery/vf7/thumb/18-exterior-general.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf7-19",
+      "vehicle": "VF 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/19-exterior-general.webp",
+      "thumb": "assets/gallery/vf7/thumb/19-exterior-general.webp",
+      "width": 1200,
+      "height": 600,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-dien-vf7",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf7-20",
+      "vehicle": "VF 7",
+      "part": "showroom_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/20-showroom-view.webp",
+      "thumb": "assets/gallery/vf7/thumb/20-showroom-view.webp",
+      "width": 1200,
+      "height": 882,
+      "source": "https://commons.wikimedia.org/wiki/File:2023_Vinfast_VF7_au_SIAM_2023.JPG",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "vf7-21",
+      "vehicle": "VF 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/21-exterior-general.webp",
+      "thumb": "assets/gallery/vf7/thumb/21-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:2024_VinFast_VF7,_06-14-2024.jpg",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf7-22",
+      "vehicle": "VF 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/22-exterior-general.webp",
+      "thumb": "assets/gallery/vf7/thumb/22-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:MIAS_2025_-_VinFast_VF_7_01.jpg",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf7-23",
+      "vehicle": "VF 7",
+      "part": "side_profile",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/23-side-profile.webp",
+      "thumb": "assets/gallery/vf7/thumb/23-side-profile.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:NewOne_-_Black_VinFast_VF_7_Plus_front.jpg",
+      "title": {
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
+      },
+      "description": {
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+      }
+    },
+    {
+      "id": "vf7-24",
+      "vehicle": "VF 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/24-exterior-general.webp",
+      "thumb": "assets/gallery/vf7/thumb/24-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:NewOne_-_VinFast_VF_7_neptune_grey_01.jpg",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf7-25",
+      "vehicle": "VF 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/25-exterior-general.webp",
+      "thumb": "assets/gallery/vf7/thumb/25-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:NewOne_-_VinFast_VF_7_neptune_grey_02.jpg",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf7-26",
+      "vehicle": "VF 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/26-exterior-general.webp",
+      "thumb": "assets/gallery/vf7/thumb/26-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:NewOne_-_VinFast_VF_7_neptune_grey_03.jpg",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf7-27",
+      "vehicle": "VF 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/27-exterior-general.webp",
+      "thumb": "assets/gallery/vf7/thumb/27-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:NewOne_-_VinFast_VF_7_neptune_grey_05.jpg",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf7-28",
+      "vehicle": "VF 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/28-exterior-general.webp",
+      "thumb": "assets/gallery/vf7/thumb/28-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:NewOne_-_VinFast_VF_7_neptune_grey_06.jpg",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf7-29",
+      "vehicle": "VF 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/29-exterior-general.webp",
+      "thumb": "assets/gallery/vf7/thumb/29-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:NewOne_-_VinFast_VF_7_neptune_grey_08.jpg",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf7-30",
+      "vehicle": "VF 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/30-exterior-general.webp",
+      "thumb": "assets/gallery/vf7/thumb/30-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:NewOne_-_VinFast_VF_7_neptune_grey_09.jpg",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf7-31",
+      "vehicle": "VF 7",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/31-exterior-general.webp",
+      "thumb": "assets/gallery/vf7/thumb/31-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF7.jpg",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf7-32",
+      "vehicle": "VF 7",
+      "part": "rear_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf7/full/32-rear-view.webp",
+      "thumb": "assets/gallery/vf7/thumb/32-rear-view.webp",
+      "width": 1200,
+      "height": 578,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_VF_7_Rear.jpg",
+      "title": {
+        "vi": "Góc nhìn phần đuôi xe",
+        "en": "Rear exterior view",
+        "fr": "Vue arrière",
+        "de": "Heckansicht"
+      },
+      "description": {
+        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
+        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
+        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
+        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
+      }
+    }
+  ]
+}

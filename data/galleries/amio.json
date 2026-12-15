@@ -1,0 +1,174 @@
+{
+  "vehicleId": "amio",
+  "vehicleName": "Amio",
+  "items": [
+    {
+      "id": "amio-01",
+      "vehicle": "Amio",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/amio/full/01-exterior-general.webp",
+      "thumb": "assets/gallery/amio/thumb/01-exterior-general.webp",
+      "width": 1200,
+      "height": 637,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "amio-02",
+      "vehicle": "Amio",
+      "part": "cockpit_overview",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/amio/full/02-cockpit-overview.webp",
+      "thumb": "assets/gallery/amio/thumb/02-cockpit-overview.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
+      "title": {
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
+      },
+      "description": {
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
+      }
+    },
+    {
+      "id": "amio-03",
+      "vehicle": "Amio",
+      "part": "wheels",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/amio/full/03-wheels.webp",
+      "thumb": "assets/gallery/amio/thumb/03-wheels.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
+      "title": {
+        "vi": "Mâm xe và bộ lốp",
+        "en": "Wheels and tires",
+        "fr": "Jantes et pneumatiques",
+        "de": "Felgen und Bereifung"
+      },
+      "description": {
+        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
+        "en": "Close-up of the wheel rim design and tire fitment.",
+        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
+        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
+      }
+    },
+    {
+      "id": "amio-04",
+      "vehicle": "Amio",
+      "part": "brakes",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/amio/full/04-brakes.webp",
+      "thumb": "assets/gallery/amio/thumb/04-brakes.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
+      "title": {
+        "vi": "Hệ thống phanh",
+        "en": "Braking system",
+        "fr": "Système de freinage",
+        "de": "Bremssystem"
+      },
+      "description": {
+        "vi": "Cận cảnh cụm phanh hỗ trợ kiểm soát tốc độ và dừng xe an toàn.",
+        "en": "Close-up of the brake assembly supporting controlled deceleration and stopping.",
+        "fr": "Gros plan sur l'ensemble de freinage assurant le ralentissement et l'arrêt.",
+        "de": "Nahaufnahme der Bremsanlage für kontrolliertes Verzögern und Anhalten."
+      }
+    },
+    {
+      "id": "amio-05",
+      "vehicle": "Amio",
+      "part": "front_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/amio/full/05-front-view.webp",
+      "thumb": "assets/gallery/amio/thumb/05-front-view.webp",
+      "width": 1200,
+      "height": 636,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
+      "title": {
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
+      },
+      "description": {
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+      }
+    },
+    {
+      "id": "amio-06",
+      "vehicle": "Amio",
+      "part": "side_profile",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/amio/full/06-side-profile.webp",
+      "thumb": "assets/gallery/amio/thumb/06-side-profile.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
+      "title": {
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
+      },
+      "description": {
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+      }
+    },
+    {
+      "id": "amio-07",
+      "vehicle": "Amio",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/amio/full/07-exterior-general.webp",
+      "thumb": "assets/gallery/amio/thumb/07-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    }
+  ]
+}

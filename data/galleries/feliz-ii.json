@@ -1,0 +1,150 @@
+{
+  "vehicleId": "feliz-ii",
+  "vehicleName": "Feliz II",
+  "items": [
+    {
+      "id": "feliz-ii-01",
+      "vehicle": "Feliz II",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/feliz-ii/full/01-exterior-general.webp",
+      "thumb": "assets/gallery/feliz-ii/thumb/01-exterior-general.webp",
+      "width": 1200,
+      "height": 637,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-feliz-II",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "feliz-ii-02",
+      "vehicle": "Feliz II",
+      "part": "brakes",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/feliz-ii/full/02-brakes.webp",
+      "thumb": "assets/gallery/feliz-ii/thumb/02-brakes.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-feliz-II",
+      "title": {
+        "vi": "Hệ thống phanh",
+        "en": "Braking system",
+        "fr": "Système de freinage",
+        "de": "Bremssystem"
+      },
+      "description": {
+        "vi": "Cận cảnh cụm phanh hỗ trợ kiểm soát tốc độ và dừng xe an toàn.",
+        "en": "Close-up of the brake assembly supporting controlled deceleration and stopping.",
+        "fr": "Gros plan sur l'ensemble de freinage assurant le ralentissement et l'arrêt.",
+        "de": "Nahaufnahme der Bremsanlage für kontrolliertes Verzögern und Anhalten."
+      }
+    },
+    {
+      "id": "feliz-ii-03",
+      "vehicle": "Feliz II",
+      "part": "powertrain_motor",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/feliz-ii/full/03-powertrain-motor.webp",
+      "thumb": "assets/gallery/feliz-ii/thumb/03-powertrain-motor.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-feliz-II",
+      "title": {
+        "vi": "Khoang động cơ và hệ thống truyền động",
+        "en": "Motor and powertrain assembly",
+        "fr": "Moteur et groupe motopropulseur",
+        "de": "Motor und Antriebseinheit"
+      },
+      "description": {
+        "vi": "Khu vực bố trí động cơ và các cụm kỹ thuật truyền động của xe.",
+        "en": "Compartment housing the drive motor and core powertrain components.",
+        "fr": "Zone abritant le moteur et les organes principaux de transmission.",
+        "de": "Bereich für den Antriebsmotor und die zentralen Antriebskomponenten."
+      }
+    },
+    {
+      "id": "feliz-ii-04",
+      "vehicle": "Feliz II",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/feliz-ii/full/04-exterior-general.webp",
+      "thumb": "assets/gallery/feliz-ii/thumb/04-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-feliz-II",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "feliz-ii-05",
+      "vehicle": "Feliz II",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/feliz-ii/full/05-exterior-general.webp",
+      "thumb": "assets/gallery/feliz-ii/thumb/05-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-feliz-II",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "feliz-ii-06",
+      "vehicle": "Feliz II",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/feliz-ii/full/06-exterior-general.webp",
+      "thumb": "assets/gallery/feliz-ii/thumb/06-exterior-general.webp",
+      "width": 1200,
+      "height": 748,
+      "source": "https://vietnamnet.vn/vinfast-feliz-ii-giup-nguoi-dung-bot-ganh-nang-chi-phi-di-chuyen-2496046.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    }
+  ]
+}

@@ -1,0 +1,510 @@
+{
+  "vehicleId": "rasad",
+  "vehicleName": "Rasad",
+  "items": [
+    {
+      "id": "rasad-01",
+      "vehicle": "Rasad",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/01-exterior-general.webp",
+      "thumb": "assets/gallery/rasad/thumb/01-exterior-general.webp",
+      "width": 1200,
+      "height": 509,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-ra-mat-hai-mau-xe-may-dien-cao-cap-sadie-va-rasad-20261119203134166.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "rasad-02",
+      "vehicle": "Rasad",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/02-exterior-general.webp",
+      "thumb": "assets/gallery/rasad/thumb/02-exterior-general.webp",
+      "width": 1200,
+      "height": 670,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-ra-mat-hai-mau-xe-may-dien-cao-cap-sadie-va-rasad-20261119203134166.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "rasad-03",
+      "vehicle": "Rasad",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/03-exterior-general.webp",
+      "thumb": "assets/gallery/rasad/thumb/03-exterior-general.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-ra-mat-hai-mau-xe-may-dien-cao-cap-sadie-va-rasad-20261119203134166.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "rasad-04",
+      "vehicle": "Rasad",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/04-exterior-general.webp",
+      "thumb": "assets/gallery/rasad/thumb/04-exterior-general.webp",
+      "width": 1200,
+      "height": 1016,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-ra-mat-hai-mau-xe-may-dien-cao-cap-sadie-va-rasad-20261119203134166.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "rasad-05",
+      "vehicle": "Rasad",
+      "part": "underseat_storage",
+      "category": "cargo",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/05-underseat-storage.webp",
+      "thumb": "assets/gallery/rasad/thumb/05-underseat-storage.webp",
+      "width": 1200,
+      "height": 899,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-ra-mat-hai-mau-xe-may-dien-cao-cap-sadie-va-rasad-20261119203134166.htm",
+      "title": {
+        "vi": "Cốp chứa đồ dưới yên",
+        "en": "Under-seat storage compartment",
+        "fr": "Coffre sous la selle",
+        "de": "Staufach unter der Sitzbank"
+      },
+      "description": {
+        "vi": "Khoang chứa đồ bố trí bên dưới yên xe, thuận tiện cất mũ bảo hiểm và vật dụng cá nhân.",
+        "en": "Storage compartment located beneath the saddle for a helmet and personal items.",
+        "fr": "Compartiment situé sous la selle pour ranger un casque et des effets personnels.",
+        "de": "Staufach unter der Sitzbank für Helm und persönliche Gegenstände."
+      }
+    },
+    {
+      "id": "rasad-06",
+      "vehicle": "Rasad",
+      "part": "headlights",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/06-headlights.webp",
+      "thumb": "assets/gallery/rasad/thumb/06-headlights.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad",
+      "title": {
+        "vi": "Cụm đèn chiếu sáng phía trước",
+        "en": "Front headlight assembly",
+        "fr": "Optiques avant",
+        "de": "Frontscheinwerfer"
+      },
+      "description": {
+        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
+        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
+        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
+        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
+      }
+    },
+    {
+      "id": "rasad-07",
+      "vehicle": "Rasad",
+      "part": "logo_grille",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/07-logo-grille.webp",
+      "thumb": "assets/gallery/rasad/thumb/07-logo-grille.webp",
+      "width": 1200,
+      "height": 538,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad",
+      "title": {
+        "vi": "Logo và nhận diện mặt ca-lăng",
+        "en": "Logo and front fascia detail",
+        "fr": "Logo et calandre avant",
+        "de": "Logo und Frontpartie-Detail"
+      },
+      "description": {
+        "vi": "Chi tiết biểu trưng chữ V cùng phần đầu xe tạo nét đặc trưng của thương hiệu.",
+        "en": "Signature V-emblem and front grille area highlighting brand identity.",
+        "fr": "Emblème en V et détails de la face avant soulignant l'identité de la marque.",
+        "de": "Markantes V-Emblem und Gestaltung der Fahrzeugfront."
+      }
+    },
+    {
+      "id": "rasad-08",
+      "vehicle": "Rasad",
+      "part": "trunk_rear",
+      "category": "cargo",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/08-trunk-rear.webp",
+      "thumb": "assets/gallery/rasad/thumb/08-trunk-rear.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad",
+      "title": {
+        "vi": "Khoang hành lý phía sau",
+        "en": "Rear luggage compartment",
+        "fr": "Coffre arrière",
+        "de": "Hinterer Kofferraum"
+      },
+      "description": {
+        "vi": "Không gian chứa hành lý phía sau xe phục vụ nhu cầu di chuyển hằng ngày và các chuyến đi.",
+        "en": "Rear cargo space designed for everyday luggage and travel gear.",
+        "fr": "Espace de chargement arrière adapté aux bagages du quotidien et aux voyages.",
+        "de": "Gepäckraum im Heck für alltägliches Gepäck und Reisen."
+      }
+    },
+    {
+      "id": "rasad-09",
+      "vehicle": "Rasad",
+      "part": "scooter_cluster",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/09-scooter-cluster.webp",
+      "thumb": "assets/gallery/rasad/thumb/09-scooter-cluster.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad",
+      "title": {
+        "vi": "Màn hình đồng hồ xe máy điện",
+        "en": "Digital scooter display",
+        "fr": "Écran de tableau de bord",
+        "de": "Digitales Cockpit-Display"
+      },
+      "description": {
+        "vi": "Màn hình hiển thị tốc độ, trạng thái pin và thông tin vận hành ngay phía trước tay lái.",
+        "en": "Display screen showing speed, battery status, and riding information ahead of the handlebars.",
+        "fr": "Écran affichant la vitesse, le niveau de batterie et les informations de trajet.",
+        "de": "Display zur Anzeige von Geschwindigkeit, Batteriestand und Fahrdaten am Lenker."
+      }
+    },
+    {
+      "id": "rasad-10",
+      "vehicle": "Rasad",
+      "part": "scooter_key",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/10-scooter-key.webp",
+      "thumb": "assets/gallery/rasad/thumb/10-scooter-key.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad",
+      "title": {
+        "vi": "Ổ khóa và tiện ích khởi động",
+        "en": "Ignition lock and key area",
+        "fr": "Contacteur et serrure",
+        "de": "Zündschloss und Verriegelung"
+      },
+      "description": {
+        "vi": "Cụm khóa xe kết hợp thao tác mở khóa nguồn và cốp tiện lợi.",
+        "en": "Lock assembly integrating power activation and compartment access.",
+        "fr": "Ensemble de verrouillage regroupant le démarrage et l'ouverture du coffre.",
+        "de": "Schlossbereich für Fahrzeugstart und praktischen Zugang zum Staufach."
+      }
+    },
+    {
+      "id": "rasad-11",
+      "vehicle": "Rasad",
+      "part": "headlights",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/11-headlights.webp",
+      "thumb": "assets/gallery/rasad/thumb/11-headlights.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad",
+      "title": {
+        "vi": "Cụm đèn chiếu sáng phía trước",
+        "en": "Front headlight assembly",
+        "fr": "Optiques avant",
+        "de": "Frontscheinwerfer"
+      },
+      "description": {
+        "vi": "Thiết kế cụm đèn trước và dải đèn định vị hỗ trợ tầm nhìn khi di chuyển.",
+        "en": "Front lighting cluster and daytime running signature supporting road visibility.",
+        "fr": "Bloc optique avant et signature lumineuse améliorant la visibilité sur route.",
+        "de": "Frontscheinwerfer-Einheit und Lichtsignatur für gute Sicht im Straßenverkehr."
+      }
+    },
+    {
+      "id": "rasad-12",
+      "vehicle": "Rasad",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/12-exterior-general.webp",
+      "thumb": "assets/gallery/rasad/thumb/12-exterior-general.webp",
+      "width": 1200,
+      "height": 676,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-ra-mat-hai-mau-xe-may-dien-cao-cap-sadie-va-rasad-20261119203134166.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "rasad-13",
+      "vehicle": "Rasad",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/13-exterior-general.webp",
+      "thumb": "assets/gallery/rasad/thumb/13-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-ra-mat-hai-mau-xe-may-dien-cao-cap-sadie-va-rasad-20261119203134166.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "rasad-14",
+      "vehicle": "Rasad",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/14-exterior-general.webp",
+      "thumb": "assets/gallery/rasad/thumb/14-exterior-general.webp",
+      "width": 1200,
+      "height": 899,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-ra-mat-hai-mau-xe-may-dien-cao-cap-sadie-va-rasad-20261119203134166.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "rasad-15",
+      "vehicle": "Rasad",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/15-exterior-general.webp",
+      "thumb": "assets/gallery/rasad/thumb/15-exterior-general.webp",
+      "width": 772,
+      "height": 414,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "rasad-16",
+      "vehicle": "Rasad",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/16-exterior-general.webp",
+      "thumb": "assets/gallery/rasad/thumb/16-exterior-general.webp",
+      "width": 1200,
+      "height": 878,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "rasad-17",
+      "vehicle": "Rasad",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/17-exterior-general.webp",
+      "thumb": "assets/gallery/rasad/thumb/17-exterior-general.webp",
+      "width": 1170,
+      "height": 1320,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "rasad-18",
+      "vehicle": "Rasad",
+      "part": "rear_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/18-rear-view.webp",
+      "thumb": "assets/gallery/rasad/thumb/18-rear-view.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad",
+      "title": {
+        "vi": "Góc nhìn phần đuôi xe",
+        "en": "Rear exterior view",
+        "fr": "Vue arrière",
+        "de": "Heckansicht"
+      },
+      "description": {
+        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
+        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
+        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
+        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
+      }
+    },
+    {
+      "id": "rasad-19",
+      "vehicle": "Rasad",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/19-exterior-general.webp",
+      "thumb": "assets/gallery/rasad/thumb/19-exterior-general.webp",
+      "width": 1200,
+      "height": 897,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "rasad-20",
+      "vehicle": "Rasad",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/20-exterior-general.webp",
+      "thumb": "assets/gallery/rasad/thumb/20-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "rasad-21",
+      "vehicle": "Rasad",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/rasad/full/21-exterior-general.webp",
+      "thumb": "assets/gallery/rasad/thumb/21-exterior-general.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-rasad",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    }
+  ]
+}

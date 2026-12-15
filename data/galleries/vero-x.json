@@ -1,0 +1,126 @@
+{
+  "vehicleId": "vero-x",
+  "vehicleName": "Vero X",
+  "items": [
+    {
+      "id": "vero-x-01",
+      "vehicle": "Vero X",
+      "part": "cockpit_overview",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/vero-x/full/01-cockpit-overview.webp",
+      "thumb": "assets/gallery/vero-x/thumb/01-cockpit-overview.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-verox",
+      "title": {
+        "vi": "Khoang lái và táp-lô",
+        "en": "Cockpit and dashboard",
+        "fr": "Poste de conduite et planche de bord",
+        "de": "Cockpit und Armaturenbrett"
+      },
+      "description": {
+        "vi": "Góc nhìn tổng thể khu vực táp-lô và vị trí ngồi của người lái.",
+        "en": "Overview of the dashboard architecture and driver seating area.",
+        "fr": "Vue d'ensemble de la planche de bord et de l'espace dédié au conducteur.",
+        "de": "Gesamtansicht des Armaturenbretts und des Fahrerbereichs."
+      }
+    },
+    {
+      "id": "vero-x-02",
+      "vehicle": "Vero X",
+      "part": "wheels",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/vero-x/full/02-wheels.webp",
+      "thumb": "assets/gallery/vero-x/thumb/02-wheels.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-verox",
+      "title": {
+        "vi": "Mâm xe và bộ lốp",
+        "en": "Wheels and tires",
+        "fr": "Jantes et pneumatiques",
+        "de": "Felgen und Bereifung"
+      },
+      "description": {
+        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
+        "en": "Close-up of the wheel rim design and tire fitment.",
+        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
+        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
+      }
+    },
+    {
+      "id": "vero-x-03",
+      "vehicle": "Vero X",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vero-x/full/03-exterior-general.webp",
+      "thumb": "assets/gallery/vero-x/thumb/03-exterior-general.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-verox",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vero-x-04",
+      "vehicle": "Vero X",
+      "part": "side_profile",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vero-x/full/04-side-profile.webp",
+      "thumb": "assets/gallery/vero-x/thumb/04-side-profile.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-verox",
+      "title": {
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
+      },
+      "description": {
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+      }
+    },
+    {
+      "id": "vero-x-05",
+      "vehicle": "Vero X",
+      "part": "rear_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vero-x/full/05-rear-view.webp",
+      "thumb": "assets/gallery/vero-x/thumb/05-rear-view.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-verox",
+      "title": {
+        "vi": "Góc nhìn phần đuôi xe",
+        "en": "Rear exterior view",
+        "fr": "Vue arrière",
+        "de": "Heckansicht"
+      },
+      "description": {
+        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
+        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
+        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
+        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
+      }
+    }
+  ]
+}

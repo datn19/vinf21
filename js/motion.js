@@ -58,7 +58,6 @@ const SUBPAGE_TARGETS = [
   '.support-layout article > section',
   '.article-layout article > section',
   '[data-vehicle-technical]',
-  '.vehicle-feature-card',
   '.product-grid > .product-card',
   '.info-panel',
   '.info-film',
@@ -94,7 +93,7 @@ export function initSubpageMotion(root) {
         observer.unobserve(el);
         if (el.closest('[hidden]') || el.matches(':focus-within')) return;
         const isSmallCard = el.matches(
-          '.product-card, .destination-card, .accessories-grid article, .detail-features article, .vehicle-feature-card, .company-sectors article, .about-values article, .ds-row, .accordion',
+          '.product-card, .destination-card, .accessories-grid article, .detail-features article, .company-sectors article, .about-values article, .ds-row, .accordion',
         );
         const delay = isSmallCard ? Math.min(batchIndex++ * 45, 225) : 0;
         const distance = isSmallCard ? 20 : 26;

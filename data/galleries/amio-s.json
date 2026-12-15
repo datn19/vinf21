@@ -1,0 +1,54 @@
+{
+  "vehicleId": "amio-s",
+  "vehicleName": "Amio S",
+  "items": [
+    {
+      "id": "amio-s-01",
+      "vehicle": "Amio S",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/amio-s/full/01-exterior-general.webp",
+      "thumb": "assets/gallery/amio-s/thumb/01-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio-s",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "amio-s-02",
+      "vehicle": "Amio S",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/amio-s/full/02-exterior-general.webp",
+      "thumb": "assets/gallery/amio-s/thumb/02-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-amio-s",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    }
+  ]
+}

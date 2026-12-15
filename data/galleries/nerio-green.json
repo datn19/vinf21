@@ -1,0 +1,30 @@
+{
+  "vehicleId": "nerio-green",
+  "vehicleName": "Nerio Green",
+  "items": [
+    {
+      "id": "nerio-green-01",
+      "vehicle": "Nerio Green",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/nerio-green/full/01-exterior-general.webp",
+      "thumb": "assets/gallery/nerio-green/thumb/01-exterior-general.webp",
+      "width": 1200,
+      "height": 583,
+      "source": "https://shop.vinfastauto.com/vn_vi/nerio-green.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    }
+  ]
+}

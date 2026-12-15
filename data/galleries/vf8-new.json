@@ -1,0 +1,270 @@
+{
+  "vehicleId": "vf8-new",
+  "vehicleName": "VF 8 Thế hệ mới",
+  "items": [
+    {
+      "id": "vf8-new-01",
+      "vehicle": "VF 8 Thế hệ mới",
+      "part": "showroom_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8-new/full/01-showroom-view.webp",
+      "thumb": "assets/gallery/vf8-new/thumb/01-showroom-view.webp",
+      "width": 1020,
+      "height": 676,
+      "source": "https://vnexpress.net/co-hoi-lai-thu-vinfast-vf-8-the-he-moi-tai-vietnam-mobility-show-5150965.html",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "vf8-new-02",
+      "vehicle": "VF 8 Thế hệ mới",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8-new/full/02-exterior-general.webp",
+      "thumb": "assets/gallery/vf8-new/thumb/02-exterior-general.webp",
+      "width": 1020,
+      "height": 612,
+      "source": "https://vnexpress.net/co-hoi-lai-thu-vinfast-vf-8-the-he-moi-tai-vietnam-mobility-show-5150965.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf8-new-03",
+      "vehicle": "VF 8 Thế hệ mới",
+      "part": "showroom_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8-new/full/03-showroom-view.webp",
+      "thumb": "assets/gallery/vf8-new/thumb/03-showroom-view.webp",
+      "width": 1020,
+      "height": 571,
+      "source": "https://vnexpress.net/co-hoi-lai-thu-vinfast-vf-8-the-he-moi-tai-vietnam-mobility-show-5150965.html",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "vf8-new-04",
+      "vehicle": "VF 8 Thế hệ mới",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8-new/full/04-exterior-general.webp",
+      "thumb": "assets/gallery/vf8-new/thumb/04-exterior-general.webp",
+      "width": 976,
+      "height": 545,
+      "source": "https://vnexpress.net/tien-ich-cong-nghe-tren-vinfast-vf-8-the-he-moi-5154189.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf8-new-05",
+      "vehicle": "VF 8 Thế hệ mới",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8-new/full/05-exterior-general.webp",
+      "thumb": "assets/gallery/vf8-new/thumb/05-exterior-general.webp",
+      "width": 1020,
+      "height": 570,
+      "source": "https://vnexpress.net/loat-nang-cap-tren-vinfast-vf-8-the-he-moi-5131424.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf8-new-06",
+      "vehicle": "VF 8 Thế hệ mới",
+      "part": "side_profile",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8-new/full/06-side-profile.webp",
+      "thumb": "assets/gallery/vf8-new/thumb/06-side-profile.webp",
+      "width": 1020,
+      "height": 762,
+      "source": "https://vnexpress.net/loat-nang-cap-tren-vinfast-vf-8-the-he-moi-5131424.html",
+      "title": {
+        "vi": "Góc nhìn ngang thân xe",
+        "en": "Side profile view",
+        "fr": "Vue de profil",
+        "de": "Seitenansicht"
+      },
+      "description": {
+        "vi": "Đường nét thân xe nhìn từ bên hông thể hiện tỷ lệ trục cơ sở và dáng xe tổng thể.",
+        "en": "Lateral view highlighting the silhouette, wheelbase proportions, and body lines.",
+        "fr": "Vue latérale soulignant la silhouette, l'empattement et les lignes de caisse.",
+        "de": "Seitenprofil mit Blick auf Silhouette, Radstand und Karosserielinien."
+      }
+    },
+    {
+      "id": "vf8-new-07",
+      "vehicle": "VF 8 Thế hệ mới",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8-new/full/07-exterior-general.webp",
+      "thumb": "assets/gallery/vf8-new/thumb/07-exterior-general.webp",
+      "width": 1020,
+      "height": 765,
+      "source": "https://vnexpress.net/vinfast-vf-8-the-he-moi-lo-dien-5072527.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf8-new-08",
+      "vehicle": "VF 8 Thế hệ mới",
+      "part": "real_road",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8-new/full/08-real-road.webp",
+      "thumb": "assets/gallery/vf8-new/thumb/08-real-road.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://vnexpress.net/vinfast-vf-8-the-he-moi-lo-dien-5072527.html",
+      "title": {
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
+      },
+      "description": {
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
+      }
+    },
+    {
+      "id": "vf8-new-09",
+      "vehicle": "VF 8 Thế hệ mới",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8-new/full/09-exterior-general.webp",
+      "thumb": "assets/gallery/vf8-new/thumb/09-exterior-general.webp",
+      "width": 679,
+      "height": 360,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8-the-all-new-2026",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf8-new-10",
+      "vehicle": "VF 8 Thế hệ mới",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/vf8-new/full/10-exterior-general.webp",
+      "thumb": "assets/gallery/vf8-new/thumb/10-exterior-general.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://vinfastauto.com/vn_vi/dat-coc-xe-vf8-the-all-new-2026",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "vf8-new-11",
+      "vehicle": "VF 8 Thế hệ mới",
+      "part": "audio_usb",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/vf8-new/full/11-audio-usb.webp",
+      "thumb": "assets/gallery/vf8-new/thumb/11-audio-usb.webp",
+      "width": 1200,
+      "height": 714,
+      "source": "https://vnexpress.net/vinfast-vf-8-2026-thuc-dung-hon-gia-de-tiep-can-hon-5075889.html",
+      "title": {
+        "vi": "Loa và cổng kết nối",
+        "en": "Speakers and connectivity ports",
+        "fr": "Haut-parleurs et ports de connexion",
+        "de": "Lautsprecher und Anschlüsse"
+      },
+      "description": {
+        "vi": "Vị trí loa âm thanh và các cổng sạc thiết bị di động trong khoang xe.",
+        "en": "Audio speaker placement and device charging ports inside the cabin.",
+        "fr": "Emplacement des haut-parleurs et des ports de recharge dans l'habitacle.",
+        "de": "Position der Lautsprecher sowie Lade- und Verbindungsanschlüsse im Innenraum."
+      }
+    }
+  ]
+}

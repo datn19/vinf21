@@ -1,0 +1,54 @@
+{
+  "vehicleId": "evo-grand-ii",
+  "vehicleName": "Evo Grand II",
+  "items": [
+    {
+      "id": "evo-grand-ii-01",
+      "vehicle": "Evo Grand II",
+      "part": "audio_usb",
+      "category": "interior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand-ii/full/01-audio-usb.webp",
+      "thumb": "assets/gallery/evo-grand-ii/thumb/01-audio-usb.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-evo-grand-ii",
+      "title": {
+        "vi": "Loa và cổng kết nối",
+        "en": "Speakers and connectivity ports",
+        "fr": "Haut-parleurs et ports de connexion",
+        "de": "Lautsprecher und Anschlüsse"
+      },
+      "description": {
+        "vi": "Vị trí loa âm thanh và các cổng sạc thiết bị di động trong khoang xe.",
+        "en": "Audio speaker placement and device charging ports inside the cabin.",
+        "fr": "Emplacement des haut-parleurs et des ports de recharge dans l'habitacle.",
+        "de": "Position der Lautsprecher sowie Lade- und Verbindungsanschlüsse im Innenraum."
+      }
+    },
+    {
+      "id": "evo-grand-ii-02",
+      "vehicle": "Evo Grand II",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand-ii/full/02-exterior-general.webp",
+      "thumb": "assets/gallery/evo-grand-ii/thumb/02-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-evo-grand-ii",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    }
+  ]
+}

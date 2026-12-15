@@ -1,0 +1,102 @@
+{
+  "vehicleId": "kinet",
+  "vehicleName": "Kinet",
+  "items": [
+    {
+      "id": "kinet-01",
+      "vehicle": "Kinet",
+      "part": "showroom_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/kinet/full/01-showroom-view.webp",
+      "thumb": "assets/gallery/kinet/thumb/01-showroom-view.webp",
+      "width": 1020,
+      "height": 680,
+      "source": "https://vnexpress.net/diem-nhan-tren-xe-may-dien-vinfast-kinet-5109151.html",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "kinet-02",
+      "vehicle": "Kinet",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/kinet/full/02-exterior-general.webp",
+      "thumb": "assets/gallery/kinet/thumb/02-exterior-general.webp",
+      "width": 1020,
+      "height": 680,
+      "source": "https://vnexpress.net/diem-nhan-tren-xe-may-dien-vinfast-kinet-5109151.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "kinet-03",
+      "vehicle": "Kinet",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/kinet/full/03-exterior-general.webp",
+      "thumb": "assets/gallery/kinet/thumb/03-exterior-general.webp",
+      "width": 1200,
+      "height": 637,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-kinet",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "kinet-04",
+      "vehicle": "Kinet",
+      "part": "front_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/kinet/full/04-front-view.webp",
+      "thumb": "assets/gallery/kinet/thumb/04-front-view.webp",
+      "width": 1200,
+      "height": 720,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-vinfast-kinet",
+      "title": {
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
+      },
+      "description": {
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+      }
+    }
+  ]
+}

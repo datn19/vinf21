@@ -1,0 +1,270 @@
+{
+  "vehicleId": "evo-grand",
+  "vehicleName": "Evo Grand",
+  "items": [
+    {
+      "id": "evo-grand-01",
+      "vehicle": "Evo Grand",
+      "part": "showroom_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand/full/01-showroom-view.webp",
+      "thumb": "assets/gallery/evo-grand/thumb/01-showroom-view.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-evo-grand-tan-binh-xe-may-dien-duoc-long-nguoi-dung-20250805085702255.htm",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "evo-grand-02",
+      "vehicle": "Evo Grand",
+      "part": "showroom_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand/full/02-showroom-view.webp",
+      "thumb": "assets/gallery/evo-grand/thumb/02-showroom-view.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-evo-grand-tan-binh-xe-may-dien-duoc-long-nguoi-dung-20250805085702255.htm",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "evo-grand-03",
+      "vehicle": "Evo Grand",
+      "part": "real_road",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand/full/03-real-road.webp",
+      "thumb": "assets/gallery/evo-grand/thumb/03-real-road.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-evo-grand-tan-binh-xe-may-dien-duoc-long-nguoi-dung-20250805085702255.htm",
+      "title": {
+        "vi": "Vận hành thực tế trên đường",
+        "en": "Real-world road view",
+        "fr": "Mise en situation sur route",
+        "de": "Praxisansicht auf der Straße"
+      },
+      "description": {
+        "vi": "Hình ảnh mẫu xe di chuyển thực tế trong điều kiện giao thông hằng ngày.",
+        "en": "View of the vehicle operating in real-world driving conditions.",
+        "fr": "Vue du véhicule en circulation dans des conditions réelles.",
+        "de": "Ansicht des Fahrzeugs im realen Straßenverkehr."
+      }
+    },
+    {
+      "id": "evo-grand-04",
+      "vehicle": "Evo Grand",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand/full/04-exterior-general.webp",
+      "thumb": "assets/gallery/evo-grand/thumb/04-exterior-general.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://dantri.com.vn/o-to-xe-may/vinfast-evo-grand-tan-binh-xe-may-dien-duoc-long-nguoi-dung-20250805085702255.htm",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-grand-05",
+      "vehicle": "Evo Grand",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand/full/05-exterior-general.webp",
+      "thumb": "assets/gallery/evo-grand/thumb/05-exterior-general.webp",
+      "width": 1200,
+      "height": 637,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-grand-06",
+      "vehicle": "Evo Grand",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand/full/06-exterior-general.webp",
+      "thumb": "assets/gallery/evo-grand/thumb/06-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-grand-07",
+      "vehicle": "Evo Grand",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand/full/07-exterior-general.webp",
+      "thumb": "assets/gallery/evo-grand/thumb/07-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-grand-08",
+      "vehicle": "Evo Grand",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand/full/08-exterior-general.webp",
+      "thumb": "assets/gallery/evo-grand/thumb/08-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-grand-09",
+      "vehicle": "Evo Grand",
+      "part": "charging_port",
+      "category": "battery",
+      "variant": null,
+      "src": "assets/gallery/evo-grand/full/09-charging-port.webp",
+      "thumb": "assets/gallery/evo-grand/thumb/09-charging-port.webp",
+      "width": 711,
+      "height": 577,
+      "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/dw671c2ce9/Document/Vinfast_EvoGrand_Brochure_FA_2025-07.pdf#page=1",
+      "title": {
+        "vi": "Cổng sạc điện",
+        "en": "Charging port",
+        "fr": "Prise de recharge",
+        "de": "Ladeanschluss"
+      },
+      "description": {
+        "vi": "Vị trí kết nối phương tiện với thiết bị sạc điện.",
+        "en": "Connection point linking the vehicle to electric charging equipment.",
+        "fr": "Point de connexion permettant de relier le véhicule à un équipement de recharge.",
+        "de": "Anschlusspunkt zur Verbindung des Fahrzeugs mit der Ladeinfrastruktur."
+      }
+    },
+    {
+      "id": "evo-grand-10",
+      "vehicle": "Evo Grand",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand/full/10-exterior-general.webp",
+      "thumb": "assets/gallery/evo-grand/thumb/10-exterior-general.webp",
+      "width": 1200,
+      "height": 678,
+      "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/dw671c2ce9/Document/Vinfast_EvoGrand_Brochure_FA_2025-07.pdf#page=2",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-grand-11",
+      "vehicle": "Evo Grand",
+      "part": "scooter_cluster",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/evo-grand/full/11-scooter-cluster.webp",
+      "thumb": "assets/gallery/evo-grand/thumb/11-scooter-cluster.webp",
+      "width": 1200,
+      "height": 526,
+      "source": "https://shop.vinfastauto.com/on/demandware.static/-/Sites-app_vinfast_vn-Library/default/dw671c2ce9/Document/Vinfast_EvoGrand_Brochure_FA_2025-07.pdf#page=3",
+      "title": {
+        "vi": "Màn hình đồng hồ xe máy điện",
+        "en": "Digital scooter display",
+        "fr": "Écran de tableau de bord",
+        "de": "Digitales Cockpit-Display"
+      },
+      "description": {
+        "vi": "Màn hình hiển thị tốc độ, trạng thái pin và thông tin vận hành ngay phía trước tay lái.",
+        "en": "Display screen showing speed, battery status, and riding information ahead of the handlebars.",
+        "fr": "Écran affichant la vitesse, le niveau de batterie et les informations de trajet.",
+        "de": "Display zur Anzeige von Geschwindigkeit, Batteriestand und Fahrdaten am Lenker."
+      }
+    }
+  ]
+}

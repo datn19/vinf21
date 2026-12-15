@@ -1,0 +1,558 @@
+{
+  "vehicleId": "lux-sa",
+  "vehicleName": "VinFast Lux SA2.0",
+  "items": [
+    {
+      "id": "lux-sa-01",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "brakes",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/01-brakes.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/01-brakes.webp",
+      "width": 973,
+      "height": 908,
+      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html",
+      "title": {
+        "vi": "Hệ thống phanh",
+        "en": "Braking system",
+        "fr": "Système de freinage",
+        "de": "Bremssystem"
+      },
+      "description": {
+        "vi": "Cận cảnh cụm phanh hỗ trợ kiểm soát tốc độ và dừng xe an toàn.",
+        "en": "Close-up of the brake assembly supporting controlled deceleration and stopping.",
+        "fr": "Gros plan sur l'ensemble de freinage assurant le ralentissement et l'arrêt.",
+        "de": "Nahaufnahme der Bremsanlage für kontrolliertes Verzögern und Anhalten."
+      }
+    },
+    {
+      "id": "lux-sa-02",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "cameras_sensors",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/02-cameras-sensors.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/02-cameras-sensors.webp",
+      "width": 973,
+      "height": 908,
+      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html",
+      "title": {
+        "vi": "Camera và cảm biến hỗ trợ",
+        "en": "Cameras and sensors",
+        "fr": "Caméras et capteurs",
+        "de": "Kameras und Sensoren"
+      },
+      "description": {
+        "vi": "Cảm biến hoặc camera bố trí trên thân xe phục vụ hỗ trợ quan sát và đỗ xe tùy phiên bản.",
+        "en": "Exterior camera or sensor unit supporting driver visibility and parking assistance where equipped.",
+        "fr": "Caméra ou capteur extérieur contribuant à l'aide au stationnement selon la version.",
+        "de": "Außenkamera oder Sensorik zur Unterstützung beim Einparken und Rangieren je nach Ausstattung."
+      }
+    },
+    {
+      "id": "lux-sa-03",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "wheels",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/03-wheels.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/03-wheels.webp",
+      "width": 1200,
+      "height": 1200,
+      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_Pirelli_tire_for_VinFast_LUX_SA2.0.jpg",
+      "title": {
+        "vi": "Mâm xe và bộ lốp",
+        "en": "Wheels and tires",
+        "fr": "Jantes et pneumatiques",
+        "de": "Felgen und Bereifung"
+      },
+      "description": {
+        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
+        "en": "Close-up of the wheel rim design and tire fitment.",
+        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
+        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
+      }
+    },
+    {
+      "id": "lux-sa-04",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "powertrain_motor",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/04-powertrain-motor.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/04-powertrain-motor.webp",
+      "width": 1200,
+      "height": 823,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_Lux_SA2.0_front.jpg",
+      "title": {
+        "vi": "Khoang động cơ và hệ thống truyền động",
+        "en": "Motor and powertrain assembly",
+        "fr": "Moteur et groupe motopropulseur",
+        "de": "Motor und Antriebseinheit"
+      },
+      "description": {
+        "vi": "Khu vực bố trí động cơ và các cụm kỹ thuật truyền động của xe.",
+        "en": "Compartment housing the drive motor and core powertrain components.",
+        "fr": "Zone abritant le moteur et les organes principaux de transmission.",
+        "de": "Bereich für den Antriebsmotor und die zentralen Antriebskomponenten."
+      }
+    },
+    {
+      "id": "lux-sa-05",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "powertrain_motor",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/05-powertrain-motor.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/05-powertrain-motor.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_Lux_SA_2.0,_Paris_Motor_Show_2018,_IMG_0369.jpg",
+      "title": {
+        "vi": "Khoang động cơ và hệ thống truyền động",
+        "en": "Motor and powertrain assembly",
+        "fr": "Moteur et groupe motopropulseur",
+        "de": "Motor und Antriebseinheit"
+      },
+      "description": {
+        "vi": "Khu vực bố trí động cơ và các cụm kỹ thuật truyền động của xe.",
+        "en": "Compartment housing the drive motor and core powertrain components.",
+        "fr": "Zone abritant le moteur et les organes principaux de transmission.",
+        "de": "Bereich für den Antriebsmotor und die zentralen Antriebskomponenten."
+      }
+    },
+    {
+      "id": "lux-sa-06",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "powertrain_motor",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/06-powertrain-motor.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/06-powertrain-motor.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_Lux_SA_2.0,_Paris_Motor_Show_2018,_IMG_0371.jpg",
+      "title": {
+        "vi": "Khoang động cơ và hệ thống truyền động",
+        "en": "Motor and powertrain assembly",
+        "fr": "Moteur et groupe motopropulseur",
+        "de": "Motor und Antriebseinheit"
+      },
+      "description": {
+        "vi": "Khu vực bố trí động cơ và các cụm kỹ thuật truyền động của xe.",
+        "en": "Compartment housing the drive motor and core powertrain components.",
+        "fr": "Zone abritant le moteur et les organes principaux de transmission.",
+        "de": "Bereich für den Antriebsmotor und die zentralen Antriebskomponenten."
+      }
+    },
+    {
+      "id": "lux-sa-07",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "powertrain_motor",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/07-powertrain-motor.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/07-powertrain-motor.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast_Lux_SA_2.0,_Paris_Motor_Show_2018,_IMG_0671.jpg",
+      "title": {
+        "vi": "Khoang động cơ và hệ thống truyền động",
+        "en": "Motor and powertrain assembly",
+        "fr": "Moteur et groupe motopropulseur",
+        "de": "Motor und Antriebseinheit"
+      },
+      "description": {
+        "vi": "Khu vực bố trí động cơ và các cụm kỹ thuật truyền động của xe.",
+        "en": "Compartment housing the drive motor and core powertrain components.",
+        "fr": "Zone abritant le moteur et les organes principaux de transmission.",
+        "de": "Bereich für den Antriebsmotor und die zentralen Antriebskomponenten."
+      }
+    },
+    {
+      "id": "lux-sa-08",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/08-exterior-general.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/08-exterior-general.webp",
+      "width": 973,
+      "height": 908,
+      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "lux-sa-09",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/09-exterior-general.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/09-exterior-general.webp",
+      "width": 973,
+      "height": 908,
+      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "lux-sa-10",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/10-exterior-general.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/10-exterior-general.webp",
+      "width": 973,
+      "height": 908,
+      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "lux-sa-11",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/11-exterior-general.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/11-exterior-general.webp",
+      "width": 973,
+      "height": 908,
+      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "lux-sa-12",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/12-exterior-general.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/12-exterior-general.webp",
+      "width": 973,
+      "height": 908,
+      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "lux-sa-13",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/13-exterior-general.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/13-exterior-general.webp",
+      "width": 973,
+      "height": 908,
+      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "lux-sa-14",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/14-exterior-general.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/14-exterior-general.webp",
+      "width": 973,
+      "height": 908,
+      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "lux-sa-15",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/15-exterior-general.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/15-exterior-general.webp",
+      "width": 973,
+      "height": 908,
+      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "lux-sa-16",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/16-exterior-general.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/16-exterior-general.webp",
+      "width": 973,
+      "height": 908,
+      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "lux-sa-17",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/17-exterior-general.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/17-exterior-general.webp",
+      "width": 973,
+      "height": 908,
+      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "lux-sa-18",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/18-exterior-general.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/18-exterior-general.webp",
+      "width": 656,
+      "height": 412,
+      "source": "https://shop.vinfastauto.com/vn_vi/o-to-vinfast-lux-sa.html",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "lux-sa-19",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "real_urban",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/19-real-urban.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/19-real-urban.webp",
+      "width": 1200,
+      "height": 759,
+      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_Blue_VinFast_Lux_SA2.0_SUV.jpg",
+      "title": {
+        "vi": "Bối cảnh di chuyển đô thị",
+        "en": "Urban environment view",
+        "fr": "Environnement urbain",
+        "de": "Im städtischen Umfeld"
+      },
+      "description": {
+        "vi": "Mẫu xe trong không gian phố xá đô thị hằng ngày.",
+        "en": "The vehicle pictured in an everyday city environment.",
+        "fr": "Le véhicule photographié dans un cadre urbain quotidien.",
+        "de": "Das Fahrzeug im alltäglichen Stadtbild."
+      }
+    },
+    {
+      "id": "lux-sa-20",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "rear_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/20-rear-view.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/20-rear-view.webp",
+      "width": 1200,
+      "height": 901,
+      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinFast_Lux_SA2.0_Black_rear.jpg",
+      "title": {
+        "vi": "Góc nhìn phần đuôi xe",
+        "en": "Rear exterior view",
+        "fr": "Vue arrière",
+        "de": "Heckansicht"
+      },
+      "description": {
+        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
+        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
+        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
+        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
+      }
+    },
+    {
+      "id": "lux-sa-21",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/21-exterior-general.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/21-exterior-general.webp",
+      "width": 1200,
+      "height": 782,
+      "source": "https://commons.wikimedia.org/wiki/File:Newone_-_VinFast_Lux_SA2.0_petrol_standard.jpg",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "lux-sa-22",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/22-exterior-general.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/22-exterior-general.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://commons.wikimedia.org/wiki/File:VinFast_LUX_SA2.0_-_Mondial_de_l%27Automobile_de_Paris_2018_-_002.jpg",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "lux-sa-23",
+      "vehicle": "VinFast Lux SA2.0",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/lux-sa/full/23-exterior-general.webp",
+      "thumb": "assets/gallery/lux-sa/thumb/23-exterior-general.webp",
+      "width": 640,
+      "height": 400,
+      "source": "https://commons.wikimedia.org/wiki/File:Vinfast,_m%C3%B4_h%C3%ACnh_SUV_Lux_SA2.0_.jpg",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    }
+  ]
+}

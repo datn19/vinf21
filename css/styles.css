@@ -1811,7 +1811,6 @@ html[data-theme='dark'] .destination-card,
 html[data-theme='dark'] .destination-result,
 html[data-theme='dark'] .destination-tools form,
 html[data-theme='dark'] .accessory-order,
-html[data-theme='dark'] .vehicle-feature-card,
 html[data-theme='dark'] .locator-sidebar,
 html[data-theme='dark'] .locator-results article,
 html[data-theme='dark'] .locator-pagination button,
@@ -1922,15 +1921,10 @@ html[data-theme='dark'] #service-booking {
   border-color: var(--line);
 }
 html[data-theme='dark'] .vehicle-technical .vehicle-spec-group,
-html[data-theme='dark'] .vehicle-feature-grid,
 html[data-theme='dark'] .vehicle-detail-layout .vehicle-variant-choices button:not([aria-pressed='true']) {
   background: var(--surface);
   color: var(--ink);
   border-color: var(--line);
-}
-html[data-theme='dark'] .vehicle-feature-card {
-  background: var(--surface-2);
-  border: 1px solid var(--line);
 }
 
 .quick-search-trigger {
@@ -3987,7 +3981,6 @@ body:not([data-page='home']) :is(
   .about-values article,
   .company-sectors article,
   .detail-features article,
-  .vehicle-feature-card,
   .service-paths a,
   .ds-row
 ) {

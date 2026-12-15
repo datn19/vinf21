@@ -1,0 +1,198 @@
+{
+  "vehicleId": "evo-lite",
+  "vehicleName": "Evo Lite",
+  "items": [
+    {
+      "id": "evo-lite-01",
+      "vehicle": "Evo Lite",
+      "part": "showroom_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-lite/full/01-showroom-view.webp",
+      "thumb": "assets/gallery/evo-lite/thumb/01-showroom-view.webp",
+      "width": 1020,
+      "height": 681,
+      "source": "https://vnexpress.net/diem-nhan-phu-hop-khach-noi-do-cua-vinfast-evo-lite-5076691.html",
+      "title": {
+        "vi": "Hình ảnh trưng bày thực tế",
+        "en": "Showroom and exhibition view",
+        "fr": "Présentation en showroom",
+        "de": "Ausstellungs- und Showroom-Ansicht"
+      },
+      "description": {
+        "vi": "Mẫu xe được chụp thực tế tại không gian trưng bày và sự kiện giới thiệu.",
+        "en": "Real-world photo of the vehicle on display at a showroom or exhibition.",
+        "fr": "Photographie réelle du véhicule exposé en showroom ou lors d'un salon.",
+        "de": "Reale Aufnahme des Fahrzeugs im Showroom oder auf einer Ausstellung."
+      }
+    },
+    {
+      "id": "evo-lite-02",
+      "vehicle": "Evo Lite",
+      "part": "battery_pack",
+      "category": "battery",
+      "variant": null,
+      "src": "assets/gallery/evo-lite/full/02-battery-pack.webp",
+      "thumb": "assets/gallery/evo-lite/thumb/02-battery-pack.webp",
+      "width": 1020,
+      "height": 765,
+      "source": "https://vnexpress.net/diem-nhan-phu-hop-khach-noi-do-cua-vinfast-evo-lite-5076691.html",
+      "title": {
+        "vi": "Bộ pin và khoang chứa pin",
+        "en": "Battery pack and compartment",
+        "fr": "Batterie et compartiment batterie",
+        "de": "Batteriepaket und Batteriefach"
+      },
+      "description": {
+        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
+        "en": "Battery module and housing supplying electrical energy for propulsion.",
+        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
+        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
+      }
+    },
+    {
+      "id": "evo-lite-03",
+      "vehicle": "Evo Lite",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-lite/full/03-exterior-general.webp",
+      "thumb": "assets/gallery/evo-lite/thumb/03-exterior-general.webp",
+      "width": 1170,
+      "height": 1170,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-lite",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-lite-04",
+      "vehicle": "Evo Lite",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-lite/full/04-exterior-general.webp",
+      "thumb": "assets/gallery/evo-lite/thumb/04-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-lite",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-lite-05",
+      "vehicle": "Evo Lite",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-lite/full/05-exterior-general.webp",
+      "thumb": "assets/gallery/evo-lite/thumb/05-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-lite",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-lite-06",
+      "vehicle": "Evo Lite",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-lite/full/06-exterior-general.webp",
+      "thumb": "assets/gallery/evo-lite/thumb/06-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-lite",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-lite-07",
+      "vehicle": "Evo Lite",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-lite/full/07-exterior-general.webp",
+      "thumb": "assets/gallery/evo-lite/thumb/07-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-lite",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-lite-08",
+      "vehicle": "Evo Lite",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-lite/full/08-exterior-general.webp",
+      "thumb": "assets/gallery/evo-lite/thumb/08-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-lite",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    }
+  ]
+}

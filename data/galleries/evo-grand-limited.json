@@ -1,0 +1,246 @@
+{
+  "vehicleId": "evo-grand-limited",
+  "vehicleName": "Evo Grand Limited",
+  "items": [
+    {
+      "id": "evo-grand-limited-01",
+      "vehicle": "Evo Grand Limited",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand-limited/full/01-exterior-general.webp",
+      "thumb": "assets/gallery/evo-grand-limited/thumb/01-exterior-general.webp",
+      "width": 1200,
+      "height": 625,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-limited",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-grand-limited-02",
+      "vehicle": "Evo Grand Limited",
+      "part": "front_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand-limited/full/02-front-view.webp",
+      "thumb": "assets/gallery/evo-grand-limited/thumb/02-front-view.webp",
+      "width": 1200,
+      "height": 878,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-limited",
+      "title": {
+        "vi": "Góc nhìn chính diện đầu xe",
+        "en": "Front exterior view",
+        "fr": "Vue de face",
+        "de": "Frontansicht"
+      },
+      "description": {
+        "vi": "Tổng thể phần đầu xe nổi bật với tạo hình đặc trưng và tỷ lệ thân xe cân đối.",
+        "en": "Front-on perspective highlighting the signature fascia and balanced stance.",
+        "fr": "Perspective avant mettant en valeur la face avant distinctive et les proportions.",
+        "de": "Direkte Frontansicht mit markanter Frontgestaltung und ausgewogenen Proportionen."
+      }
+    },
+    {
+      "id": "evo-grand-limited-03",
+      "vehicle": "Evo Grand Limited",
+      "part": "logo_grille",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/evo-grand-limited/full/03-logo-grille.webp",
+      "thumb": "assets/gallery/evo-grand-limited/thumb/03-logo-grille.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-limited",
+      "title": {
+        "vi": "Logo và nhận diện mặt ca-lăng",
+        "en": "Logo and front fascia detail",
+        "fr": "Logo et calandre avant",
+        "de": "Logo und Frontpartie-Detail"
+      },
+      "description": {
+        "vi": "Chi tiết biểu trưng chữ V cùng phần đầu xe tạo nét đặc trưng của thương hiệu.",
+        "en": "Signature V-emblem and front grille area highlighting brand identity.",
+        "fr": "Emblème en V et détails de la face avant soulignant l'identité de la marque.",
+        "de": "Markantes V-Emblem und Gestaltung der Fahrzeugfront."
+      }
+    },
+    {
+      "id": "evo-grand-limited-04",
+      "vehicle": "Evo Grand Limited",
+      "part": "logo_grille",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/evo-grand-limited/full/04-logo-grille.webp",
+      "thumb": "assets/gallery/evo-grand-limited/thumb/04-logo-grille.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-limited",
+      "title": {
+        "vi": "Logo và nhận diện mặt ca-lăng",
+        "en": "Logo and front fascia detail",
+        "fr": "Logo et calandre avant",
+        "de": "Logo und Frontpartie-Detail"
+      },
+      "description": {
+        "vi": "Chi tiết biểu trưng chữ V cùng phần đầu xe tạo nét đặc trưng của thương hiệu.",
+        "en": "Signature V-emblem and front grille area highlighting brand identity.",
+        "fr": "Emblème en V et détails de la face avant soulignant l'identité de la marque.",
+        "de": "Markantes V-Emblem und Gestaltung der Fahrzeugfront."
+      }
+    },
+    {
+      "id": "evo-grand-limited-05",
+      "vehicle": "Evo Grand Limited",
+      "part": "rear_view",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand-limited/full/05-rear-view.webp",
+      "thumb": "assets/gallery/evo-grand-limited/thumb/05-rear-view.webp",
+      "width": 1200,
+      "height": 800,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-limited",
+      "title": {
+        "vi": "Góc nhìn phần đuôi xe",
+        "en": "Rear exterior view",
+        "fr": "Vue arrière",
+        "de": "Heckansicht"
+      },
+      "description": {
+        "vi": "Thiết kế phần đuôi xe gọn gàng với dải đèn hậu và cản sau hài hòa.",
+        "en": "Rear perspective showcasing the tailgate styling, taillights, and lower bumper.",
+        "fr": "Perspective arrière mettant en avant le hayon, les feux et le bouclier.",
+        "de": "Heckperspektive mit Fokus auf Heckklappe, Rückleuchten und Stoßfänger."
+      }
+    },
+    {
+      "id": "evo-grand-limited-06",
+      "vehicle": "Evo Grand Limited",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand-limited/full/06-exterior-general.webp",
+      "thumb": "assets/gallery/evo-grand-limited/thumb/06-exterior-general.webp",
+      "width": 1200,
+      "height": 538,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-limited",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-grand-limited-07",
+      "vehicle": "Evo Grand Limited",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand-limited/full/07-exterior-general.webp",
+      "thumb": "assets/gallery/evo-grand-limited/thumb/07-exterior-general.webp",
+      "width": 1200,
+      "height": 898,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-limited",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-grand-limited-08",
+      "vehicle": "Evo Grand Limited",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand-limited/full/08-exterior-general.webp",
+      "thumb": "assets/gallery/evo-grand-limited/thumb/08-exterior-general.webp",
+      "width": 1074,
+      "height": 806,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-limited",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-grand-limited-09",
+      "vehicle": "Evo Grand Limited",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand-limited/full/09-exterior-general.webp",
+      "thumb": "assets/gallery/evo-grand-limited/thumb/09-exterior-general.webp",
+      "width": 1074,
+      "height": 806,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-limited",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "evo-grand-limited-10",
+      "vehicle": "Evo Grand Limited",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/evo-grand-limited/full/10-exterior-general.webp",
+      "thumb": "assets/gallery/evo-grand-limited/thumb/10-exterior-general.webp",
+      "width": 1200,
+      "height": 675,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand-limited",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    }
+  ]
+}

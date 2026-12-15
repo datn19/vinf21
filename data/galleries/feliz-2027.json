@@ -1,0 +1,126 @@
+{
+  "vehicleId": "feliz-2027",
+  "vehicleName": "Feliz 2027",
+  "items": [
+    {
+      "id": "feliz-2027-01",
+      "vehicle": "Feliz 2027",
+      "part": "battery_pack",
+      "category": "battery",
+      "variant": null,
+      "src": "assets/gallery/feliz-2027/full/01-battery-pack.webp",
+      "thumb": "assets/gallery/feliz-2027/thumb/01-battery-pack.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz-the-he-moi",
+      "title": {
+        "vi": "Bộ pin và khoang chứa pin",
+        "en": "Battery pack and compartment",
+        "fr": "Batterie et compartiment batterie",
+        "de": "Batteriepaket und Batteriefach"
+      },
+      "description": {
+        "vi": "Khu vực bố trí khối pin cung cấp năng lượng cho quá trình vận hành.",
+        "en": "Battery module and housing supplying electrical energy for propulsion.",
+        "fr": "Module de batterie et son logement fournissant l'énergie de traction.",
+        "de": "Batterieeinheit und Fach zur Energieversorgung des Antriebs."
+      }
+    },
+    {
+      "id": "feliz-2027-02",
+      "vehicle": "Feliz 2027",
+      "part": "infotainment",
+      "category": "cockpit",
+      "variant": null,
+      "src": "assets/gallery/feliz-2027/full/02-infotainment.webp",
+      "thumb": "assets/gallery/feliz-2027/thumb/02-infotainment.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz-the-he-moi",
+      "title": {
+        "vi": "Màn hình giải trí trung tâm",
+        "en": "Central infotainment display",
+        "fr": "Écran multimédia central",
+        "de": "Zentrales Infotainment-Display"
+      },
+      "description": {
+        "vi": "Màn hình trung tâm phục vụ hiển thị thông tin vận hành, bản đồ và điều khiển tiện ích trên xe.",
+        "en": "Central display used for vehicle information, navigation, and in-cabin controls.",
+        "fr": "Écran central dédié aux informations de conduite, à la navigation et aux commandes de bord.",
+        "de": "Zentraler Bildschirm für Fahrzeuginformationen, Navigation und Komfortfunktionen."
+      }
+    },
+    {
+      "id": "feliz-2027-03",
+      "vehicle": "Feliz 2027",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/feliz-2027/full/03-exterior-general.webp",
+      "thumb": "assets/gallery/feliz-2027/thumb/03-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz-the-he-moi",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "feliz-2027-04",
+      "vehicle": "Feliz 2027",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/feliz-2027/full/04-exterior-general.webp",
+      "thumb": "assets/gallery/feliz-2027/thumb/04-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz-the-he-moi",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    },
+    {
+      "id": "feliz-2027-05",
+      "vehicle": "Feliz 2027",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/feliz-2027/full/05-exterior-general.webp",
+      "thumb": "assets/gallery/feliz-2027/thumb/05-exterior-general.webp",
+      "width": 1200,
+      "height": 900,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz-the-he-moi",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    }
+  ]
+}

@@ -7,7 +7,7 @@ import { mountVehicleViewer } from './vehicle-viewer.js';
 import { exteriorColors } from '../data/exterior-colors.js';
 import { mountExteriorColors } from './exterior-colors.js';
 import { mountVehicleSpecifications } from './vehicle-specifications.js';
-import { mountVehicleFeatures } from './vehicle-features.js';
+import { mountVehicleGallery } from './vehicle-gallery.js';
 import { initSubpageMotion } from './motion.js';
 
 import { recentVehicles } from './recent-vehicles.js';
@@ -74,6 +74,6 @@ if (config) {
       elements,
     );
   mountVehicleSpecifications(main, config);
-  mountVehicleFeatures(main, config);
+  await mountVehicleGallery(main, config);
   initSubpageMotion(main);
 }

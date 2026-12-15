@@ -1,0 +1,102 @@
+{
+  "vehicleId": "feliz-2025",
+  "vehicleName": "Feliz 2025",
+  "items": [
+    {
+      "id": "feliz-2025-01",
+      "vehicle": "Feliz 2025",
+      "part": "brakes",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/feliz-2025/full/01-brakes.webp",
+      "thumb": "assets/gallery/feliz-2025/thumb/01-brakes.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz",
+      "title": {
+        "vi": "Hệ thống phanh",
+        "en": "Braking system",
+        "fr": "Système de freinage",
+        "de": "Bremssystem"
+      },
+      "description": {
+        "vi": "Cận cảnh cụm phanh hỗ trợ kiểm soát tốc độ và dừng xe an toàn.",
+        "en": "Close-up of the brake assembly supporting controlled deceleration and stopping.",
+        "fr": "Gros plan sur l'ensemble de freinage assurant le ralentissement et l'arrêt.",
+        "de": "Nahaufnahme der Bremsanlage für kontrolliertes Verzögern und Anhalten."
+      }
+    },
+    {
+      "id": "feliz-2025-02",
+      "vehicle": "Feliz 2025",
+      "part": "wheels",
+      "category": "details",
+      "variant": null,
+      "src": "assets/gallery/feliz-2025/full/02-wheels.webp",
+      "thumb": "assets/gallery/feliz-2025/thumb/02-wheels.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz",
+      "title": {
+        "vi": "Mâm xe và bộ lốp",
+        "en": "Wheels and tires",
+        "fr": "Jantes et pneumatiques",
+        "de": "Felgen und Bereifung"
+      },
+      "description": {
+        "vi": "Cận cảnh thiết kế la-zăng và lốp trang bị trên xe.",
+        "en": "Close-up of the wheel rim design and tire fitment.",
+        "fr": "Gros plan sur le dessin des jantes et la monte pneumatique.",
+        "de": "Nahaufnahme des Felgendesigns und der Bereifung."
+      }
+    },
+    {
+      "id": "feliz-2025-03",
+      "vehicle": "Feliz 2025",
+      "part": "powertrain_motor",
+      "category": "powertrain",
+      "variant": null,
+      "src": "assets/gallery/feliz-2025/full/03-powertrain-motor.webp",
+      "thumb": "assets/gallery/feliz-2025/thumb/03-powertrain-motor.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz",
+      "title": {
+        "vi": "Khoang động cơ và hệ thống truyền động",
+        "en": "Motor and powertrain assembly",
+        "fr": "Moteur et groupe motopropulseur",
+        "de": "Motor und Antriebseinheit"
+      },
+      "description": {
+        "vi": "Khu vực bố trí động cơ và các cụm kỹ thuật truyền động của xe.",
+        "en": "Compartment housing the drive motor and core powertrain components.",
+        "fr": "Zone abritant le moteur et les organes principaux de transmission.",
+        "de": "Bereich für den Antriebsmotor und die zentralen Antriebskomponenten."
+      }
+    },
+    {
+      "id": "feliz-2025-04",
+      "vehicle": "Feliz 2025",
+      "part": "exterior_general",
+      "category": "exterior",
+      "variant": null,
+      "src": "assets/gallery/feliz-2025/full/04-exterior-general.webp",
+      "thumb": "assets/gallery/feliz-2025/thumb/04-exterior-general.webp",
+      "width": 720,
+      "height": 540,
+      "source": "https://vinfastauto.com/vn_vi/xe-may-dien-feliz",
+      "title": {
+        "vi": "Góc nhìn ngoại thất",
+        "en": "Exterior perspective",
+        "fr": "Vue extérieure",
+        "de": "Außenansicht"
+      },
+      "description": {
+        "vi": "Hình ảnh thực tế thể hiện kiểu dáng và tỷ lệ thiết kế bên ngoài của mẫu xe.",
+        "en": "Real-world view highlighting the exterior styling and proportions of the model.",
+        "fr": "Photographie réelle illustrant le style et les proportions extérieures du modèle.",
+        "de": "Reale Aufnahme von Formgebung und Proportionen des Modells."
+      }
+    }
+  ]
+}
