@@ -76,7 +76,11 @@ export async function requireFirebaseUser(req, res, next) {
         'app/network-error',
         'app/network-timeout',
       ].includes(code) ? code : 'unavailable';
-      console.warn('Firebase token verification failed', diagnostic);
+      console.warn(
+  'Firebase token verification failed',
+  diagnostic,
+  String(error?.message || '').replace(/-----BEGIN PRIVATE KEY-----[\s\S]*?-----END PRIVATE KEY-----/g, '[REDACTED]')
+);
     }
     return res.status(invalid ? 401 : 503).json({
       error: invalid
