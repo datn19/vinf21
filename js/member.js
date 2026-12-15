@@ -96,12 +96,13 @@ export function change(k, store, id, forceRemove = false) {
   const initial = account;
   queue = queue
     .then(async () => {
-      const { auth } = await loadAuth();
-      if (account !== initial && initial) return;
-      if (auth.currentUser && !account)
-        await new Promise((r) => setTimeout(r, 0));
-      if (auth.currentUser?.uid !== account?.uid) return;
-      const uid = account?.uid;
+      let uid = account?.uid;
+      if (uid) {
+        const { auth } = await loadAuth();
+        if (account !== initial && initial) return;
+        if (auth.currentUser?.uid !== account?.uid) return;
+        uid = account?.uid;
+      }
       if (!uid && !store) return;
       const old = uid
         ? lists[k] || (await privateApi(k, {}, uid))

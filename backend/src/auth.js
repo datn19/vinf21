@@ -2,25 +2,52 @@ import './env.js';
 import { cert, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 
-const projectId = process.env.FIREBASE_PROJECT_ID || 'vinf21-9fd1e';
-const checkRevoked = process.env.FIREBASE_CHECK_REVOKED === 'true' || process.env.VERCEL_ENV === 'production';
+const projectId = (process.env.FIREBASE_PROJECT_ID || 'vinf21-9fd1e').trim();
+const hasServiceAccount = Boolean(
+  process.env.FIREBASE_CLIENT_EMAIL?.trim() &&
+    process.env.FIREBASE_PRIVATE_KEY?.trim(),
+);
+const checkRevoked =
+  hasServiceAccount &&
+  (process.env.FIREBASE_CHECK_REVOKED === 'true' ||
+    process.env.VERCEL_ENV === 'production');
 let verifier;
+let publicVerifier;
+
+function parsePrivateKey(raw) {
+  let key = String(raw || '').trim();
+  if (
+    (key.startsWith('"') && key.endsWith('"')) ||
+    (key.startsWith("'") && key.endsWith("'"))
+  ) {
+    key = key.slice(1, -1).trim();
+  }
+  return key.replace(/\\r\\n/g, '\n').replace(/\\n/g, '\n').replace(/\r\n/g, '\n');
+}
+
+function getPublicVerifier() {
+  if (publicVerifier) return publicVerifier;
+  publicVerifier = getAuth(initializeApp({ projectId }, 'vinf21-api-public'));
+  return publicVerifier;
+}
 
 function getVerifier() {
-
   if (process.env.FIREBASE_AUTH_EMULATOR_HOST)
     throw new Error('Unexpected Auth emulator.');
   if (verifier) return verifier;
   const options = { projectId };
-  if (
-    checkRevoked &&
-    (process.env.FIREBASE_CLIENT_EMAIL || process.env.FIREBASE_PRIVATE_KEY)
-  ) {
-    options.credential = cert({
-      projectId,
-      clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-      privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
-    });
+  if (checkRevoked) {
+    try {
+      options.credential = cert({
+        projectId,
+        clientEmail: process.env.FIREBASE_CLIENT_EMAIL.trim(),
+        privateKey: parsePrivateKey(process.env.FIREBASE_PRIVATE_KEY),
+      });
+    } catch (err) {
+      console.warn('Firebase service account key invalid, falling back to public cert verification:', err.message);
+      verifier = getPublicVerifier();
+      return verifier;
+    }
   }
   verifier = getAuth(initializeApp(options, 'vinf21-api'));
   return verifier;
@@ -44,7 +71,23 @@ export async function requireFirebaseUser(req, res, next) {
     return res.status(401).json({ error: 'A Firebase ID token is required.' });
   }
   try {
-    const claims = await getVerifier().verifyIdToken(token, checkRevoked);
+    const activeVerifier = getVerifier();
+    const useRevoked = checkRevoked && activeVerifier !== publicVerifier;
+    let claims;
+    try {
+      claims = await activeVerifier.verifyIdToken(token, useRevoked);
+    } catch (err) {
+      if (
+        useRevoked &&
+        !invalidTokenErrors.has(err?.code) &&
+        ['app/invalid-credential', 'auth/insufficient-permission', 'auth/internal-error'].includes(err?.code)
+      ) {
+        console.warn('Firebase revocation check unavailable, verifying JWT signature only:', err.code);
+        claims = await getPublicVerifier().verifyIdToken(token, false);
+      } else {
+        throw err;
+      }
+    }
     const now = Math.floor(Date.now() / 1000);
     if (
       !Number.isInteger(claims.auth_time) ||
