@@ -1,5 +1,6 @@
 import { chatbotModel } from '../data/chatbot-model.js';
 import { products, money } from '../data/products.js';
+import { exteriorColors } from '../data/exterior-colors.js';
 import { vehicleSpecifications } from '../data/vehicle-specifications.js';
 import { accessories } from '../data/accessories.js';
 import {
@@ -247,7 +248,30 @@ function buildSingleVehicleReply(product, cleanText) {
   const asksBattery = /\b(pin|sac|dung luong|kwh|thoi gian sac)\b/.test(cleanText);
   const asksPerf = /\b(cong suat|toc do|dong co|van hanh|ma luc|momen|tang toc)\b/.test(cleanText);
   const asksDim = /\b(kich thuoc|dai|rong|cao|cop|khoang sang gam|chieu dai)\b/.test(cleanText);
+  const asksColor = /\b(mau|color|colour|farbe|couleur|son|ngoai that)\b/.test(cleanText);
   const asksEquip = /\b(an toan|tui khi|adas|trang bi|noi that|man hinh|phanh)\b/.test(cleanText);
+
+  if (asksColor) {
+    const colorEntry = exteriorColors[product.detailPath || product.id] || exteriorColors[product.id];
+    const links = [vehicleDetailLink(product)];
+    if (colorEntry?.colors?.length) {
+      const names = colorEntry.colors.map((c) => `• ${c.name}`).join('\n');
+      return {
+        intent: 'vehicle_colors',
+        confidence: 1,
+        answer: `**${product.name}** hiện có **${colorEntry.colors.length} màu ngoại thất** trên VINf21:\n${names}`,
+        links,
+        suggestions: [`Giá xe ${product.name}`, 'Tính chi phí lăn bánh', 'So sánh xe'],
+      };
+    }
+    return {
+      intent: 'vehicle_colors',
+      confidence: 0.9,
+      answer: `Hiện VINf21 chưa có bảng màu ngoại thất xác minh đầy đủ cho **${product.name}**. Bạn có thể xem chi tiết trang mẫu xe bên dưới.`,
+      links,
+      suggestions: [`Giá xe ${product.name}`, 'Xem danh mục xe'],
+    };
+  }
 
   const lines = [`**${product.name}** (${product.segment || 'VinFast'})`];
   const summaryParts = [formatPrice(product)];

@@ -2,14 +2,142 @@ import { answerQuestion } from './chatbot-engine.js';
 import { api } from './api.js';
 
 const STORAGE_KEY = 'vinf21-chatbot-history';
+const GREET_SEEN_KEY = 'vinf21-chatbot-greet-seen';
 const MAX_MESSAGES = 30;
-const MIN_THINK_MS = 750;
+const MAX_SEND_HISTORY = 8;
+const MIN_THINK_MS = 450;
 
-const INITIAL_SUGGESTIONS = [
-  'Giá xe VF 3',
-  'So sánh VF 6 và VF 7',
-  'Ô tô dưới 500 triệu',
-];
+const COPY = {
+  vi: {
+    dialogLabel: 'Trợ lý AI VINf21',
+    title: 'Trợ lý AI VINf21',
+    status: 'Sẵn sàng · Hỗ trợ 24/7',
+    backLabel: 'Quay lại 2 tùy chọn',
+    clearLabel: 'Xóa cuộc trò chuyện',
+    closeLabel: 'Đóng trợ lý AI',
+    openLabel: 'Mở trợ lý AI VINf21',
+    mascotGreet: 'Xin chào! Cần mình hỗ trợ chọn xe?',
+    welcomeTitle: 'Xin chào! Mình có thể giúp gì cho bạn?',
+    welcomeSubtitle: 'Chọn một trong hai tính năng bên dưới để bắt đầu:',
+    opt1Title: '1. Dẫn đến trang khuyến nghị',
+    opt1Desc: 'Mở Trợ lý chọn xe theo ngân sách, quãng đường & nhu cầu',
+    opt2Title: '2. Trò chuyện cùng Trợ lý AI',
+    opt2Desc: 'Hỏi giá, màu sắc, so sánh, trạm sạc gần nhất, lăn bánh & trả góp...',
+    placeholder: 'Hỏi về xe, màu sắc, trạm sạc, trả góp...',
+    sendLabel: 'Gửi câu hỏi',
+    thinking: 'Đang suy nghĩ và tra cứu dữ liệu…',
+    greetingMsg:
+      'Xin chào! Bạn có thể hỏi về **giá & màu xe, so sánh, tìm trạm sạc/showroom gần nhất, tính lăn bánh – trả góp** hoặc **gợi ý chọn xe** trên VINf21.',
+    badgeGemini: 'Gemini AI',
+    badgeFallback: 'Chế độ dự phòng (Local)',
+    fallbackNoteRate: 'Gemini tạm quá tải hạn mức — đang trả lời bằng bộ dữ liệu dự phòng.',
+    fallbackNoteTimeout: 'Phản hồi Gemini chậm hơn dự kiến — đang trả lời bằng bộ dữ liệu dự phòng.',
+    fallbackNoteOffline: 'Không kết nối được máy chủ Gemini — đang trả lời bằng bộ dữ liệu dự phòng.',
+    suggestions: [
+      'VF 5 có bao nhiêu màu?',
+      '500 triệu nên mua xe gì?',
+      'Gần KTX khu A ĐHQG HCM có trạm sạc nào không?',
+    ],
+  },
+  en: {
+    dialogLabel: 'VINf21 AI Assistant',
+    title: 'VINf21 AI Assistant',
+    status: 'Online · 24/7 Support',
+    backLabel: 'Back to options',
+    clearLabel: 'Clear conversation',
+    closeLabel: 'Close AI assistant',
+    openLabel: 'Open VINf21 AI assistant',
+    mascotGreet: 'Hi! Need help picking a VinFast?',
+    welcomeTitle: 'Hello! How can I help you today?',
+    welcomeSubtitle: 'Choose one of the two options below to get started:',
+    opt1Title: '1. Open Vehicle Advisor',
+    opt1Desc: 'Find the best match by budget, daily range & driving needs',
+    opt2Title: '2. Ask the AI Assistant',
+    opt2Desc: 'Prices, colors, comparisons, nearest chargers, on-road & loan costs...',
+    placeholder: 'Ask about models, colors, chargers, financing...',
+    sendLabel: 'Send message',
+    thinking: 'Thinking & checking live data…',
+    greetingMsg:
+      'Hello! Ask me about **vehicle prices & colors, comparisons, nearest charging stations/showrooms, on-road & loan estimates**, or **recommendations** on VINf21.',
+    badgeGemini: 'Gemini AI',
+    badgeFallback: 'Fallback Mode (Local)',
+    fallbackNoteRate: 'Gemini quota limit reached — answering with local fallback.',
+    fallbackNoteTimeout: 'Gemini timed out — answering with local fallback.',
+    fallbackNoteOffline: 'Gemini server unavailable — answering with local fallback.',
+    suggestions: [
+      'How many colors does VF 5 have?',
+      'Best EV under 500 million VND?',
+      'Charging stations near Ben Thanh Market',
+    ],
+  },
+  fr: {
+    dialogLabel: 'Assistant IA VINf21',
+    title: 'Assistant IA VINf21',
+    status: 'En ligne · Assistance 24/7',
+    backLabel: 'Retour aux options',
+    clearLabel: 'Effacer la conversation',
+    closeLabel: 'Fermer l’assistant IA',
+    openLabel: 'Ouvrir l’assistant IA VINf21',
+    mascotGreet: 'Bonjour ! Besoin d’aide pour choisir ?',
+    welcomeTitle: 'Bonjour ! Comment puis-je vous aider ?',
+    welcomeSubtitle: 'Choisissez une option ci-dessous pour commencer :',
+    opt1Title: '1. Ouvrir le conseiller véhicule',
+    opt1Desc: 'Trouvez le modèle idéal selon votre budget et vos trajets',
+    opt2Title: '2. Poser une question à l’IA',
+    opt2Desc: 'Prix, couleurs, comparaisons, bornes proches, financement...',
+    placeholder: 'Posez une question sur les véhicules, bornes...',
+    sendLabel: 'Envoyer',
+    thinking: 'Réflexion et recherche en cours…',
+    greetingMsg:
+      'Bonjour ! Demandez-moi les **prix, couleurs, comparaisons, bornes/showrooms les plus proches** ou une **estimation de coût** sur VINf21.',
+    badgeGemini: 'Gemini IA',
+    badgeFallback: 'Mode secours (Local)',
+    fallbackNoteRate: 'Quota Gemini atteint — réponse via le mode local.',
+    fallbackNoteTimeout: 'Délai Gemini dépassé — réponse via le mode local.',
+    fallbackNoteOffline: 'Serveur Gemini indisponible — réponse via le mode local.',
+    suggestions: [
+      'Couleurs disponibles VF 5 ?',
+      'Quel véhicule sous 500M VND ?',
+      'Bornes près du marché Ben Thanh',
+    ],
+  },
+  de: {
+    dialogLabel: 'VINf21 KI-Assistent',
+    title: 'VINf21 KI-Assistent',
+    status: 'Online · 24/7 Hilfe',
+    backLabel: 'Zurück zu den Optionen',
+    clearLabel: 'Unterhaltung löschen',
+    closeLabel: 'KI-Assistent schließen',
+    openLabel: 'VINf21 KI-Assistent öffnen',
+    mascotGreet: 'Hallo! Hilfe bei der Fahrzeugwahl?',
+    welcomeTitle: 'Hallo! Wie kann ich Ihnen helfen?',
+    welcomeSubtitle: 'Wählen Sie unten eine Option aus:',
+    opt1Title: '1. Zum Fahrzeugberater',
+    opt1Desc: 'Passendes Modell nach Budget, Reichweite & Bedarf finden',
+    opt2Title: '2. KI-Assistent fragen',
+    opt2Desc: 'Preise, Farben, Vergleiche, nächste Ladestationen, Finanzierung...',
+    placeholder: 'Fragen zu Modellen, Farben, Ladestationen...',
+    sendLabel: 'Senden',
+    thinking: 'Denke nach und prüfe Daten…',
+    greetingMsg:
+      'Hallo! Fragen Sie nach **Preisen, Farben, Vergleichen, nächsten Ladestationen/Showrooms** oder **Kostenschätzungen** auf VINf21.',
+    badgeGemini: 'Gemini KI',
+    badgeFallback: 'Fallback-Modus (Lokal)',
+    fallbackNoteRate: 'Gemini-Limit erreicht — Antwort über lokalen Fallback.',
+    fallbackNoteTimeout: 'Gemini-Zeitüberschreitung — Antwort über lokalen Fallback.',
+    fallbackNoteOffline: 'Gemini-Server nicht erreichbar — Antwort über lokalen Fallback.',
+    suggestions: [
+      'Wie viele Farben hat der VF 5?',
+      'Welches E-Auto unter 500 Mio. VND?',
+      'Ladestationen nahe Ben Thanh',
+    ],
+  },
+};
+
+function getLang() {
+  const code = (document.documentElement.lang || 'vi').slice(0, 2).toLowerCase();
+  return COPY[code] ? code : 'vi';
+}
 
 function escapeHTML(text) {
   return String(text || '')
@@ -66,7 +194,18 @@ export function mountChatbot({ pageURL, prefix = './' }) {
   if (document.getElementById('vf-chatbot')) return;
 
   const advisorHref = `${pageURL('catalog')}#ev-advisor`;
-  const mascotSrc = `${prefix}assets/shared/chatbot-mascot.jpg`;
+  const mascotWebp = `${prefix}assets/shared/chatbot-mascot.webp`;
+  const mascotPng = `${prefix}assets/shared/chatbot-mascot.png`;
+  const avatarWebp = `${prefix}assets/shared/chatbot-avatar.webp`;
+  const avatarPng = `${prefix}assets/shared/chatbot-avatar.png`;
+
+  const avatarMarkup = (size = 32) => `
+    <picture>
+      <source srcset="${avatarWebp}" type="image/webp" />
+      <img src="${avatarPng}" alt="" width="${size}" height="${size}" decoding="async" />
+    </picture>`;
+
+  const ui = COPY[getLang()];
   const wrapper = document.createElement('div');
   wrapper.id = 'vf-chatbot';
   wrapper.className = 'vf-chatbot';
@@ -75,7 +214,7 @@ export function mountChatbot({ pageURL, prefix = './' }) {
       id="vf-chatbot-panel"
       class="vf-chatbot-panel"
       role="dialog"
-      aria-label="Trợ lý ảo VINf21"
+      aria-label="${escapeHTML(ui.dialogLabel)}"
       aria-modal="false"
       aria-hidden="true"
     >
@@ -85,19 +224,19 @@ export function mountChatbot({ pageURL, prefix = './' }) {
             type="button"
             class="vf-chatbot-back"
             data-cb-back
-            aria-label="Quay lại 2 tùy chọn"
+            aria-label="${escapeHTML(ui.backLabel)}"
             hidden
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
-          <div class="vf-chatbot-avatar" aria-hidden="true">
-            <img src="${mascotSrc}" alt="" width="40" height="40" decoding="async" />
+          <div class="vf-chatbot-avatar" data-cb-header-avatar aria-hidden="true">
+            ${avatarMarkup(38)}
           </div>
           <div class="vf-chatbot-title">
-            <strong>Trợ lý VINf21</strong>
-            <small><span class="vf-chatbot-online-dot" aria-hidden="true"></span>Đang hoạt động · Hỗ trợ 24/7</small>
+            <strong data-cb-i18n="title">${escapeHTML(ui.title)}</strong>
+            <small><span class="vf-chatbot-online-dot" aria-hidden="true"></span><span data-cb-i18n="status">${escapeHTML(ui.status)}</span></small>
           </div>
         </div>
         <div class="vf-chatbot-header-actions">
@@ -105,8 +244,8 @@ export function mountChatbot({ pageURL, prefix = './' }) {
             type="button"
             class="vf-chatbot-icon-btn"
             data-cb-clear
-            aria-label="Xóa cuộc trò chuyện"
-            title="Xóa cuộc trò chuyện"
+            aria-label="${escapeHTML(ui.clearLabel)}"
+            title="${escapeHTML(ui.clearLabel)}"
             hidden
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -117,7 +256,7 @@ export function mountChatbot({ pageURL, prefix = './' }) {
             type="button"
             class="vf-chatbot-icon-btn"
             data-cb-close
-            aria-label="Đóng trợ lý ảo"
+            aria-label="${escapeHTML(ui.closeLabel)}"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M18 6 6 18M6 6l12 12" />
@@ -128,8 +267,8 @@ export function mountChatbot({ pageURL, prefix = './' }) {
 
       <div class="vf-chatbot-menu" data-cb-menu>
         <div class="vf-chatbot-welcome">
-          <p class="vf-chatbot-greeting">Xin chào! Tôi có thể giúp gì cho bạn?</p>
-          <p class="vf-chatbot-subtitle">Chọn một trong hai tính năng bên dưới để bắt đầu:</p>
+          <p class="vf-chatbot-greeting" data-cb-i18n="welcomeTitle">${escapeHTML(ui.welcomeTitle)}</p>
+          <p class="vf-chatbot-subtitle" data-cb-i18n="welcomeSubtitle">${escapeHTML(ui.welcomeSubtitle)}</p>
         </div>
         <div class="vf-chatbot-options">
           <a
@@ -143,8 +282,8 @@ export function mountChatbot({ pageURL, prefix = './' }) {
               </svg>
             </span>
             <span class="vf-chatbot-option-text">
-              <strong>1. Dẫn đến trang khuyến nghị</strong>
-              <small>Mở Trợ lý chọn xe theo ngân sách, quãng đường &amp; nhu cầu</small>
+              <strong data-cb-i18n="opt1Title">${escapeHTML(ui.opt1Title)}</strong>
+              <small data-cb-i18n="opt1Desc">${escapeHTML(ui.opt1Desc)}</small>
             </span>
             <span class="vf-chatbot-option-arrow" aria-hidden="true">→</span>
           </a>
@@ -160,8 +299,8 @@ export function mountChatbot({ pageURL, prefix = './' }) {
               </svg>
             </span>
             <span class="vf-chatbot-option-text">
-              <strong>2. Đặt câu hỏi</strong>
-              <small>Hỏi đáp giá xe, thông số, pin sạc, bảo hành, trả góp...</small>
+              <strong data-cb-i18n="opt2Title">${escapeHTML(ui.opt2Title)}</strong>
+              <small data-cb-i18n="opt2Desc">${escapeHTML(ui.opt2Desc)}</small>
             </span>
             <span class="vf-chatbot-option-arrow" aria-hidden="true">→</span>
           </button>
@@ -176,8 +315,7 @@ export function mountChatbot({ pageURL, prefix = './' }) {
             type="text"
             class="vf-chatbot-input"
             data-cb-input
-            placeholder="Nhập câu hỏi của bạn..."
-            aria-label="Nhập câu hỏi cho trợ lý ảo"
+            placeholder="${escapeHTML(ui.placeholder)}"
             autocomplete="off"
             maxlength="300"
           />
@@ -185,7 +323,7 @@ export function mountChatbot({ pageURL, prefix = './' }) {
             type="submit"
             class="vf-chatbot-send"
             data-cb-send
-            aria-label="Gửi câu hỏi"
+            aria-label="${escapeHTML(ui.sendLabel)}"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
@@ -195,29 +333,38 @@ export function mountChatbot({ pageURL, prefix = './' }) {
       </div>
     </div>
 
-    <button
-      type="button"
-      class="vf-chatbot-launcher"
-      data-cb-launcher
-      aria-expanded="false"
-      aria-controls="vf-chatbot-panel"
-      aria-label="Mở trợ lý ảo VINf21"
-    >
-      <span class="vf-chatbot-launcher-pulse" aria-hidden="true"></span>
-      <span class="vf-chatbot-launcher-avatar is-chat" aria-hidden="true">
-        <img src="${mascotSrc}" alt="" width="42" height="42" decoding="async" />
-      </span>
-      <svg class="vf-chatbot-launcher-icon is-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M18 6 6 18M6 6l12 12" />
-      </svg>
-      <span class="vf-chatbot-launcher-label">Trợ lý</span>
-    </button>
+    <div class="vf-chatbot-mascot-wrap" data-cb-mascot-wrap>
+      <div class="vf-chatbot-greet-bubble" data-cb-greet role="status" aria-hidden="true">
+        <span data-cb-i18n="mascotGreet">${escapeHTML(ui.mascotGreet)}</span>
+      </div>
+      <button
+        type="button"
+        class="vf-chatbot-launcher"
+        data-cb-launcher
+        aria-expanded="false"
+        aria-controls="vf-chatbot-panel"
+        aria-label="${escapeHTML(ui.openLabel)}"
+      >
+        <picture class="vf-chatbot-mascot-pic">
+          <source srcset="${mascotWebp}" type="image/webp" />
+          <img
+            src="${mascotPng}"
+            alt="VINf21 AI Mascot"
+            width="240"
+            height="313"
+            decoding="async"
+          />
+        </picture>
+      </button>
+    </div>
   `;
 
   document.body.appendChild(wrapper);
 
   const panel = wrapper.querySelector('#vf-chatbot-panel');
   const launcher = wrapper.querySelector('[data-cb-launcher]');
+  const headerAvatar = wrapper.querySelector('[data-cb-header-avatar]');
+  const greetBubble = wrapper.querySelector('[data-cb-greet]');
   const closeBtn = wrapper.querySelector('[data-cb-close]');
   const backBtn = wrapper.querySelector('[data-cb-back]');
   const clearBtn = wrapper.querySelector('[data-cb-clear]');
@@ -240,9 +387,72 @@ export function mountChatbot({ pageURL, prefix = './' }) {
   const prefersReducedMotion = () =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function applyLangUI() {
+    const t = COPY[getLang()];
+    panel.setAttribute('aria-label', t.dialogLabel);
+    backBtn.setAttribute('aria-label', t.backLabel);
+    clearBtn.setAttribute('aria-label', t.clearLabel);
+    clearBtn.setAttribute('title', t.clearLabel);
+    closeBtn.setAttribute('aria-label', t.closeLabel);
+    launcher.setAttribute('aria-label', isOpen ? t.closeLabel : t.openLabel);
+    input.placeholder = t.placeholder;
+    sendBtn.setAttribute('aria-label', t.sendLabel);
+    wrapper.querySelectorAll('[data-cb-i18n]').forEach((node) => {
+      const key = node.dataset.cbI18n;
+      if (t[key]) node.textContent = t[key];
+    });
+  }
+
+  new MutationObserver(applyLangUI).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['lang'],
+  });
+
+  // Gentle one-time initial greeting bubble that auto-hides so it never obscures content
+  try {
+    if (!sessionStorage.getItem(GREET_SEEN_KEY) && !prefersReducedMotion()) {
+      setTimeout(() => {
+        if (!isOpen) {
+          greetBubble.classList.add('is-visible');
+          sessionStorage.setItem(GREET_SEEN_KEY, '1');
+          setTimeout(() => greetBubble.classList.remove('is-visible'), 4800);
+        }
+      }, 1400);
+    }
+  } catch {}
+
   function buildLinkHref(link) {
+    if (link.external && link.href) return link.href;
     const base = pageURL(link.page, link.query || '');
     return link.hash ? `${base}${link.hash}` : base;
+  }
+
+  function renderLinksMarkup(links) {
+    if (!links?.length) return '';
+    return `<div class="vf-chatbot-links">${links
+      .map((link) => {
+        const href = escapeHTML(buildLinkHref(link));
+        const isDir = link.kind === 'directions' || link.external;
+        const attrs = link.external
+          ? ' target="_blank" rel="noopener noreferrer"'
+          : '';
+        const icon = isDir
+          ? '<svg class="vf-chatbot-link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>'
+          : '';
+        return `<a class="vf-chatbot-link${isDir ? ' is-directions' : ''}" href="${href}"${attrs}>${icon}<span>${escapeHTML(link.label)}</span>${isDir ? '' : ' →'}</a>`;
+      })
+      .join('')}</div>`;
+  }
+
+  function renderProviderMeta(msg) {
+    if (!msg.provider) return '';
+    const t = COPY[getLang()];
+    const isGemini = msg.provider === 'gemini';
+    const label = isGemini ? t.badgeGemini : t.badgeFallback;
+    const note = !isGemini && msg.fallbackNote
+      ? `<span class="vf-chatbot-fallback-note">${escapeHTML(msg.fallbackNote)}</span>`
+      : '';
+    return `<div class="vf-chatbot-meta"><span class="vf-chatbot-badge ${isGemini ? 'is-gemini' : 'is-fallback'}">${escapeHTML(label)}</span>${note}</div>`;
   }
 
   function scrollToBottom() {
@@ -255,16 +465,18 @@ export function mountChatbot({ pageURL, prefix = './' }) {
     isBusy = nextBusy;
     sendBtn.disabled = nextBusy;
     suggestionsEl.classList.toggle('is-disabled', nextBusy);
+    headerAvatar.classList.toggle('is-thinking', nextBusy);
   }
 
-  function renderSuggestions(items = INITIAL_SUGGESTIONS) {
-    if (!items || !items.length) {
+  function renderSuggestions(items) {
+    const list = items?.length ? items : COPY[getLang()].suggestions;
+    if (!list.length) {
       suggestionsEl.innerHTML = '';
       suggestionsEl.hidden = true;
       return;
     }
     suggestionsEl.hidden = false;
-    suggestionsEl.innerHTML = items
+    suggestionsEl.innerHTML = list
       .slice(0, 3)
       .map(
         (text) =>
@@ -280,36 +492,30 @@ export function mountChatbot({ pageURL, prefix = './' }) {
       el.innerHTML = `<div class="vf-chatbot-bubble">${escapeHTML(msg.text)}</div>`;
       return el;
     }
+    const botAvatar = `<div class="vf-chatbot-msg-avatar${msg.pending ? ' is-thinking' : ''}" aria-hidden="true">${avatarMarkup(28)}</div>`;
     if (msg.pending) {
       el.classList.add('is-pending');
-      el.innerHTML = `<div class="vf-chatbot-bubble">
+      el.innerHTML = `${botAvatar}<div class="vf-chatbot-bubble">
         <div class="vf-chatbot-thinking">
           <span class="vf-chatbot-typing" aria-hidden="true"><span></span><span></span><span></span></span>
-          <span class="vf-chatbot-thinking-label">Đang suy nghĩ…</span>
+          <span class="vf-chatbot-thinking-label">${escapeHTML(COPY[getLang()].thinking)}</span>
         </div>
       </div>`;
       return el;
     }
-    const linksMarkup = msg.links?.length
-      ? `<div class="vf-chatbot-links">${msg.links
-          .map(
-            (link) =>
-              `<a class="vf-chatbot-link" href="${escapeHTML(buildLinkHref(link))}">${escapeHTML(link.label)} →</a>`,
-          )
-          .join('')}</div>`
-      : '';
-    el.innerHTML = `<div class="vf-chatbot-bubble"><div class="vf-chatbot-text">${formatBotText(msg.text)}</div>${linksMarkup}</div>`;
+    el.innerHTML = `${botAvatar}<div class="vf-chatbot-bubble"><div class="vf-chatbot-text">${formatBotText(msg.text)}</div>${renderLinksMarkup(msg.links)}${renderProviderMeta(msg)}</div>`;
     return el;
   }
 
   function renderMessages() {
+    const t = COPY[getLang()];
     if (!history.length) {
       history = [
         {
           role: 'bot',
-          text: 'Xin chào! Bạn muốn hỏi về **giá xe, thông số, so sánh** hay **pin & dịch vụ** nào của VINf21?',
+          text: t.greetingMsg,
           links: [],
-          suggestions: INITIAL_SUGGESTIONS,
+          suggestions: t.suggestions,
         },
       ];
     }
@@ -321,44 +527,44 @@ export function mountChatbot({ pageURL, prefix = './' }) {
     const lastBot = [...history]
       .reverse()
       .find((m) => m.role === 'bot' && !m.pending);
-    renderSuggestions(lastBot?.suggestions || INITIAL_SUGGESTIONS);
+    renderSuggestions(lastBot?.suggestions || t.suggestions);
     scrollToBottom();
   }
 
-  async function revealBotMessage(node, fullText, links, signal) {
+  async function revealBotMessage(node, finalMsg, signal) {
     node.classList.remove('is-pending');
     node.classList.add('is-entering');
+    const av = node.querySelector('.vf-chatbot-msg-avatar');
+    if (av) av.classList.remove('is-thinking');
     const bubble = node.querySelector('.vf-chatbot-bubble');
     bubble.innerHTML = '<div class="vf-chatbot-text"></div>';
     const textEl = bubble.querySelector('.vf-chatbot-text');
 
     if (prefersReducedMotion()) {
-      textEl.innerHTML = formatBotText(fullText);
+      textEl.innerHTML = formatBotText(finalMsg.text);
     } else {
-      const tokens = fullText.split(/(\s+)/);
-      const step = Math.max(2, Math.ceil(tokens.length / 45));
+      const tokens = finalMsg.text.split(/(\s+)/);
+      const step = Math.max(2, Math.ceil(tokens.length / 42));
       let shown = '';
       for (let i = 0; i < tokens.length; i += step) {
         if (signal.aborted) return;
         shown += tokens.slice(i, i + step).join('');
         textEl.innerHTML = formatBotText(shown);
         scrollToBottom();
-        await sleep(24, signal);
+        await sleep(20, signal);
       }
       if (signal.aborted) return;
-      textEl.innerHTML = formatBotText(fullText);
+      textEl.innerHTML = formatBotText(finalMsg.text);
     }
 
-    if (links?.length && !signal.aborted) {
-      const linksEl = document.createElement('div');
-      linksEl.className = 'vf-chatbot-links is-entering';
-      linksEl.innerHTML = links
-        .map(
-          (link) =>
-            `<a class="vf-chatbot-link" href="${escapeHTML(buildLinkHref(link))}">${escapeHTML(link.label)} →</a>`,
-        )
-        .join('');
-      bubble.appendChild(linksEl);
+    if (!signal.aborted) {
+      if (finalMsg.links?.length) {
+        bubble.insertAdjacentHTML('beforeend', renderLinksMarkup(finalMsg.links));
+      }
+      const metaHtml = renderProviderMeta(finalMsg);
+      if (metaHtml) {
+        bubble.insertAdjacentHTML('beforeend', metaHtml);
+      }
     }
     scrollToBottom();
   }
@@ -385,13 +591,12 @@ export function mountChatbot({ pageURL, prefix = './' }) {
 
   function setOpen(nextOpen) {
     isOpen = nextOpen;
+    const t = COPY[getLang()];
     wrapper.classList.toggle('is-open', isOpen);
+    greetBubble.classList.remove('is-visible');
     panel.setAttribute('aria-hidden', String(!isOpen));
     launcher.setAttribute('aria-expanded', String(isOpen));
-    launcher.setAttribute(
-      'aria-label',
-      isOpen ? 'Đóng trợ lý ảo VINf21' : 'Mở trợ lý ảo VINf21',
-    );
+    launcher.setAttribute('aria-label', isOpen ? t.closeLabel : t.openLabel);
     if (isOpen) {
       setMode('menu');
     }
@@ -406,9 +611,11 @@ export function mountChatbot({ pageURL, prefix = './' }) {
       pendingController = null;
     }
 
+    const lang = getLang();
+    const t = COPY[lang];
     const recentTurns = history
       .filter((m) => !m.pending && (m.role === 'user' || m.role === 'bot'))
-      .slice(-6)
+      .slice(-MAX_SEND_HISTORY)
       .map((m) => ({ role: m.role, text: m.text }));
 
     const localReply = answerQuestion(text);
@@ -427,6 +634,10 @@ export function mountChatbot({ pageURL, prefix = './' }) {
 
     const startedAt = Date.now();
     let finalText = localReply.answer;
+    let finalLinks = localReply.links || [];
+    let finalSuggestions = localReply.suggestions || t.suggestions;
+    let provider = 'fallback';
+    let fallbackNote = '';
 
     try {
       const data = await api('chat', {
@@ -435,21 +646,31 @@ export function mountChatbot({ pageURL, prefix = './' }) {
         body: {
           message: text,
           history: recentTurns,
-          context: localReply.intent !== 'fallback' ? localReply.answer : '',
+          lang,
         },
       });
       if (typeof data?.reply === 'string' && data.reply.trim()) {
         finalText = data.reply.trim();
+        provider = data.provider || 'gemini';
+        if (Array.isArray(data.links) && data.links.length) {
+          finalLinks = data.links;
+        } else if (data.toolsUsed?.length) {
+          finalLinks = [];
+        }
+        if (Array.isArray(data.suggestions) && data.suggestions.length) {
+          finalSuggestions = data.suggestions;
+        }
       }
-    } catch {
-      // Fallback cleanly to the local self-trained model if Gemini/backend is unavailable
+    } catch (err) {
+      provider = 'fallback';
+      if (err?.status === 429) fallbackNote = t.fallbackNoteRate;
+      else if (err?.status === 504) fallbackNote = t.fallbackNoteTimeout;
+      else fallbackNote = t.fallbackNoteOffline;
     }
 
-    // Ensure a natural thinking pause so replies never feel abrupt
     const elapsed = Date.now() - startedAt;
-    const targetDelay = MIN_THINK_MS + Math.min(450, Math.round(finalText.length * 1.1));
-    if (!controller.signal.aborted && elapsed < targetDelay) {
-      await sleep(targetDelay - elapsed, controller.signal);
+    if (!controller.signal.aborted && elapsed < MIN_THINK_MS) {
+      await sleep(MIN_THINK_MS - elapsed, controller.signal);
     }
 
     if (controller.signal.aborted) {
@@ -472,13 +693,15 @@ export function mountChatbot({ pageURL, prefix = './' }) {
     const finalMsg = {
       role: 'bot',
       text: finalText,
-      links: localReply.links || [],
-      suggestions: localReply.suggestions || INITIAL_SUGGESTIONS,
+      links: finalLinks,
+      suggestions: finalSuggestions,
+      provider,
+      fallbackNote,
     };
     history[idx] = finalMsg;
     saveHistory(history);
 
-    await revealBotMessage(botNode, finalMsg.text, finalMsg.links, controller.signal);
+    await revealBotMessage(botNode, finalMsg, controller.signal);
 
     if (!controller.signal.aborted) {
       renderSuggestions(finalMsg.suggestions);
@@ -516,7 +739,6 @@ export function mountChatbot({ pageURL, prefix = './' }) {
     input.focus();
   });
 
-  // Option 1: Navigate to Recommendations page (#ev-advisor on catalog.html)
   recommendLink.addEventListener('click', (event) => {
     const existingAdvisor = document.getElementById('ev-advisor');
     if (existingAdvisor) {
@@ -527,7 +749,6 @@ export function mountChatbot({ pageURL, prefix = './' }) {
     }
   });
 
-  // Option 2: Switch to Ask a Question chat view
   askBtn.addEventListener('click', () => {
     setMode('chat');
   });
